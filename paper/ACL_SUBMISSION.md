@@ -71,7 +71,7 @@ are never included.
   text block — 0 overfull boxes, no "Float too large" warnings (`make check`
   fails on either), and a page-by-page ink audit finds nothing outside the
   160 mm text block, below the 272 mm text bottom, or crossing the column
-  gutter. The appendix claim–evidence map is split into Tables 7–8 so that
+  gutter. The appendix claim–evidence map is split into Tables 8–9 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
   (currently 199 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
