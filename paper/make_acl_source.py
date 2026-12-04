@@ -29,10 +29,9 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 IEEE_KEYWORDS = r"""\begin{IEEEkeywords}
 Intermediate representation, authenticated provenance, LLM watermarking, paraphrase robustness, semantic provenance, SynthID-Text, translation robustness
 \end{IEEEkeywords}"""
-ACL_KEYWORDS = (
-    r"\paragraph{Keywords.} Intermediate representation, authenticated "
-    r"provenance, LLM watermarking, semantic provenance, translation robustness"
-)
+# The ACL template has no keyword block (OpenReview collects keywords in the
+# submission form), so the IEEE keyword block is dropped from the ACL build.
+ACL_KEYWORDS = ""
 
 
 def render() -> str:
