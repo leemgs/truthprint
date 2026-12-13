@@ -11,6 +11,14 @@ OUTPUT = ROOT / "acl_main.tex"
 
 PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage[review]{acl}
+% ACL requires Times. The official template loads times/fontenc/latexsym; mathptmx
+% also sets math (numbers are typeset in math mode throughout) in Times, and
+% Latin Modern Typewriter (Type 1) replaces Computer Modern Typewriter in T1.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{latexsym}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,multirow,array,tabularx,graphicx,xcolor,url,listings,enumitem,microtype,tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}

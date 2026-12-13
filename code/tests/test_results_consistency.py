@@ -154,3 +154,23 @@ def test_llm_edited_tamper_matches_committed_run_and_paper():
     assert f"${t[0]:.3f}$ $[{t[1]:.3f},{t[2]:.3f}]$" in tex
     assert f"(${c[0]:.3f}$ in English" in tex
     assert f"${1 - t[0]:.3f}$ after LLM rewording" in tex
+
+
+def test_same_text_body_table_matches_committed_run():
+    res = json.loads((RESULTS / "same_text_nllb.json").read_text(encoding="utf-8"))
+    tex = _paper_tex()
+    i = tex.index("\\label{tab:sametextmain}")
+    table = tex[i:tex.index("\\end{table}", i)]
+    for cond, label in (("clean", "clean"), ("ko", "KO"), ("ar", "AR"), ("de", "DE")):
+        r = res["conditions"][cond]
+        k, s, t = r["KGW"]["tpr_above_max_null"][0], r["SynthID-Text"]["tpr_above_max_null"][0], \
+            r["Truthprint (core6)"]["document_attribution"][0]
+        row = f"{label}" + " " * 0
+        line = next(l for l in table.splitlines() if l.startswith(label))
+        cells = [c.strip(" \\") for c in line.split("&")]
+        assert cells[1:4] == [f"{k:.3f}", f"{s:.3f}", f"{t:.3f}"], (label, cells)
+    # the single-draw column comes from the no-resampling run
+    nr = json.loads((RESULTS / "same_text_noresample.json").read_text(encoding="utf-8"))
+    for cond, label in (("clean", "clean"), ("ko", "KO"), ("ar", "AR"), ("de", "DE")):
+        line = next(l for l in table.splitlines() if l.startswith(label))
+        assert line.split("&")[4].strip(" \\") == f"{nr['conditions'][cond]['document_attribution'][0]:.3f}"

@@ -59,6 +59,12 @@ are never included.
 
 - **Format:** official `acl.sty`, `\documentclass[11pt]{article}`, `[review]`
   mode (anonymous + line numbers + page numbers for reviewers).
+- **Fonts:** the generated preamble loads the standard ACL font set (`times`-compatible
+  `mathptmx` for text *and* math, `fontenc` T1, `latexsym`, Latin Modern Typewriter
+  for monospace). Without it the paper is typeset in Computer Modern and the
+  official checker (`pip install aclpubcheck`) reports "Wrong font ... main font
+  is CMR10". `make check` now fails on a non-Times body font or any Type 3 font,
+  and the official checker's page-size, page-count and font checks pass.
 - **Page limit:** the main body (Introduction through Conclusion) fits in
   **8 pages**; References, the unnumbered *Limitations* and *Ethical
   Considerations* sections, and all appendices follow and do not count toward
@@ -74,7 +80,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 8–9 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 199 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 195 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
