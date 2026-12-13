@@ -39,6 +39,13 @@ def main(pdf: str) -> int:
     unembedded = [f.split()[0] for f in fonts if f.split()[-5] != "yes"]
     if unembedded:
         errors.append(f"fonts not embedded: {unembedded}")
+    # ACL requires Times (the official aclpubcheck rejects a Computer Modern
+    # main font) and discourages Type 3 (bitmap) fonts.
+    type3 = [f.split()[0] for f in fonts if "Type 3" in f]
+    if type3:
+        errors.append(f"Type 3 fonts present: {type3}")
+    if not any("NimbusRomNo9L-Regu" in f or "Times" in f for f in fonts):
+        errors.append("body font is not Times (add the times/mathptmx preamble)")
 
     # -raw keeps reading order on page 1; drop line numbers, re-join hyphenated breaks
     raw = run("pdftotext", "-raw", "-f", "1", "-l", "1", pdf, "-").splitlines()
@@ -60,7 +67,7 @@ def main(pdf: str) -> int:
     for e in errors:
         print("FAIL:", e)
     if not errors:
-        print(f"{pages} pages, A4, fonts embedded, metadata empty, abstract {words} words, "
+        print(f"{pages} pages, A4, fonts embedded (Times, no Type 3), metadata empty, abstract {words} words, "
               f"body ends by page {lim_page - (text[0].strip() == 'Limitations')}, no '??'")
     return 1 if errors else 0
 
