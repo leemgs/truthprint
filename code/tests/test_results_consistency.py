@@ -205,3 +205,14 @@ def test_kgw_row_reproduces_from_released_raw_scores_and_paper():
     # 50 documents x 7 conditions x watermarked/unwatermarked
     rows = [json.loads(l) for l in (RESULTS / "kgw_gpt2" / "05_baseline_outputs.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 700
+
+
+def test_local_neural_defense_row_matches_committed_run():
+    d = json.loads((RESULTS / "neural_defense_local_qwen15b.json").read_text(encoding="utf-8"))
+    n = d["frontends"]["neural"]
+    tex = _paper_tex()
+    def f(x):
+        return x if isinstance(x, (int, float)) else x[0]
+    for key in ("benign_tpr", "adaptive_seen_valid_removal", "held_out_novel_valid_removal", "tamper_rejection"):
+        assert f"${f(n[key]):.3f}$" in tex, key
+    assert d["config"]["local"] is True

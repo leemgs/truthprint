@@ -8,7 +8,7 @@ Same seeded closed-domain adaptive corpus (100 items, contract `core6`, Wilson 9
 | extended | 1.000 [0.963,1.000] | 0.000 [0.000,0.013] | 1.000 [0.963,1.000] | 1.000 [0.963,1.000] |
 | neural | 0.200 [0.133,0.289] | 0.803 [0.755,0.844] | 0.810 [0.722,0.875] | 0.990 [0.946,0.998] |
 
-> The closed lexicon is removed by the adaptive attack; the extended lexicon defends the *seen* synonyms but not the held-out novel ones (any fixed lexicon is escapable); the **open-vocabulary neural frontend defends both** --- it recovers the invariants from out-of-inventory synonyms --- while preserving benign authentication and tamper rejection, on this small closed-domain corpus (adaptive-seen scores three attack variants per item, so its n is three times the item count; the corpus uses the fixed generator text and a small LOCAL open model, so a weak extractor shows up as a low benign TPR and inflated ValidRemoval). A wider-domain, larger-scale neural run is still needed.
+> Local-model run (small open model, fixed generator text, adaptive-seen scores three attack variants per item): read the numbers as they are. A weak extractor loses benign authentication and does *not* defend the adaptive attack, so the defense depends on extractor capability; this is not evidence for the open-vocabulary defense claim.
 
 Example adaptive-combo sentences and recovered `predicate` / `time_dir` by frontend (closed vs extended vs neural):
 

@@ -268,7 +268,16 @@ def _fmt(res):
                  f"{_ci(d['adaptive_seen_valid_removal'])} | "
                  f"{_ci(d['held_out_novel_valid_removal'])} | "
                  f"{_ci(d['tamper_rejection'])} |")
-    L += ["",
+    if c.get("local"):
+        L += ["",
+              "> Local-model run (small open model, fixed generator text, "
+              "adaptive-seen scores three attack variants per item): read the "
+              "numbers as they are. A weak extractor loses benign authentication "
+              "and does *not* defend the adaptive attack, so the defense depends "
+              "on extractor capability; this is not evidence for the "
+              "open-vocabulary defense claim.", ""]
+    else:
+        L += ["",
           "> The closed lexicon is removed by the adaptive attack; the extended "
           "lexicon defends the *seen* synonyms but not the held-out novel ones (any "
           "fixed lexicon is escapable); the **open-vocabulary neural frontend "
@@ -276,11 +285,8 @@ def _fmt(res):
           "synonyms --- while preserving benign authentication and tamper "
           "rejection, on this small closed-domain corpus (adaptive-seen scores "
           "three attack variants per item, so its n is three times the item "
-          "count; " + ("the corpus uses the fixed generator text and a small LOCAL "
-                       "open model, so a weak extractor shows up as a low benign TPR "
-                       "and inflated ValidRemoval" if c.get("local") else
-                       "the corpus keeps the pre-fix generator text, \"cache misss\", "
-                       "because the cached extractions are keyed to it") +
+          "count; the corpus keeps the pre-fix generator text, \"cache misss\", "
+          "because the cached extractions are keyed to it"
           "). A wider-domain, larger-scale neural run is still needed.", ""]
     if res.get("examples"):
         L.append("Example adaptive-combo sentences and recovered `predicate` / "
