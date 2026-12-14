@@ -51,6 +51,20 @@ def evaluate(source: str, edited: str) -> dict:
     tf = _read_jsonl(Path(edited) / "02_transformations.jsonl")
     out = {"sentences": len(new), "translations": len(tf), "fields": sorted(set(field.values())),
            "contracts": {}}
+    # Is the Stage-2 lexicon tuned to the original corpus? Compare the pooled core6 read-back
+    # (re-extracted record == gold) on the original translations with that on the new
+    # translations of edited sentences, which were made after the lexicon was frozen.
+    def read_back(translations, gold):
+        ok = n = 0
+        for t in translations:
+            obs = extract_invariants(t["output_text"], _LANG[t["transform_id"].rsplit("-", 1)[1]])
+            ok += all(obs.get(k) == gold[t["sent_id"]].get(k) for k in CONTRACTS["core6"])
+            n += 1
+        return ok, n
+    o_ok, o_n = read_back(_read_jsonl(Path(source) / "02_transformations.jsonl"), orig)
+    e_ok, e_n = read_back(tf, new)
+    out["core6_read_back"] = {"original_corpus": {"k": o_ok, "n": o_n, "ci": wilson_ci(o_ok, o_n)},
+                              "edited_corpus": {"k": e_ok, "n": e_n, "ci": wilson_ci(e_ok, e_n)}}
     for c in REPORTED:
         reg = {sid: register_tag(REFERENCE_KEY, g, NONCE, sid, c, TAG_BITS) for sid, g in orig.items()}
         acc = defaultdict(lambda: [0, 0, 0])  # (field, in_contract) -> [accepted, reads_edit, n]
@@ -97,6 +111,12 @@ def render(r: dict) -> str:
          "(id-addressed, 32-bit keyed tag). `accepted` for an in-contract field is a false accept; "
          "`reads edit` is the share whose re-extracted record equals the edited one (the rejection "
          "is caused by seeing the edit, not by an extraction failure). Wilson 95% CI.", ""]
+    g = r["core6_read_back"]
+    L += ["Stage-2 core6 read-back (re-extracted record equals the gold record), pooled over the six "
+          f"conditions: original corpus {f(g['original_corpus']['ci'])} ({g['original_corpus']['k']}/"
+          f"{g['original_corpus']['n']}) vs. the new edited-text translations "
+          f"{f(g['edited_corpus']['ci'])} ({g['edited_corpus']['k']}/{g['edited_corpus']['n']}); the latter "
+          "were produced after the lexicon was frozen but reuse the template vocabulary.", ""]
     for c, d in r["contracts"].items():
         L += [f"## Contract `{c}`", "",
               f"False accept over in-contract edits: **{f(d['false_accept_in_contract'])}** "

@@ -2,6 +2,8 @@
 
 800 source sentences, each with one field edited in the text and re-realized with the same template; 4800 NLLB translations (5 languages + Korean round trip). The verifier authenticates against the tag registered for the *unedited* source (id-addressed, 32-bit keyed tag). `accepted` for an in-contract field is a false accept; `reads edit` is the share whose re-extracted record equals the edited one (the rejection is caused by seeing the edit, not by an extraction failure). Wilson 95% CI.
 
+Stage-2 core6 read-back (re-extracted record equals the gold record), pooled over the six conditions: original corpus 0.740 [0.727,0.752] (3552/4800) vs. the new edited-text translations 0.745 [0.732,0.757] (3576/4800); the latter were produced after the lexicon was frozen but reuse the template vocabulary.
+
 ## Contract `core6`
 
 False accept over in-contract edits: **0.002 [0.001,0.005]** (n=3000); edit read back: 0.742 [0.726,0.757].
