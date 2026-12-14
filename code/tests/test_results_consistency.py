@@ -187,3 +187,21 @@ def test_core6_read_back_generalization_in_paper():
     tex = _paper_tex()
     assert f"${g['edited_corpus']['k'] / g['edited_corpus']['n']:.3f}$ on the $4{{,}}800$ later translations" in tex
     assert f"against ${g['original_corpus']['k'] / g['original_corpus']['n']:.3f}$ on the original corpus" in tex
+
+
+def test_kgw_row_reproduces_from_released_raw_scores_and_paper():
+    mod = _load_script("eval_kgw_gpt2")
+    # the summary is recomputed from the committed raw scores (no model is run)
+    saved = json.loads((RESULTS / "kgw_gpt2" / "kgw_summary.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(mod.compute_summary(RESULTS / "kgw_gpt2"))) == saved
+    base = json.loads((RESULTS / "baselines_real.json").read_text(encoding="utf-8"))["methods"]["KGW"]["tpr_at_1pct_fpr"]
+    for cond, v in saved["conditions"].items():
+        assert base[cond] == round(v["tpr"][0], 3), cond
+    tex = _paper_tex()
+    row = "KGW (token) & " + " & ".join(f"{saved['conditions'][c]['tpr'][0]:.3f}" for c in ("clean", "rt", "ko", "hi", "zh", "ar", "de"))
+    assert row in tex, row
+    direct = [saved["conditions"][c]["tpr"][0] for c in ("rt", "ko", "hi", "zh", "ar", "de")]
+    assert f"${saved['conditions']['clean']['tpr'][0]:.3f}$ clean to ${min(direct):.3f}$--${max(direct):.3f}$" in tex
+    # 50 documents x 7 conditions x watermarked/unwatermarked
+    rows = [json.loads(l) for l in (RESULTS / "kgw_gpt2" / "05_baseline_outputs.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 700

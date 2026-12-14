@@ -1,6 +1,6 @@
 # Real head-to-head baseline comparison on real MT (W4)
 
-Produced by `handoff/Truthprint_W4_Baselines_Kaggle.ipynb` on Kaggle GPU and
+Produced by `scripts/eval_kgw_gpt2.py` (a CPU re-run of `handoff/Truthprint_W4_Baselines_Kaggle.ipynb`) and
 scored with `code/scripts/eval_baselines_real.py`. A self-contained KGW token
 watermark (Kirchenbauer 2023) is embedded during generation via logit biasing,
 the output is machine-translated by real NLLB-200-distilled-600M into six
@@ -13,13 +13,15 @@ rank methods.
 
 | Method | clean | EN round-trip | EN->KO | EN->HI | EN->ZH | EN->AR | EN->DE |
 |---|---|---|---|---|---|---|---|
-| KGW | 0.960 | 0.380 | 0.040 | 0.040 | 0.020 | 0.000 | 0.080 |
+| KGW (CPU re-run, 50 docs) | 0.980 | 0.300 | 0.020 | 0.020 | 0.020 | 0.040 | 0.040 |
+| KGW (earlier GPU notebook run; raw scores not saved) | 0.960 | 0.380 | 0.040 | 0.040 | 0.020 | 0.000 | 0.080 |
 | Truthprint (meaning-digest, core6): document attribution | --- | 0.980 | 0.940 | 1.000 | 0.940 | 0.900 | 1.000 |
 | Truthprint (meaning-digest, core6): sentence TPR | --- | 0.720 | 0.684 | 0.901 | 0.666 | 0.619 | 0.850 |
 
 _Source text differs between rows:_ KGW is scored per generated document on gpt2
-free-form generations (Kaggle run; its raw detector scores are not committed,
-only `handoff/samples/05_baseline_outputs.jsonl` documents the schema), while the
+free-form generations (CPU re-run of the notebook protocol, `scripts/eval_kgw_gpt2.py`;
+generations, translations and raw scores are in `paper/results/kgw_gpt2/`; the earlier
+GPU-notebook values are kept for comparison, their raw scores were not saved), while the
 Truthprint rows are the committed core6 results in `provenance_realmt.json` on the
 template-fact corpus. Both are translated by the same NLLB system. The Truthprint
 rows were refreshed from that file; an earlier version of this table carried
@@ -30,8 +32,8 @@ delta=2.0, LLM=gpt2, NLLB=distilled-600M; **Truthprint (meaning-digest, core6)**
 meaning-digest provenance; operating FP = contract-collision floor (~5e-3 core6),
 not a 1% threshold.
 
-Finding: the token watermark detects on clean text (0.960) but its signal is
-destroyed by real translation (0.000-0.380 across the six conditions), while the
+Finding: the token watermark detects on clean text (0.980) but its signal is
+destroyed by real translation (0.020-0.300 across the six conditions), while the
 meaning-digest scheme attributes translated documents at 0.900-1.000
 (sentence-level TPR 0.619-0.901). This confirms with a real token
 watermark and real MT what the paper's surface-carrier channel shows (1/4,800 translations read),
