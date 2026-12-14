@@ -103,12 +103,38 @@ def _build_corpus(seed, n):
     return items
 
 
+class _LocalHF:
+    """Greedy local Hugging Face chat model (CPU) as an open-vocabulary extractor.
+
+    No API key and no network after the weights are cached: used for the larger-N,
+    fixed-generator run with a small open model (``--local``)."""
+
+    def __init__(self, model_id, max_new_tokens=90):
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        torch.set_num_threads(4)
+        self.torch = torch
+        self.tok = AutoTokenizer.from_pretrained(model_id)
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16).eval()
+        self.max_new_tokens = max_new_tokens
+
+    def __call__(self, prompt):
+        msgs = [{"role": "system", "content": "You extract structured meaning as compact JSON."},
+                {"role": "user", "content": prompt}]
+        enc = self.tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
+                                           return_dict=True)
+        with self.torch.no_grad():
+            o = self.model.generate(**enc, max_new_tokens=self.max_new_tokens, do_sample=False)
+        return self.tok.decode(o[0][enc["input_ids"].shape[1]:], skip_special_tokens=True)
+
+
 class _CachedNeural:
     """Neural extractor with a JSONL cache keyed by (model, lang, text)."""
 
-    def __init__(self, cache_path, model, use_cache_only):
+    def __init__(self, cache_path, model, use_cache_only, local=False):
         self.model = model
-        self.key_model = f"{model}|{PROMPT_TAG}"
+        self.local = local
+        self.key_model = f"{'local:' if local else ''}{model}|{PROMPT_TAG}"
         self.cache_path = Path(cache_path)
         self.use_cache_only = use_cache_only
         self.cache = {}
@@ -122,6 +148,11 @@ class _CachedNeural:
         self.calls = 0
 
     def _ensure_backend(self):
+        if self.local:
+            if self._backend is None:
+                from truthprint.neural_parser import parse_response
+                self._parse, self._raw, self._backend = parse_response, _LocalHF(self.model), True
+            return
         if self._backend is None:
             from truthprint.neural_parser import APIBackend, parse_response
             key = os.environ.get("OPENROUTER_API_KEY") or \
@@ -152,7 +183,8 @@ class _CachedNeural:
                                    "text": text, "fields": fields},
                                   ensure_ascii=False) + "\n")
         self._fh.flush()
-        time.sleep(0.2)  # be gentle with rate limits
+        if not self.local:
+            time.sleep(0.2)  # be gentle with rate limits
         if self.calls % 20 == 0:
             print(f"  [neural] {self.calls} live calls...", file=sys.stderr)
         return fields
@@ -163,13 +195,16 @@ class _CachedNeural:
 
 
 def evaluate(n=48, seed=20270401, model="meta-llama/llama-3.3-70b-instruct",
-             cache=DEFAULT_CACHE, use_cache_only=False):
+             cache=DEFAULT_CACHE, use_cache_only=False, local=False):
     fields = CONTRACTS[CONTRACT]
-    # The cached LLM calls were made on the pre-fix generator text ("cache misss"),
-    # so the inputs are rebuilt with the legacy plural to reproduce them exactly.
-    with ch.legacy_plural():
-        items = _build_corpus(seed, n)
-    neural = _CachedNeural(cache, model, use_cache_only)
+    if local:
+        items = _build_corpus(seed, n)  # fixed generator text (no "cache misss")
+    else:
+        # The cached API calls were made on the pre-fix generator text ("cache misss"),
+        # so the inputs are rebuilt with the legacy plural to reproduce them exactly.
+        with ch.legacy_plural():
+            items = _build_corpus(seed, n)
+    neural = _CachedNeural(cache, model, use_cache_only, local=local)
 
     frontends = {"closed": extract_closed, "extended": extract_extended,
                  "neural": neural.extract}
@@ -200,7 +235,8 @@ def evaluate(n=48, seed=20270401, model="meta-llama/llama-3.3-70b-instruct",
             })
     neural.close()
 
-    out = {"config": {"n_items": n, "seed": seed, "model": model,
+    out = {"config": {"n_items": n, "seed": seed, "model": model, "local": local,
+                      "fixed_generator_text": local,
                       "contract": CONTRACT, "neural_live_calls": neural.calls},
            "frontends": {}, "examples": examples}
     for fe, a in acc.items():
@@ -223,7 +259,7 @@ def _fmt(res):
          f"(`{c['model']}`). `ValidRemoval` = meaning preserved AND detection lost "
          f"(lower is better); `held-out novel` uses synonyms outside the extended "
          f"inventory. Neural extractions are cached for reproducible scoring "
-         f"({c['neural_live_calls']} live API calls this run).", "",
+         f"({c['neural_live_calls']} live {'local-model' if c.get('local') else 'API'} calls this run).", "",
          "| Frontend | Benign TPR | Adaptive-seen ValidRemoval | Held-out novel ValidRemoval | Tamper rejection |",
          "|---|---|---|---|---|"]
     for fe in ("closed", "extended", "neural"):
@@ -240,9 +276,12 @@ def _fmt(res):
           "synonyms --- while preserving benign authentication and tamper "
           "rejection, on this small closed-domain corpus (adaptive-seen scores "
           "three attack variants per item, so its n is three times the item "
-          "count; the corpus keeps the pre-fix generator text, \"cache misss\", "
-          "because the cached extractions are keyed to it). A wider-domain, "
-          "larger-scale neural run is still needed.", ""]
+          "count; " + ("the corpus uses the fixed generator text and a small LOCAL "
+                       "open model, so a weak extractor shows up as a low benign TPR "
+                       "and inflated ValidRemoval" if c.get("local") else
+                       "the corpus keeps the pre-fix generator text, \"cache misss\", "
+                       "because the cached extractions are keyed to it") +
+          "). A wider-domain, larger-scale neural run is still needed.", ""]
     if res.get("examples"):
         L.append("Example adaptive-combo sentences and recovered `predicate` / "
                  "`time_dir` by frontend (closed vs extended vs neural):")
@@ -263,11 +302,13 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=20270401)
     ap.add_argument("--model", default="meta-llama/llama-3.3-70b-instruct")
     ap.add_argument("--cache", default=str(DEFAULT_CACHE))
+    ap.add_argument("--local", action="store_true",
+                    help="run MODEL locally with transformers (CPU, no API key); fixed generator text")
     ap.add_argument("--use-cache", action="store_true",
                     help="score from cache only; never call the API")
     args = ap.parse_args()
     res = evaluate(n=args.n, seed=args.seed, model=args.model, cache=args.cache,
-                   use_cache_only=args.use_cache)
+                   use_cache_only=args.use_cache, local=args.local)
     md = _fmt(res)
     print(md)
     if args.out:
