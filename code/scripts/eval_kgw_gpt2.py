@@ -20,7 +20,7 @@ Stages cache to ``--work`` (``generations.jsonl``, ``translations.jsonl``) so an
 interrupted run resumes; generation and batching are seeded.
 
 Usage: python3 scripts/eval_kgw_gpt2.py --work ../paper/results/kgw_gpt2 \
-           [--stage all|generate|translate|score]
+           [--stage all|generate|translate|score|summarize]
 """
 from __future__ import annotations
 
@@ -163,10 +163,34 @@ def score(work: Path) -> int:
     return len(rows)
 
 
+# Values reported earlier from the GPU notebook run (raw scores were not saved), kept for comparison.
+GPU_NOTEBOOK = {"clean": 0.96, "rt": 0.38, "ko": 0.04, "hi": 0.04, "zh": 0.02, "ar": 0.0, "de": 0.08}
+
+
+def compute_summary(work: Path) -> dict:
+    """Pure recomputation from ``05_baseline_outputs.jsonl`` (no model, no network)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from eval_baselines_real import score as score_records
+    res = score_records(_jsonl(work / "05_baseline_outputs.jsonl"))["methods"]["KGW"]
+    out = {"impl": res["impl"], "threshold": res["threshold"], "n_null": res["n_null"],
+           "conditions": {c: {"tpr": v["tpr_at_fpr"], "n_pos": v["n_pos"], "roc_auc": v["roc_auc"]}
+                          for c, v in res["conditions"].items()},
+           "gpu_notebook_run_tpr": GPU_NOTEBOOK,
+           "note": "CPU re-run of the W4 notebook protocol; gpu_notebook_run_tpr are the earlier "
+                   "GPU values, whose raw scores were not saved."}
+    return out
+
+
+def summarize(work: Path) -> dict:
+    out = compute_summary(work)
+    (work / "kgw_summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
-    ap.add_argument("--stage", choices=["all", "generate", "translate", "score"], default="all")
+    ap.add_argument("--stage", choices=["all", "generate", "translate", "score", "summarize"], default="all")
     args = ap.parse_args()
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
@@ -176,6 +200,9 @@ def main() -> int:
         translate(work)
     if args.stage in ("all", "score"):
         score(work)
+    if args.stage in ("all", "summarize"):
+        r = summarize(work)
+        print({c: round(v["tpr"][0], 3) for c, v in r["conditions"].items()}, flush=True)
     return 0
 
 

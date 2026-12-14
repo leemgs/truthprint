@@ -134,15 +134,18 @@ python3 scripts/eval_same_text_fidelity.py ../paper/results/realmt_b2 ../paper/r
 python3 scripts/eval_same_text_noresample.py ../paper/results/realmt_b2 ../paper/results/same_text   # same-text, Truthprint on one sample (first draws stored)
 python3 scripts/eval_same_text_quality.py ../paper/results/same_text   # GPT-2 perplexity fluency proxy
 python3 scripts/eval_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper   # edited-text tamper re-translated by NLLB
+python3 scripts/eval_kgw_gpt2.py --work ../paper/results/kgw_gpt2 --stage summarize   # KGW GPT-2 row from the released raw scores
 python3 scripts/eval_llm_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper --work ../paper/results/llm_edited_tamper --stage score   # edited facts reworded by an LLM, then translated
 python3 scripts/eval_plural_artifact.py ../paper/results/realmt_b2_legacy ../paper/results/realmt_b2   # generator plural fix: legacy vs corrected corpus
 python3 scripts/make_realmt.py /tmp/realmt_rebuild --compare ../paper/results/realmt_b2   # optional: re-translate on CPU (~30 min, 4 threads)
 python3 scripts/eval_retrieval.py --real-embedding                       # retrieval / NLI baselines
 ```
 
-The token-watermark baseline (KGW on GPT-2) requires a GPU
-(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its raw detector scores are not
-included.
+The GPT-2 KGW baseline is a CPU re-run of the W4 notebook protocol
+(`python3 scripts/eval_kgw_gpt2.py --work ../paper/results/kgw_gpt2`, about 45 min on four
+threads; the released generations, translations and raw scores let `--stage summarize`
+reproduce the table row). The earlier GPU run
+(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`) did not save its raw scores.
 """
 
 MAKEFILE = """.PHONY: all audit clean

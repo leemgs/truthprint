@@ -156,7 +156,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations
-  collapses under the same real NLLB translator (clean 0.96 → **0.00–0.38**
+  collapses under the same real NLLB translator (clean 0.98 → **0.02–0.30**
   translated), while meaning‑digest document attribution on the template corpus
   stays at **0.90–1.00** (sentence TPR 0.62–0.90). The source texts differ, so this
   shows token‑signal removal rather than a controlled head‑to‑head. At a matched 1%

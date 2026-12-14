@@ -115,8 +115,10 @@ raw run under `paper/results/realmt_b2/` via `scripts/eval_multilingual.py`,
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).
 Other evaluations ship seeded, cached scripts (see the artifact README). The KGW baseline
-row comes from `handoff/Truthprint_W4_Baselines_Kaggle.ipynb` (GPU); its raw
-detector scores are not committed yet.
+row is a CPU re-run (`scripts/eval_kgw_gpt2.py`) of the notebook protocol
+`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`; its generations, translations and raw
+scores are committed under `paper/results/kgw_gpt2/`. The earlier GPU run did not save
+its raw scores.
 
 ## Camera-ready
 
