@@ -192,7 +192,8 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   disjoint from the lexicons’) at benign/tamper **1.000** — they read the
   invariants from out‑of‑inventory synonyms a fixed lexicon cannot. Neural
   extractions are cached, so scoring reproduces with no key.
-  (`paper/results/neural_defense.md`, `paper/results/neural_defense_gpt4omini.md`)
+  (`paper/results/neural_defense.md`, `paper/results/neural_defense_gpt4omini.md`).
+  A local CPU negative control (Qwen2.5‑1.5B, `eval_neural_defense.py --local`, `paper/results/neural_defense_local_qwen15b.md`) does **not** defend: benign TPR 0.200, held‑out ValidRemoval 0.810 — the defense depends on extractor capability.
 - **“Why not just store & retrieve?”** Under the *same* ledger, retrieval and a
   cheap NLI proxy reject **≤ 0.06** of single‑field tampers at matched benign
   acceptance (≤ 0.20 with a real encoder); only a *perfect (unrealizable)* NLI matches the typed contract’s
