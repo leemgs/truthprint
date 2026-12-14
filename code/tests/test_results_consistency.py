@@ -174,3 +174,16 @@ def test_same_text_body_table_matches_committed_run():
     for cond, label in (("clean", "clean"), ("ko", "KO"), ("ar", "AR"), ("de", "DE")):
         line = next(l for l in table.splitlines() if l.startswith(label))
         assert line.split("&")[4].strip(" \\") == f"{nr['conditions'][cond]['document_attribution'][0]:.3f}"
+
+
+def test_core6_read_back_generalization_in_paper():
+    res = json.loads((RESULTS / "edited_tamper_eval.json").read_text(encoding="utf-8"))
+    g = res["core6_read_back"]
+    # the original-corpus figure must equal the pooled sentence TPR of the committed provenance run
+    prov = json.loads((RESULTS / "provenance_realmt.json").read_text(encoding="utf-8"))
+    conds = prov["contracts"]["core6"]["conditions"]
+    ok = sum(round(c["sentence_tpr"][0] * c["n_sent"]) for c in conds.values())
+    assert (g["original_corpus"]["k"], g["original_corpus"]["n"]) == (ok, sum(c["n_sent"] for c in conds.values()))
+    tex = _paper_tex()
+    assert f"${g['edited_corpus']['k'] / g['edited_corpus']['n']:.3f}$ on the $4{{,}}800$ later translations" in tex
+    assert f"against ${g['original_corpus']['k'] / g['original_corpus']['n']:.3f}$ on the original corpus" in tex
