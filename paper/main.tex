@@ -43,7 +43,7 @@
 \newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
 
-\title{Truthprint: Typed Invariant Contracts for Authenticated Semantic Provenance Across Machine Translation}
+\title{Truthprint: Typed Invariant Contracts for Ledger-Based Authenticated Semantic Provenance Under Machine Translation}
 
 \author{Geunsik~Lim%
 \thanks{Independent researcher. Corresponding author: leemgs@gmail.com.}%
@@ -56,7 +56,7 @@
 \maketitle
 
 \begin{abstract}
-Token-level LLM watermarks break under translation because their signal lives in tokens. We propose \emph{Truthprint}, a semantic intermediate representation that separates \emph{locked invariants} (polarity, quantity, time, attribution, roles) from \emph{controlled realization} via a machine-checkable typed contract. What survives transformation is \emph{ledger-based authenticated semantic provenance}---a keyed tag over the invariant digest, re-verified afterwards---not an in-text watermark: hiding a payload in realization freedom fails under real MT (a surface parser reads $1$ of $4{,}800$ outputs). On $4{,}800$ NLLB translations of synthetic template text in six languages, an extractor recovers the invariants ($0.83$--$0.99$) and the scheme attributes translated documents ($0.90$--$1.00$), where a SemStamp-style detector largely fails, and rejects re-translated single-field contract edits ($0.998$; $0.989$ after LLM rewording), which robust hashing does not. On one small LLM's wording, KGW and SynthID-Text detect $\le0.14$ after translation; Truthprint leads clearly only with resampling or for German. A fixed-lexicon adaptive attacker removes the mark, while two small open-vocabulary neural runs cut a held-out attack's ValidRemoval to $0.05$/$0.10$ ($N{=}40$/$10$). Two standard reductions reach the MAC; the operative false-positive floor is the contract-collision rate, not $2^{-\tau}$. All results are closed-domain and small-scale; Truthprint verifies a participating keyed generator, not arbitrary AI text.
+Token-level LLM watermarks break under translation because their signal lives in tokens. We propose \emph{Truthprint}, a semantic intermediate representation that separates \emph{locked invariants} (polarity, quantity, time, attribution, roles) from \emph{controlled realization} via a machine-checkable typed contract. What survives transformation is \emph{ledger-based authenticated semantic provenance}---a keyed tag over the invariant digest, re-verified afterwards---not an in-text watermark: a payload hidden in realization freedom fails under real MT (a parser reads $1$ of $4{,}800$ outputs). On $4{,}800$ NLLB translations of synthetic template text in six languages, an extractor recovers the invariants ($0.83$--$0.99$) and the scheme attributes translated documents ($0.90$--$1.00$), where a SemStamp-style detector largely fails, and rejects re-translated single-field contract edits ($0.998$; $0.989$ after LLM rewording), which robust hashing does not. On one small LLM's text, KGW and SynthID-Text detect $\le0.14$ after translation; Truthprint leads only with resampling or for German. A fixed-lexicon adaptive attacker removes the mark; open-vocabulary LLM parsers cut a held-out attack's ValidRemoval to $0.05$/$0.10$ ($N{=}40$/$10$), but a local 1.5B model does not ($0.81$). Two standard reductions reach the MAC; the false-positive floor is the contract-collision rate, not $2^{-\tau}$. All results are closed-domain and small-scale; Truthprint verifies a participating keyed generator, not arbitrary AI text.
 \end{abstract}
 
 \begin{IEEEkeywords}

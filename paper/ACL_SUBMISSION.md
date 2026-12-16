@@ -80,7 +80,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 8–9 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 195 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 197 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
