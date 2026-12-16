@@ -110,7 +110,9 @@ tampering, matched-FPR and same-text baselines, paraphrase/adaptive defense).
 All Truthprint real-MT numbers reproduce in-repo with no GPU from the committed
 raw run under `paper/results/realmt_b2/` via `scripts/eval_multilingual.py`,
 `scripts/eval_provenance.py`, `scripts/eval_ledger_search.py` and
-`scripts/eval_ledger_scale.py`; the edited-text tamper runs
+`scripts/eval_ledger_scale.py`; `scripts/eval_doc_rule.py` re-derives the
+field-rate and majority-rule predictions of `paper/results/doc_rule_prediction.*`
+from two committed result files without running a model; the edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).

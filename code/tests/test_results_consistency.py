@@ -216,3 +216,24 @@ def test_local_neural_defense_row_matches_committed_run():
     for key in ("benign_tpr", "adaptive_seen_valid_removal", "held_out_novel_valid_removal", "tamper_rejection"):
         assert f"${f(n[key]):.3f}$" in tex, key
     assert d["config"]["local"] is True
+
+
+def test_doc_rule_prediction_matches_committed_runs_and_paper():
+    """The binomial majority rule and the core6 field-rate product are re-derivable."""
+    mod = _load_script("eval_doc_rule")
+    stage2 = json.loads((RESULTS / "stage2_multilingual.json").read_text(encoding="utf-8"))
+    prov = json.loads((RESULTS / "provenance_realmt.json").read_text(encoding="utf-8"))
+    res = mod.analyse(stage2, prov)
+    saved = json.loads((RESULTS / "doc_rule_prediction.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(res)) == saved
+    # every quoted value follows from the released files
+    core = res["document_rule"]["core6"]["conditions"]
+    assert core["ar"]["field_rate_product"] == saved["field_independence"]["product"]["ar"]
+    assert res["field_independence"]["max_abs_difference"] < 0.02
+    tex = _paper_tex()
+    assert f"${core['ar']['field_rate_product']:.3f}$ vs.\\ ${core['ar']['sentence_tpr']:.3f}$" in tex
+    assert f"${core['de']['field_rate_product']:.3f}$ vs.\\ ${core['de']['sentence_tpr']:.3f}$" in tex
+    assert f"within $0.03$ for core6 and $0.05$ for full9" in tex
+    # the prediction explains the full9 collapse rather than replacing it
+    full9 = res["document_rule"]["full9"]["conditions"]["ar"]
+    assert abs(full9["predicted_document_attribution"][0] - full9["measured_document_attribution"][0]) < 0.02

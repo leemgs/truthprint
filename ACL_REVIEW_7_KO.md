@@ -843,3 +843,35 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 ## §40. 제목과 초록 범위 조정
 - **제목:** "…for Authenticated Semantic Provenance Across Machine Translation" → "…for Ledger-Based Authenticated Semantic Provenance Under Machine Translation". 입증된 것은 장부 기반 변형이므로 제목에 명시했습니다. **OpenReview 제목도 같게 고쳐야 합니다.**
 - **초록:** 신경 방어 문장이 성공한 두 API 실행만 인용해 선택적이었습니다. 실패한 로컬 1.5B 결과(0.81)를 함께 적었습니다. 초록은 197단어로 상한 200 이내입니다.
+
+## 41. 최종 점검·질적 보강과 검증 기록 (2026-12-16)
+
+### 컴파일 환경 (먼저 밝힐 점)
+- 이 환경에는 `pdflatex`와 poppler(`pdftotext`)가 없어 `make acl`/`make check`를 그대로 실행할 수 없었습니다. 대신 TeX 엔진 `tectonic` 0.15.0(XeTeX)으로 **같은 `acl_main.tex`** 를 컴파일해 구조·경고·쪽나눔을 교차 확인했습니다. 권위 있는 최종 판정은 저자 로컬의 `cd paper && make acl && make check && make audit && make refs`입니다.
+- 수정 후 결과: **24쪽**, A4, Overfull 0건, 미정의 인용·참조 0건, `??` 0건, 초록 197단어, PDF 메타데이터에 Author/Title 없음, Conclusion과 Limitations 머리글이 모두 **8쪽**(Ethics 9쪽, References 10쪽).
+- 수정 전(HEAD)도 같은 엔진에서 24쪽·본문 8쪽 종료로 동일했습니다. 본문은 2단 오른쪽 칼럼의 여유(약 40여 줄) 안에서만 늘렸으므로 8쪽 제한에 영향이 없습니다.
+
+### 익명성 (제출 부속자료 포함)
+- `python3 tools/make_anonymous_artifact.py`로 zip을 생성했습니다(164개 파일 + README + Makefile, 1.0MB). 스크립트의 식별 문자열 검사 통과.
+- zip 트리를 직접 grep해 `leemgs|geunsik|gmail|samsung|sungkyunkwan|skku|suwon|independent researcher`가 **0건**임을 확인했습니다. 한글은 번역 데이터·사전·테스트에만 남아 있고(평가 데이터), 논문 산문에는 없습니다.
+- `make check`의 grep 대상인 `acl_main.tex`에도 저자명·소속·이메일·개인 URL이 0건입니다.
+
+### 참고문헌
+- `tools/check_refs.py`: **33편, 불일치 0건**(arXiv/Crossref/Anthology 대조, 웹 전용 3편은 수동 확인 대상).
+- 필수 필드 누락·중복 없음(33편 모두 title/author/year/venue/doi·url 보유).
+- 그동안 인용처가 없던 두 항목을 실제로 인용했습니다: `wilson1927`(Wilson 신뢰구간, 실험 Setup), `krawczyk1997hmac`(HMAC, RFC 2104, 부록 프리미티브). IEEE 수동 참고문헌에도 `\bibitem` 두 개를 추가했습니다.
+
+### 질적 보강 (새 실험 없음 — 모두 커밋된 결과의 파생)
+- **오류 분석을 본문에 추가(Sec. 8.2):** 조건별·필드별 복원율을 명시했습니다. patient는 아랍어 0.41·힌디 0.82 대 기타 0.85–1.00, modality 0.76–0.82(독일어·왕복·중국어·한국어), causation 0.70–0.77(왕복·한국어·중국어), polarity는 모든 조건 0.98–1.00.
+- **파생 검증 2건(새 스크립트, CPU·모델 불필요):** `code/scripts/eval_doc_rule.py` → `paper/results/doc_rule_prediction.{json,md}`.
+  - core6 여섯 필드 복원율의 **곱**이 측정 문장 TPR과 모든 조건에서 0.02 이내로 일치(아랍어 0.602 vs 0.619, 독일어 0.846 vs 0.850) → 필드 오류가 사실상 독립임을 보여 줍니다.
+  - 16문장 다수결(≥8) 규칙의 **이항 예측**이 측정 문서 귀속과 core6 0.03·full9 0.05 이내로 일치합니다. 즉 full9의 아랍어 붕괴(0.02)는 결함이 아니라 문장율 0.256에서 예측되는 값이며, 계약을 넓힐 때 생기는 충실도–강건성 상충이 문장율을 통해 정량적으로 설명됩니다.
+  - 두 값이 결과 파일과 논문에 그대로 남도록 일치 테스트를 추가했습니다(`test_doc_rule_prediction_matches_committed_runs_and_paper`). pytest **108 통과 · 3 skip**.
+- **same-text 비교의 방어 가능성(Sec. 8.5):** "1회 샘플에서는 독일어만 확실히 앞선다"는 문장이 표의 0.160/0.180(토큰 워터마크 0.040/0.140보다 높음)과 모순처럼 읽히던 문제를 고쳤습니다. 독일어 구간 [0.522,0.776]과 토큰 워터마크 [0.032,0.188]이 겹치지 않고, 한국어·아랍어는 점추정은 높지만 **구간이 겹친다**는 점을 명시했습니다.
+- **초록 문체:** "Two standard reductions reach the MAC" → "Two standard reductions yield MAC-level guarantees"(단어 수 동일, 초록 197단어 유지).
+- `README.md`와 `paper/ACL_SUBMISSION.md`에 새 결과 파일·스크립트를 반영했습니다.
+
+### 남은 필수 TODO (변경 없음)
+- **P0(실험):** 열린 도메인 실텍스트 + 사람 주석 + 신경 추출기 end-to-end.
+- **P1(실험):** 사람의 자유 편집 변조, 신경 방어 N≥200(API 키), 7B 이상 생성기·학습된 SynthID 판정기(GPU), 고엔트로피 원장, 사람 품질 평가.
+- **저자(제출 전):** 체크리스트 A4(AI 도구 사용 공지), OpenReview 제목·초록을 PDF와 동일하게 입력, 로컬에서 `make acl && make check && make audit && make refs` 재실행, `make artifact`로 만든 zip을 OpenReview 보조자료로 업로드.

@@ -152,7 +152,12 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   source text** (one field changed per sentence) through the same NLLB system,
   core6 falsely accepts **0.002** of in‑contract edits (n = 3,000) and accepts
   edits outside the contract by design (`paper/results/edited_tamper_eval.md`). When the edited sentence is first reworded by a small LLM, the false accept rises to
-  **0.011** after translation (`paper/results/llm_edited_tamper_eval.md`).
+  **0.011** after translation (`paper/results/llm_edited_tamper_eval.md`). Two
+  derived checks on the same released rates (`paper/results/doc_rule_prediction.md`,
+  `code/scripts/eval_doc_rule.py`) show that the six core6 field rates multiply to
+  the measured sentence TPR within **0.02**, and that the binomial majority rule
+  reproduces the measured document attribution from the sentence rate alone
+  (within **0.03** for core6, **0.05** for full9).
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations
