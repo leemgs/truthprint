@@ -3,38 +3,38 @@
   "core6": {
    "conditions": {
     "ar": {
-     "difference": -0.00961068570700463,
-     "field_product_minus_sentence_tpr": -0.016565957299804812,
-     "field_rate_product": 0.6021840427001952,
+     "difference": -0.009610685707,
+     "field_product_minus_sentence_tpr": -0.0165659573,
+     "field_rate_product": 0.6021840427,
      "measured_document_attribution": [
       0.9,
       0.7863976855921404,
       0.956524235076295
      ],
      "predicted_document_attribution": [
-      0.8903893142929954,
+      0.890389314293,
       0.89
      ],
      "sentence_tpr": 0.61875
     },
     "de": {
-     "difference": -0.00016020995205057176,
-     "field_product_minus_sentence_tpr": -0.004441083984374927,
-     "field_rate_product": 0.845558916015625,
+     "difference": -0.000160209952,
+     "field_product_minus_sentence_tpr": -0.004441083984,
+     "field_rate_product": 0.845558916016,
      "measured_document_attribution": [
       1.0,
       0.9286524008355442,
       1.0
      ],
      "predicted_document_attribution": [
-      0.9998397900479494,
+      0.999839790048,
       1.0
      ],
      "sentence_tpr": 0.85
     },
     "hi": {
-     "difference": -5.335845224330171e-06,
-     "field_product_minus_sentence_tpr": 0.0006235937499999844,
+     "difference": -5.335845e-06,
+     "field_product_minus_sentence_tpr": 0.00062359375,
      "field_rate_product": 0.90187359375,
      "measured_document_attribution": [
       1.0,
@@ -42,52 +42,52 @@
       1.0
      ],
      "predicted_document_attribution": [
-      0.9999946641547757,
+      0.999994664155,
       1.0
      ],
      "sentence_tpr": 0.90125
     },
     "ko": {
-     "difference": 0.023992740192612216,
-     "field_product_minus_sentence_tpr": -0.003221577207031201,
-     "field_rate_product": 0.6805284227929688,
+     "difference": 0.023992740193,
+     "field_product_minus_sentence_tpr": -0.003221577207,
+     "field_rate_product": 0.680528422793,
      "measured_document_attribution": [
       0.94,
       0.8378290830794766,
       0.9793850296558022
      ],
      "predicted_document_attribution": [
-      0.9639927401926122,
+      0.963992740193,
       0.964
      ],
      "sentence_tpr": 0.68375
     },
     "rt": {
-     "difference": 0.0037274414938016642,
-     "field_product_minus_sentence_tpr": 0.00020667093662107838,
-     "field_rate_product": 0.720206670936621,
+     "difference": 0.003727441494,
+     "field_product_minus_sentence_tpr": 0.000206670937,
+     "field_rate_product": 0.720206670937,
      "measured_document_attribution": [
       0.98,
       0.8950455640726042,
       0.9964607407295184
      ],
      "predicted_document_attribution": [
-      0.9837274414938016,
+      0.983727441494,
       0.984
      ],
      "sentence_tpr": 0.72
     },
     "zh": {
-     "difference": 0.009653750003171813,
-     "field_product_minus_sentence_tpr": 0.012016434658203123,
-     "field_rate_product": 0.6782664346582031,
+     "difference": 0.009653750003,
+     "field_product_minus_sentence_tpr": 0.012016434658,
+     "field_rate_product": 0.678266434658,
      "measured_document_attribution": [
       0.94,
       0.8378290830794766,
       0.9793850296558022
      ],
      "predicted_document_attribution": [
-      0.9496537500031718,
+      0.949653750003,
       0.95
      ],
      "sentence_tpr": 0.66625
@@ -101,96 +101,96 @@
     "predicate",
     "agent"
    ],
-   "max_abs_difference": 0.023992740192612216
+   "max_abs_difference": 0.023992740193
   },
   "full9": {
    "conditions": {
     "ar": {
-     "difference": 0.011279427345470782,
-     "field_product_minus_sentence_tpr": -0.013002564014472057,
-     "field_rate_product": 0.24324743598552792,
+     "difference": 0.011279427345,
+     "field_product_minus_sentence_tpr": -0.013002564014,
+     "field_rate_product": 0.243247435986,
      "measured_document_attribution": [
       0.02,
       0.003539259270481737,
       0.10495443592739594
      ],
      "predicted_document_attribution": [
-      0.03127942734547078,
+      0.031279427345,
       0.031
      ],
      "sentence_tpr": 0.25625
     },
     "de": {
-     "difference": 0.0023707697961098395,
-     "field_product_minus_sentence_tpr": -0.017730781667341766,
-     "field_rate_product": 0.6410192183326582,
+     "difference": 0.002370769796,
+     "field_product_minus_sentence_tpr": -0.017730781667,
+     "field_rate_product": 0.641019218333,
      "measured_document_attribution": [
       0.94,
       0.8378290830794766,
       0.9793850296558022
      ],
      "predicted_document_attribution": [
-      0.9423707697961098,
+      0.942370769796,
       0.942
      ],
      "sentence_tpr": 0.65875
     },
     "hi": {
-     "difference": 0.030664422881659492,
-     "field_product_minus_sentence_tpr": -0.017914676064550883,
-     "field_rate_product": 0.6758353239354491,
+     "difference": 0.030664422882,
+     "field_product_minus_sentence_tpr": -0.017914676065,
+     "field_rate_product": 0.675835323935,
      "measured_document_attribution": [
       0.94,
       0.8378290830794766,
       0.9793850296558022
      ],
      "predicted_document_attribution": [
-      0.9706644228816594,
+      0.970664422882,
       0.971
      ],
      "sentence_tpr": 0.69375
     },
     "ko": {
-     "difference": 0.011433794118640261,
-     "field_product_minus_sentence_tpr": -0.02292022377938835,
-     "field_rate_product": 0.39332977622061166,
+     "difference": 0.011433794119,
+     "field_product_minus_sentence_tpr": -0.022920223779,
+     "field_rate_product": 0.393329776221,
      "measured_document_attribution": [
       0.32,
       0.20758216258458134,
       0.45810297311462284
      ],
      "predicted_document_attribution": [
-      0.33143379411864027,
+      0.331433794119,
       0.331
      ],
      "sentence_tpr": 0.41625
     },
     "rt": {
-     "difference": -0.043723002986857884,
-     "field_product_minus_sentence_tpr": -0.039747793622060656,
-     "field_rate_product": 0.34275220637793935,
+     "difference": -0.043723002987,
+     "field_product_minus_sentence_tpr": -0.039747793622,
+     "field_rate_product": 0.342752206378,
      "measured_document_attribution": [
       0.28,
       0.1747417066391504,
       0.4166512369932102
      ],
      "predicted_document_attribution": [
-      0.23627699701314214,
+      0.236276997013,
       0.236
      ],
      "sentence_tpr": 0.3825
     },
     "zh": {
-     "difference": 0.03176669009255656,
-     "field_product_minus_sentence_tpr": 0.06574623020972181,
-     "field_rate_product": 0.3907462302097218,
+     "difference": 0.031766690093,
+     "field_product_minus_sentence_tpr": 0.06574623021,
+     "field_rate_product": 0.39074623021,
      "measured_document_attribution": [
       0.08,
       0.03154951408206917,
       0.18838246921607382
      ],
      "predicted_document_attribution": [
-      0.11176669009255656,
+      0.111766690093,
       0.112
      ],
      "sentence_tpr": 0.325
@@ -207,96 +207,96 @@
     "attribution",
     "causation"
    ],
-   "max_abs_difference": 0.043723002986857884
+   "max_abs_difference": 0.043723002987
   },
   "robust7": {
    "conditions": {
     "ar": {
-     "difference": -0.013648263555464224,
-     "field_product_minus_sentence_tpr": -0.017076877513305666,
-     "field_rate_product": 0.5991731224866943,
+     "difference": -0.013648263555,
+     "field_product_minus_sentence_tpr": -0.017076877513,
+     "field_rate_product": 0.599173122487,
      "measured_document_attribution": [
       0.9,
       0.7863976855921404,
       0.956524235076295
      ],
      "predicted_document_attribution": [
-      0.8863517364445358,
+      0.886351736445,
       0.886
      ],
      "sentence_tpr": 0.61625
     },
     "de": {
-     "difference": 0.0036346919358366536,
-     "field_product_minus_sentence_tpr": -0.017375223828125064,
-     "field_rate_product": 0.642624776171875,
+     "difference": 0.003634691936,
+     "field_product_minus_sentence_tpr": -0.017375223828,
+     "field_rate_product": 0.642624776172,
      "measured_document_attribution": [
       0.94,
       0.8378290830794766,
       0.9793850296558022
      ],
      "predicted_document_attribution": [
-      0.9436346919358366,
+      0.943634691936,
       0.944
      ],
      "sentence_tpr": 0.66
     },
     "hi": {
-     "difference": -9.792260521890306e-06,
-     "field_product_minus_sentence_tpr": -0.0008951421875000865,
-     "field_rate_product": 0.8928548578125,
+     "difference": -9.792261e-06,
+     "field_product_minus_sentence_tpr": -0.000895142188,
+     "field_rate_product": 0.892854857812,
      "measured_document_attribution": [
       1.0,
       0.9286524008355442,
       1.0
      ],
      "predicted_document_attribution": [
-      0.9999902077394781,
+      0.999990207739,
       1.0
      ],
      "sentence_tpr": 0.89375
     },
     "ko": {
-     "difference": 0.010155188141577232,
-     "field_product_minus_sentence_tpr": 0.020533306690234343,
-     "field_rate_product": 0.5580333066902343,
+     "difference": 0.010155188142,
+     "field_product_minus_sentence_tpr": 0.02053330669,
+     "field_rate_product": 0.55803330669,
      "measured_document_attribution": [
       0.7,
       0.5624964953220304,
       0.8089644650121872
      ],
      "predicted_document_attribution": [
-      0.7101551881415772,
+      0.710155188142,
       0.71
      ],
      "sentence_tpr": 0.5375
     },
     "rt": {
-     "difference": -0.03188374983044284,
-     "field_product_minus_sentence_tpr": 0.006864820071955435,
-     "field_rate_product": 0.5743648200719554,
+     "difference": -0.03188374983,
+     "field_product_minus_sentence_tpr": 0.006864820072,
+     "field_rate_product": 0.574364820072,
      "measured_document_attribution": [
       0.82,
       0.6920394632230499,
       0.9022980733116982
      ],
      "predicted_document_attribution": [
-      0.7881162501695571,
+      0.78811625017,
       0.788
      ],
      "sentence_tpr": 0.5675
     },
     "zh": {
-     "difference": -0.00289767716869771,
-     "field_product_minus_sentence_tpr": 0.012787144246435456,
-     "field_rate_product": 0.5527871442464355,
+     "difference": -0.002897677169,
+     "field_product_minus_sentence_tpr": 0.012787144246,
+     "field_rate_product": 0.552787144246,
      "measured_document_attribution": [
       0.72,
       0.5833487630067897,
       0.8252582933608497
      ],
      "predicted_document_attribution": [
-      0.7171023228313023,
+      0.717102322831,
       0.717
      ],
      "sentence_tpr": 0.54
@@ -311,27 +311,27 @@
     "modality",
     "attribution"
    ],
-   "max_abs_difference": 0.03188374983044284
+   "max_abs_difference": 0.03188374983
   }
  },
  "field_independence": {
   "contract": "core6",
   "difference": {
-   "ar": -0.016565957299804812,
-   "de": -0.004441083984374927,
-   "hi": 0.0006235937499999844,
-   "ko": -0.003221577207031201,
-   "rt": 0.00020667093662107838,
-   "zh": 0.012016434658203123
+   "ar": -0.0165659573,
+   "de": -0.004441083984,
+   "hi": 0.00062359375,
+   "ko": -0.003221577207,
+   "rt": 0.000206670937,
+   "zh": 0.012016434658
   },
-  "max_abs_difference": 0.016565957299804812,
+  "max_abs_difference": 0.0165659573,
   "product": {
-   "ar": 0.6021840427001952,
-   "de": 0.845558916015625,
+   "ar": 0.6021840427,
+   "de": 0.845558916016,
    "hi": 0.90187359375,
-   "ko": 0.6805284227929688,
-   "rt": 0.720206670936621,
-   "zh": 0.6782664346582031
+   "ko": 0.680528422793,
+   "rt": 0.720206670937,
+   "zh": 0.678266434658
   }
  },
  "majority": 8,

@@ -30,11 +30,18 @@ from math import comb
 from pathlib import Path
 
 SENTENCES_PER_DOC, MAJORITY = 16, 8
+# Derived values are quantized so that the committed result file is byte-stable
+# across platforms and Python versions (float pow() may differ in the last ULP).
+DIGITS = 12
+
+
+def quantize(value: float) -> float:
+    return round(value, DIGITS)
 
 
 def binom_tail(p: float, n: int = SENTENCES_PER_DOC, k: int = MAJORITY) -> float:
     """P[Binom(n, p) >= k]: the probability that >= half the sentences verify."""
-    return sum(comb(n, i) * p**i * (1.0 - p) ** (n - i) for i in range(k, n + 1))
+    return quantize(sum(comb(n, i) * p**i * (1.0 - p) ** (n - i) for i in range(k, n + 1)))
 
 
 def analyse(stage2: dict, provenance: dict) -> dict:
@@ -51,15 +58,15 @@ def analyse(stage2: dict, provenance: dict) -> dict:
                 "sentence_tpr": p,
                 "predicted_document_attribution": [predicted, round(predicted, 3)],
                 "measured_document_attribution": meas["document_attribution"],
-                "difference": predicted - meas["document_attribution"][0],
+                "difference": quantize(predicted - meas["document_attribution"][0]),
             }
             if cond in stage2["conditions"]:
                 per_field = stage2["conditions"][cond]["per_field"]
                 product = 1.0
                 for f in fields:
                     product *= per_field[f][0]
-                row["field_rate_product"] = product
-                row["field_product_minus_sentence_tpr"] = product - p
+                row["field_rate_product"] = quantize(product)
+                row["field_product_minus_sentence_tpr"] = quantize(product - p)
             rows[cond] = row
         out["document_rule"][name] = {
             "fields": fields,
