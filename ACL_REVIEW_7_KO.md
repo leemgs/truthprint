@@ -839,3 +839,7 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 - **조치:** `eval_neural_defense.py --local`을 추가하고 Qwen2.5-1.5B-Instruct를 CPU에서 N=100(시드 20261216, 고정 생성기 문장)으로 실행했습니다. 추출 600건은 `neural_defense_cache_local.jsonl`에 저장되어 재채점됩니다.
 - **결과(솔직하게):** benign TPR **0.200** [0.133,0.289], adaptive-seen ValidRemoval **0.803**, held-out **0.810** [0.722,0.875], tamper 거부 0.990. 즉 1.5B 모델은 방어하지 못합니다. 신경 방어는 추출기 성능에 의존하며, "개방 어휘 파싱이 일반적 방어"라는 표현을 "유능한 추출기가 있을 때만"으로 낮췄습니다.
 - 본문 부록 표, 한계, 주장표, README에 반영했고 일치 테스트를 추가했습니다. 여전히 필요한 것: 7B 이상 모델, N≥200 API 실행.
+
+## §40. 제목과 초록 범위 조정
+- **제목:** "…for Authenticated Semantic Provenance Across Machine Translation" → "…for Ledger-Based Authenticated Semantic Provenance Under Machine Translation". 입증된 것은 장부 기반 변형이므로 제목에 명시했습니다. **OpenReview 제목도 같게 고쳐야 합니다.**
+- **초록:** 신경 방어 문장이 성공한 두 API 실행만 인용해 선택적이었습니다. 실패한 로컬 1.5B 결과(0.81)를 함께 적었습니다. 초록은 197단어로 상한 200 이내입니다.
