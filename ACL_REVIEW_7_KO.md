@@ -875,3 +875,47 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 - **P0(실험):** 열린 도메인 실텍스트 + 사람 주석 + 신경 추출기 end-to-end.
 - **P1(실험):** 사람의 자유 편집 변조, 신경 방어 N≥200(API 키), 7B 이상 생성기·학습된 SynthID 판정기(GPU), 고엔트로피 원장, 사람 품질 평가.
 - **저자(제출 전):** 체크리스트 A4(AI 도구 사용 공지), OpenReview 제목·초록을 PDF와 동일하게 입력, 로컬에서 `make acl && make check && make audit && make refs` 재실행, `make artifact`로 만든 zip을 OpenReview 보조자료로 업로드.
+
+## 42. 엄격 ACL 리뷰 재점검 → 즉시 개선 → 8쪽 재빌드 (2026-12-16)
+
+### 컴파일 환경
+- 이 환경에는 `make`와 poppler(`pdftotext`/`pdfinfo`/`pdffonts`/`pdftoppm`)가 없습니다. `pdflatex`는 `~/.TinyTeX`(TeX Live 2026)에 있었고 `multirow`·`rsfs`를 추가 설치해 **실제 `pdflatex`+`bibtex` 3-pass**로 `acl_main.pdf`를 새로 만들었습니다.
+- 게이트는 `make` 대신 같은 명령을 그대로 실행했고, poppler 도구는 PyMuPDF로 같은 값(쪽수·용지·글꼴 임베드·Type 3·메타데이터·본문 텍스트)을 내는 동등 shim으로 대체했습니다(저장소에는 넣지 않음, 환경 도구). 최종 권위 판정은 저자 로컬의 `make acl && make check && make audit && make refs`입니다.
+
+### 예상 거절 사유 TOP 5 (심각도 순)
+1. **닫힌 도메인 합성 템플릿:** 술어 1개, core6 값 192개, 사전이 말뭉치 어휘를 공유. 열린 문장 증거는 16문장 파일럿뿐. (P0, 저자 실험 없이는 못 없앰)
+2. **새로움:** 평가된 방식은 "추출→키 태그 등록→재대조"라 저장·검색 방어의 구조화 버전으로 읽힘. 측정된 차별점은 단일 필드 변조 거부뿐. (P1: 열린 도메인에서 그 차별점을 보여야 함)
+3. **기준선 공정성:** SynthID는 평균 g-값 판정, 생성기는 0.5B 하나, SemStamp는 자체 재구현, KGW 주 비교는 다른 원문. (P0-2/P1)
+4. **재샘플링 의존:** 자유 LLM 문장에서 1회 샘플 우위는 독일어만. (이미 본문·초록에 명시)
+5. **사람 평가·공격 부재:** 사람의 의미보존/품질 판정 없음, 적응형 공격은 규칙 기반, 신경 방어는 N=40/10. (P0/P1)
+
+### 이번에 즉시 해결한 것 (새 실험·유료 API·새 수치 없음, 모두 커밋된 결과의 파생)
+- **오류 원인 분해(신규 파생 분석):** `code/scripts/eval_field_errors.py` → `paper/results/field_error_taxonomy.{json,md}`. 같은 4,800개 NLLB 번역을 사전만으로 다시 채점해 필드 오류를 **abstain(포섭 공백)** 과 **misread(해석 오류)** 로 나눴습니다.
+  - core6 문장 실패 1,248건 중 **992건(79.5%)이 abstain만**, 256건이 misread 포함 → 잔여 오차의 대부분은 "어휘 포섭" 문제입니다.
+  - 언어별 프로파일이 다릅니다. 아랍어는 환자(0.593)·술어(0.207)를 **abstain**으로 잃고(오독 0), 독일어는 modality를 **0.240 오독**(abstain 0), 한국어·왕복·중국어는 causation을 **0.260/0.300/0.234 오독**합니다.
+  - 포섭이 완벽하고 오독이 그대로일 때의 가상 문장율(경계값, 측정 아님)을 함께 실었습니다: AR 0.619→0.764, DE 0.850→0.989 등.
+  - **내적 정합성:** 이 measured 문장율이 `provenance_realmt.json`의 core6 문장 TPR과 정확히 일치합니다(테스트로 고정).
+  - **연결 고리:** misread가 많은 두 필드(modality·causation)가 곧 full9 계약이 변조를 거부하지 못하는 두 필드(0.023/0.045)입니다. 태그가 "추출기가 잘못 읽은 기록"과 비교되기 때문이라는 설명이 데이터로 뒷받침됩니다.
+- **본문 1문장 + 부록 M절·표 8·9:** 위 분해를 Sec. 8.2에 한 문장으로 넣고(79.5%, App. M), 부록에 필드×조건 복원행렬(표 8)과 실패 분해(표 9)를 추가했습니다. 8쪽 본문은 그대로 8쪽에서 끝납니다.
+- **Limitations 보강:** "What this evaluation does and does not transfer" 문단을 추가해 **(i) 메커니즘 타당성**(같은 입력 경로·실제 NLLB 잡음이므로 여기서 깨지는 메커니즘은 규모에서도 안 됨)과 **(ii) 배포 타당성**(도메인별 계약 엔트로피=위양성 하한, 추출기 포섭=문장율, 사람 판단, 원장·키·nonce·임계값 거버넌스는 미검증)을 명시적으로 분리했습니다. 이는 리뷰어의 "왜 이 제어 평가가 유효한가" 질문에 대한 선제 답변입니다.
+- **문서·테스트:** `README.md`, `paper/ACL_SUBMISSION.md`(재현 목록에 새 스크립트, 초록 단어수 197→실측 195) 갱신, `code/tests/test_field_error_taxonomy.py` 추가(재생성 일치 + 논문 인용 수치 일치 + provenance와 문장율 일치). pytest **110 통과·3 skip**.
+- 파생 파일은 6자리 반올림으로 양자화해 플랫폼/Python 버전 간 바이트 안정성을 확보했습니다(0c64ec2 CI 실패와 같은 유형의 재발 방지).
+
+### 게이트 (실측)
+- `python3 make_acl_source.py --check`: 동기화 OK
+- 익명성 grep(`Geunsik|leemgs@gmail|Independent researcher|IEEEtran|IEEEkeywords|markboth`): 0건
+- `check_submission.py`: **25쪽, A4, Times 본문, Type 3 0, 메타데이터 비어 있음, 초록 195단어, 본문 8쪽 종료, `??` 0**
+- Overfull/Float too large/undefined: 0건. `ink_audit.py`: 텍스트 블록 밖 0건.
+- `check_refs.py`: 33편, 불일치 0건.
+- IEEE 빌드(`main.tex`)도 함께 컴파일 확인(18쪽, 폰트 경고만).
+
+### CI 사고 기록 (사용자 스크린샷 관련)
+- 스크린샷의 `ci / test (3.11) Failed in 39 seconds`(3.9·3.12 Cancelled)는 **0c64ec2**(21:33 KST) 실행 49797554952입니다. 원인은 파생 파일 `doc_rule_prediction.json`의 float 불일치(`max_abs_difference` 0.0319 vs 0.0437)로 `test_results_consistency`가 실패한 것입니다.
+- 같은 날 21:35 KST **5b97a98**("Quantize derived verdict-check results…")이 12자리 양자화로 이를 고쳤고, 그 실행 49797950572는 **3.9·3.11·3.12 모두 success**입니다. 즉 사용자가 본 실패는 이미 대체된 커밋의 것입니다.
+- 이번 라운드 변경도 같은 함정을 피하도록 6자리 양자화 + 정확 일치 테스트로 넣었고, 푸시 후 3개 버전 CI를 다시 확인합니다.
+
+### 남은 필수 TODO (저자만 가능)
+- **P0(실험):** 열린 도메인 실텍스트 + 사람 주석 + 신경 추출기 end-to-end(라이선스 명확한 수백 문장, 200+ 사람 라벨).
+- **P1(실험):** 사람의 자유 편집 변조, 신경 방어 N≥200(API 키), 7B 이상 생성기·학습된 SynthID 판정기(GPU), 고엔트로피 원장 10³–10⁵, 사람 품질·의미보존 평가.
+- **P2(쓰기):** P0-1 결과가 나오면 in-text carrier·Prop. 2를 더 부록으로 내리고 그 자리에 열린 도메인 결과 배치. Sec. 8.4 장문 단락 분할(8쪽 여유가 생기면).
+- **저자(제출 전):** 체크리스트 A4(AI 사용 고지), OpenReview 제목·초록을 PDF와 동일하게, `make artifact` zip 업로드, 저장소 공개 여부 결정, `aclpubcheck` 재실행.

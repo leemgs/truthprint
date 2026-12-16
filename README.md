@@ -157,7 +157,14 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   `code/scripts/eval_doc_rule.py`) show that the six core6 field rates multiply to
   the measured sentence TPR within **0.02**, and that the binomial majority rule
   reproduces the measured document attribution from the sentence rate alone
-  (within **0.03** for core6, **0.05** for full9).
+  (within **0.03** for core6, **0.05** for full9). A third derived analysis splits
+  every field error into an **abstention** (coverage) or a **misread**
+  (interpretation) from the same raw run: **79.5%** of the 1,248 core6 sentence
+  failures are abstention-only, Arabic loses entities by abstaining (patient
+  **0.593**) while German and Korean lose modality/causation by misreading
+  (**0.240**/**0.260**), and the misread fields are the ones whose edits the full9
+  contract fails to reject (`paper/results/field_error_taxonomy.md`,
+  `code/scripts/eval_field_errors.py`).
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations

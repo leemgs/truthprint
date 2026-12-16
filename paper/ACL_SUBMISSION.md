@@ -80,7 +80,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 8–9 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 197 words; `make check` fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 195 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -112,7 +112,10 @@ raw run under `paper/results/realmt_b2/` via `scripts/eval_multilingual.py`,
 `scripts/eval_provenance.py`, `scripts/eval_ledger_search.py` and
 `scripts/eval_ledger_scale.py`; `scripts/eval_doc_rule.py` re-derives the
 field-rate and majority-rule predictions of `paper/results/doc_rule_prediction.*`
-from two committed result files without running a model; the edited-text tamper runs
+from two committed result files without running a model; and
+`scripts/eval_field_errors.py` re-derives the abstention/misread taxonomy of
+`paper/results/field_error_taxonomy.*` from the committed raw run with the lexicon
+only (no model, no new translation); the edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).
