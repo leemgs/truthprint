@@ -237,3 +237,18 @@ def test_doc_rule_prediction_matches_committed_runs_and_paper():
     # the prediction explains the full9 collapse rather than replacing it
     full9 = res["document_rule"]["full9"]["conditions"]["ar"]
     assert abs(full9["predicted_document_attribution"][0] - full9["measured_document_attribution"][0]) < 0.02
+
+
+def test_threshold_sensitivity_matches_provenance_and_paper():
+    ts = json.loads((RESULTS / "threshold_sensitivity.json").read_text(encoding="utf-8"))
+    prov = json.loads((RESULTS / "provenance_realmt.json").read_text(encoding="utf-8"))
+    for name, c in prov["contracts"].items():
+        for lang, v in c["conditions"].items():
+            assert abs(ts["contracts"][name]["0.5"][lang] - v["document_attribution"][0]) < 1e-3
+    tex = _paper_tex()
+    core = ts["contracts"]["core6"]
+    assert f"Arabic ${core['0.375']['ar']:.2f}$" in tex
+    for lang, name in (("ko", "Korean"), ("zh", "Chinese"), ("ar", "Arabic"), ("de", "German")):
+        assert f"{name} ${core['0.75'][lang]:.2f}$" in tex
+    assert f"${ts['doc_false_positive_bound']['0.5'] * 1e14:.1f}\\times10^{{-14}}$" in tex
+    assert f"${ts['doc_false_positive_bound']['0.25'] * 1e6:.1f}\\times10^{{-6}}$" in tex
