@@ -288,16 +288,17 @@ def _fmt_defense(closed: dict, ext: dict) -> str:
          "the vulnerability is closed-lexicon coverage, not the meaning-digest "
          "principle. The held-out `adv_novel` attack still succeeds under both "
          "frontends: any *fixed* lexicon is evadable by an out-of-inventory "
-         "synonym, which is why the general answer is the open-vocabulary neural "
-         "frontend (`truthprint.neural_parser`, e.g. via `APIBackend`); the "
+         "synonym, which is why the candidate answer is an open-vocabulary neural "
+         "frontend (`truthprint.neural_parser`, e.g. via `APIBackend`), which "
+         "works only with a capable extractor (see the neural-defense runs); the "
          "extension quantifies the mechanism (each added synonym family recovers "
          "authentication for that family).", "",
          "## Per-operator detail", ""]
     L.append(_fmt(closed))
     L.append(_fmt(ext))
     L += ["> Extended coverage is still a fixed lexicon (held-out `adv_novel` "
-          "removal stays high); the open-vocabulary neural frontend is the general "
-          "defense. Closed-domain Stage-2; wide-coverage paraphrase robustness at "
+          "removal stays high); an open-vocabulary neural frontend is the candidate "
+          "defense, but only with a capable extractor. Closed-domain Stage-2; wide-coverage paraphrase robustness at "
           "scale remains future work.", ""]
     return "\n".join(L)
 

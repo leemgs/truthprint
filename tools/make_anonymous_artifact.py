@@ -98,8 +98,8 @@ NOTEBOOK_EN = {
 README = """# Truthprint — anonymized supplementary artifact
 
 Code, committed data and result files for the anonymous ACL 2027 submission
-*Truthprint: Typed Invariant Contracts for Authenticated Semantic Provenance
-Across Machine Translation*. Every number of the paper's Truthprint results recomputes
+*Truthprint: Typed Invariant Contracts for Ledger-Based Authenticated Semantic
+Provenance Under Machine Translation*. Every number of the paper's Truthprint results recomputes
 on a CPU from the files here.
 
 ## Contents
