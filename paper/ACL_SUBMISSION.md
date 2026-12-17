@@ -77,7 +77,7 @@ are never included.
   text block — 0 overfull boxes, no "Float too large" warnings (`make check`
   fails on either), and a page-by-page ink audit finds nothing outside the
   160 mm text block, below the 272 mm text bottom, or crossing the column
-  gutter. The appendix claim–evidence map is split into Tables 8–9 so that
+  gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
   (currently 195 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
@@ -115,7 +115,12 @@ field-rate and majority-rule predictions of `paper/results/doc_rule_prediction.*
 from two committed result files without running a model; and
 `scripts/eval_field_errors.py` re-derives the abstention/misread taxonomy of
 `paper/results/field_error_taxonomy.*` from the committed raw run with the lexicon
-only (no model, no new translation); the edited-text tamper runs
+only (no model, no new translation); `scripts/eval_semantic_fp.py` measures the
+per-sentence contract-collision floor and the entropy crossover of
+`paper/results/semantic_fp.*`, and `scripts/eval_scale_model.py` turns that floor
+into the document-level predictions of `paper/results/scale_model.*` (false
+attribution per pair at 4/8/16/32 sentences, the ledger size at which an expected
+false attribution appears, and own attribution by length); the edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).

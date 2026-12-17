@@ -133,6 +133,10 @@ python3 scripts/eval_same_text.py ../paper/results/realmt_b2 --docs 30 --work ..
 python3 scripts/eval_same_text_fidelity.py ../paper/results/realmt_b2 ../paper/results/same_text   # same-text fact fidelity and draws per sentence
 python3 scripts/eval_same_text_noresample.py ../paper/results/realmt_b2 ../paper/results/same_text   # same-text, Truthprint on one sample (first draws stored)
 python3 scripts/eval_threshold_sensitivity.py   # document-attribution threshold sensitivity (re-scores the committed corpus)
+python3 scripts/eval_doc_rule.py            # document rule and the field-product check (derived, no model)
+python3 scripts/eval_field_errors.py ../paper/results/realmt_b2   # field errors split into abstentions and misreads
+python3 scripts/eval_semantic_fp.py         # per-sentence contract-collision floor and entropy crossover
+python3 scripts/eval_scale_model.py         # document-level false attribution vs. length and ledger size
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)
 python3 scripts/eval_same_text_quality.py ../paper/results/same_text   # GPT-2 perplexity fluency proxy
 python3 scripts/eval_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper   # edited-text tamper re-translated by NLLB

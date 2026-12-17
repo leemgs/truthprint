@@ -937,3 +937,44 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 ## §44. "메커니즘 타당성은 해결됨" 표현 완화
 - 한계 절의 "폐쇄 도메인이 메커니즘 타당성에 답한다 / 첫 번째만 해결됐다"는 과합니다. 추출기가 코퍼스 어휘를 공유하므로 통과는 필요조건일 뿐 충분조건이 아닙니다.
 - "검증한다 / 부분적으로만 다룬다"로 낮추고 "통과는 필요하지만 충분하지 않다"를 명시했습니다. 새 수치는 없습니다.
+
+## 45. 엄격 재점검 → 즉시 개선 → 8쪽 재빌드 (2026-12-17, main a00ce59 기점)
+
+### 컴파일·게이트 환경
+- 이 환경에는 `make`와 poppler(`pdfinfo`/`pdftotext`/`pdffonts`/`pdftoppm`)가 없습니다. `pdflatex`·`bibtex`는 `~/.TinyTeX`(TeX Live 2026)에 있어 **실제 `pdflatex`+`bibtex` 3-pass**로 `acl_main.pdf`를 만들었고, poppler 도구는 PyMuPDF로 같은 출력 형식(쪽수·용지·글꼴 표·페이지 텍스트·PGM 래스터)을 내는 **저장소 밖 shim**으로 대체했습니다(저장소에는 넣지 않음).
+- 권위 있는 최종 판정은 저자 로컬의 `cd paper && make acl && make check && make audit && make refs`입니다.
+
+### 이번 라운드의 핵심 발견 (리뷰어가 그대로 지적할 수 있는 것)
+1. **재현 불가능한 수치 1건.** 본문 §8.4의 "near the independence prediction of 1.1×10⁻⁵"는 어느 스크립트로도 재생성되지 않았고, 같은 부록의 이항 상한(7.1×10⁻¹⁴)과 8자리 어긋나 보였습니다. 원인은 두 수치가 **서로 다른 확률**이기 때문입니다(전자는 무관한 문서와의 계약 충돌, 후자는 자기 문서에 대한 문장 오탐률). 모형을 명시적 스크립트로 커밋해 둘을 분리했습니다.
+2. **끊긴 부록 포인터.** 본문이 "2^{-τ}가 언제 구속되는지"를 `Appendix~\ref{sec:impl}`로 약속했지만 그 부록에는 해당 분석이 없었습니다. 새 절 `app:floor`로 실제 분석(계약 충돌 바닥·엔트로피 크로스오버)을 넣고 포인터를 고쳤습니다.
+3. **문서 길이 스케일링 미보고.** id-free 오귀속이 원장 크기에 따라 어떻게 늘어나는지는 측정했지만, **문서 길이**에 따라 어떻게 변하는지는 없었습니다(H3가 "미평가"로 남아 있던 이유).
+4. **§8.4 가독성.** 숫자로 가득한 단일 문단(약 800단어)이라 리뷰어가 읽기 어렵습니다.
+5. **변조 거부의 필드별 분해 부재.** 집계 0.002만 있고 "어느 보호 필드가 약한가"가 없었습니다.
+6. **아티팩트 README 누락.** 본문이 인용하는 `eval_doc_rule.py`·`eval_field_errors.py`·`eval_semantic_fp.py`가 아티팩트 명령 목록에 없었습니다.
+
+### 이번에 즉시 반영한 것 (새 실험·유료 API·새 측정 없음, 모두 커밋된 결과의 파생)
+- **계약 충돌 스케일 모형 커밋:** `code/scripts/eval_scale_model.py` → `paper/results/scale_model.{json,md}`.
+  - 모형: 문장 충돌 `q = 1-(1-f)^n`(f=5.15×10⁻³ core6), 문서 규칙 = `P[Binom(n,q) ≥ ⌈n/2⌉]`.
+  - n=16: **1.1×10⁻⁵**/쌍 예측 vs **5.1×10⁻⁶** 측정(3.0×10⁷쌍, 100,050문서 실행) → 모형이 약 2배 **과대예측**(오탐 추정에서 안전한 방향). 10,050/100,050문서 실행의 관측 19·152건에 대해 예측 34·336건.
+  - 문서 길이: 4문장 2.4×10⁻³ → 32문장 4.3×10⁻⁶/쌍. 예상 오귀속 1건이 되는 원장 크기 89,000문서(0.01건은 890문서)로, 관측된 "1,050문서까지 0건 → 10,050문서에서 1–6건" 전환과 맞습니다.
+  - 부록 `app:scale` + 표 `tab:scale`, H3 상태에 반영(캐리어 용량 부분은 여전히 미평가).
+- **계약 충돌 바닥 부록 절(`app:floor`) 신설:** |C|=192, 관측 191, H=7.42b, H₂=7.29b, 쌍별 충돌 5.15×10⁻³(균등 5.21×10⁻³), 2^{-32} 대비 2.2×10⁷배, V\* = 9.0×10⁷/3.0×10⁷/3.2×10³. 출처 `paper/results/semantic_fp.md`, `code/scripts/eval_semantic_fp.py`.
+- **§8.4를 라벨 3문단으로 분할**(Id-addressed attribution / Contract width / Id-free search). 8쪽 유지.
+- **필드별 변조 표(`tab:tamperfield`) 추가:** 코어6 보호 필드 — polarity 4/600, attribution 2/600, quantity 1/600, agent·time 0/600; 계약 밖 patient 0.735/modality 0.748/causation 0.768, full9에서 causation 0.045·modality 0.023. "가장 약한 보호 필드는 polarity, 비용은 열린 관계 필드"라는 문장으로 오류 분류와 연결.
+- `REVIEWER_ACCEPT_TODO.md` 신설(P0/P1/P2, 완료 기준·준비된 노트북·필요한 자원·재현 명령).
+- 문서 갱신: `README.md`, `paper/ACL_SUBMISSION.md`(파생 스크립트 2종·표 번호 12–13), `tools/make_anonymous_artifact.py`(아티팩트 README 명령 4줄).
+- 테스트: `code/tests/test_scale_model.py`(재생성 일치 + 모형·측정 3배 이내 정합 + 논문 인용 수치 존재). pytest **114 통과·3 skip**.
+
+### 게이트 (실측)
+- `python3 make_acl_source.py --check`: 동기화 OK
+- 익명성 grep(`Geunsik|leemgs@gmail|Independent researcher|IEEEtran|IEEEkeywords|markboth`): 0건
+- `check_submission.py`: **26쪽, A4, Times 본문, Type 3 0, 메타데이터 비어 있음, 초록 195단어, 본문 8쪽 종료, `??` 0**
+- `ink_audit.py`: 텍스트 블록 밖 0건 / Overfull·Float too large 0건
+- `check_refs.py`: 33편, 불일치 0건
+- 익명 아티팩트: 174+ 파일, 식별 문자열 0건
+- IEEE 보관판(`main.tex`): 컴파일 정상, 기존 열 채우기 vbox 경고 4건 → 6건(치명적이지 않은 페이지 채움 경고, 제출본은 ACL 빌드)
+
+### 남은 필수 TODO (요약, 상세는 `REVIEWER_ACCEPT_TODO.md`)
+- **P0(저자·자원 필요):** 열린 도메인 실텍스트 + 사람 주석 + 개방 어휘 추출기 end-to-end(P0-1), 같은 원문 비교의 공정성(7B 생성기·학습된 SynthID 판정기, P0-2), 사람의 자유 편집 변조(P0-3).
+- **P1(실험):** 신경 방어 N≥200·다중 시드·DIPPER, 사람 품질/의미보존 평가, 고엔트로피 원장 10³–10⁵, 지연·비용 실측, 공식 기준선 구현, 요약 공격(H5), 짧은 문서 실측(H3), 문서 짜깁기.
+- **저자(제출 전):** 체크리스트 A4(AI 사용 고지), OpenReview 제목·초록을 PDF와 동일하게, 아티팩트 zip 업로드, 저장소 공개 여부 결정, `aclpubcheck` 재실행.

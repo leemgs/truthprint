@@ -164,7 +164,14 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   **0.593**) while German and Korean lose modality/causation by misreading
   (**0.240**/**0.260**), and the misread fields are the ones whose edits the full9
   contract fails to reject (`paper/results/field_error_taxonomy.md`,
-  `code/scripts/eval_field_errors.py`).
+  `code/scripts/eval_field_errors.py`). A fourth derived analysis turns the
+  measured **contract-collision floor** (5.15e-3 per sentence for core6, i.e.
+  1/192) into a document-level prediction: **1.1e-5** false attributions per
+  document pair at 16 sentences against **5.1e-6** measured over the 3.0e7 pairs
+  of the 100,050-document run, rising to **2.4e-3** for four-sentence documents,
+  with the first expected false attribution at ~890 registered documents
+  (`paper/results/scale_model.md`, `code/scripts/eval_scale_model.py`; the floor
+  itself in `paper/results/semantic_fp.md`).
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations

@@ -1,0 +1,306 @@
+{
+ "contracts": {
+  "core6": {
+   "collision_floor": 0.005150187734668335,
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "predicate",
+    "agent"
+   ],
+   "lengths": {
+    "16": {
+     "false_attribution_per_pair_measured_floor": 1.1233258e-05,
+     "false_attribution_per_pair_uniform_floor": 1.2166664e-05,
+     "sentence_match_prob_measured_floor": 0.079295306191,
+     "sentence_match_prob_uniform_floor": 0.080155921964
+    },
+    "32": {
+     "false_attribution_per_pair_measured_floor": 4.291841e-06,
+     "false_attribution_per_pair_uniform_floor": 4.926921e-06,
+     "sentence_match_prob_measured_floor": 0.152302866799,
+     "sentence_match_prob_uniform_floor": 0.153886872103
+    },
+    "4": {
+     "false_attribution_per_pair_measured_floor": 0.002439473698,
+     "false_attribution_per_pair_uniform_floor": 0.002493661713,
+     "sentence_match_prob_measured_floor": 0.020442150056,
+     "sentence_match_prob_uniform_floor": 0.020671137321
+    },
+    "8": {
+     "false_attribution_per_pair_measured_floor": 0.0001646004,
+     "false_attribution_per_pair_uniform_floor": 0.000171766943,
+     "sentence_match_prob_measured_floor": 0.040466418613,
+     "sentence_match_prob_uniform_floor": 0.040914978724
+    }
+   },
+   "space_size": 192,
+   "uniform_floor": 0.005208333333
+  },
+  "full9": {
+   "collision_floor": 0.00017521902377972467,
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution",
+    "causation"
+   ],
+   "lengths": {
+    "16": {
+     "false_attribution_per_pair_measured_floor": 0.0,
+     "false_attribution_per_pair_uniform_floor": 0.0,
+     "sentence_match_prob_measured_floor": 0.002799823187,
+     "sentence_match_prob_uniform_floor": 0.002312304775
+    },
+    "32": {
+     "false_attribution_per_pair_measured_floor": 0.0,
+     "false_attribution_per_pair_uniform_floor": 0.0,
+     "sentence_match_prob_measured_floor": 0.005591807363,
+     "sentence_match_prob_uniform_floor": 0.004619262797
+    },
+    "4": {
+     "false_attribution_per_pair_measured_floor": 2.943063e-06,
+     "false_attribution_per_pair_uniform_floor": 2.006967e-06,
+     "sentence_match_prob_measured_floor": 0.000700691906,
+     "sentence_match_prob_uniform_floor": 0.000578578129
+    },
+    "8": {
+     "false_attribution_per_pair_measured_floor": 2.68e-10,
+     "false_attribution_per_pair_uniform_floor": 1.25e-10,
+     "sentence_match_prob_measured_floor": 0.001400892844,
+     "sentence_match_prob_uniform_floor": 0.001156821505
+    }
+   },
+   "space_size": 6912,
+   "uniform_floor": 0.000144675926
+  },
+  "robust7": {
+   "collision_floor": 0.0017271589486858574,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "lengths": {
+    "16": {
+     "false_attribution_per_pair_measured_floor": 3.244e-09,
+     "false_attribution_per_pair_uniform_floor": 3.376e-09,
+     "sentence_match_prob_measured_floor": 0.027279442946,
+     "sentence_match_prob_uniform_floor": 0.027419001855
+    },
+    "32": {
+     "false_attribution_per_pair_measured_floor": 1e-12,
+     "false_attribution_per_pair_uniform_floor": 1e-12,
+     "sentence_match_prob_measured_floor": 0.053814717885,
+     "sentence_match_prob_uniform_floor": 0.054086202047
+    },
+    "4": {
+     "false_attribution_per_pair_measured_floor": 0.000282284507,
+     "false_attribution_per_pair_uniform_floor": 0.000285197086,
+     "sentence_match_prob_measured_floor": 0.006890757927,
+     "sentence_match_prob_uniform_floor": 0.006926380876
+    },
+    "8": {
+     "false_attribution_per_pair_measured_floor": 2.382931e-06,
+     "false_attribution_per_pair_uniform_floor": 2.43186e-06,
+     "sentence_match_prob_measured_floor": 0.013734033308,
+     "sentence_match_prob_uniform_floor": 0.013804786999
+    }
+   },
+   "space_size": 576,
+   "uniform_floor": 0.001736111111
+  }
+ },
+ "ledger_size_for_expected_false_attribution": {
+  "measured_floor": {
+   "0.01": 890,
+   "0.05": 4451,
+   "1.0": 89021
+  },
+  "sentences_per_document": 16,
+  "uniform_floor": {
+   "0.01": 822,
+   "0.05": 4110,
+   "1.0": 82192
+  }
+ },
+ "lengths": [
+  4,
+  8,
+  16,
+  32
+ ],
+ "measured_id_free": {
+  "core6": {
+   "100050": {
+    "false_attributions": 152,
+    "pairs": 30014700,
+    "per_pair": 5.064185e-06
+   },
+   "10050": {
+    "false_attributions": 19,
+    "pairs": 3014700,
+    "per_pair": 6.302451e-06
+   },
+   "1050": {
+    "false_attributions": 0,
+    "pairs": 314700,
+    "per_pair": 0.0
+   },
+   "50": {
+    "false_attributions": 0,
+    "pairs": 14700,
+    "per_pair": 0.0
+   }
+  },
+  "full9": {
+   "100050": {
+    "false_attributions": 0,
+    "pairs": 30014700,
+    "per_pair": 0.0
+   },
+   "10050": {
+    "false_attributions": 0,
+    "pairs": 3014700,
+    "per_pair": 0.0
+   },
+   "1050": {
+    "false_attributions": 0,
+    "pairs": 314700,
+    "per_pair": 0.0
+   },
+   "50": {
+    "false_attributions": 0,
+    "pairs": 14700,
+    "per_pair": 0.0
+   }
+  }
+ },
+ "own_attribution_predicted": {
+  "core6": {
+   "ar": {
+    "16": 0.890389314293,
+    "32": 0.939529529513,
+    "4": 0.841720097351,
+    "8": 0.853987232956
+   },
+   "de": {
+    "16": 0.999839790048,
+    "32": 0.999999431002,
+    "4": 0.98801875,
+    "8": 0.997146126367
+   },
+   "hi": {
+    "16": 0.999994664155,
+    "32": 0.999999998944,
+    "4": 0.996433411726,
+    "8": 0.999593286505
+   },
+   "ko": {
+    "16": 0.963992740193,
+    "32": 0.990615623533,
+    "4": 0.903490649031,
+    "8": 0.928445214686
+   },
+   "rt": {
+    "16": 0.983727441494,
+    "32": 0.997630271087,
+    "4": 0.93063168,
+    "8": 0.95621737454
+   },
+   "zh": {
+    "16": 0.949653750003,
+    "32": 0.983391433331,
+    "4": 0.888518171296,
+    "8": 0.911628657813
+   }
+  },
+  "full9": {
+   "ar": {
+    "16": 0.031279427345,
+    "32": 0.002636461753,
+    "4": 0.272308354187,
+    "8": 0.122646646006
+   },
+   "de": {
+    "16": 0.942370769796,
+    "32": 0.979138106836,
+    "4": 0.881726516414,
+    "8": 0.903705762067
+   },
+   "hi": {
+    "16": 0.970664422882,
+    "32": 0.993401468298,
+    "4": 0.911497563171,
+    "8": 0.937031884177
+   },
+   "ko": {
+    "16": 0.331433794119,
+    "32": 0.216235211238,
+    "4": 0.552676352937,
+    "8": 0.443860127395
+   },
+   "rt": {
+    "16": 0.236276997013,
+    "32": 0.118670257979,
+    "4": 0.494356931367,
+    "8": 0.365627680513
+   },
+   "zh": {
+    "16": 0.111766690093,
+    "32": 0.029867289205,
+    "4": 0.392594921875,
+    "8": 0.241797676153
+   }
+  },
+  "robust7": {
+   "ar": {
+    "16": 0.886351736445,
+    "32": 0.935876375499,
+    "4": 0.839009776375,
+    "8": 0.850459186886
+   },
+   "de": {
+    "16": 0.943634691936,
+    "32": 0.97990262136,
+    "4": 0.88287408,
+    "8": 0.905056502334
+   },
+   "hi": {
+    "16": 0.999990207739,
+    "32": 0.99999999674,
+    "4": 0.995584477234,
+    "8": 0.999425359017
+   },
+   "ko": {
+    "16": 0.710155188142,
+    "32": 0.727262338999,
+    "4": 0.741541088867,
+    "8": 0.715239815575
+   },
+   "rt": {
+    "16": 0.78811625017,
+    "32": 0.828875579161,
+    "4": 0.781362809492,
+    "8": 0.772015638663
+   },
+   "zh": {
+    "16": 0.717102322831,
+    "32": 0.736698054016,
+    "4": 0.74497968,
+    "8": 0.720194353993
+   }
+  }
+ }
+}
