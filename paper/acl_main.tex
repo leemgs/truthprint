@@ -461,12 +461,12 @@ the coding-core verification of Section~\ref{sec:impl}.
 \section{Falsifiable Hypotheses}
 These hypotheses guided the design. H1 is \emph{not supported} for in-text carriers, which fail under real MT (Sec.~\ref{sec:realmt}); its ledger counterpart is supported on the closed-domain template corpus (Table~\ref{tab:matched}) but, on free LLM wording without resampling, clearly only for German (Table~\ref{tab:sametext}). H2--H6 are untested on wide-coverage text:
 \begin{itemize}[leftmargin=*]
-  \item H1: Truthprint will outperform token-level watermarking under translation because the carrier is reconstructed from language-independent semantics.
-  \item H2: Explicit invariant validation will reduce errors in negation, quantity, time, causality, and attribution.
-  \item H3: Truthprint may underperform token methods on very short text because semantic carrier capacity accumulates across sentences.
-  \item H4: ECC and erasure-aware decoding will improve recovery under parsing errors and partial deletion.
-  \item H5: Strong summarization will remain difficult because it removes propositions and their associated carriers.
-  \item H6: Combining structured carriers with embedding-based fallback evidence will outperform either alone across diverse languages.
+  \item H1: Truthprint will outperform token-level watermarking under translation because the carrier is reconstructed from language-independent semantics. \emph{Status: not supported in text; ledger version supported only on closed templates (above).}
+  \item H2: Explicit invariant validation will reduce errors in negation, quantity, time, causality, and attribution. \emph{Status: supported on the closed domain, where the validator falsely accepts $0$ observed meaning-altering edits (C1); not tested on open text.}
+  \item H3: Truthprint may underperform token methods on very short text because semantic carrier capacity accumulates across sentences. \emph{Status: not evaluated; all documents have $16$ sentences.}
+  \item H4: ECC and erasure-aware decoding will improve recovery under parsing errors and partial deletion. \emph{Status: shown only for simulated random erasures (Table~\ref{tab:erasure}); not evaluated under real parsing errors, and the in-text path it protects fails under real MT.}
+  \item H5: Strong summarization will remain difficult because it removes propositions and their associated carriers. \emph{Status: not evaluated; no summarization experiment was run.}
+  \item H6: Combining structured carriers with embedding-based fallback evidence will outperform either alone across diverse languages. \emph{Status: not evaluated.}
 \end{itemize}
 
 \section{Security and Deployment Considerations}
