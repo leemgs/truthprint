@@ -997,6 +997,10 @@ all & 1{,}248 & 992 & 256 & --- & --- \\
 \end{tabular*}
 \end{table}
 
+\paragraph{How the contract and the half-sentence rule were chosen.}
+Neither was fixed before we saw this corpus. We evaluated core6, robust7 and full9 on the same $4{,}800$ translations and report all three; core6 is the one that keeps attribution high, and it leaves out exactly the fields with the lowest recovery above (patient, modality, causation), so its headline attribution is the best of three choices made on the evaluation data, not a held-out figure. The $0.5$ fraction is the conventional majority rule rather than a tuned value: re-scoring the same runs at other fractions (\texttt{scripts/\allowbreak eval\_\allowbreak threshold\_\allowbreak sensitivity.py}, \texttt{paper/\allowbreak results/\allowbreak threshold\_\allowbreak sensitivity.md}) shows that a looser rule would only raise core6 attribution (fraction $0.375$: Arabic $0.98$, all other conditions $1.00$) while a stricter one lowers it sharply ($0.75$: Korean $0.40$, Chinese $0.34$, Arabic $0.24$, German $0.86$). The binomial upper bound on a false document attribution, from the worst measured sentence false-positive rate ($0.007$) and independent sentences, is $7.1\times10^{-14}$ at $0.5$ and $4.1\times10^{-6}$ even at $0.25$, so $0.5$ is not what protects against false attribution; it trades coverage for caution, and the choice of $0.5$ should be read with that in mind.
+
+
 \section{Evaluation Coverage}
 
 \begin{table*}[t]
