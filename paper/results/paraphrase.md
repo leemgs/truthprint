@@ -12,7 +12,7 @@ Closed-domain, offline, seeded: 200 documents of 16 watermarked sentences are pa
 | Held-out novel ValidRemoval (coverage bound) | 1.000 [0.999,1.000] | 1.000 [0.999,1.000] |
 | Altering-edit tamper rejection | 1.000 [0.999,1.000] | 1.000 [0.999,1.000] |
 
-Reading: the closed lexicon lets the schema-aware adaptive attacker remove the mark (high ValidRemoval), but the extended-coverage frontend recovers the same invariants and drives adaptive ValidRemoval to ~0 while **still rejecting tampers** (coverage widened, tolerance not) and keeping benign paraphrase authenticated. This is direct evidence that the vulnerability is closed-lexicon coverage, not the meaning-digest principle. The held-out `adv_novel` attack still succeeds under both frontends: any *fixed* lexicon is evadable by an out-of-inventory synonym, which is why the general answer is the open-vocabulary neural frontend (`truthprint.neural_parser`, e.g. via `APIBackend`); the extension quantifies the mechanism (each added synonym family recovers authentication for that family).
+Reading: the closed lexicon lets the schema-aware adaptive attacker remove the mark (high ValidRemoval), but the extended-coverage frontend recovers the same invariants and drives adaptive ValidRemoval to ~0 while **still rejecting tampers** (coverage widened, tolerance not) and keeping benign paraphrase authenticated. This is direct evidence that the vulnerability is closed-lexicon coverage, not the meaning-digest principle. The held-out `adv_novel` attack still succeeds under both frontends: any *fixed* lexicon is evadable by an out-of-inventory synonym, which is why the candidate answer is an open-vocabulary neural frontend (`truthprint.neural_parser`, e.g. via `APIBackend`), which works only with a capable extractor (see the neural-defense runs); the extension quantifies the mechanism (each added synonym family recovers authentication for that family).
 
 ## Per-operator detail
 
@@ -52,4 +52,4 @@ Residual adaptive-removal field breakdown (fields the `closed` frontend failed t
 
 Residual adaptive-removal field breakdown (fields the `extended` frontend failed to recover): time_dir: 3200, predicate: 3200, quantity: 673.
 
-> Extended coverage is still a fixed lexicon (held-out `adv_novel` removal stays high); the open-vocabulary neural frontend is the general defense. Closed-domain Stage-2; wide-coverage paraphrase robustness at scale remains future work.
+> Extended coverage is still a fixed lexicon (held-out `adv_novel` removal stays high); an open-vocabulary neural frontend is the candidate defense, but only with a capable extractor. Closed-domain Stage-2; wide-coverage paraphrase robustness at scale remains future work.
