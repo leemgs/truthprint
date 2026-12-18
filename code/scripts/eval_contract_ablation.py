@@ -147,8 +147,12 @@ def contract_floor(facts: list[dict], fields: list[str]) -> dict:
     return {
         "space_size": space_size(fields),
         "distinct_observed": len(counts),
-        "shannon_entropy_bits": quantize(shannon),
-        "collision_entropy_bits": quantize(renyi2),
+        # math.log2 is libm-dependent in its last bits; 6 decimals keeps the
+        # committed file byte-stable across Python/libm builds (the paper
+        # quotes two decimals). The collision probability itself is a rational
+        # of integer counts and stays at 12 decimals.
+        "shannon_entropy_bits": round(shannon, 6),
+        "collision_entropy_bits": round(renyi2, 6),
         "collision_prob": quantize(pairwise),
     }
 

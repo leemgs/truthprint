@@ -9,7 +9,7 @@
  ],
  "contracts": {
   "core6": {
-   "collision_entropy_bits": 7.289121949804,
+   "collision_entropy_bits": 7.289122,
    "collision_prob": 0.005150187735,
    "distinct_observed": 191,
    "fields": [
@@ -78,11 +78,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 1.1233258e-05,
-   "shannon_entropy_bits": 7.419025309719,
+   "shannon_entropy_bits": 7.419025,
    "space_size": 192
   },
   "core6_minus_agent": {
-   "collision_entropy_bits": 5.481364152837,
+   "collision_entropy_bits": 5.481364,
    "collision_prob": 0.021160826033,
    "distinct_observed": 48,
    "fields": [
@@ -150,11 +150,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.061901894956,
-   "shannon_entropy_bits": 5.529564904943,
+   "shannon_entropy_bits": 5.529565,
    "space_size": 48
   },
   "core6_minus_attribution": {
-   "collision_entropy_bits": 5.895394956771,
+   "collision_entropy_bits": 5.895395,
    "collision_prob": 0.015569461827,
    "distinct_observed": 64,
    "fields": [
@@ -222,11 +222,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.013395747232,
-   "shannon_entropy_bits": 5.944578666196,
+   "shannon_entropy_bits": 5.944579,
    "space_size": 64
   },
   "core6_minus_polarity": {
-   "collision_entropy_bits": 6.419661525804,
+   "collision_entropy_bits": 6.419662,
    "collision_prob": 0.010444305382,
    "distinct_observed": 96,
    "fields": [
@@ -294,11 +294,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.001301276966,
-   "shannon_entropy_bits": 6.495220863041,
+   "shannon_entropy_bits": 6.495221,
    "space_size": 96
   },
   "core6_minus_predicate": {
-   "collision_entropy_bits": 7.289121949804,
+   "collision_entropy_bits": 7.289122,
    "collision_prob": 0.005150187735,
    "distinct_observed": 191,
    "fields": [
@@ -366,11 +366,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 1.1233258e-05,
-   "shannon_entropy_bits": 7.419025309719,
+   "shannon_entropy_bits": 7.419025,
    "space_size": 192
   },
   "core6_minus_quantity": {
-   "collision_entropy_bits": 5.519114497355,
+   "collision_entropy_bits": 5.519114,
    "collision_prob": 0.020581977472,
    "distinct_observed": 48,
    "fields": [
@@ -438,11 +438,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.054512673682,
-   "shannon_entropy_bits": 5.549826329664,
+   "shannon_entropy_bits": 5.549826,
    "space_size": 48
   },
   "core6_minus_time_dir": {
-   "collision_entropy_bits": 6.408512061602,
+   "collision_entropy_bits": 6.408512,
    "collision_prob": 0.010535043805,
    "distinct_observed": 96,
    "fields": [
@@ -510,11 +510,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.001373228965,
-   "shannon_entropy_bits": 6.493364808948,
+   "shannon_entropy_bits": 6.493365,
    "space_size": 96
   },
   "core6_plus_causation": {
-   "collision_entropy_bits": 8.405069330188,
+   "collision_entropy_bits": 8.405069,
    "collision_prob": 0.00170212766,
    "distinct_observed": 445,
    "fields": [
@@ -584,11 +584,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 2.899e-09,
-   "shannon_entropy_bits": 8.604174839155,
+   "shannon_entropy_bits": 8.604175,
    "space_size": 576
   },
   "core6_plus_modality": {
-   "collision_entropy_bits": 8.392894616242,
+   "collision_entropy_bits": 8.392895,
    "collision_prob": 0.001727158949,
    "distinct_observed": 436,
    "fields": [
@@ -658,11 +658,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 3.244e-09,
-   "shannon_entropy_bits": 8.57623576477,
+   "shannon_entropy_bits": 8.576236,
    "space_size": 576
   },
   "core6_plus_patient": {
-   "collision_entropy_bits": 8.599462070416,
+   "collision_entropy_bits": 8.599462,
    "collision_prob": 0.001329787234,
    "distinct_observed": 488,
    "fields": [
@@ -732,11 +732,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 4.29e-10,
-   "shannon_entropy_bits": 8.765796690384,
+   "shannon_entropy_bits": 8.765797,
    "space_size": 768
   },
   "full9": {
-   "collision_entropy_bits": 9.454822365385,
+   "collision_entropy_bits": 9.454822,
    "collision_prob": 0.000175219024,
    "distinct_observed": 748,
    "fields": [
@@ -808,11 +808,11 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 0.0,
-   "shannon_entropy_bits": 9.510081752264,
+   "shannon_entropy_bits": 9.510082,
    "space_size": 6912
   },
   "robust7": {
-   "collision_entropy_bits": 8.392894616242,
+   "collision_entropy_bits": 8.392895,
    "collision_prob": 0.001727158949,
    "distinct_observed": 436,
    "fields": [
@@ -882,7 +882,7 @@
     }
    },
    "predicted_false_attribution_per_pair_n16": 3.244e-09,
-   "shannon_entropy_bits": 8.57623576477,
+   "shannon_entropy_bits": 8.576236,
    "space_size": 576
   }
  },
