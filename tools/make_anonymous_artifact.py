@@ -98,8 +98,8 @@ NOTEBOOK_EN = {
 README = """# Truthprint — anonymized supplementary artifact
 
 Code, committed data and result files for the anonymous ACL 2027 submission
-*Truthprint: Typed Invariant Contracts for Ledger-Based Authenticated Semantic
-Provenance Under Machine Translation*. Every number of the paper's Truthprint results recomputes
+*Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic
+Provenance Under Translation*. Every number of the paper's Truthprint results recomputes
 on a CPU from the files here.
 
 ## Contents
@@ -137,6 +137,7 @@ python3 scripts/eval_doc_rule.py            # document rule and the field-produc
 python3 scripts/eval_field_errors.py ../paper/results/realmt_b2   # field errors split into abstentions and misreads
 python3 scripts/eval_semantic_fp.py         # per-sentence contract-collision floor and entropy crossover
 python3 scripts/eval_scale_model.py         # document-level false attribution vs. length and ledger size
+python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)
 python3 scripts/eval_same_text_quality.py ../paper/results/same_text   # GPT-2 perplexity fluency proxy
 python3 scripts/eval_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper   # edited-text tamper re-translated by NLLB

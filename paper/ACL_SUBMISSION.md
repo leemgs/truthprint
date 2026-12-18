@@ -80,7 +80,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 195 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 198 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -120,7 +120,11 @@ per-sentence contract-collision floor and the entropy crossover of
 `paper/results/semantic_fp.*`, and `scripts/eval_scale_model.py` turns that floor
 into the document-level predictions of `paper/results/scale_model.*` (false
 attribution per pair at 4/8/16/32 sentences, the ledger size at which an expected
-false attribution appears, and own attribution by length); the edited-text tamper runs
+false attribution appears, and own attribution by length);
+`scripts/eval_contract_ablation.py` re-scores the same raw run over the
+leave-one-out and add-one contracts around core6 and reports the contract-width
+ablation, field-error dependence and majority-boundary fragility of
+`paper/results/contract_ablation.*`; the edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).

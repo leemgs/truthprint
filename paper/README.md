@@ -1,10 +1,10 @@
 # Paper — Truthprint
 
-**Truthprint: Designing an Invariant-Constrained Semantic Intermediate
-Representation for Provenance Watermarking**
+**Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation**
 
-Manuscript formatted for *IEEE Transactions on Computers*
-(`\documentclass[journal]{IEEEtran}`).
+The ACL/ARR submission is the anonymous `acl_main.tex` build (see `ACL_SUBMISSION.md`);
+the IEEE journal build (`main.tex`, `\documentclass[journal]{IEEEtran}`) is derived
+from the same body.
 
 ---
 

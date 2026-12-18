@@ -11,14 +11,15 @@
 
 | 항목 | 상태 (실측) |
 |---|---|
-| 본문 8쪽 / 총 페이지 | 26쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 195단어 (`check_submission.py` 통과) |
-| Limitations / Ethics | 둘 다 존재, Limitations는 8쪽에서 시작 |
+| 본문 8쪽 / 총 페이지 | 28쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 198단어 (`check_submission.py` 통과) |
+| Limitations / Ethics | 둘 다 존재, 본문은 8쪽에서 종료, Limitations는 9쪽 첫머리 |
 | 익명성 | `acl_main.tex`에 저자명·이메일·소속·개인 URL 0건, PDF Author/Title 비어 있음, 아티팩트 zip 식별 문자열 0건 |
 | 폭 초과 / 미정의 참조 | Overfull hbox 0건, `??` 0건, `ink_audit` 텍스트 블록 밖 0건 |
 | 참고문헌 | 33편, arXiv/Crossref/Anthology 대조 불일치 0건 (`tools/check_refs.py`) |
-| 테스트 | `pytest` 114 통과 · 3 skip, `truthprint selftest` 통과 |
+| 테스트 | `pytest` 118 통과 · 3 skip, `truthprint selftest` 통과 |
+| 제목 | **Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation** (2026-12-18 변경; OpenReview 제목도 같이 바꿔야 함) |
 
-**리뷰어 예상 평가(변동 없음)**
+**리뷰어 예상 평가(핵심 실험은 그대로; 서사·이론-실험 연결·소거 분석 보강)**
 
 | 축 | 예상 | 근거 |
 |---|---|---|
@@ -40,6 +41,17 @@
 | D | §8.4가 **숫자로 가득한 단일 문단**(리뷰어 가독성 지적) | 3개 라벨 문단(Id-addressed attribution / Contract width / Id-free search)으로 분할, 8쪽 유지 | `paper/main.tex` §8 |
 | E | 변조 거부가 **필드별로 어디가 약한지** 미보고(집계 0.002만) | 필드별 오수락 표(코어6: polarity 4/600, attribution 2/600, quantity 1/600, agent·time 0/600; 계약 밖 patient/modality/causation 0.735~0.768, full9에서 0.000~0.045) | `tab:tamperfield`, `paper/results/edited_tamper_eval.md` |
 | F | 부록에 인용한 파생 스크립트가 **아티팩트 README 명령 목록에 없었음** | `eval_doc_rule.py`·`eval_field_errors.py`·`eval_semantic_fp.py`·`eval_scale_model.py` 추가 | `tools/make_anonymous_artifact.py` |
+
+### 2026-12-18 추가 반영 — ACL Best Paper 기준 재정비 (새 실험 없음, 커밋된 결과의 파생)
+
+| # | 문제 | 조치 | 근거 파일 |
+|---|---|---|---|
+| G | **첫 페이지 훅과 핵심 명제 부재**: 제목·초록·서론이 방법 설명은 하지 않되 "무엇이 놀라운가"를 한 문장으로 말하지 않음 | 제목을 명제형으로 변경("Meaning Entropy, Not Tag Length, Bounds …"); 초록을 질문→두 갈래 답→법칙(계약 엔트로피가 하한) 구조로 재작성(198단어, 정직한 음성 결과 유지); 서론에 \emph{What survives translation is not a watermark} 문단과 정보이론→암호학 순서의 법칙 문장 추가; 결론을 같은 메시지로 마무리 | `paper/main.tex`, `paper/make_acl_source.py` |
+| H | **형식-실험 연결 부재**: 계약 충돌 하한이 부록의 수치뿐이고 정리·증명이 본문에 없음 | Proposition 3(계약 충돌 하한 + 엔트로피 크로스오버)과 증명 스케치를 §5.2에 추가, 실측 검증 문단(5.15e-3 vs 2^-32, 1.1e-5 예측 vs 5.1e-6 측정, τ=8→64 불변)과 연결 | `paper/main.tex` `prop:floor`, `app:floor`, `app:scale` |
+| I | **메커니즘/소거 분석 부재**: 세 계약만 있고 "어느 필드가 무엇을 사는가"가 없음 | `eval_contract_ablation.py` 신설: core6의 leave-one-out 6종 + add-one(patient/modality/causation) + full9를 같은 원자료로 재채점 → 하한·H₂·TPR·귀속·원장 규모 표(Table `tab:ablation`), 필드 오류 상관(최대 \|φ\|=0.099), 다수결 경계 취약성(아랍어 9/50이 정확히 8/16 → 0.90→0.72), τ 민감도. 본문 §8.4에 "Which fields buy what" 추가 | `code/scripts/eval_contract_ablation.py`, `paper/results/contract_ablation.{json,md}`, `code/tests/test_contract_ablation.py`, `app:ablation` |
+| J | **predicate 변조 미평가의 불투명성**: core6는 6필드인데 변조 표는 5행(템플릿이 predicate를 하나만 생성) | 본문 §8.4와 `tab:tamperfield` 캡션에 "편집 가능한 5필드, 템플릿은 predicate 편집을 생성할 수 없음" 명시. P1에 해당 공백 항목 추가 | `paper/main.tex` |
+| K | **Fig. 1이 결과를 말하지 않음** | in-text 경로에 "1/4,800 survive real MT" 주석, 캡션에 0.90–1.00 귀속·0.998 변조 거부·하한 5.2×10⁻³(2⁻³² 아님) 명시 | `paper/main.tex` Fig. 1 |
+| L | **빌드 동기화 깨짐**: HEAD 3838d0f가 `acl_main.tex`만 직접 고쳐 `make_acl_source.py --check` 실패 상태였음 | 해당 문장을 `main.tex` 결론 재작성에 흡수하고 `acl_main.tex`를 소스에서 재생성(동기화 OK) | `paper/make_acl_source.py --check` |
 
 ---
 
@@ -65,6 +77,7 @@
 | P1-6 🔬 | 요약 공격(H5) | 미평가 | 뉴스 200문장 → 3문장 요약 후 잔존 문장율·문서 귀속(붕괴 예상; 정직한 음성 결과도 가치) |
 | P1-7 🔬 | 짧은 문서(H3) | 16문장만 측정 | 1–4문장 문서에서 own-attribution과 오귀속 실측(현재 부록은 모형 예측 2.4×10⁻³/쌍) |
 | P1-8 🔬 | 문서 짜깁기(splicing) | 서술만 있음 | 두 출처 문장을 섞은 문서에서 문장별 판정이 실제로 노출되는지 100문서 실험 |
+| P1-9 🔬 | predicate 변조(predicate는 core6 보호 필드이지만 실측 변조 집합에 없음) | 템플릿이 predicate를 FIX 하나만 생성해 편집 불가; 현재 core6 변조 거절 수치는 5개 필드만 덮음 | 다른 predicate 값을 가진 텍스트(또는 열린 도메인)에서 predicate 단일필드 변조를 재번역해 거절률 측정 |
 
 ---
 
@@ -81,7 +94,7 @@
 
 ## 5. 제출 직전 저자 확인 (⚙️/✍️, 대신 못 함)
 
-1. **OpenReview 제목·초록**: PDF와 **글자 단위로 동일**하게 입력 (제목: "Truthprint: Typed Invariant Contracts for Ledger-Based Authenticated Semantic Provenance Under Machine Translation").
+1. **OpenReview 제목·초록**: PDF와 **글자 단위로 동일**하게 입력 (제목: "Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation" — 2026-12-18에 바뀌었으므로 OpenReview 제목도 갱신).
 2. **Responsible NLP Checklist A4**: 코드·원고 정비에 AI 도우미를 사용했으므로 사실대로 고지.
 3. **익명 아티팩트 업로드**: `cd paper && python3 ../tools/make_anonymous_artifact.py` → `dist/truthprint-anonymous-artifact.zip` (검증: 식별 문자열 0건, 174+ 파일). `--self-test`는 `make`와 `pdflatex`가 있는 로컬에서.
 4. **저장소 공개 여부**: "Truthprint"로 검색하면 GitHub 저장소가 나옵니다. 심사 기간 비공개 전환 여부 결정.
@@ -94,8 +107,9 @@
 ## 6. 재현 명령 (이번 라운드 추가분)
 
 ```bash
-cd code && pip install -e ".[dev]" && pytest -q          # 114 passed, 3 skipped
+cd code && pip install -e ".[dev]" && pytest -q          # 118 passed, 3 skipped
 python3 scripts/eval_scale_model.py                       # paper/results/scale_model.{json,md}
+python3 scripts/eval_contract_ablation.py                 # paper/results/contract_ablation.{json,md}
 python3 scripts/eval_semantic_fp.py                       # paper/results/semantic_fp.{json,md}
 python3 scripts/eval_doc_rule.py                          # paper/results/doc_rule_prediction.{json,md}
 python3 scripts/eval_field_errors.py ../paper/results/realmt_b2

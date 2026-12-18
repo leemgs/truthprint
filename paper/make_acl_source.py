@@ -29,7 +29,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newtheorem{definition}{Definition}
 \newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
-\title{Truthprint: Typed Invariant Contracts for Ledger-Based Authenticated Semantic Provenance Under Machine Translation}
+\title{Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation}
 \author{Anonymous ACL Submission}
 
 """

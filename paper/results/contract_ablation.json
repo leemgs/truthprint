@@ -1,0 +1,1126 @@
+{
+ "conditions": [
+  "rt",
+  "ko",
+  "hi",
+  "zh",
+  "ar",
+  "de"
+ ],
+ "contracts": {
+  "core6": {
+   "collision_entropy_bits": 7.289121949804,
+   "collision_prob": 0.005150187735,
+   "distinct_observed": 191,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 89021.371,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.90125,
+   "mean_sentence_tpr": 0.74,
+   "min_document_attribution": 0.9,
+   "min_sentence_tpr": 0.61875,
+   "n_fields": 6,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.61875
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.90125
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.68375
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.96,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.98,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.72
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.9,
+     "docs_at_boundary": 2,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66625
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 1.1233258e-05,
+   "shannon_entropy_bits": 7.419025309719,
+   "space_size": 192
+  },
+  "core6_minus_agent": {
+   "collision_entropy_bits": 5.481364152837,
+   "collision_prob": 0.021160826033,
+   "distinct_observed": 48,
+   "fields": [
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 16.155,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.91625,
+   "mean_sentence_tpr": 0.805833333333,
+   "min_document_attribution": 0.9,
+   "min_sentence_tpr": 0.62,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.62
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.91625
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.82875
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.87
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.75
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.061901894956,
+   "shannon_entropy_bits": 5.529564904943,
+   "space_size": 48
+  },
+  "core6_minus_attribution": {
+   "collision_entropy_bits": 5.895394956771,
+   "collision_prob": 0.015569461827,
+   "distinct_observed": 64,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 74.651,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.90125,
+   "mean_sentence_tpr": 0.75625,
+   "min_document_attribution": 0.94,
+   "min_sentence_tpr": 0.66625,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.96,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.70375
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.90125
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.68375
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.96,
+     "docs_at_boundary": 2,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.7325
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.9,
+     "docs_at_boundary": 2,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66625
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.013395747232,
+   "shannon_entropy_bits": 5.944578666196,
+   "space_size": 64
+  },
+  "core6_minus_polarity": {
+   "collision_entropy_bits": 6.419661525804,
+   "collision_prob": 0.010444305382,
+   "distinct_observed": 96,
+   "fields": [
+    "agent",
+    "predicate",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 768.476,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.90125,
+   "mean_sentence_tpr": 0.742708333333,
+   "min_document_attribution": 0.9,
+   "min_sentence_tpr": 0.61875,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.61875
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.90125
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.96,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.68625
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.96,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.98,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.73375
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.9,
+     "docs_at_boundary": 2,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66625
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.001301276966,
+   "shannon_entropy_bits": 6.495220863041,
+   "space_size": 96
+  },
+  "core6_minus_predicate": {
+   "collision_entropy_bits": 7.289121949804,
+   "collision_prob": 0.005150187735,
+   "distinct_observed": 191,
+   "fields": [
+    "agent",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 89021.371,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.9875,
+   "mean_sentence_tpr": 0.843541666667,
+   "min_document_attribution": 1.0,
+   "min_sentence_tpr": 0.7625,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.7625
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.9875
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.95125
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.8
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.7675
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.7925
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 1.1233258e-05,
+   "shannon_entropy_bits": 7.419025309719,
+   "space_size": 192
+  },
+  "core6_minus_quantity": {
+   "collision_entropy_bits": 5.519114497355,
+   "collision_prob": 0.020581977472,
+   "distinct_observed": 48,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 18.344,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.90125,
+   "mean_sentence_tpr": 0.756041666667,
+   "min_document_attribution": 0.94,
+   "min_sentence_tpr": 0.66625,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.9,
+     "docs_at_boundary": 2,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.6925
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.855
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.90125
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.96,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.70125
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.96,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.98,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.72
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.9,
+     "docs_at_boundary": 2,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66625
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.054512673682,
+   "shannon_entropy_bits": 5.549826329664,
+   "space_size": 48
+  },
+  "core6_minus_time_dir": {
+   "collision_entropy_bits": 6.408512061602,
+   "collision_prob": 0.010535043805,
+   "distinct_observed": 96,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 728.211,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.9325,
+   "mean_sentence_tpr": 0.766458333333,
+   "min_document_attribution": 0.9,
+   "min_sentence_tpr": 0.61875,
+   "n_fields": 5,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.61875
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85125
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.9325
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.94,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.68375
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.75125
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.76125
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.001373228965,
+   "shannon_entropy_bits": 6.493364808948,
+   "space_size": 96
+  },
+  "core6_plus_causation": {
+   "collision_entropy_bits": 8.405069330188,
+   "collision_prob": 0.00170212766,
+   "distinct_observed": 445,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "causation"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 344958991.017,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.85,
+   "mean_sentence_tpr": 0.628958333333,
+   "min_document_attribution": 0.5,
+   "min_sentence_tpr": 0.47,
+   "n_fields": 7,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.6175
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.85
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.8225
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.44,
+     "docs_at_boundary": 13,
+     "document_attribution": 0.7,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.50625
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.4,
+     "docs_at_boundary": 12,
+     "document_attribution": 0.64,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.5075
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.3,
+     "docs_at_boundary": 10,
+     "document_attribution": 0.5,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.47
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 2.899e-09,
+   "shannon_entropy_bits": 8.604174839155,
+   "space_size": 576
+  },
+  "core6_plus_modality": {
+   "collision_entropy_bits": 8.392894616242,
+   "collision_prob": 0.001727158949,
+   "distinct_observed": 436,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 308268151.163,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.89375,
+   "mean_sentence_tpr": 0.635833333333,
+   "min_document_attribution": 0.7,
+   "min_sentence_tpr": 0.5375,
+   "n_fields": 7,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.61625
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.86,
+     "docs_at_boundary": 4,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.89375
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.52,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.7,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.5375
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.64,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.82,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.5675
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.46,
+     "docs_at_boundary": 13,
+     "document_attribution": 0.72,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.54
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 3.244e-09,
+   "shannon_entropy_bits": 8.57623576477,
+   "space_size": 576
+  },
+  "core6_plus_patient": {
+   "collision_entropy_bits": 8.599462070416,
+   "collision_prob": 0.001329787234,
+   "distinct_observed": 488,
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 2330407467.604,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.84875,
+   "mean_sentence_tpr": 0.62875,
+   "min_document_attribution": 0.02,
+   "min_sentence_tpr": 0.2575,
+   "n_fields": 7,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.02,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.02,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.2575
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.98,
+     "docs_at_boundary": 1,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.84875
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 0.96,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.96,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.74375
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.92,
+     "docs_at_boundary": 1,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.675
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.82,
+     "docs_at_boundary": 6,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.64375
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.7,
+     "docs_at_boundary": 6,
+     "document_attribution": 0.82,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.60375
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 4.29e-10,
+   "shannon_entropy_bits": 8.765796690384,
+   "space_size": 768
+  },
+  "full9": {
+   "collision_entropy_bits": 9.454822365385,
+   "collision_prob": 0.000175219024,
+   "distinct_observed": 748,
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution",
+    "causation"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 2.099100212929396e+16,
+   "max_document_attribution": 0.94,
+   "max_sentence_tpr": 0.69375,
+   "mean_sentence_tpr": 0.455416666667,
+   "min_document_attribution": 0.02,
+   "min_sentence_tpr": 0.25625,
+   "n_fields": 9,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.02,
+     "docs_at_boundary": 0,
+     "document_attribution": 0.02,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.25625
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.86,
+     "docs_at_boundary": 4,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.65875
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 0.88,
+     "docs_at_boundary": 3,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.69375
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.14,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.32,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.41625
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.1,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.28,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.3825
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.02,
+     "docs_at_boundary": 3,
+     "document_attribution": 0.08,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.325
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 0.0,
+   "shannon_entropy_bits": 9.510081752264,
+   "space_size": 6912
+  },
+  "robust7": {
+   "collision_entropy_bits": 8.392894616242,
+   "collision_prob": 0.001727158949,
+   "distinct_observed": 436,
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "ledger_docs_for_one_false_attribution_n16": 308268151.163,
+   "max_document_attribution": 1.0,
+   "max_sentence_tpr": 0.89375,
+   "mean_sentence_tpr": 0.635833333333,
+   "min_document_attribution": 0.7,
+   "min_sentence_tpr": 0.5375,
+   "n_fields": 7,
+   "per_condition": {
+    "ar": {
+     "attribution_after_one_more_sentence_error": 0.72,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.9,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.61625
+    },
+    "de": {
+     "attribution_after_one_more_sentence_error": 0.86,
+     "docs_at_boundary": 4,
+     "document_attribution": 0.94,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.66
+    },
+    "hi": {
+     "attribution_after_one_more_sentence_error": 1.0,
+     "docs_at_boundary": 0,
+     "document_attribution": 1.0,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.89375
+    },
+    "ko": {
+     "attribution_after_one_more_sentence_error": 0.52,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.7,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.5375
+    },
+    "rt": {
+     "attribution_after_one_more_sentence_error": 0.64,
+     "docs_at_boundary": 9,
+     "document_attribution": 0.82,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.5675
+    },
+    "zh": {
+     "attribution_after_one_more_sentence_error": 0.46,
+     "docs_at_boundary": 13,
+     "document_attribution": 0.72,
+     "n_doc": 50,
+     "n_sent": 800,
+     "sentence_tpr": 0.54
+    }
+   },
+   "predicted_false_attribution_per_pair_n16": 3.244e-09,
+   "shannon_entropy_bits": 8.57623576477,
+   "space_size": 576
+  }
+ },
+ "dependence": {
+  "core6_failure_share_by_field": {
+   "ar": {
+    "agent": 0.003278688525,
+    "attribution": 0.390163934426,
+    "n_fail": 305,
+    "polarity": 0.0,
+    "predicate": 0.544262295082,
+    "quantity": 0.27868852459,
+    "time_dir": 0.0
+   },
+   "de": {
+    "agent": 0.0,
+    "attribution": 0.0,
+    "n_fail": 120,
+    "polarity": 0.0,
+    "predicate": 0.958333333333,
+    "quantity": 0.075,
+    "time_dir": 0.008333333333
+   },
+   "hi": {
+    "agent": 0.177215189873,
+    "attribution": 0.0,
+    "n_fail": 79,
+    "polarity": 0.0,
+    "predicate": 0.506329113924,
+    "quantity": 0.0,
+    "time_dir": 0.341772151899
+   },
+   "ko": {
+    "agent": 0.561264822134,
+    "attribution": 0.0,
+    "n_fail": 253,
+    "polarity": 0.02766798419,
+    "predicate": 0.458498023715,
+    "quantity": 0.075098814229,
+    "time_dir": 0.0
+   },
+   "rt": {
+    "agent": 0.598214285714,
+    "attribution": 0.053571428571,
+    "n_fail": 224,
+    "polarity": 0.075892857143,
+    "predicate": 0.258928571429,
+    "quantity": 0.0,
+    "time_dir": 0.116071428571
+   },
+   "zh": {
+    "agent": 0.310861423221,
+    "attribution": 0.0,
+    "n_fail": 267,
+    "polarity": 0.0,
+    "predicate": 0.453183520599,
+    "quantity": 0.011235955056,
+    "time_dir": 0.314606741573
+   }
+  },
+  "per_condition": {
+   "ar": {
+    "max_abs_pair": "attribution~predicate",
+    "max_abs_phi": 0.132601533162,
+    "pairwise_phi": {
+     "attribution~agent": -0.014788582045,
+     "attribution~predicate": 0.132601533162,
+     "polarity~agent": 0.0,
+     "polarity~attribution": 0.0,
+     "polarity~predicate": 0.0,
+     "polarity~quantity": 0.0,
+     "polarity~time_dir": 0.0,
+     "predicate~agent": -0.018102394513,
+     "quantity~agent": -0.012197843368,
+     "quantity~attribution": 0.026859741838,
+     "quantity~predicate": -0.026382825111,
+     "quantity~time_dir": 0.0,
+     "time_dir~agent": 0.0,
+     "time_dir~attribution": 0.0,
+     "time_dir~predicate": 0.0
+    }
+   },
+   "de": {
+    "max_abs_pair": "quantity~predicate",
+    "max_abs_phi": 0.125204804753,
+    "pairwise_phi": {
+     "attribution~agent": 0.0,
+     "attribution~predicate": 0.0,
+     "polarity~agent": 0.0,
+     "polarity~attribution": 0.0,
+     "polarity~predicate": 0.0,
+     "polarity~quantity": 0.0,
+     "polarity~time_dir": 0.0,
+     "predicate~agent": 0.0,
+     "quantity~agent": 0.0,
+     "quantity~attribution": 0.0,
+     "quantity~predicate": 0.125204804753,
+     "quantity~time_dir": -0.003773632672,
+     "time_dir~agent": 0.0,
+     "time_dir~attribution": 0.0,
+     "time_dir~predicate": -0.014495401354
+    }
+   },
+   "hi": {
+    "max_abs_pair": "time_dir~agent",
+    "max_abs_phi": 0.080635129174,
+    "pairwise_phi": {
+     "attribution~agent": 0.0,
+     "attribution~predicate": 0.0,
+     "polarity~agent": 0.0,
+     "polarity~attribution": 0.0,
+     "polarity~predicate": 0.0,
+     "polarity~quantity": 0.0,
+     "polarity~time_dir": 0.0,
+     "predicate~agent": -0.030617938356,
+     "quantity~agent": 0.0,
+     "quantity~attribution": 0.0,
+     "quantity~predicate": 0.0,
+     "quantity~time_dir": 0.0,
+     "time_dir~agent": 0.080635129174,
+     "time_dir~attribution": 0.0,
+     "time_dir~predicate": -0.042876105873
+    }
+   },
+   "ko": {
+    "max_abs_pair": "polarity~predicate",
+    "max_abs_phi": 0.151906253788,
+    "pairwise_phi": {
+     "attribution~agent": 0.0,
+     "attribution~predicate": 0.0,
+     "polarity~agent": 0.061736582938,
+     "polarity~attribution": 0.0,
+     "polarity~predicate": 0.151906253788,
+     "polarity~quantity": -0.014654253833,
+     "polarity~time_dir": 0.0,
+     "predicate~agent": 0.003809427207,
+     "quantity~agent": 0.034966450435,
+     "quantity~attribution": 0.0,
+     "quantity~predicate": -0.064232115714,
+     "quantity~time_dir": 0.0,
+     "time_dir~agent": 0.0,
+     "time_dir~attribution": 0.0,
+     "time_dir~predicate": 0.0
+    }
+   },
+   "rt": {
+    "max_abs_pair": "polarity~predicate",
+    "max_abs_phi": 0.159352689436,
+    "pairwise_phi": {
+     "attribution~agent": -0.055353208428,
+     "attribution~predicate": 0.044812456278,
+     "polarity~agent": 0.003539687932,
+     "polarity~attribution": -0.018183232586,
+     "polarity~predicate": 0.159352689436,
+     "polarity~quantity": 0.0,
+     "polarity~time_dir": -0.027005969529,
+     "predicate~agent": 0.055314036261,
+     "quantity~agent": 0.0,
+     "quantity~attribution": 0.0,
+     "quantity~predicate": 0.0,
+     "quantity~time_dir": 0.0,
+     "time_dir~agent": -0.082211292905,
+     "time_dir~attribution": -0.022617453594,
+     "time_dir~predicate": -0.024058035087
+    }
+   },
+   "zh": {
+    "max_abs_pair": "quantity~predicate",
+    "max_abs_phi": 0.145336155766,
+    "pairwise_phi": {
+     "attribution~agent": 0.0,
+     "attribution~predicate": 0.0,
+     "polarity~agent": 0.0,
+     "polarity~attribution": 0.0,
+     "polarity~predicate": 0.0,
+     "polarity~quantity": 0.0,
+     "polarity~time_dir": 0.0,
+     "predicate~agent": 0.005105543958,
+     "quantity~agent": 0.046191619254,
+     "quantity~attribution": 0.0,
+     "quantity~predicate": 0.145336155766,
+     "quantity~time_dir": -0.021014284061,
+     "time_dir~agent": -0.076420776032,
+     "time_dir~attribution": 0.0,
+     "time_dir~predicate": -0.087687745357
+    }
+   }
+  },
+  "pooled_max_abs_pair": "quantity~attribution",
+  "pooled_max_abs_phi": 0.098535765791,
+  "pooled_pairwise_phi": {
+   "attribution~agent": -0.048691573263,
+   "attribution~predicate": 0.096295699117,
+   "polarity~agent": 0.045510541531,
+   "polarity~attribution": -0.011874003501,
+   "polarity~predicate": 0.069942708319,
+   "polarity~quantity": -0.011155627731,
+   "polarity~time_dir": -0.012196265513,
+   "predicate~agent": 7.746264e-06,
+   "quantity~agent": -0.015377924061,
+   "quantity~attribution": 0.098535765791,
+   "quantity~predicate": 0.032909169667,
+   "quantity~time_dir": -0.027075342557,
+   "time_dir~agent": -0.026756584897,
+   "time_dir~attribution": -0.028818881382,
+   "time_dir~predicate": -0.043650202283
+  }
+ },
+ "folder": "paper/results/realmt_b2",
+ "n_facts": 800,
+ "seed": 7,
+ "sentences_per_doc": 16,
+ "tag_length_floor": {
+  "core6": {
+   "16": 0.005150187735,
+   "24": 0.005150187735,
+   "32": 0.005150187735,
+   "48": 0.005150187735,
+   "64": 0.005150187735,
+   "8": 0.005150187735
+  },
+  "full9": {
+   "16": 0.000175219024,
+   "24": 0.000175219024,
+   "32": 0.000175219024,
+   "48": 0.000175219024,
+   "64": 0.000175219024,
+   "8": 0.00390625
+  },
+  "robust7": {
+   "16": 0.001727158949,
+   "24": 0.001727158949,
+   "32": 0.001727158949,
+   "48": 0.001727158949,
+   "64": 0.001727158949,
+   "8": 0.00390625
+  }
+ },
+ "tau_bits": 32,
+ "threshold": 8
+}

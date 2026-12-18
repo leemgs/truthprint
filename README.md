@@ -72,7 +72,7 @@ truthprint/
 |---|---|---|
 | [`code/`](code/) | The `truthprint` package, CLI, examples, tests, and CI. No runtime dependencies. | [`code/README.md`](code/README.md) |
 | [`docs/`](docs/) | 한국어 소개 홈페이지 — a Korean-language explainer of the research idea, built from the project slides. Enable GitHub Pages on `/docs` to publish it. | [`docs/index.html`](docs/index.html) |
-| [`paper/`](paper/) | *Truthprint: An Invariant-Constrained Semantic Intermediate Representation for Translation- and Paraphrase-Robust Provenance Watermarking* — LaTeX source (`main.tex`), `references.bib`, and `main.pdf`. | [`paper/README.md`](paper/README.md) |
+| [`paper/`](paper/) | *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* — LaTeX source (`main.tex`), `references.bib`, and ACL submission source (`acl_main.tex`). | [`paper/README.md`](paper/README.md) |
 | [`handoff/`](handoff/) | Data handoff kit — example sample files, a field schema, and a validator describing exactly what real MT/paraphrase outputs and human annotations to collect for the real multilingual end-to-end evaluation. | [`handoff/README_KO.md`](handoff/README_KO.md) |
 | [`patent/`](patent/) | Patent presentation deck. | — |
 | [`ppt/`](ppt/) | Project presentation slides. | — |
@@ -171,7 +171,13 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   of the 100,050-document run, rising to **2.4e-3** for four-sentence documents,
   with the first expected false attribution at ~890 registered documents
   (`paper/results/scale_model.md`, `code/scripts/eval_scale_model.py`; the floor
-  itself in `paper/results/semantic_fp.md`).
+  itself in `paper/results/semantic_fp.md`). A contract-width ablation on the same
+  run (`paper/results/contract_ablation.md`, `code/scripts/eval_contract_ablation.py`)
+  prices each field: dropping any of the five entropy-carrying core6 fields raises
+  the floor 2.0–4.1× for at most 0.07 mean sentence TPR, while the single-valued
+  predicate contributes 0 bits (removing it lifts mean TPR 0.740→0.844 at the same
+  floor); each added closed field lowers the floor only 3.0–3.9×, and only the two
+  entity fields reach the entropy crossover to the cryptographic 2⁻ᵗᵃᵘ regime.
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations

@@ -978,3 +978,42 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 - **P0(저자·자원 필요):** 열린 도메인 실텍스트 + 사람 주석 + 개방 어휘 추출기 end-to-end(P0-1), 같은 원문 비교의 공정성(7B 생성기·학습된 SynthID 판정기, P0-2), 사람의 자유 편집 변조(P0-3).
 - **P1(실험):** 신경 방어 N≥200·다중 시드·DIPPER, 사람 품질/의미보존 평가, 고엔트로피 원장 10³–10⁵, 지연·비용 실측, 공식 기준선 구현, 요약 공격(H5), 짧은 문서 실측(H3), 문서 짜깁기.
 - **저자(제출 전):** 체크리스트 A4(AI 사용 고지), OpenReview 제목·초록을 PDF와 동일하게, 아티팩트 zip 업로드, 저장소 공개 여부 결정, `aclpubcheck` 재실행.
+
+## 46. ACL Best Paper 기준 재정비 (2026-12-18, 기점 3838d0f)
+
+### 진단 (ACL Best Paper 5개 공통점 대비)
+1. **첫 페이지 훅**: 초록·서론이 방법과 수치를 나열할 뿐 "무엇이 놀라운가"를 한 문장으로 말하지 않았음. 제목도 방법 서술형이었음.
+2. **이론↔실험 연결**: 계약 충돌 하한이 부록 수치뿐이고 본문의 형식 분석(Prop. 1–2)과 실측(§8.4)을 잇는 정리가 없었음.
+3. **메커니즘·소거 분석**: 계약 3종만 있고 "어느 필드가 무엇을 사는가"에 대한 분석이 없었음. 필드 오류 의존성, 다수결 경계 취약성, 태그 길이 민감도 미보고.
+4. **정직성 공백**: core6는 6필드인데 변조 표는 5행(predicate 변조가 템플릿에서 생성 불가)이라는 사실이 본문에 드러나지 않았음.
+5. **빌드 동기화 훼손**: 직전 커밋 3838d0f가 `acl_main.tex`만 직접 고쳐 `make_acl_source.py --check`가 실패하는 상태였음.
+6. **Fig. 1**: 인코딩/탐지 흐름만 보여주고 결과(1/4,800 vs 0.90–1.00)를 말하지 않았음.
+
+### 이번 라운드에 반영 (새 실험·유료 API·새 측정 0건; 커밋된 결과의 파생·재서술만)
+- **제목**: "Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation" (명제형). `main.tex`, `make_acl_source.py` preamble, README, 아티팩트 README, ACL_SUBMISSION/TODO 갱신. **OpenReview 제목도 갱신 필요.**
+- **초록**(198단위, 렌더링 기준): 질문("Can a watermark survive translation?") → 두 갈래 답(의미보존 실현에 숨긴 페이로드 1/4,800 vs 의미 계약 태그 0.90–1.00·0.998) → 법칙(하한은 계약 엔트로피, 5.2e-3, 2^7배의 2^-32) → 정직한 음성 결과(작은 LLM 자유 문장, 적응 공격, 로컬 1.5B) → 폐쇄 도메인 한정.
+- **서론**: `What survives translation is not a watermark` 문단 신설. 결론도 같은 메시지("의미가 출처 판정을 하게 되면 오탐 예산은 태그 길이가 아니라 의미의 엔트로피")로 마무리.
+- **Proposition 3** (`prop:floor`, §5.2): 계약 충돌 하한 $f_C$, id-free 문장 매칭 $q=1-(1-f_C)^n$, 다수결 이항 꼬리 $B_C(n)$, 문장 수준 수용 하한 $\max(2^{-\tau}, f_C)$, $H_2(\mathcal C)>\tau$ 크로스오버. 증명 스케치 포함.
+- **실측 연결 문단**(§5.2): 191/192, H2=7.29b, f=5.15e-3; n=16 예측 1.1e-5 vs 측정 5.1e-6(3.0e7쌍); τ=8→64 불변; V*≈3.2e3 (full9).
+- **계약 폭 소거 분석** (`eval_contract_ablation.py` → `paper/results/contract_ablation.{json,md}`, 부록 `app:ablation`/`tab:ablation`, 본문 "Which fields buy what"):
+  - core6 leave-one-out 6종 + add-one(patient/modality/causation) + full9를 같은 원자료로 재채점.
+  - 엔트로피를 담는 5필드 제거 시 하한 2.0–4.1× 상승, TPR 이득 ≤0.07. **predicate는 이 도메인에서 단일값(FIX)이라 0비트** — 제거해도 하한·원장 범위 그대로, 평균 TPR 0.740→0.844, 귀속 전 조건 1.000. (보호 필드이므로 계약에는 유지하되, 템플릿이 편집을 못 만든다는 점 명시.)
+  - 닫힌 필드 추가는 3.0–3.9× 하한 개선/0.10–0.11 TPR 비용; full9는 추가 10×에 TPR 0.455.
+  - 필드 오류 상관: pooled max |φ|=0.099; 조건별 0.081–0.159(5/6 조건에서 predicate 관여). 독일어 실패의 96%가 predicate.
+  - 다수결 경계: 아랍어 9/50 문서가 정확히 8/16 → 문장 하나 더 실패 시 0.90→0.72(중국어 0.94→0.90, 왕복 0.98→0.96, 독일어 1.00→0.98).
+  - τ 민감도: core6는 τ=8과 64의 문장 하한이 같음.
+- **정직성**: §8.4 및 `tab:tamperfield` 캡션에 "편집 가능한 5필드, 템플릿은 predicate 편집을 생성할 수 없음" 명시. TODO의 P1-9로 공백 등록.
+- **Fig. 1**: `in-text path: 1/4,800 survive real MT` 주석 + 캡션에 0.90–1.00 귀속·0.998 변조 거부·하한 5.2e-3(2^-32 아님) 추가.
+- **동기화 복구**: 3838d0f가 `acl_main.tex`에만 넣은 문장을 결론 재작성에 흡수하고 재생성 → `make_acl_source.py --check` OK.
+- **문서·테스트**: README/ACL_SUBMISSION/paper README/아티팩트 README 갱신; `code/tests/test_contract_ablation.py` 4개 추가 → pytest **118 통과 · 3 skip**.
+
+### 게이트 (실측)
+- `python3 make_acl_source.py --check`: OK. 익명성 grep 0건.
+- `check_submission.py`: **28쪽, A4, Times 본문, Type 3 0, 메타데이터 비어 있음, 초록 198단어, 본문 8쪽 종료(Limitations 9쪽 첫머리), `??` 0**.
+- Overfull/Float too large/undefined 0건. `ink_audit.py`: 텍스트 블록 밖 0건. `check_refs.py`: 33편, 불일치 0건.
+- 익명 아티팩트: 식별 문자열 0건(커밋 후 재생성 필요 — 신규 파일 4개는 `git ls-files` 기준).
+
+### 남은 TODO (변경 없음: 저자·자원 필요)
+- P0-1 열린 도메인 실텍스트+사람 주석, P0-2 같은 원문 공정 비교(7B·학습된 SynthID 판정기), P0-3 사람 자유 편집 변조.
+- P1-1 신경 방어 N≥200, P1-2 사람 품질, P1-3 고엔트로피 원장, P1-4 지연 실측, P1-5 공식 기준선, P1-6 요약 공격, P1-7 짧은 문서 실측, P1-8 짜깁기, **P1-9 predicate 변조 공백**.
+- 제출 전 저자: OpenReview 제목(새 제목)과 초록(198단어)을 PDF와 동일하게, Responsible NLP 체크리스트 A4, 아티팩트 zip 업로드, 저장소 공개 여부, `aclpubcheck` 재실행.
