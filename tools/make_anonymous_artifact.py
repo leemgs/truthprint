@@ -107,7 +107,7 @@ on a CPU from the files here.
 | Path | What |
 |---|---|
 | `code/` | Python package `truthprint` (extractors, provenance scheme, coding layer), evaluation scripts in `code/scripts/`, tests |
-| `paper/results/` | Committed result files and the raw real-MT run (`realmt_b2/`: 50 source documents x 16 sentences, 4,800 NLLB-200-distilled-600M translations) |
+| `paper/results/` | Committed result files and the raw real-MT run (`realmt_b2/`: 50 source documents x 16 sentences, 4,800 NLLB-200-distilled-600M translations); `open_domain/` holds the open-domain benchmark (120 LLM-written sentences, attacks, cached LLM extractions) |
 | `paper/acl_main.tex` | Paper source (anonymous); `make -C paper` builds `acl_main.pdf` |
 | `handoff/` | GPU notebooks used to produce the translations, the token-watermark (KGW) baseline and the cached neural extractions; schemas and samples |
 
@@ -138,6 +138,7 @@ python3 scripts/eval_field_errors.py ../paper/results/realmt_b2   # field errors
 python3 scripts/eval_semantic_fp.py         # per-sentence contract-collision floor and entropy crossover
 python3 scripts/eval_scale_model.py         # document-level false attribution vs. length and ledger size
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
+python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)
 python3 scripts/eval_same_text_quality.py ../paper/results/same_text   # GPT-2 perplexity fluency proxy
 python3 scripts/eval_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper   # edited-text tamper re-translated by NLLB

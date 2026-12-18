@@ -124,7 +124,12 @@ false attribution appears, and own attribution by length);
 `scripts/eval_contract_ablation.py` re-scores the same raw run over the
 leave-one-out and add-one contracts around core6 and reports the contract-width
 ablation, field-error dependence and majority-boundary fragility of
-`paper/results/contract_ablation.*`; the edited-text tamper runs
+`paper/results/contract_ablation.*`; the open-domain benchmark
+(`paper/results/open_domain/`: 120 LLM-written sentences, attacks, and cached
+extractions) is re-scored offline by
+`scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain`
+to reproduce the body open-domain table (`tab:opendomain`) and Appendix `app:opendomain`; the
+edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).

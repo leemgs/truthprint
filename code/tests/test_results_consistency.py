@@ -156,24 +156,27 @@ def test_llm_edited_tamper_matches_committed_run_and_paper():
     assert f"${1 - t[0]:.3f}$ after LLM rewording" in tex
 
 
-def test_same_text_body_table_matches_committed_run():
+def test_same_text_appendix_table_matches_committed_run():
     res = json.loads((RESULTS / "same_text_nllb.json").read_text(encoding="utf-8"))
     tex = _paper_tex()
-    i = tex.index("\\label{tab:sametextmain}")
-    table = tex[i:tex.index("\\end{table}", i)]
+    i = tex.index("\\label{tab:sametext}")
+    table = tex[tex.rindex("\\begin{table*}", 0, i):tex.index("\\end{table*}", i)]
     for cond, label in (("clean", "clean"), ("ko", "KO"), ("ar", "AR"), ("de", "DE")):
         r = res["conditions"][cond]
-        k, s, t = r["KGW"]["tpr_above_max_null"][0], r["SynthID-Text"]["tpr_above_max_null"][0], \
-            r["Truthprint (core6)"]["document_attribution"][0]
-        row = f"{label}" + " " * 0
-        line = next(l for l in table.splitlines() if l.startswith(label))
+        k = r["KGW"]
+        s = r["SynthID-Text"]
+        t = r["Truthprint (core6)"]["document_attribution"]
+        line = next(l for l in table.splitlines() if l.startswith(label + " &"))
         cells = [c.strip(" \\") for c in line.split("&")]
-        assert cells[1:4] == [f"{k:.3f}", f"{s:.3f}", f"{t:.3f}"], (label, cells)
-    # the single-draw column comes from the no-resampling run
+        assert cells[1].startswith(f"{k['tpr_above_max_null'][0]:.3f}"), (label, cells)
+        assert cells[2].strip() == f"{k['roc_auc']:.3f}", (label, cells)
+        assert cells[3].startswith(f"{s['tpr_above_max_null'][0]:.3f}"), (label, cells)
+        assert cells[4].strip() == f"{s['roc_auc']:.3f}", (label, cells)
+        assert cells[5].startswith(f"{t[0]:.3f}"), (label, cells)
     nr = json.loads((RESULTS / "same_text_noresample.json").read_text(encoding="utf-8"))
-    for cond, label in (("clean", "clean"), ("ko", "KO"), ("ar", "AR"), ("de", "DE")):
-        line = next(l for l in table.splitlines() if l.startswith(label))
-        assert line.split("&")[4].strip(" \\") == f"{nr['conditions'][cond]['document_attribution'][0]:.3f}"
+    c = nr["conditions"]
+    assert (f"${c['ko']['document_attribution'][0]:.3f}$/${c['ar']['document_attribution'][0]:.3f}$/"
+            f"${c['de']['document_attribution'][0]:.3f}$") in tex
 
 
 def test_core6_read_back_generalization_in_paper():

@@ -103,6 +103,7 @@ python scripts/eval_challenge.py # regenerate the field-level challenge results
 python scripts/eval_paraphrase.py # regenerate the paraphrase/adaptive-attack table
 python scripts/eval_retrieval.py # regenerate the ledger retrieval(+NLI) baseline
 python scripts/eval_neural_defense.py --use-cache # score the neural adaptive-defense from cache (no key)
+python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain # open-domain benchmark from committed cache (no key)
 ```
 
 ### Build the paper
@@ -191,6 +192,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   same LLM text (Qwen2.5‑0.5B), KGW and SynthID‑Text fall to 0.00–0.14 after
   translation; Truthprint attributes 0.58–0.96 with its validation resampling but
   only 0.16–0.66 on a single sample (50 documents) (`paper/results/same_text_noresample.md`); by a GPT‑2 perplexity proxy the validated text is no less fluent than the unwatermarked first sample (87.3 vs 95.6; `paper/results/same_text_quality.md`).
+- **Open-domain natural text with independent LLM extractors.** A 120-sentence benchmark over twelve news/technology/policy topics, written by two large generators (`openai/gpt-oss-120b` 117B, `meta-llama/llama-3.3-70b-instruct` 70B) from open-vocabulary specs, attacked by a separate LLM with free paraphrase, free translation (ko/zh/de/ar) and free single-field edits over all nine fields, and read by an independent instruction-LLM extractor (`gemini-3.1-flash-lite`; two further models on a six-sentence subset). Closed categorical fields authenticate translated sentences at 0.758 (document attribution 1.000); adding the open fields raises collision entropy from 6.86 to 17.71 (core6) and 27.41 bits (full9), lowering the contract-collision floor from 8.60e-3 to 4.66e-6 and 5.62e-9, and measured id-free false matches track it (817/85,680 for cat4, 202/85,680 for cat6, 0/85,680 for core6/full9). Free single-field edits are rejected at 0.938 (core6) / 0.950 (full9); exact open lexemes remain fragile under paraphrase and translation (core6 paraphrase TPR 0.042, translation 0.342–0.417). (`paper/results/open_domain.md`, `code/scripts/eval_open_domain.py`)
 - **Id‑free ledger search.** With no document id, sentence‑level search is not
   specific (a core6 sentence matches a wrong ledger entry 66–89% of the time), but
   the ≥50% document rule attributes translated documents at 0.90–1.00 (corpus re-translated after a generator plural fix; unchanged, see `paper/results/plural_artifact.md`) with 0/2,450
