@@ -20,7 +20,7 @@
     "time_dir",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 89021.371,
+   "ledger_docs_for_one_false_attribution_n16": 89021.4,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.90125,
    "mean_sentence_tpr": 0.74,
@@ -92,7 +92,7 @@
     "time_dir",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 16.155,
+   "ledger_docs_for_one_false_attribution_n16": 16.1546,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.91625,
    "mean_sentence_tpr": 0.805833333333,
@@ -164,7 +164,7 @@
     "quantity",
     "time_dir"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 74.651,
+   "ledger_docs_for_one_false_attribution_n16": 74.6506,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.90125,
    "mean_sentence_tpr": 0.75625,
@@ -308,7 +308,7 @@
     "time_dir",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 89021.371,
+   "ledger_docs_for_one_false_attribution_n16": 89021.4,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.9875,
    "mean_sentence_tpr": 0.843541666667,
@@ -380,7 +380,7 @@
     "time_dir",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 18.344,
+   "ledger_docs_for_one_false_attribution_n16": 18.3444,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.90125,
    "mean_sentence_tpr": 0.756041666667,
@@ -526,7 +526,7 @@
     "attribution",
     "causation"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 344958991.017,
+   "ledger_docs_for_one_false_attribution_n16": 344959000.0,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.85,
    "mean_sentence_tpr": 0.628958333333,
@@ -600,7 +600,7 @@
     "modality",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 308268151.163,
+   "ledger_docs_for_one_false_attribution_n16": 308268000.0,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.89375,
    "mean_sentence_tpr": 0.635833333333,
@@ -674,7 +674,7 @@
     "time_dir",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 2330407467.604,
+   "ledger_docs_for_one_false_attribution_n16": 2330410000.0,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.84875,
    "mean_sentence_tpr": 0.62875,
@@ -750,7 +750,7 @@
     "attribution",
     "causation"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 2.099100212929396e+16,
+   "ledger_docs_for_one_false_attribution_n16": 2.0991e+16,
    "max_document_attribution": 0.94,
    "max_sentence_tpr": 0.69375,
    "mean_sentence_tpr": 0.455416666667,
@@ -824,7 +824,7 @@
     "modality",
     "attribution"
    ],
-   "ledger_docs_for_one_false_attribution_n16": 308268151.163,
+   "ledger_docs_for_one_false_attribution_n16": 308268000.0,
    "max_document_attribution": 1.0,
    "max_sentence_tpr": 0.89375,
    "mean_sentence_tpr": 0.635833333333,

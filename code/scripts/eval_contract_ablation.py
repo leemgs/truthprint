@@ -242,8 +242,10 @@ def analyse(folder: str | Path = RESULTS / "realmt_b2") -> dict:
             "n_fields": len(fields),
             **floor,
             "predicted_false_attribution_per_pair_n16": pred,
+            # 1/raw_pred amplifies a 1-ulp libm difference in the tiny full9
+            # tail; 6 significant digits keep the file identical across builds.
             "ledger_docs_for_one_false_attribution_n16":
-                round(1.0 / raw_pred, 3) if raw_pred > 0 else None,
+                float(f"{1.0 / raw_pred:.6g}") if raw_pred > 0 else None,
             **contract_coverage(ok, docs, fields),
         }
     result["dependence"] = dependence_diagnostics(ok)
