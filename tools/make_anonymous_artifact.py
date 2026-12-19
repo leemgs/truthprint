@@ -156,7 +156,11 @@ The GPT-2 KGW baseline is the W4 notebook run on a Kaggle GPU T4
 (`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its source sentences, translations,
 provenance and 700 raw detector scores are committed under `paper/results/w4_kaggle_gpu/`,
 and its table is re-scored by
-`python3 scripts/eval_baselines_real.py ../paper/results/w4_kaggle_gpu/05_baseline_outputs.jsonl --truthprint ../paper/results/w4_kaggle_gpu/provenance.json`.
+`python3 scripts/eval_baselines_real.py ../paper/results/w4_kaggle_gpu/05_baseline_outputs.jsonl --truthprint ../paper/results/w4_kaggle_gpu/provenance.json --out ../paper/results/w4_kaggle_gpu`
+(also regenerates `robustness.json`: ROC-AUC/PR-AUC, TPR at 5% FPR, threshold and
+joint bootstrap CIs, fixed-z operating points and exact paired McNemar tests). The
+revised W4 notebook pins per-document seeds, saves the generations and logs the git
+SHA and config hash in the output JSON.
 A seeded CPU re-run of the same protocol
 (`python3 scripts/eval_kgw_gpt2.py --work ../paper/results/kgw_gpt2`, about 45 min on four
 threads; the released generations, translations and raw scores let `--stage summarize`

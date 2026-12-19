@@ -8,3 +8,5 @@ TPR at 1% FPR after real NLLB translation. Baselines calibrated per method on th
 | Truthprint (meaning-digest, core6) | --- | 0.791 | 0.748 | 0.955 | 0.615 | 0.541 | 0.826 |
 
 _Implementations:_ **KGW**: self-contained KGW (Kirchenbauer 2023), gamma=0.25 delta=2.0, LLM=gpt2, NLLB=distilled-600M; **Truthprint (meaning-digest, core6)**: meaning-digest provenance; operating FP = contract-collision floor (~5e-3 core6), not a 1% threshold
+
+Threshold-free metrics (ROC-AUC, PR-AUC), TPR at 5% FPR, a bootstrap of the 1% FPR threshold, a joint bootstrap CI that resamples both null and positive draws, fixed-z operating points and exact paired McNemar tests are written to `robustness.json` next to this file.

@@ -144,7 +144,11 @@ Other evaluations ship seeded, cached scripts (see the artifact README). The KGW
 row is the W4 notebook run on a Kaggle GPU T4
 (`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its translations, provenance and 700 raw
 detector scores are committed under `paper/results/w4_kaggle_gpu/` and re-score to
-Table `tab:w4real` with `scripts/eval_baselines_real.py`. A seeded CPU re-run
+Table `tab:w4real` with `scripts/eval_baselines_real.py` (which also regenerates
+`robustness.json`: threshold-free ROC-AUC/PR-AUC, TPR at 5% FPR, bootstrap of the
+empirical threshold, joint bootstrap CI and exact paired McNemar tests). The W4 run
+preceded seed pinning; the revised notebook fixes per-document seeds, saves the
+generations and logs the git SHA and config hash. A seeded CPU re-run
 (`scripts/eval_kgw_gpt2.py`, `paper/results/kgw_gpt2/`) reproduces the row. A
 `transformers` SynthID-Text arm on the same GPT-2 protocol shows no mean g-value signal
 above chance; MarkLLM SynthID/SIR were not run.

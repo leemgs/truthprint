@@ -475,7 +475,8 @@ CI). Truthprint: same-run core6 meaning-digest on the $50$-document
 CI), operating FP $\sim\!5\times10^{-3}$ (contract-collision floor, not a
 $1\%$ threshold). Source texts differ (GPT-2 free-form generations vs.\
 template-fact sentences); raw scores and the seeded CPU re-run are released
-(\texttt{paper/results/w4\_kaggle\_gpu/}, \texttt{kgw\_gpt2/}).}
+(\texttt{paper/results/w4\_kaggle\_gpu/}, \texttt{kgw\_gpt2/}). KGW is one
+stochastic draw; run-to-run stability is reported in the text.}
 \label{tab:w4real}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -495,6 +496,32 @@ DE    & 0.020 [0.004,0.105] & 0.459 [0.352,0.575] & 0.826 [0.798,0.851] & 1.000 
 \bottomrule
 \end{tabular*}
 \end{table*}
+
+\paragraph{Run-to-run stability.}
+The KGW row is one stochastic draw: GPT-2 samples at $\mathrm{top}_k{=}50$ and
+the $1\%$ FPR cutoff is the fourth-largest of the $350$ unwatermarked scores
+($2.364$), an order statistic whose bootstrap $95\%$ interval is $[2.09,3.04]$;
+with $50$ documents TPR moves in $0.02$ steps. A joint bootstrap that resamples
+both the null pool and the positives gives an RT TPR $95\%$ CI of $[0.06,0.44]$,
+wider than the Wilson CI $[0.159,0.396]$ that holds the threshold fixed. The
+threshold-free view is unaffected: ROC-AUC is $0.836$ $[0.756,0.903]$ for RT and
+$0.415$--$0.583$ for KO--DE, PR-AUC is $0.854$ for RT and $0.456$--$0.616$ for
+KO--DE, and at $5\%$ FPR the KGW TPR is $1.000$ clean, $0.460$ RT and
+$0.020$--$0.180$ for KO--DE. Moving the cutoff from $2.36$ to $1.90$ (inside the
+threshold interval) raises RT TPR from $0.260$ to $0.420$ but leaves KO--DE at
+$0.020$--$0.120$; paired exact McNemar tests on the same $50$ documents confirm
+that RT detection exceeds every direct translation (RT vs.\ KO/HI $p{=}0.013$,
+vs.\ DE $p{=}0.002$, vs.\ ZH/AR $p{<}0.001$). Runs of the same protocol gave RT
+TPR $0.260$ (released GPU run), $0.300$ (released seeded CPU re-run: threshold
+$2.829$, ROC-AUC $0.878$, PR-AUC $0.860$, TPR@$5\%$FPR $0.540$, joint CI
+$[0.14,0.42]$) and $0.380$ (an earlier GPU run recorded in
+\texttt{kgw\_gpt2/kgw\_summary.json}, raw scores not saved), with clean
+$0.960$--$1.000$ and direct translations $0.000$--$0.080$: the collapse after
+translation is invariant, the exact RT value is not. The revised notebook pins
+a per-document seed, saves the generations, and logs the git SHA and config
+hash; a rerun should be compared under the same threshold rule and reported
+with AUC and the $5\%$ FPR operating point rather than replacing the $1\%$ FPR
+sample (all metrics in \texttt{robustness.json}).
 
 \section{Falsifiable Hypotheses}
 These hypotheses guided the design. H1 is \emph{not supported} for in-text carriers, which fail under real MT (Sec.~\ref{sec:realmt}); its ledger counterpart is supported on the closed-domain template corpus (Table~\ref{tab:matched}) but, on free LLM wording without resampling, clearly only for German (Table~\ref{tab:sametext}). H2--H6 are partly tested on the open-domain natural-text benchmark (Sec.~\ref{sec:opendomain}: typed-field recovery, translation, free paraphrase, and free single-field edits with independent LLM extractors); summarization, splicing, human edits, and scale remain untested:

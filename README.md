@@ -187,7 +187,14 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   translated on the W4 Kaggle GPU T4 run; 0.98 → 0.02–0.30 on the seeded CPU re-run),
   while meaning‑digest document attribution on the template corpus
   stays at **0.90–1.00** (sentence TPR 0.62–0.90; 0.66–1.00 / 0.54–0.96 on the W4
-  run's own 50‑document corpus). The source texts differ, so this
+  run's own 50‑document corpus). Run‑to‑run stability is reported in
+  `paper/results/w4_kaggle_gpu/robustness.json`: the 1% FPR threshold is the
+  fourth‑largest of 350 nulls (bootstrap 95% interval 2.09–3.04), so the RT
+  TPR@1%FPR is noisy (joint bootstrap CI 0.06–0.44; three protocol runs gave
+  0.26, 0.30, 0.38), while threshold‑free metrics are stable (RT ROC‑AUC 0.836,
+  PR‑AUC 0.854; TPR@5%FPR 0.460; direct translations KO–DE stay 0.020–0.180).
+  The W4 notebook now pins per‑document seeds, saves the generations, and logs
+  git SHA + config hash. The source texts differ, so this
   shows token‑signal removal rather than a controlled head‑to‑head. At a matched 1%
   FPR on the 800‑sentence NLLB corpus, a SemStamp‑style re‑implementation degrades
   cross‑lingually (0.02–0.30), SimHash survives only with a paraphrase‑tuned

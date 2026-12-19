@@ -63,6 +63,22 @@ watermark and real MT what the paper's surface-carrier channel shows (1/4,800
 translations read), and what He et al. (2024) reported for cross-lingual
 token-watermark removal.
 
+Run-to-run stability (`paper/results/w4_kaggle_gpu/robustness.json`): the KGW row
+is one stochastic draw. The empirical 1% FPR threshold is the fourth-largest of
+350 null scores (2.364; bootstrap 95% interval 2.09-3.04), so a joint bootstrap
+that resamples null and positives gives an RT TPR@1%FPR 95% CI of 0.06-0.44
+(Wilson at fixed threshold: 0.159-0.396). Threshold-free metrics: ROC-AUC
+clean 1.000, RT 0.836 [0.756, 0.903], KO-DE 0.415-0.583; PR-AUC clean 1.000, RT
+0.854 [0.787, 0.913], KO-DE 0.456-0.616. At 5% FPR the KGW TPR is clean 1.000,
+RT 0.460 [0.330, 0.596], KO-DE 0.020-0.180. Fixed z = 2.326 reproduces the
+empirical-threshold TPRs. Paired exact McNemar on the same 50 documents: RT vs.
+KO/HI p = 0.013, vs. DE p = 0.002, vs. ZH/AR p < 0.001. Three runs of the
+protocol gave RT TPR 0.260 (released GPU), 0.300 (released seeded CPU; threshold
+2.829, ROC-AUC 0.878, PR-AUC 0.860, TPR@5%FPR 0.540) and 0.380 (earlier GPU run,
+raw scores not saved), with clean 0.960-1.000 and direct translations
+0.000-0.080. The revised notebook pins per-document seeds, saves the
+generations, and logs git SHA and config hash.
+
 Caveats: a single token baseline (KGW; a `transformers` SynthID-Text arm on the same
 GPT-2 protocol shows no g-value signal above chance, TPR 0.000 / AUC 0.415-0.583,
 and MarkLLM could not be installed on Kaggle, so SynthID/SIR remain not evaluated;

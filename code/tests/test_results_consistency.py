@@ -283,3 +283,70 @@ def test_threshold_sensitivity_matches_provenance_and_paper():
         assert f"{name} ${core['0.75'][lang]:.2f}$" in tex
     assert f"${ts['doc_false_positive_bound']['0.5'] * 1e14:.1f}\\times10^{{-14}}$" in tex
     assert f"${ts['doc_false_positive_bound']['0.25'] * 1e6:.1f}\\times10^{{-6}}$" in tex
+
+
+def test_w4_robustness_matches_released_scores_and_paper():
+    """robustness.json is recomputed from the raw W4 scores; the paper quotes it."""
+    ebr = _load_script("eval_baselines_real")
+    rows = [json.loads(l) for l in (RESULTS / "w4_kaggle_gpu" / "05_baseline_outputs.jsonl")
+            .read_text(encoding="utf-8").splitlines()]
+    rob = ebr.robustness(rows)
+    saved = json.loads((RESULTS / "w4_kaggle_gpu" / "robustness.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(rob)) == saved
+    cpu_rows = [json.loads(l) for l in (RESULTS / "kgw_gpt2" / "05_baseline_outputs.jsonl")
+                .read_text(encoding="utf-8").splitlines()]
+    cpu_saved = json.loads((RESULTS / "kgw_gpt2" / "robustness.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(ebr.robustness(cpu_rows))) == cpu_saved
+
+    kgw = saved["methods"]["KGW"]
+    c = kgw["conditions"]
+    rt = c["rt"]
+    direct = [c[x] for x in ("ko", "hi", "zh", "ar", "de")]
+    tci = kgw["threshold_bootstrap"]["ci95"]
+    jc = rt["tpr_at_1pct_fpr_joint_ci"]
+    tex = _paper_tex()
+    # threshold interval, joint CI, threshold-free metrics, 5% operating point
+    assert f"$[{tci[0]:.2f},{tci[1]:.2f}]$" in tex
+    assert f"$[{jc[1]:.2f},{jc[2]:.2f}]$" in tex
+    assert f"${rt['roc_auc'][0]:.3f}$ $[{rt['roc_auc'][1]:.3f},{rt['roc_auc'][2]:.3f}]$" in tex
+    auc_lo = min(d["roc_auc"][0] for d in direct)
+    auc_hi = max(d["roc_auc"][0] for d in direct)
+    assert f"${auc_lo:.3f}$--${auc_hi:.3f}$" in tex
+    assert f"PR-AUC is ${rt['pr_auc'][0]:.3f}$ for RT" in tex
+    pr_lo = min(d["pr_auc"][0] for d in direct)
+    pr_hi = max(d["pr_auc"][0] for d in direct)
+    assert f"${pr_lo:.3f}$--${pr_hi:.3f}$" in tex
+    t5 = rt["tpr_at_5pct_fpr"][0]
+    d5 = [d["tpr_at_5pct_fpr"][0] for d in direct]
+    assert f"${t5:.3f}$ RT and" in tex
+    assert f"${min(d5):.3f}$--${max(d5):.3f}$" in tex
+    # threshold sensitivity (1.9 grid point) and exact McNemar p-values
+    sens = kgw["threshold_sensitivity"]["1.900"]
+    assert f"${sens['rt']:.3f}$" in tex
+    d19 = [sens[x] for x in ("ko", "hi", "zh", "ar", "de")]
+    assert f"${min(d19):.3f}$--${max(d19):.3f}$" in tex
+    m = kgw["paired_mcnemar_doc_level"]
+    assert f"$p{{=}}{m['rt_vs_ko']['p_value']:.3f}$" in tex
+    assert f"$p{{=}}{m['rt_vs_de']['p_value']:.3f}$" in tex
+    assert "ZH/AR $p{<}0.001$" in tex
+    # seeded CPU re-run numbers quoted next to the GPU row
+    ck = cpu_saved["methods"]["KGW"]
+    crt = ck["conditions"]["rt"]
+    assert f"${ck['threshold']:.3f}$" in tex
+    assert f"${crt['roc_auc'][0]:.3f}$" in tex
+    assert f"${crt['pr_auc'][0]:.3f}$" in tex
+    assert f"${crt['tpr_at_5pct_fpr'][0]:.3f}$" in tex
+    cjc = crt["tpr_at_1pct_fpr_joint_ci"]
+    assert f"$[{cjc[1]:.2f},{cjc[2]:.2f}]$" in tex
+
+
+def test_w4_notebook_pins_seeds_and_logs_run_config():
+    root = RESULTS.parents[1]
+    nb = json.loads((root / "handoff" / "Truthprint_W4_Baselines_Kaggle.ipynb")
+                    .read_text(encoding="utf-8"))
+    src = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    assert "SEED = 20261220" in src
+    assert "torch.manual_seed(seed)" in src
+    assert "03_generations.jsonl" in src and "run_config.json" in src
+    assert "config_hash" in src and "git_sha" in src
+    assert "--run-config" in src
