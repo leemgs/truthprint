@@ -131,7 +131,7 @@ ablation, field-error dependence and majority-boundary fragility of
 `semantic_fp.json`, `contract_ablation.json`, `provenance_realmt.json` and the
 committed open-domain specs, the field-specificity bits, plug-in bias,
 exact tag-length acceptance and majority-rule predictions of
-`paper/results/floor_refine.*` (Lemmas 1–3 and Corollary 1 of Appendix I); `scripts/eval_frontier_analysis.py` derives, from the matched-FPR baselines, the committed open-domain extractions and `contract_ablation.json`, the survival/tamper plane, Wilson CI widths, open-domain failure dissection and contract frontier of `paper/results/frontier_analysis.*` (Appendix Q, Tables 13–15); the open-domain benchmark
+`paper/results/floor_refine.*` (Lemmas 1–3 and Corollary 1 of Appendix I); `scripts/eval_frontier_analysis.py` derives, from the matched-FPR baselines, the committed open-domain extractions and `contract_ablation.json`, the survival/tamper plane, Wilson CI widths, open-domain failure dissection and contract frontier of `paper/results/frontier_analysis.*` (Appendix Q, Tables 13–15); `scripts/eval_paired_stats.py` recomputes, from the same committed run and open-domain cache, the paired exact McNemar tests, document-cluster bootstrap CIs, discordant odds ratios and Holm-adjusted p-values of `paper/results/paired_stats.*` (Appendix T, Table 31); the open-domain benchmark
 (`paper/results/open_domain/`: 120 LLM-written sentences, attacks, and cached
 extractions) is re-scored offline by
 `scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain`

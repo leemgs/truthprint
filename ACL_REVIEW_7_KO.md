@@ -1111,3 +1111,43 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 - `pytest`: **136 통과 · 3 skip**(신규 `test_frontier_analysis.py` 7건 포함), `truthprint selftest` PASS.
 - `aclpubcheck -p long`: 오류 범주는 기존과 같은 `Error.MARGIN`([review] 줄번호·쪽번호) 하나뿐, 새 오류 0건.
 - IEEE 보관판(`main.tex`): 27쪽, 미정의 참조 0건, Overfull hbox 1건(1.5pt, 기존)과 페이지 채움 vbox 9건.
+
+## 50. 탑티어 리뷰(80/100·추천) 감점 요인 심층 보강 (2026-12-19, 기점 2fdfef7)
+
+### 진단 — "80/100·추천" 리뷰의 감점 요인
+- **창의성 24/30:** "구조적 정보 추출과 HMAC 조합의 원리 자체는 기존 인증 기법의 응용 성격이 강하며".
+- **실용성 24/30:** "폐쇄 도메인 합성 템플릿 비중이 높고 오픈 도메인의 개방 어휘 패러프레이즈 생존율(0.042)이 매우 낮은 한계".
+- **보강 요구:** "SynthID 비교에 소형(0.5B) 생성기를 사용한 점과 사람 작성 변형·자연성 평가가 없는 점".
+- **논리성 24/30:** 장점으로 "무식별 검색 오탐 하한이 태그 길이가 아닌 계약 엔트로피임을 증명·실측", "Wilson 95% CI와 비트 손실 교환비(Table 14)", "패러프레이즈 87건 실패를 개방 렉심 붕괴로 정직하게 해부"를 인정.
+
+### 이번 라운드 반영 (새 실험·유료 API·새 측정 0건, 커밋된 결과의 파생·재서술만)
+
+**R1. 신규성 정식화 — 메트릭 공의 구조적 한계(Proposition 1)와 채널 설계**
+- §7.1에 **Proposition 1 (Metric balls cannot reach both corners)** 신설: 반경 r 수용기는 번역 궤도 T를 받아들이려면 $r\ge r_T=\max_{t\in T}d(E(t),E(y))$여야 하고, 그러면 그 반경 안의 모든 단일필드 편집을 받아들인다. 작은 r은 변조를 거부하지만 생존을 잃고, 큰 r은 생존하지만 편집을 허용한다. 타입 계약 $\mathcal A_{\mathcal C}(y)$는 반지름이 없는 동치류 수용이다.
+- §1·기여 목록·§5·§7.1에서 문제를 **불변-동치류 채널 설계 + 정보이론적 엔트로피 하한(Proposition 4)**의 결합으로 재정식화: 계약이 채널 알파벳($H_2(\mathcal C)$ 비트)이고 태그는 클래스 내부만 분리한다(τ는 $H_2(\mathcal C)>\tau$일 때만 작동). 기존 Proposition 1–3은 번호가 2–4로 이동(모든 참조는 label 기반).
+- 실측 대비: (생존, 변조거부) 평면 paraphrase-tuned SimHash $(0.998,0.005)$, exact hash $(0.003,1.000)$, typed $(1.000,1.000)$ (Table 13).
+
+**R2. 계층형 계약(Tiered Contract)과 오픈 도메인 한계 완화 설계 함의**
+- §8.4 "A tiered contract": 폐쇄 범주 4개(cat4) = **category tier** ($H_2$ 6.86 bits, $f$ $8.6\times10^{-3}$ — 폐쇄 도메인 core6의 7.29 bits에 근접, 번역 0.758, 패러프레이즈 0.675, 문서 귀속 1.000/1.000). 개방 렉심 3개 = **entity tier** ($H_2$ 17.7/core6, 27.4/full9 bits; $f$ $5.6\times10^{-9}$; 번역 0.360/0.202, 패러프레이즈 0.042/0.017). 동의어 하나로 레코드 전체를 무효화하는 대신 cat4를 category-provenance로 인증하고 개방 필드는 정규화가 성공한 경우에만 entity-confirmed로 보고하는 설계. **end-to-end 시스템 평가가 아님**을 명시. 편집 커버리지 중첩: cat4 자체 52건 중 47건 거부, full9는 9개 편집 계열 0.950, 공유 80건에서는 차이 없음($p=1.0$).
+
+**R3. 쌍별 통계 검정·효과 크기 (`eval_paired_stats.py` → `paired_stats.{json,md}`, 부록 T·Table 31)**
+- 정확 양측 McNemar(로그 공간 이항 꼬리), 문서 클러스터 부트스트랩 95% CI(2,000회, seed 20261219), 불일치 쌍 OR $b_{10}/b_{01}$, Cohen's $h$, family 내 Holm 보정. 7개 family 73개 대조.
+- 핵심: 폐쇄 문장 계약 폭 core6 vs robust7 Δ=+0.104, core6 vs full9 +0.285 ($p<10^{-150}$, 역방향 불일치 0); 문서 pooled 0.960 vs 0.430 ($p=2.7\times10^{-48}$); HI vs AR +0.282 ($p=2.1\times10^{-37}$), KO vs ZH 비유의($p=0.48$), 15개 언어쌍 중 11개 Holm 생존; 50문서 HI–AR 문서귀속 차 5건은 비유의($p=0.0625$, 검정력 한계 명시).
+- 오픈 도메인: 번역 cat4 vs core6 +0.398 ($p=6.4\times10^{-58}$), core6 vs full9 +0.158 ($p=2.6\times10^{-23}$); 패러프레이즈 cat4 vs core6 +0.633 ($p=2.6\times10^{-23}$); clean 영어 cat4=core6 (92문장, 불일치 0); 번역 vs 패러프레이즈 core6 4개 언어 모두 유의($\Delta$ +0.300~+0.375), cat4는 ZH만 Holm 유의; 문서 귀속 cat4 vs core6 번역 +0.750 ($p=2.9\times10^{-11}$), 패러프레이즈 +1.000 ($p=4.9\times10^{-4}$); 공유 80건 편집 오수락 core6 vs full9 0.0625 vs 0.050 ($p=1.0$) — full9의 이득은 편집 계열 커버리지이지 공유 계열 거부력이 아님.
+- 본문 §8.3에 1문장, §8.4 tier 문단에 핵심 대조. `tests/test_paired_stats.py` 8건 추가 → pytest **144 통과 · 3 skip**.
+
+**R4. 0.5B 생성기·SynthID 비교 공정성 선제 방어 (Limitations)**
+- 새 문단 "Scope of the token-watermark comparison": 0.5B Qwen2.5-0.5B-Instruct 단일 생성기(CPU, 50문서)·GPT-2 KGW 행의 원점수 미커밋, SynthID는 학습/Bayesian 판정기가 아닌 평균 $g$-값 점수, Truthprint만 최대 4회 재샘플(1회 샘플 0.160/0.180/0.660 — 독일어만 명확히 우위), 공정 비교에 필요한 ≥7B 생성기·공식 학습 판정기·동일 재샘플 예산은 미실행임을 명시.
+
+### 게이트 (실측, 이 환경)
+- `python3 make_acl_source.py --check` 동기화 OK; 익명성 grep 0건.
+- `check_submission.py`: **37쪽**, A4, Times, Type 3 0, 메타데이터 비어 있음, 초록 196단어, **본문(Conclusion) 8쪽 종료 — Limitations 9쪽 첫머리(729행)**, `??` 0.
+- Overfull 0, Float too large 0, undefined 참조 0; `ink_audit.py` 텍스트 블록 밖 0건.
+- `check_refs.py`: 46편, 불일치 0건.
+- `pytest`: 144 통과 · 3 skip; `python3 -m truthprint.cli selftest`: PASS.
+- `aclpubcheck -p long`: 오류 범주는 기존과 같은 `Error.MARGIN`([review] 줄번호·쪽번호) 하나뿐, 신규 오류 0건.
+- IEEE 보관판(`main.tex`): 컴파일 정상(27쪽), Overfull hbox 1건(1.5pt, 기존) + 페이지 채움 vbox (치명적이지 않음; 제출본은 ACL 빌드).
+
+### 남은 필수 TODO (변동 없음)
+- P0-1 실제 열린 도메인 사람 주석, P0-2 공정한 같은-원문 비교(≥7B 생성기·학습된 SynthID 판정기·동일 재샘플 예산), P0-3 사람 자유 편집 변조, P1-1~9, P2(부록 정리).
+- 제출 전 저자: OpenReview 제목·초록을 PDF와 동일하게, 체크리스트 A4(AI 사용 고지), 아티팩트 zip 업로드, 저장소 공개 여부, `aclpubcheck` 재실행.

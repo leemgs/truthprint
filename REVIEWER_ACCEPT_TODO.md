@@ -11,12 +11,12 @@
 
 | 항목 | 상태 (실측) |
 |---|---|
-| 본문 8쪽 / 총 페이지 | 35쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 196단어 (`check_submission.py` 통과) |
+| 본문 8쪽 / 총 페이지 | 37쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 196단어 (`check_submission.py` 통과) |
 | Limitations / Ethics | 둘 다 존재, 본문은 8쪽에서 종료, Limitations는 9쪽 첫머리 |
 | 익명성 | `acl_main.tex`에 저자명·이메일·소속·개인 URL 0건, PDF Author/Title 비어 있음, 아티팩트 zip 식별 문자열 0건 |
 | 폭 초과 / 미정의 참조 | Overfull hbox 0건, `??` 0건, `ink_audit` 텍스트 블록 밖 0건 |
 | 참고문헌 | 46편(2025–2026 최신 연구 13편 추가), arXiv/Crossref/Anthology 대조 불일치 0건 (`tools/check_refs.py`) |
-| 테스트 | `pytest` 136 통과 · 3 skip, `truthprint selftest` 통과 |
+| 테스트 | `pytest` 144 통과 · 3 skip, `truthprint selftest` 통과 |
 | 제목 | **Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation** (2026-12-18 변경; OpenReview 제목도 같이 바꿔야 함) |
 | 이론 | 부록 I에 Lemma 1–3·Corollary 1(필드 가법성, 플러그인 편향, 정확한 태그 길이, 1비트 손실 예산)과 실측 대조표 `paper/results/floor_refine.md` 추가 (2026-12-19; 새 실험 0건) |
 
@@ -31,6 +31,19 @@
 **예상 거절 사유(심각도 순)** — ①닫힌 도메인 합성 데이터(추출기가 말뭉치 어휘 공유) ②새로움(저장·검색 방어의 구조화 버전) ③기준선 공정성(SynthID 평균 g-값 판정, 0.5B 생성기 1개, SemStamp 자체 재구현) ④재샘플링 의존(1회 샘플 우위는 독일어만) ⑤사람 평가·자유 편집·대규모 공격 부재 ⑥형식 분석이 교과서적.
 
 > **2026-12-18(2) 반영**: ①은 LLM 생성 오픈 도메인 120문장 + 독립 LLM 추출기 + 대형 모델 교차검증으로 **부분 완화**(사람 주석 실제 코퍼스는 여전히 필요), ③의 생성기 단일 의존·⑤의 LLM 자유 편집/번역/패러프레이즈 부재는 실측으로 **부분 해결**(사람 편집·사람 평가·공식 베이스라인 재현은 미해결). 상세는 아래 M–Q행.
+
+---
+
+## 0.1 2026-12-19 탑티어 리뷰(80/100·추천) 감점 요인 대응 — 새 실험 0건, 커밋된 결과의 파생
+
+| # | 리뷰 감점 | 반영 | 근거 |
+|---|---|---|---|
+| R1 | 창의성 24/30 — "구조적 정보 추출 + HMAC 조합의 응용" | §7.1에 **Proposition 1(메트릭 공은 두 코너를 동시에 못 잡는다)** 신설: 반경 r 규칙은 번역 궤도를 덮으면 그 안의 단일필드 편집을 받아들이고, 반지름을 줄이면 생존이 죽는다. §1·§5·기여 목록·§7.1에서 문제를 **불변-동치류 채널 설계(계약이 채널 알파벳, 태그는 클래스 내부 분리) + Proposition 4의 엔트로피 하한**의 결합으로 재정식화. 실측 (생존, 변조거부) 평면: tuned SimHash (0.998, 0.005), exact hash (0.003, 1.000), typed (1.000, 1.000) (Table 13) | `paper/main.tex` §1·§5·§7.1·Prop 1, App. Q |
+| R2 | 실용성 24/30 — 닫힌 도메인 비중, 오픈 도메인 패러프레이즈 0.042 | §8.4에 **계층형 계약(tiered contract)** 설계 함의 추가: 폐쇄 범주 4개 = **category tier** ($H_2$ 6.86 bits, $f$ 8.6e-3, 번역 0.758·패러프레이즈 0.675, 문서 귀속 1.000/1.000), 개방 렉심 3개 = **entity tier** ($H_2$ 17.7/27.4 bits, $f$ 5.6e-9, 번역 0.360/0.202·패러프레이즈 0.042/0.017). 시스템 end-to-end 평가가 아닌 설계 함의임을 명시 | `paper/main.tex` §8.4 "A tiered contract" |
+| R3 | 통계 검증 부재 | `eval_paired_stats.py` → `paper/results/paired_stats.{json,md}`: 73개 쌍별 대조(7개 family), 정확 양측 McNemar(로그 공간), 문서 클러스터 부트스트랩 95% CI(2,000회, seed 20261219), 불일치 쌍 OR, Cohen's h, Holm 보정. 본문 §8.3 한 문장 + **부록 T(Table 31)**. `tests/test_paired_stats.py` 8건 (144 통과·3 skip) | `code/scripts/eval_paired_stats.py`, `code/tests/test_paired_stats.py`, App. T |
+| R4 | SynthID 비교 공정성(0.5B 생성기) | Limitations에 **"Scope of the token-watermark comparison"** 문단: 0.5B 단일 생성기(CPU), SynthID는 학습/Bayesian 판정기가 아닌 평균 g-값, Truthprint만 최대 4회 재샘플(1회 샘플：0.160/0.180/0.660, 독일어만 명확히 우위), KGW 원점수 미커밋. 공정 비교 조건(≥7B 생성기·공식 학습 판정기·동일 재샘플 예산)은 미실행임을 명시 | `paper/main.tex` Limitations |
+
+게이트(실측): `make_acl_source.py --check` OK, `check_submission.py` **37쪽·A4·Times·Type3 0·본문 8쪽 종료(Limitations 9쪽 첫머리)·`??` 0**, Overfull/Float/undefined 0, `ink_audit` 0, `check_refs` 46편 0 불일치, `pytest` 144 통과·3 skip, `aclpubcheck` 기존 MARGIN 외 신규 0.
 
 ---
 

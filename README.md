@@ -181,6 +181,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   entity fields reach the entropy crossover to the cryptographic 2⁻ᵗᵃᵘ regime.
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
+- **Paired significance tests and effect sizes.** On the same committed runs (`paper/results/paired_stats.md`, `code/scripts/eval_paired_stats.py`), 73 paired contrasts carry exact two-sided McNemar p-values, document-cluster bootstrap 95% CIs, discordant odds ratios, Cohen's h and Holm adjustment: the contract-width ordering is significant at the sentence level (core6 vs robust7 Δ = +0.104; core6 vs full9 +0.285; p < 10⁻¹⁵⁰) and the document level (pooled 0.96 vs 0.43; p < 10⁻⁴⁷), the closed-domain language gap is significant (HI vs AR +0.282, p = 2.1×10⁻³⁷), open-domain cat4 beats core6 under translation (+0.398, p = 6.4×10⁻⁵⁸) and paraphrase (+0.633), and widening core6 to full9 changes nothing on the 80 shared edits (p = 1.0). The body adds a tiered contract (robust cat4 category tier + specific open-lexeme entity tier) and a formal metric-ball limitation proposition (Appendix T, Table 31).
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations
   collapses under the same real NLLB translator (clean 0.98 → **0.02–0.30**
   translated), while meaning‑digest document attribution on the template corpus

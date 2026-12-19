@@ -139,6 +139,7 @@ python3 scripts/eval_semantic_fp.py         # per-sentence contract-collision fl
 python3 scripts/eval_scale_model.py         # document-level false attribution vs. length and ledger size
 python3 scripts/eval_floor_refine.py       # field-specificity bits, plug-in bias, exact tag-length acceptance, majority rule (derived, no model)
 python3 scripts/eval_frontier_analysis.py  # survival/tamper plane, CI widths, open-domain failure dissection, contract frontier (derived, no model)
+python3 scripts/eval_paired_stats.py           # paired exact McNemar tests, cluster-bootstrap CIs, effect sizes (derived, no model)
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)
