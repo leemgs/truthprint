@@ -152,11 +152,17 @@ python3 scripts/make_realmt.py /tmp/realmt_rebuild --compare ../paper/results/re
 python3 scripts/eval_retrieval.py --real-embedding                       # retrieval / NLI baselines
 ```
 
-The GPT-2 KGW baseline is a CPU re-run of the W4 notebook protocol
+The GPT-2 KGW baseline is the W4 notebook run on a Kaggle GPU T4
+(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its source sentences, translations,
+provenance and 700 raw detector scores are committed under `paper/results/w4_kaggle_gpu/`,
+and its table is re-scored by
+`python3 scripts/eval_baselines_real.py ../paper/results/w4_kaggle_gpu/05_baseline_outputs.jsonl --truthprint ../paper/results/w4_kaggle_gpu/provenance.json`.
+A seeded CPU re-run of the same protocol
 (`python3 scripts/eval_kgw_gpt2.py --work ../paper/results/kgw_gpt2`, about 45 min on four
 threads; the released generations, translations and raw scores let `--stage summarize`
-reproduce the table row). The earlier GPU run
-(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`) did not save its raw scores.
+reproduce that row) agrees with it. A `transformers` SynthID-Text arm on the same GPT-2
+protocol (`paper/results/w4_kaggle_gpu/06_synthid_outputs.jsonl`) shows no mean g-value
+signal above chance; MarkLLM SynthID/SIR were not run (MarkLLM did not install on Kaggle).
 """
 
 MAKEFILE = """.PHONY: all audit clean

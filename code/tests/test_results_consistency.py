@@ -192,22 +192,47 @@ def test_core6_read_back_generalization_in_paper():
     assert f"against ${g['original_corpus']['k'] / g['original_corpus']['n']:.3f}$ on the original corpus" in tex
 
 
-def test_kgw_row_reproduces_from_released_raw_scores_and_paper():
+def test_kgw_rows_reproduce_from_released_raw_scores_and_paper():
     mod = _load_script("eval_kgw_gpt2")
-    # the summary is recomputed from the committed raw scores (no model is run)
+    # the CPU re-run summary is recomputed from the committed raw scores (no model is run)
     saved = json.loads((RESULTS / "kgw_gpt2" / "kgw_summary.json").read_text(encoding="utf-8"))
     assert json.loads(json.dumps(mod.compute_summary(RESULTS / "kgw_gpt2"))) == saved
-    base = json.loads((RESULTS / "baselines_real.json").read_text(encoding="utf-8"))["methods"]["KGW"]["tpr_at_1pct_fpr"]
+    base = json.loads((RESULTS / "baselines_real.json").read_text(encoding="utf-8"))["methods"]
+    cpu = base["KGW (CPU re-run)"]
     for cond, v in saved["conditions"].items():
-        assert base[cond] == round(v["tpr"][0], 3), cond
+        assert cpu["tpr_at_1pct_fpr"][cond] == round(v["tpr"][0], 3), cond
+    # W4 Kaggle GPU run: rescored here from the released raw detector scores
+    ebr = _load_script("eval_baselines_real")
+    w4_rows = [json.loads(l) for l in (RESULTS / "w4_kaggle_gpu" / "05_baseline_outputs.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(w4_rows) == 700  # 50 documents x 7 conditions x watermarked/unwatermarked
+    scored = ebr.score(w4_rows, fpr=0.01)["methods"]["KGW"]["conditions"]
+    gpu = base["KGW"]
+    for cond, v in scored.items():
+        assert gpu["tpr_at_1pct_fpr"][cond] == round(v["tpr_at_fpr"][0], 3), cond
+        assert gpu["tpr_ci"][cond] == [round(x, 3) for x in v["tpr_at_fpr"][1:]], cond
+        assert gpu["roc_auc"][cond] == round(v["roc_auc"][0], 3), cond
+        assert gpu["roc_auc_ci"][cond] == [round(x, 3) for x in v["roc_auc"][1:]], cond
+    # same-run meaning-digest provenance agrees with the released provenance.json
+    prov = json.loads((RESULTS / "w4_kaggle_gpu" / "provenance.json").read_text(encoding="utf-8"))["contracts"]["core6"]["conditions"]
+    tp = base["Truthprint (meaning-digest, core6; W4 same-run)"]
+    for cond, v in prov.items():
+        assert tp["sentence_tpr"][cond] == round(v["sentence_tpr"][0], 3), cond
+        assert tp["document_attribution"][cond] == round(v["document_attribution"][0], 3), cond
     tex = _paper_tex()
-    row = "KGW (token) & " + " & ".join(f"{saved['conditions'][c]['tpr'][0]:.3f}" for c in ("clean", "rt", "ko", "hi", "zh", "ar", "de"))
+    conds = ("clean", "rt", "ko", "hi", "zh", "ar", "de")
+    row = "KGW (token), W4 GPU run & " + " & ".join(f"{scored[c]['tpr_at_fpr'][0]:.3f}" for c in conds)
     assert row in tex, row
-    direct = [saved["conditions"][c]["tpr"][0] for c in ("rt", "ko", "hi", "zh", "ar", "de")]
-    assert f"${saved['conditions']['clean']['tpr'][0]:.3f}$ clean to ${min(direct):.3f}$--${max(direct):.3f}$" in tex
-    # 50 documents x 7 conditions x watermarked/unwatermarked
-    rows = [json.loads(l) for l in (RESULTS / "kgw_gpt2" / "05_baseline_outputs.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert len(rows) == 700
+    cpu_row = "KGW (token), CPU re-run & " + " & ".join(f"{saved['conditions'][c]['tpr'][0]:.3f}" for c in conds)
+    assert cpu_row in tex, cpu_row
+    direct = [scored[c]["tpr_at_fpr"][0] for c in conds[1:]]
+    assert f"${scored['clean']['tpr_at_fpr'][0]:.3f}$ clean to ${min(direct):.3f}$--${max(direct):.3f}$" in tex
+    # the W4 table carries per-condition TPR and AUC with CIs
+    for c in conds[1:]:
+        t = scored[c]
+        cell = f"{t['tpr_at_fpr'][0]:.3f} [{t['tpr_at_fpr'][1]:.3f},{t['tpr_at_fpr'][2]:.3f}]"
+        assert cell in tex, (c, cell)
+        auc = f"{t['roc_auc'][0]:.3f} [{t['roc_auc'][1]:.3f},{t['roc_auc'][2]:.3f}]"
+        assert auc in tex, (c, auc)
 
 
 def test_local_neural_defense_row_matches_committed_run():

@@ -141,10 +141,13 @@ edited-text tamper runs
 (`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).
 Other evaluations ship seeded, cached scripts (see the artifact README). The KGW baseline
-row is a CPU re-run (`scripts/eval_kgw_gpt2.py`) of the notebook protocol
-`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`; its generations, translations and raw
-scores are committed under `paper/results/kgw_gpt2/`. The earlier GPU run did not save
-its raw scores.
+row is the W4 notebook run on a Kaggle GPU T4
+(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its translations, provenance and 700 raw
+detector scores are committed under `paper/results/w4_kaggle_gpu/` and re-score to
+Table `tab:w4real` with `scripts/eval_baselines_real.py`. A seeded CPU re-run
+(`scripts/eval_kgw_gpt2.py`, `paper/results/kgw_gpt2/`) reproduces the row. A
+`transformers` SynthID-Text arm on the same GPT-2 protocol shows no mean g-value signal
+above chance; MarkLLM SynthID/SIR were not run.
 
 ## Camera-ready
 

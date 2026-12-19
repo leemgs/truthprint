@@ -183,9 +183,11 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   `paper/results/realmt_b2/`)
 - **Paired significance tests and effect sizes.** On the same committed runs (`paper/results/paired_stats.md`, `code/scripts/eval_paired_stats.py`), 73 paired contrasts carry exact two-sided McNemar p-values, document-cluster bootstrap 95% CIs, discordant odds ratios, Cohen's h and Holm adjustment: the contract-width ordering is significant at the sentence level (core6 vs robust7 Δ = +0.104; core6 vs full9 +0.285; p < 10⁻¹⁵⁰) and the document level (pooled 0.96 vs 0.43; p < 10⁻⁴⁷), the closed-domain language gap is significant (HI vs AR +0.282, p = 2.1×10⁻³⁷), open-domain cat4 beats core6 under translation (+0.398, p = 6.4×10⁻⁵⁸) and paraphrase (+0.633), and widening core6 to full9 changes nothing on the 80 shared edits (p = 1.0). The body adds a tiered contract (robust cat4 category tier + specific open-lexeme entity tier) and a formal metric-ball limitation proposition (Appendix T, Table 31).
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations
-  collapses under the same real NLLB translator (clean 0.98 → **0.02–0.30**
-  translated), while meaning‑digest document attribution on the template corpus
-  stays at **0.90–1.00** (sentence TPR 0.62–0.90). The source texts differ, so this
+  collapses under the same real NLLB translator (clean 1.00 → **0.00–0.26**
+  translated on the W4 Kaggle GPU T4 run; 0.98 → 0.02–0.30 on the seeded CPU re-run),
+  while meaning‑digest document attribution on the template corpus
+  stays at **0.90–1.00** (sentence TPR 0.62–0.90; 0.66–1.00 / 0.54–0.96 on the W4
+  run's own 50‑document corpus). The source texts differ, so this
   shows token‑signal removal rather than a controlled head‑to‑head. At a matched 1%
   FPR on the 800‑sentence NLLB corpus, a SemStamp‑style re‑implementation degrades
   cross‑lingually (0.02–0.30), SimHash survives only with a paraphrase‑tuned
@@ -202,7 +204,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   (distractors from the corpus generator) gives core6 1–6 / 3–61 false
   attributions per condition at 10,050 / 100,050 documents and full9 none
   (`paper/results/ledger_scale.md`).
-  (`paper/results/baselines_real.md`, `paper/results/semantic_baselines.md`)
+  (`paper/results/baselines_real.md`, `paper/results/w4_kaggle_gpu/`, `paper/results/semantic_baselines.md`)
 - **Paraphrase & adaptive attack (RQ4/RQ7).** Benign meaning‑preserving paraphrase
   authenticates (TPR **1.000**); a schema‑aware adaptive attacker that swaps
   out‑of‑lexicon synonyms removes the mark under the closed lexicon (ValidRemoval

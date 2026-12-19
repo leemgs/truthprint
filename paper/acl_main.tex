@@ -252,7 +252,7 @@ full9 & 0.608 & 0.017 & 0.202 & 0.062 & $5.6\times10^{-9}$ & 27.41 \\
 
 \subsection{Baseline comparison: token, semantic, and robust-hashing}
 \label{sec:baselines}\label{sec:matched}
-A KGW token watermark \cite{kirchenbauer2023kgw} on GPT-2 generations loses document detection under the same NLLB translator ($0.980$ clean to $0.020$--$0.300$ translated; App.~Table~\ref{tab:baselines}). A same-text control (Table~\ref{tab:sametext}) has Qwen2.5-0.5B reword $50$ documents: token watermarks fall to $\le0.140$ after KO/AR/DE translation, while Truthprint reaches $0.580$--$0.960$ with resampling (up to four times) and $0.160$/$0.180$/$0.660$ on first samples (clearly above them only in German); SynthID is scored by a mean $g$-value, not a trained detector (Limitations). At a matched $1\%$ FPR on the $800$ NLLB sentences ($300$ bootstrapped documents per condition; Table~\ref{tab:matched}), the typed digest identifies every translated document ($1.000$) while a SemStamp-style re-implementation reaches $0.020$--$0.300$, static SimHash $0.050$--$0.973$, MinHash/SHA-256 almost nothing; a paraphrase-tuned SimHash survives ($0.990$--$1.000$) but rejects $0.005$ of single-field edits (typed $1.000$, CI $[0.981,1.000]$). On the (benign survival, tamper rejection) plane the metric family trades one axis for the other---paraphrase-tuned SimHash $(0.998, 0.005)$, exact hash $(0.003, 1.000)$---while only the typed contract sits at $(1.000, 1.000)$ (Table~\ref{tab:pareto}). Retrieving the stored source or an NLI check rejects almost no single-field tamper ($0.047$/$0.061$; App.~Table~\ref{tab:retrieval}).\label{sec:retrieval}
+A KGW token watermark \cite{kirchenbauer2023kgw} on GPT-2 generations loses document detection under the same NLLB translator ($1.000$ clean to $0.000$--$0.260$ translated; App.~Table~\ref{tab:baselines} and Table~\ref{tab:w4real}). A same-text control (Table~\ref{tab:sametext}) has Qwen2.5-0.5B reword $50$ documents: token watermarks fall to $\le0.140$ after KO/AR/DE translation, while Truthprint reaches $0.580$--$0.960$ with resampling (up to four times) and $0.160$/$0.180$/$0.660$ on first samples (clearly above them only in German); SynthID is scored by a mean $g$-value, not a trained detector (Limitations). At a matched $1\%$ FPR on the $800$ NLLB sentences ($300$ bootstrapped documents per condition; Table~\ref{tab:matched}), the typed digest identifies every translated document ($1.000$) while a SemStamp-style re-implementation reaches $0.020$--$0.300$, static SimHash $0.050$--$0.973$, MinHash/SHA-256 almost nothing; a paraphrase-tuned SimHash survives ($0.990$--$1.000$) but rejects $0.005$ of single-field edits (typed $1.000$, CI $[0.981,1.000]$). On the (benign survival, tamper rejection) plane the metric family trades one axis for the other---paraphrase-tuned SimHash $(0.998, 0.005)$, exact hash $(0.003, 1.000)$---while only the typed contract sits at $(1.000, 1.000)$ (Table~\ref{tab:pareto}). Retrieving the stored source or an NLI check rejects almost no single-field tamper ($0.047$/$0.061$; App.~Table~\ref{tab:retrieval}).\label{sec:retrieval}
 
 \subsection{Paraphrase and adaptive-attack robustness}
 \label{sec:paraphrase}
@@ -418,7 +418,7 @@ RQ7 & Adaptive attacker with vs.\ without invariant constraint & ValidRemoval ra
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:matrix} fixes, for each question, the single manipulated factor and the outcome that would confirm or falsify the corresponding hypothesis, so that results cannot be reported selectively. \emph{Status.} RQ3 is answered for the ledger path on real NLLB output (Secs.~\ref{sec:stage2}--\ref{sec:provenance}) and negatively for in-text carriers (Sec.~\ref{sec:realmt}), not via payload BER. RQ2 is answered by the matched-FPR and same-text comparisons (Tables~\ref{tab:matched},~\ref{tab:sametext}) after translation, not at $0.1$/$0.01\%$ FPR. RQ4 and RQ7 (Eq.~\ref{eq:validremoval}) are measured on the closed domain (Section~\ref{sec:paraphrase}). RQ5 is answered only by a perplexity proxy on the same-text run (no latency or human evaluation), and RQ1 and RQ6 were \emph{not} measured: there is no human invariant-error judgment and no recovery-vs-length study on real text.
+Table~\ref{tab:matrix} fixes, for each question, the single manipulated factor and the outcome that would confirm or falsify the corresponding hypothesis, so that results cannot be reported selectively. \emph{Status.} RQ3 is answered for the ledger path on real NLLB output (Secs.~\ref{sec:stage2}--\ref{sec:provenance}) and negatively for in-text carriers (Sec.~\ref{sec:realmt}), not via payload BER. RQ2 is answered by the matched-FPR, same-text and real-data W4 comparisons (Tables~\ref{tab:matched},~\ref{tab:sametext},~\ref{tab:w4real}) after translation, not at $0.1$/$0.01\%$ FPR. RQ4 and RQ7 (Eq.~\ref{eq:validremoval}) are measured on the closed domain (Section~\ref{sec:paraphrase}). RQ5 is answered only by a perplexity proxy on the same-text run (no latency or human evaluation), and RQ1 and RQ6 were \emph{not} measured: there is no human invariant-error judgment and no recovery-vs-length study on real text.
 
 \subsection{Diagnostic Simulation (Not an End-to-End Benchmark)}
 A controlled Stage-1 simulator checks the evaluation code paths and
@@ -433,6 +433,68 @@ for a benchmark, its full protocol and outputs
 Appendix~\ref{app:diagnostic}; the measured results this paper relies on are
 the real-MT findings of Sections~\ref{sec:realmt}--\ref{sec:provenance} and
 the coding-core verification of Section~\ref{sec:impl}.
+
+\subsection{Real-Data Head-to-Head Baselines (W4)}
+\label{sec:w4real}
+The diagnostic simulator above is not evidence; Table~\ref{tab:w4real} is the
+real-data comparison. A self-contained KGW token watermark ($\gamma{=}0.25$,
+$\delta{=}2$, sampling $\mathrm{top}_k{=}50$, $60$ new tokens) is embedded in
+GPT-2 generations by a logit-bias processor ($50$ documents, one watermarked
+and one unwatermarked generation each), the generations are translated by the
+same NLLB-200-distilled-600M system into the six conditions, and every text is
+scored with the KGW $z$-statistic. The decision threshold is calibrated at
+$1\%$ FPR on the $350$ unwatermarked scores; TPR at that threshold (Wilson
+$95\%$ CI) and ROC-AUC (bootstrap $95\%$ CI) are reported per condition. The
+shipped W4 notebook was run on Kaggle (GPU T4); its generations, translations,
+provenance, $700$ raw detector scores and their scoring are released
+(\texttt{paper/results/w4\_kaggle\_gpu/}), and a seeded CPU re-run of the
+identical protocol (\texttt{paper/results/kgw\_gpt2/}) reproduces the row. The
+meaning-digest rows ($50$ documents $\times$ $16$ sentences, $800$ translations
+per condition) are measured on the source corpus of the same run; operating FP
+is the core6 contract-collision floor ($\sim\!5\times10^{-3}$), not a $1\%$
+threshold. Source texts differ (GPT-2 free-form generations vs.\ template-fact
+sentences), so the table shows token-signal removal under real MT, not a
+same-text contest; Table~\ref{tab:sametext} is the same-text control. Under
+real translation the KGW watermark collapses from TPR $1.000$ on clean text to
+$0.000$--$0.260$ (AUC $0.415$--$0.836$; near chance in KO/HI/ZH/AR/DE) while
+the meaning digest on the same corpus attributes $0.660$--$1.000$ of translated
+documents (sentence TPR $0.541$--$0.955$) at its own operating point. A
+SynthID-Text arm through the \texttt{transformers} implementation on the same
+GPT-2 protocol produced no mean $g$-value signal above chance (TPR $0.000$,
+AUC $0.415$--$0.583$; raw scores released) and MarkLLM could not be installed
+in the Kaggle environment, so SynthID/SIR remain not evaluated.
+
+\begin{table*}[t]
+\centering
+\caption{Real-data head-to-head baseline comparison (W4 run, $50$ documents;
+Kaggle GPU T4). KGW: self-contained green-list token watermark on GPT-2
+($\gamma{=}0.25$, $\delta{=}2$), TPR at a $1\%$ FPR threshold calibrated on
+$350$ unwatermarked scores (Wilson $95\%$ CI) and ROC-AUC (bootstrap $95\%$
+CI). Truthprint: same-run core6 meaning-digest on the $50$-document
+($800$-sentence) source corpus, sentence TPR and document attribution (Wilson
+CI), operating FP $\sim\!5\times10^{-3}$ (contract-collision floor, not a
+$1\%$ threshold). Source texts differ (GPT-2 free-form generations vs.\
+template-fact sentences); raw scores and the seeded CPU re-run are released
+(\texttt{paper/results/w4\_kaggle\_gpu/}, \texttt{kgw\_gpt2/}).}
+\label{tab:w4real}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+ & \multicolumn{2}{c}{KGW} & \multicolumn{2}{c}{Truthprint core6} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Condition & TPR@$1\%$FPR & ROC-AUC & Sent.\ TPR & Doc.\ attr. \\
+\midrule
+clean & 1.000 [0.929,1.000] & 1.000 [1.000,1.000] & --- & --- \\
+RT    & 0.260 [0.159,0.396] & 0.836 [0.756,0.903] & 0.791 [0.762,0.818] & 1.000 [0.929,1.000] \\
+KO    & 0.060 [0.021,0.162] & 0.583 [0.468,0.684] & 0.748 [0.716,0.776] & 1.000 [0.929,1.000] \\
+HI    & 0.060 [0.021,0.162] & 0.415 [0.308,0.536] & 0.955 [0.938,0.967] & 1.000 [0.929,1.000] \\
+ZH    & 0.000 [0.000,0.071] & 0.530 [0.424,0.644] & 0.615 [0.581,0.648] & 0.880 [0.762,0.944] \\
+AR    & 0.000 [0.000,0.071] & 0.433 [0.329,0.551] & 0.541 [0.507,0.576] & 0.660 [0.522,0.776] \\
+DE    & 0.020 [0.004,0.105] & 0.459 [0.352,0.575] & 0.826 [0.798,0.851] & 1.000 [0.929,1.000] \\
+\bottomrule
+\end{tabular*}
+\end{table*}
 
 \section{Falsifiable Hypotheses}
 These hypotheses guided the design. H1 is \emph{not supported} for in-text carriers, which fail under real MT (Sec.~\ref{sec:realmt}); its ledger counterpart is supported on the closed-domain template corpus (Table~\ref{tab:matched}) but, on free LLM wording without resampling, clearly only for German (Table~\ref{tab:sametext}). H2--H6 are partly tested on the open-domain natural-text benchmark (Sec.~\ref{sec:opendomain}: typed-field recovery, translation, free paraphrase, and free single-field edits with independent LLM extractors); summarization, splicing, human edits, and scale remain untested:
@@ -639,7 +701,7 @@ $D_K$ & detector & \texttt{detect\_document} \\
 An earlier generator pluralized by appending ``s'', so $153$ of the $800$ NLLB source sentences read \emph{cache misss}. We fixed the generator, which changes exactly those $153$ sources, and re-translated all $800$ with the same NLLB system on CPU (\texttt{scripts/\allowbreak make\_realmt.py}); all $3{,}882$ translations of the $647$ unchanged sources are identical to the original GPU run. Every real-MT number in this paper comes from the corrected run. The fix leaves core6 document attribution unchanged in all six conditions and moves sentence-level TPR by at most $0.015$ (Hindi $0.886\to0.901$). Scoring the $153$ sentences in both runs shows that the patient noun, not the misspelling, drives their behavior: Arabic still loses the patient on the corrected text ($0.007\to0.026$), and core6 recovery is similar ($0.837\to0.843$). These sentences are easier than average for core6 (which excludes the patient), so dropping them lowers Arabic document attribution ($0.900\to0.700$ in both runs). The neural-defense run (Table~\ref{tab:neuraldefense}) keeps the legacy text because its cached LLM outputs are keyed to it (\texttt{paper/results/plural\_artifact.md}).
 
 \subsection{Models, Data, and Licenses}
-All evaluation text is synthetic or LLM-written and produced by the released code (MIT license). Translation uses NLLB-200-distilled-600M \cite{nllb2024} (CC-BY-NC-4.0, non-commercial research use); the token-watermark baselines generate with GPT-2 (MIT) and Qwen2.5-0.5B-Instruct (Apache-2.0), SynthID-Text through the \texttt{transformers} implementation (Apache-2.0); the encoders are \texttt{paraphrase-multilingual-MiniLM-L12-v2} (Apache-2.0) and \texttt{potion-multilingual-128M} (MIT); the neural parsers are GPT-4o-mini (OpenAI API terms) and Llama-3.3-70B-Instruct (Llama 3.3 Community License), queried through OpenAI-compatible APIs. The open-domain benchmark (App.~\ref{app:opendomain}) queries three further instruction models through hosted APIs (\texttt{gemini-3.1-flash-lite}, \texttt{gemini-3.5-flash-lite}, \texttt{gemini-3.6-flash} under Google API terms; \texttt{openai/gpt-oss-120b}, \texttt{meta-llama/llama-3.3-70b-instruct} and \texttt{nvidia/nemotron-3-ultra-550b-a55b} under their respective open-model licenses through an OpenAI-compatible router). Every use is research evaluation within these terms; because of the NLLB license, the measured pipeline is not itself a deployable commercial system. No model is trained. On four CPU threads (\texttt{torch} 2.14.1, \texttt{transformers} 5.20.2) rebuilding the $4{,}800$ NLLB outputs takes about $30$ minutes (\texttt{scripts/\allowbreak make\_realmt.py}), the edited-text tamper corpus about $22$, its LLM rewording about $30$ for all $50$ documents, and the same-text run about $2.3$ hours for $50$ documents; every scoring script finishes in minutes. The original NLLB and KGW runs (Kaggle GPU) and the neural-parser runs (hosted APIs) did not record wall-clock time.
+All evaluation text is synthetic or LLM-written and produced by the released code (MIT license). Translation uses NLLB-200-distilled-600M \cite{nllb2024} (CC-BY-NC-4.0, non-commercial research use); the token-watermark baselines generate with GPT-2 (MIT) and Qwen2.5-0.5B-Instruct (Apache-2.0), SynthID-Text through the \texttt{transformers} implementation (Apache-2.0); the encoders are \texttt{paraphrase-multilingual-MiniLM-L12-v2} (Apache-2.0) and \texttt{potion-multilingual-128M} (MIT); the neural parsers are GPT-4o-mini (OpenAI API terms) and Llama-3.3-70B-Instruct (Llama 3.3 Community License), queried through OpenAI-compatible APIs. The open-domain benchmark (App.~\ref{app:opendomain}) queries three further instruction models through hosted APIs (\texttt{gemini-3.1-flash-lite}, \texttt{gemini-3.5-flash-lite}, \texttt{gemini-3.6-flash} under Google API terms; \texttt{openai/gpt-oss-120b}, \texttt{meta-llama/llama-3.3-70b-instruct} and \texttt{nvidia/nemotron-3-ultra-550b-a55b} under their respective open-model licenses through an OpenAI-compatible router). Every use is research evaluation within these terms; because of the NLLB license, the measured pipeline is not itself a deployable commercial system. No model is trained. On four CPU threads (\texttt{torch} 2.14.1, \texttt{transformers} 5.20.2) rebuilding the $4{,}800$ NLLB outputs takes about $30$ minutes (\texttt{scripts/\allowbreak make\_realmt.py}), the edited-text tamper corpus about $22$, its LLM rewording about $30$ for all $50$ documents, and the same-text run about $2.3$ hours for $50$ documents; every scoring script finishes in minutes. The original NLLB run and the neural-parser runs (hosted APIs) did not record wall-clock time; the W4 notebook run on a Kaggle GPU T4 took $102$\,s for the $100$ GPT-2 generations, $600$\,s for the $700$ condition translations, $2{,}104$\,s for the $4{,}800$ source translations ($800$ sentences $\times$ $6$ conditions) of the same-run provenance and $647$\,s for a SynthID-Text arm (generation, $700$ translations and scoring) on the same protocol.
 
 \subsection{Parameters, Determinism, and How to Run}
 The core script uses $\mu=16$, $\tau=32$, $[N,k]=[96,48]$; the linguistic script uses $\mu=12$, $\tau=20$, $[N,k]=[64,32]$ over $32$ sentences with two carriers each. All randomness is seeded: message bits and erasure sampling use fixed seeds, and the code matrix $P$ uses a fixed seed, so every reported number is reproducible. The document nonce $n$ is freshly sampled per run and passed explicitly to the detector; recovery is invariant to its value, so success does not depend on the nonce. Both scripts return a non-zero exit code if any asserted property fails, so they double as regression tests. These two scripts need only Python~3 (standard library); the real-MT scoring scripts also need the \texttt{truthprint} package, and the rebuild and same-text scripts \texttt{torch} and \texttt{transformers} (the artifact README lists the commands). The paper builds with \texttt{pdflatex} via \texttt{make}. The core commands are:
@@ -1299,7 +1361,7 @@ Claim & Status & Supporting evidence or missing test \\
 \midrule
 System-level false-positive rate & Not established & The tag bound is per tested fresh candidate; parser search, tested key--nonce pairs, and fallback scores require end-to-end calibration. \\
 Semantic-level false-positive rate (contract collision) & Measured (closed domain and open-domain benchmark) & The $2^{-\tau}$ bound covers cryptographic tag collision only; the meaning-digest floor is the contract-collision probability. On the closed-domain corpus this floor is $5.2\times10^{-3}$ ($\approx1/192$) for core6---matching the measured $0.000$--$0.007$ real-MT false positives and $\sim\!2\times10^{7}\times$ the $2^{-32}$ bound (Sec.~\ref{sec:provenance}). On the open-domain benchmark (Sec.~\ref{sec:opendomain}) the empirical floor ranges from $8.6\times10^{-3}$ for four closed fields to $4.7\times10^{-6}$ (core6) and $5.6\times10^{-9}$ (full9, collision entropy $27.4$ bits), and measured id-free false matches track it ($817/85{,}680$, $202/85{,}680$, and $0/85{,}680$ for core6/full9). Contract entropy is corpus-dependent and must be estimated per deployment corpus. \\
-Comparative robustness vs.\ token and semantic baselines & Partly demonstrated: template corpus yes; free LLM wording only with resampling or for German (real MT: KGW token; matched-FPR SemStamp-style $+$ robust hashing) & Under the same NLLB translator a KGW watermark on GPT-2 generations collapses (TPR@$1\%$FPR $0.980$ clean $\to$ $0.020$--$0.300$ translated) while meaning-digest document attribution on the template corpus stays at $0.90$--$1.00$; different source texts, so not a controlled head-to-head (Table~\ref{tab:baselines}, Sec.~\ref{sec:baselines}). At a matched $1\%$ FPR on the $800$-sentence NLLB corpus the typed digest identifies every translated document ($1.000$, six conditions) while a SemStamp-style re-implementation reaches $0.020$--$0.300$ (templates handicap embedding methods; $0.377$--$1.000$ on a separate $16$-sentence set); with a paraphrase-tuned encoder SimHash also survives ($0.990$--$1.000$), so survival alone does not separate the methods, and only the typed contract rejects single-field tampers (Table~\ref{tab:matched}, Sec.~\ref{sec:matched}). On the same LLM text (Table~\ref{tab:sametext}) KGW and SynthID-Text fall to $0.000$--$0.140$ after translation, Truthprint attributes $0.580$--$0.960$ with resampling and $0.160$--$0.660$ on a single sample ($50$ documents, one $0.5$B generator); SWAN and a trained SynthID detector remain future work. \\
+Comparative robustness vs.\ token and semantic baselines & Partly demonstrated: template corpus yes; free LLM wording only with resampling or for German (real MT: KGW token; matched-FPR SemStamp-style $+$ robust hashing) & Under the same NLLB translator a KGW watermark on GPT-2 generations collapses (TPR@$1\%$FPR $1.000$ clean $\to$ $0.000$--$0.260$ translated on the shipped W4 notebook run; $0.980$ $\to$ $0.020$--$0.300$ on its CPU re-run) while meaning-digest document attribution on the template corpus stays at $0.90$--$1.00$; different source texts, so not a controlled head-to-head (Table~\ref{tab:baselines}, Sec.~\ref{sec:baselines}). At a matched $1\%$ FPR on the $800$-sentence NLLB corpus the typed digest identifies every translated document ($1.000$, six conditions) while a SemStamp-style re-implementation reaches $0.020$--$0.300$ (templates handicap embedding methods; $0.377$--$1.000$ on a separate $16$-sentence set); with a paraphrase-tuned encoder SimHash also survives ($0.990$--$1.000$), so survival alone does not separate the methods, and only the typed contract rejects single-field tampers (Table~\ref{tab:matched}, Sec.~\ref{sec:matched}). On the same LLM text (Table~\ref{tab:sametext}) KGW and SynthID-Text fall to $0.000$--$0.140$ after translation, Truthprint attributes $0.580$--$0.960$ with resampling and $0.160$--$0.660$ on a single sample ($50$ documents, one $0.5$B generator); SWAN and a trained SynthID detector remain future work. \\
 Distinction from robust/semantic hashing & Demonstrated (closed-domain, real MT) & Robust hashes (exact, MinHash, SimHash) either die under translation or cannot detect a typed field change (reject $\le0.005$ of single-field tampers vs.\ typed $1.000$); the meaning-digest is a typed, keyed member of the family with an analyzed collision floor (Secs.~\ref{sec:relhash},~\ref{sec:matched}). \\
 Distinction from store-and-retrieve (ledger) baseline & Demonstrated (closed-domain) & Under the same ledger, retrieval and a cheap NLI proxy reject $\le0.06$ of single-field tampers at matched benign acceptance ($\le0.20$ with a real multilingual encoder); only a perfect (unrealizable) oracle NLI reaches $1.000$, and needs a semantic model, which the typed digest does not (Sec.~\ref{sec:retrieval}). \\
 Translator-independent (separated) frontend & Pilot (open-domain positive on one field) & A model-separated embedding frontend recovers open-domain temporal direction ($0.944$) where the lexicon abstains ($0.000$); static embeddings remain insufficient for the full contract, motivating the separated-backend LLM frontend (Sec.~\ref{sec:neural}). \\
@@ -1404,14 +1466,15 @@ contract-collision operating point ($\sim\!5\times10^{-3}$). Source texts and
 operating points differ, so this shows token-signal removal, not a controlled
 head-to-head; the clean cell (---) is undefined for a ledger scheme with no
 in-text signal. Section~\ref{sec:matched} (Table~\ref{tab:matched}) gives the
-matched-FPR comparison with a SemStamp-style detector and robust hashing. The KGW row is a CPU re-run ($50$ documents; generations, translations and raw scores are released) of a GPU notebook protocol; the notebook's earlier values ($0.960$ clean, $0.000$--$0.380$ translated; raw scores not saved) agree qualitatively. Replaces the diagnostic simulator (Appendix~\ref{app:diagnostic}).}
+matched-FPR comparison with a SemStamp-style detector and robust hashing. The first KGW row is the shipped W4 notebook run on Kaggle GPU T4 ($50$ documents; generations, translations, provenance and raw detector scores are released under \texttt{paper/results/w4\_kaggle\_gpu/}); the second is the seeded CPU re-run of the same protocol (\texttt{kgw\_gpt2/}); Table~\ref{tab:w4real} adds the per-condition CIs and ROC-AUC. Replaces the diagnostic simulator (Appendix~\ref{app:diagnostic}).}
 \label{tab:baselines}
 \footnotesize
 \begin{tabular}{lccccccc}
 \toprule
 Method & clean & RT & KO & HI & ZH & AR & DE \\
 \midrule
-KGW (token) & 0.980 & 0.300 & 0.020 & 0.020 & 0.020 & 0.040 & 0.040 \\
+KGW (token), W4 GPU run & 1.000 & 0.260 & 0.060 & 0.060 & 0.000 & 0.000 & 0.020 \\
+KGW (token), CPU re-run & 0.980 & 0.300 & 0.020 & 0.020 & 0.020 & 0.040 & 0.040 \\
 Truthprint, doc.\ attribution & --- & 0.980 & 0.940 & 1.000 & 0.940 & 0.900 & 1.000 \\
 Truthprint, sentence TPR & --- & 0.720 & 0.684 & 0.901 & 0.666 & 0.619 & 0.850 \\
 \bottomrule
