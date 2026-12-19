@@ -46,7 +46,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
-from math import comb, log2
+from math import comb, floor, log10, log2
 from pathlib import Path
 import sys
 
@@ -55,7 +55,7 @@ sys.path.insert(0, str(ROOT))
 
 from truthprint.semantic_fp import DOMAIN_CARDINALITY  # noqa: E402
 
-DIGITS = 12
+DIGITS = 9
 TAUS = (8, 12, 16, 24, 32, 48, 64)
 OPEN_FIELDS = ("agent", "patient", "predicate", "polarity", "quantity",
                "time_dir", "modality", "attribution", "causation")
@@ -68,7 +68,15 @@ OPEN_CONTRACTS = {
 
 
 def q(value: float) -> float:
-    return round(value, DIGITS)
+    """Round to DIGITS significant digits.
+
+    Fixed-decimal rounding would destroy the small floors (1e-6 and below) and
+    leave last-bit differences between Python builds visible; significant-digit
+    rounding is stable across versions and exact where it matters.
+    """
+    if value == 0.0 or value != value:  # zero or nan
+        return value
+    return round(value, DIGITS - 1 - int(floor(log10(abs(value)))))
 
 
 def binom_tail(p: float, n: int) -> float:
@@ -157,8 +165,8 @@ def open_bias(specs: list[dict]) -> dict:
         joint = sum(c * (c - 1) for c in keys.values()) / (n * (n - 1))
         contracts[name] = {
             "fields": list(fields),
-            "plugin_floor": plug,
-            "corrected_floor": fix,
+            "plugin_floor": q(plug),
+            "corrected_floor": q(fix),
             "plugin_over_corrected": q(plug / fix) if fix > 0 else None,
             "observed_joint_collision": q(joint),
             "observed_joint_collisions": sum(c * (c - 1) for c in keys.values()),
