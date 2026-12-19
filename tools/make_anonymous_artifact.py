@@ -137,6 +137,7 @@ python3 scripts/eval_doc_rule.py            # document rule and the field-produc
 python3 scripts/eval_field_errors.py ../paper/results/realmt_b2   # field errors split into abstentions and misreads
 python3 scripts/eval_semantic_fp.py         # per-sentence contract-collision floor and entropy crossover
 python3 scripts/eval_scale_model.py         # document-level false attribution vs. length and ledger size
+python3 scripts/eval_floor_refine.py       # field-specificity bits, plug-in bias, exact tag-length acceptance, majority rule (derived, no model)
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)

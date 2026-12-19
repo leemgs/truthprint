@@ -236,7 +236,10 @@ def test_doc_rule_prediction_matches_committed_runs_and_paper():
     tex = _paper_tex()
     assert f"${core['ar']['field_rate_product']:.3f}$ vs.\\ ${core['ar']['sentence_tpr']:.3f}$" in tex
     assert f"${core['de']['field_rate_product']:.3f}$ vs.\\ ${core['de']['sentence_tpr']:.3f}$" in tex
-    assert f"within $0.03$ for core6 and $0.05$ for full9" in tex
+    # The tolerance statement now lives in the appendix check of Corollary 1
+    # (Table tab:lemmas, panel d), and the body points there.
+    assert "reproduces the measured document attribution from the sentence rate alone" in tex
+    assert "\\ref{app:lemmas}" in tex
     # the prediction explains the full9 collapse rather than replacing it
     full9 = res["document_rule"]["full9"]["conditions"]["ar"]
     assert abs(full9["predicted_document_attribution"][0] - full9["measured_document_attribution"][0]) < 0.02

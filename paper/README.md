@@ -121,12 +121,17 @@ truthprint repro-table     # erasure-cliff table
 
 ## References
 
-The bibliography contains 26 verified references with clickable URLs
+The bibliography contains 46 verified references with clickable URLs
 (`\hypersetup{colorlinks,urlcolor=blue}`). Notable citations:
 
 - **SynthID-Text** (Nature 634) — state-of-the-art token-level watermark
 - **Shumailov et al.** (Nature 631) — model collapse from unattributed synthetic data
 - **EU AI Act** (Regulation (EU) 2024/1689), Article 50 — regulatory context
+- **2025–2026 semantic and cross-lingual work** — DEW (Findings EMNLP 2026),
+  SWAN (ACL 2026), PMark (ICLR 2026), HSPMark (Findings EMNLP 2026), STEAM and
+  the cross-lingual benchmark (Findings EMNLP 2026/2025), DHMark and SemTrace
+  (arXiv 2026), DAWA (NeurIPS 2025), distributional information embedding
+  (APWDSIT 2025), optimal multi-bit schemes (arXiv 2026), Catch-22 (ICML 2026)
 
 ---
 

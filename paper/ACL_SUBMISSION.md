@@ -31,10 +31,10 @@ make audit      # make check + page-by-page ink audit (tools/ink_audit.py)
 make refs       # every references.bib entry vs arXiv / Crossref / ACL Anthology (network)
 ```
 
-`make refs` covers 30 of the 33 entries automatically; the three web-only
-entries (EU AI Act on EUR-Lex, the SynthID-Text GitHub repository, the Google
-SynthID page) have no arXiv id, DOI or Anthology record and are checked by
-opening their URLs.
+`make refs` checks 42 of the 46 entries automatically (arXiv, Crossref, ACL
+Anthology); the four without an arXiv id, DOI or Anthology record --- the EU AI
+Act on EUR-Lex, the SynthID-Text GitHub repository, the Google SynthID page, and
+Pratihar & Mukhopadhyay (ICML, PMLR page) --- are checked by opening their URLs.
 
 ## Anonymized supplementary artifact
 
@@ -80,7 +80,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 198 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 197 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -98,7 +98,10 @@ methodology and research questions, falsifiable hypotheses, deployment
 considerations, formal-analysis supporting detail, the carrier-capacity /
 minimum-length analysis of the in-text channel, the encoding/detection
 pseudocode and the IR JSON example, the worked example, and the
-claim–evidence / positioning / extended result tables. The 8-page body keeps
+claim–evidence / positioning / extended result tables. The matched-FPR table moved
+to the appendix (Table 22) and the body reports its numbers in prose, keeping
+the open-domain table (Table 1). Appendix I, *Floor Refinements*, carries
+Lemmas 1–3 and Corollary 1 with their checks. The 8-page body keeps
 the core method (typed invariant contract and the ledger-based provenance it
 authenticates), a one-paragraph summary of the in-text carrier path (its full
 construction is in the appendix), the formal statements, and the headline
@@ -124,7 +127,11 @@ false attribution appears, and own attribution by length);
 `scripts/eval_contract_ablation.py` re-scores the same raw run over the
 leave-one-out and add-one contracts around core6 and reports the contract-width
 ablation, field-error dependence and majority-boundary fragility of
-`paper/results/contract_ablation.*`; the open-domain benchmark
+`paper/results/contract_ablation.*`; `scripts/eval_floor_refine.py` derives, from
+`semantic_fp.json`, `contract_ablation.json`, `provenance_realmt.json` and the
+committed open-domain specs, the field-specificity bits, plug-in bias,
+exact tag-length acceptance and majority-rule predictions of
+`paper/results/floor_refine.*` (Lemmas 1–3 and Corollary 1 of Appendix I); the open-domain benchmark
 (`paper/results/open_domain/`: 120 LLM-written sentences, attacks, and cached
 extractions) is re-scored offline by
 `scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain`

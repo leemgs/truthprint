@@ -11,13 +11,14 @@
 
 | 항목 | 상태 (실측) |
 |---|---|
-| 본문 8쪽 / 총 페이지 | 31쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 194단어 (`check_submission.py` 통과) |
+| 본문 8쪽 / 총 페이지 | 34쪽, A4, Times, Type 3 없음, 메타데이터 비어 있음, 초록 197단어 (`check_submission.py` 통과) |
 | Limitations / Ethics | 둘 다 존재, 본문은 8쪽에서 종료, Limitations는 9쪽 첫머리 |
 | 익명성 | `acl_main.tex`에 저자명·이메일·소속·개인 URL 0건, PDF Author/Title 비어 있음, 아티팩트 zip 식별 문자열 0건 |
 | 폭 초과 / 미정의 참조 | Overfull hbox 0건, `??` 0건, `ink_audit` 텍스트 블록 밖 0건 |
-| 참고문헌 | 33편, arXiv/Crossref/Anthology 대조 불일치 0건 (`tools/check_refs.py`) |
-| 테스트 | `pytest` 123 통과 · 3 skip, `truthprint selftest` 통과 |
+| 참고문헌 | 46편(2025–2026 최신 연구 13편 추가), arXiv/Crossref/Anthology 대조 불일치 0건 (`tools/check_refs.py`) |
+| 테스트 | `pytest` 129 통과 · 3 skip, `truthprint selftest` 통과 |
 | 제목 | **Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation** (2026-12-18 변경; OpenReview 제목도 같이 바꿔야 함) |
+| 이론 | 부록 I에 Lemma 1–3·Corollary 1(필드 가법성, 플러그인 편향, 정확한 태그 길이, 1비트 손실 예산)과 실측 대조표 `paper/results/floor_refine.md` 추가 (2026-12-19; 새 실험 0건) |
 
 **리뷰어 예상 평가(핵심 실험은 그대로; 서사·이론-실험 연결·소거 분석 보강)**
 
