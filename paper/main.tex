@@ -1403,6 +1403,9 @@ Semantic-context watermarking & SIR \cite{liu2023sir}, SemaMark \cite{ren2024sem
 Hybrid defense & SynGuard \cite{han2025synguard} & Token watermark plus semantic alignment & Semantic constraints are less explicit than a typed IR contract. \\
 Structured semantics & SWAN \cite{ye2026swan} & AMR-level structures & Existing semantic form is not a complete watermark-specific mutability contract. \\
 Dual embeddings & DEW \cite{schaefer2026dew} & Context and token embeddings & Language invariance remains implicit rather than represented as a canonical IR. \\
+Cross-lingual watermarking & He et al.\ \cite{he2024crosslingual}, STEAM \cite{mohamed2026steam}, Al Ghanim et al.\ \cite{alghanim2025crosslingual} & Detection repaired after pivot translation or language-aware back-translation & Changes what is detected (a typed record) instead of restoring a token statistic after translation. \\
+Semantic anchors and multi-bit carriers & PMark \cite{huo2026pmark}, HSPMark \cite{wang2026hspmark}, PASA \cite{ai2026pasa} & Semantic or embedding anchors carrying a payload during generation & The payload is the protected contract itself, verified out of band, so no in-text recovery is needed. \\
+Registry and signed-payload schemes & DHMark \cite{fu2026dhmark}, SemTrace \cite{zhang2026semtrace} & Signed or document-specific code recovered from text evidence & Robustness comes from re-authenticating a typed record, not from accumulating statistical evidence. \\
 Attack analysis & SynthID-Text analysis \cite{omidi2026synthidanalysis}, black-box probing \cite{gloaguen2024blackbox}, adversarial paraphrasing \cite{cheng2025adversarial} & Detector assumptions and adaptive transformation & Motivates authenticated payloads, conservative interfaces, and erasure-aware decoding. \\
 Proposed system & Truthprint & Typed invariants and controlled realization classes & Explicitly specifies what must remain fixed and what may carry symbols. \\
 \bottomrule
