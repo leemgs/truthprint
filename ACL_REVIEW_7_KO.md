@@ -1078,3 +1078,36 @@ ACL 24쪽(부록 표가 길어짐), 본문 8쪽 이내, 초록 198단어, 폭 �
 ### 48.6 이번 라운드가 바꾸지 않은 것
 
 새 실험·새 측정·유료 API 호출은 0건입니다. 모든 신규 수치는 커밋된 결과 파일의 닫힌 형식 파생이며, `eval_floor_refine.py`가 재생성하고 테스트가 일치를 강제합니다. 남은 필수 TODO(P0/P1)는 변동 없습니다.
+
+## 49. 탑티어 리뷰 반영: 타입 술어 대 지표 근접성, 계약 프런티어, 오픈 도메인 실패 해부 (2026-12-19)
+
+리뷰어의 "정보 추출 + HMAC + 원장 조합"이라는 인상과 오픈 도메인 패러프레이즈 붕괴(0.042)를 정면으로 겨냥해, **커밋된 결과만으로 파생 가능한 실측 분석**(새 API·새 측정 0건)을 추가했습니다. 파생 스크립트는 `code/scripts/eval_frontier_analysis.py`, 결과는 `paper/results/frontier_analysis.{json,md}`, 테스트는 `code/tests/test_frontier_analysis.py`(7건)입니다.
+
+### 49.1 본문 반영 (§1, §5, §7.2, §8)
+
+- **§1 서론(차이 문단)**: "지표 근접성 대 타입 술어"를 두 축(번역 생존·변조 거부)으로 명시 — 지표는 한쪽 모서리만, 타입 계약은 둘 다.
+- **§5 Ledger-Based Semantic Provenance — 새 문단 "Typed predicate, not metric proximity"**: 지표 검출기의 수용 집합은 반지름 r의 공(번역 변이를 덮으려면 반지름을 키워야 하고 그 안의 단일필드 편집은 수용 — 실측 거부율 0.000–0.005), Truthprint는 불변-동치류(InvariantEq=1)라 허용도가 구조적이며 반지름이 아님. 계약의 각 필드는 H2(f) 비트와 편집 패밀리를 사고, Corollary 1의 1비트 예산 안에서 회수 손실을 지불.
+- **§7.2 새 문단 "Tag security and attribution specificity are orthogonal"**: Prop 1–2(키 없는 적대자·태그 검증에 도달한 후보)와 Prop 3/app:floor(충돌 쿼리)의 역할 분리, Lemma 3의 a(τ)=f_C+(1−f_C)2^−τ로 중첩, H2(C)≥τ일 때만 2^−τ 작동. 부록 I.1 끝에도 같은 연결 문장 추가.
+- **§8.3 "Which fields buy what"**: Corollary 1 화폐로 본 교환비 — 유지 필드 0.87–1.81비트를 0.12비트 이하 손실에, 추가 폐쇄 필드 1.10–1.31비트를 0.22–0.24비트에.
+- **§8.4(기준선)**: (생존, 변조 거부) 평면에서 지표 계열의 반상관 교환(패러프레이즈 튜닝 SimHash (0.998, 0.005), exact hash (0.003, 1.000))과 타입 계약만 (1.000, 1.000) (Table 13).
+- **§8.4(오픈 도메인) — 새 문단 "Failure modes"**: 120문장 실패 해부 — 깨끗한 영어의 core6 실패 28건은 전부 작성자 측 realization drift(시간 표현 누락 17, 부정 누락 11, attribution 1; agent·predicate는 120/120 정확), 번역 실패는 개방 렉심(92문장 중 34–44가 개방 렉심만으로 실패, cat4 0.924–0.989), 패러프레이즈 실패 87건 전부가 개방 렉심을 깨고 54건은 렉심만·33건은 범주 필드도 뒤집힘. 템플릿이 만들 수 없는 predicate 편집은 14/14 거부.
+- **Table 1 캡션**: Wilson 95% CI 폭 명시(clean ≤0.17, 풀링 번역 0.072–0.086).
+- **8.6 "Ledger retrieval and NLI baselines" 소절을 §8.4(기준선) 문단 끝으로 흡수**해 소절 머리 1개를 줄임.
+
+### 49.2 부록 Q (신설): Typed Predicate vs. Metric Proximity and the Contract Frontier
+
+- **Table 13** 지표 대 타입 술어 평면: 정적·패러프레이즈 튜닝 인코더 각각의 평균 번역 생존(TPR@1%FPR)과 단일필드 변조 거부(n=200), 95% CI.
+- **Table 14** 계약 프런티어: 12개 계약의 H2·Δbits·평균 TPR·Δloss·문서 귀속 범위·bits/loss. leave-one-out 각 필드의 교환비(0.87–1.81비트를 0.005–0.123비트에), add-one(1.10–1.31비트를 0.22–0.24비트에), full9(2.17비트를 0.70비트에). 변조 커버리지: 폐쇄 도메인 core6 0.998 거부/계약 밖 0.751 설계상 수용/full9 0.009 오수용; 오픈 도메인 full9 0.950 vs core6 0.938.
+- **Table 15** 오픈 도메인 실패 해부: (a) 깨끗한 영어 필드별 불일치, (b) 92개 clean-realized 문장의 조건별 core6/cat4 통과·실패 유형(open only/both)·개방 렉심별 실패 수.
+- 부록 N의 "Conditional on realization" 문단도 새 해부 수치로 정확히 교정(기존 "패러프레이즈 실패는 거의 전부 어휘 동의어"라는 과한 표현을 "87건 전부 개방 렉심, 그중 54건 렉심만·33건 범주 동반"으로 수정).
+- 신규 인용 없음(참고문헌 46편 그대로).
+
+### 49.3 분량·게이트 (실측)
+
+- 본문 정확히 8쪽 종료(마지막 줄 729에서 결론 종료, 9쪽 첫머리 Limitations). 추가 서술을 상쇄하기 위해 도입부·관련연구·형식분석 문장 압축, in-text fallback z 문장 삭제, §8.6 소절 흡수, Figure 1 세로 간격·주석 축소(캡션 위치 22pt 상승)로 공간 확보.
+- `make_acl_source.py --check` 동기화 OK, 익명성 grep 0건.
+- `check_submission.py`: **35쪽**, A4, Times, Type 3 0, 메타데이터 비어 있음, 초록 **196단어**, 본문 8쪽 종료, `??` 0.
+- Overfull hbox 0건, `ink_audit` 텍스트 블록 밖 0건, `check_refs.py` 46편 불일치 0건.
+- `pytest`: **136 통과 · 3 skip**(신규 `test_frontier_analysis.py` 7건 포함), `truthprint selftest` PASS.
+- `aclpubcheck -p long`: 오류 범주는 기존과 같은 `Error.MARGIN`([review] 줄번호·쪽번호) 하나뿐, 새 오류 0건.
+- IEEE 보관판(`main.tex`): 27쪽, 미정의 참조 0건, Overfull hbox 1건(1.5pt, 기존)과 페이지 채움 vbox 9건.

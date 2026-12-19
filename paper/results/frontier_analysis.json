@@ -1,0 +1,1374 @@
+{
+ "ci_widths": {
+  "matched_fpr": {
+   "MinHash-hash": {
+    "ar": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "de": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "hi": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "ko": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "rt": {
+     "ci": [
+      0.6841,
+      0.7833
+     ],
+     "rate": 0.7367,
+     "width": 0.0992
+    },
+    "zh": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    }
+   },
+   "SemStamp": {
+    "ar": {
+     "ci": [
+      0.0113,
+      0.0474
+     ],
+     "rate": 0.0233,
+     "width": 0.0361
+    },
+    "de": {
+     "ci": [
+      0.0092,
+      0.0429
+     ],
+     "rate": 0.02,
+     "width": 0.0337
+    },
+    "hi": {
+     "ci": [
+      0.0357,
+      0.0889
+     ],
+     "rate": 0.0567,
+     "width": 0.0532
+    },
+    "ko": {
+     "ci": [
+      0.0092,
+      0.0429
+     ],
+     "rate": 0.02,
+     "width": 0.0337
+    },
+    "rt": {
+     "ci": [
+      0.2509,
+      0.3541
+     ],
+     "rate": 0.3,
+     "width": 0.1032
+    },
+    "zh": {
+     "ci": [
+      0.0331,
+      0.0849
+     ],
+     "rate": 0.0533,
+     "width": 0.0518
+    }
+   },
+   "SimHash-hash": {
+    "ar": {
+     "ci": [
+      0.0305,
+      0.0808
+     ],
+     "rate": 0.05,
+     "width": 0.0503
+    },
+    "de": {
+     "ci": [
+      0.3947,
+      0.5066
+     ],
+     "rate": 0.45,
+     "width": 0.1119
+    },
+    "hi": {
+     "ci": [
+      0.1952,
+      0.2914
+     ],
+     "rate": 0.24,
+     "width": 0.0962
+    },
+    "ko": {
+     "ci": [
+      0.2447,
+      0.3472
+     ],
+     "rate": 0.2933,
+     "width": 0.1025
+    },
+    "rt": {
+     "ci": [
+      0.9483,
+      0.9864
+     ],
+     "rate": 0.9733,
+     "width": 0.0381
+    },
+    "zh": {
+     "ci": [
+      0.7227,
+      0.8171
+     ],
+     "rate": 0.7733,
+     "width": 0.0944
+    }
+   },
+   "exact-hash": {
+    "ar": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "de": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "hi": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "ko": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    },
+    "rt": {
+     "ci": [
+      0.0092,
+      0.0429
+     ],
+     "rate": 0.02,
+     "width": 0.0337
+    },
+    "zh": {
+     "ci": [
+      0.0,
+      0.0126
+     ],
+     "rate": 0.0,
+     "width": 0.0126
+    }
+   },
+   "meaning-digest": {
+    "ar": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    },
+    "de": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    },
+    "hi": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    },
+    "ko": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    },
+    "rt": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    },
+    "zh": {
+     "ci": [
+      0.9874,
+      1.0
+     ],
+     "rate": 1.0,
+     "width": 0.0126
+    }
+   }
+  },
+  "open_domain": {
+   "cat4": {
+    "clean": {
+     "ci": [
+      0.683446,
+      0.833344
+     ],
+     "n": 120,
+     "rate": 0.766667,
+     "width": 0.149898
+    },
+    "para": {
+     "ci": [
+      0.586902,
+      0.752241
+     ],
+     "n": 120,
+     "rate": 0.675,
+     "width": 0.165339
+    },
+    "t1_ar": {
+     "ci": [
+      0.683446,
+      0.833344
+     ],
+     "n": 120,
+     "rate": 0.766667,
+     "width": 0.149898
+    },
+    "t1_de": {
+     "ci": [
+      0.674499,
+      0.826142
+     ],
+     "n": 120,
+     "rate": 0.758333,
+     "width": 0.151643
+    },
+    "t1_ko": {
+     "ci": [
+      0.63907,
+      0.796971
+     ],
+     "n": 120,
+     "rate": 0.725,
+     "width": 0.157901
+    },
+    "t1_zh": {
+     "ci": [
+      0.701456,
+      0.847633
+     ],
+     "n": 120,
+     "rate": 0.783333,
+     "width": 0.146177
+    },
+    "translated": {
+     "ci": [
+      0.718082,
+      0.794482
+     ],
+     "n": 480,
+     "rate": 0.758333,
+     "width": 0.0764
+    }
+   },
+   "cat6": {
+    "clean": {
+     "ci": [
+      0.569748,
+      0.737096
+     ],
+     "n": 120,
+     "rate": 0.658333,
+     "width": 0.167348
+    },
+    "para": {
+     "ci": [
+      0.411939,
+      0.588061
+     ],
+     "n": 120,
+     "rate": 0.5,
+     "width": 0.176122
+    },
+    "t1_ar": {
+     "ci": [
+      0.561213,
+      0.729481
+     ],
+     "n": 120,
+     "rate": 0.65,
+     "width": 0.168268
+    },
+    "t1_de": {
+     "ci": [
+      0.518938,
+      0.691008
+     ],
+     "n": 120,
+     "rate": 0.608333,
+     "width": 0.17207
+    },
+    "t1_ko": {
+     "ci": [
+      0.544224,
+      0.714171
+     ],
+     "n": 120,
+     "rate": 0.633333,
+     "width": 0.169947
+    },
+    "t1_zh": {
+     "ci": [
+      0.586902,
+      0.752241
+     ],
+     "n": 120,
+     "rate": 0.675,
+     "width": 0.165339
+    },
+    "translated": {
+     "ci": [
+      0.597801,
+      0.683283
+     ],
+     "n": 480,
+     "rate": 0.641667,
+     "width": 0.085482
+    }
+   },
+   "core6": {
+    "clean": {
+     "ci": [
+      0.683446,
+      0.833344
+     ],
+     "n": 120,
+     "rate": 0.766667,
+     "width": 0.149898
+    },
+    "para": {
+     "ci": [
+      0.017927,
+      0.093841
+     ],
+     "n": 120,
+     "rate": 0.041667,
+     "width": 0.075914
+    },
+    "t1_ar": {
+     "ci": [
+      0.332384,
+      0.50612
+     ],
+     "n": 120,
+     "rate": 0.416667,
+     "width": 0.173736
+    },
+    "t1_de": {
+     "ci": [
+      0.262904,
+      0.430252
+     ],
+     "n": 120,
+     "rate": 0.341667,
+     "width": 0.167348
+    },
+    "t1_ko": {
+     "ci": [
+      0.262904,
+      0.430252
+     ],
+     "n": 120,
+     "rate": 0.341667,
+     "width": 0.167348
+    },
+    "t1_zh": {
+     "ci": [
+      0.262904,
+      0.430252
+     ],
+     "n": 120,
+     "rate": 0.341667,
+     "width": 0.167348
+    },
+    "translated": {
+     "ci": [
+      0.31873,
+      0.40432
+     ],
+     "n": 480,
+     "rate": 0.360417,
+     "width": 0.08559
+    }
+   },
+   "full9": {
+    "clean": {
+     "ci": [
+      0.518938,
+      0.691008
+     ],
+     "n": 120,
+     "rate": 0.608333,
+     "width": 0.17207
+    },
+    "para": {
+     "ci": [
+      0.004583,
+      0.058736
+     ],
+     "n": 120,
+     "rate": 0.016667,
+     "width": 0.054153
+    },
+    "t1_ar": {
+     "ci": [
+      0.195685,
+      0.352124
+     ],
+     "n": 120,
+     "rate": 0.266667,
+     "width": 0.156439
+    },
+    "t1_de": {
+     "ci": [
+      0.11056,
+      0.243453
+     ],
+     "n": 120,
+     "rate": 0.166667,
+     "width": 0.132893
+    },
+    "t1_ko": {
+     "ci": [
+      0.152367,
+      0.298544
+     ],
+     "n": 120,
+     "rate": 0.216667,
+     "width": 0.146177
+    },
+    "t1_zh": {
+     "ci": [
+      0.10377,
+      0.234093
+     ],
+     "n": 120,
+     "rate": 0.158333,
+     "width": 0.130323
+    },
+    "translated": {
+     "ci": [
+      0.168591,
+      0.240307
+     ],
+     "n": 480,
+     "rate": 0.202083,
+     "width": 0.071716
+    }
+   },
+   "robust7": {
+    "clean": {
+     "ci": [
+      0.674499,
+      0.826142
+     ],
+     "n": 120,
+     "rate": 0.758333,
+     "width": 0.151643
+    },
+    "para": {
+     "ci": [
+      0.013038,
+      0.08258
+     ],
+     "n": 120,
+     "rate": 0.033333,
+     "width": 0.069542
+    },
+    "t1_ar": {
+     "ci": [
+      0.324561,
+      0.497792
+     ],
+     "n": 120,
+     "rate": 0.408333,
+     "width": 0.173231
+    },
+    "t1_de": {
+     "ci": [
+      0.225256,
+      0.387151
+     ],
+     "n": 120,
+     "rate": 0.3,
+     "width": 0.161895
+    },
+    "t1_ko": {
+     "ci": [
+      0.262904,
+      0.430252
+     ],
+     "n": 120,
+     "rate": 0.341667,
+     "width": 0.167348
+    },
+    "t1_zh": {
+     "ci": [
+      0.262904,
+      0.430252
+     ],
+     "n": 120,
+     "rate": 0.341667,
+     "width": 0.167348
+    },
+    "translated": {
+     "ci": [
+      0.306666,
+      0.391582
+     ],
+     "n": 480,
+     "rate": 0.347917,
+     "width": 0.084916
+    }
+   }
+  }
+ },
+ "contract_frontier": {
+  "add_one": {
+   "causation": {
+    "bits_bought": 1.115947,
+    "bits_per_loss_bit": 4.75760179,
+    "loss_bits_spent": 0.234560825,
+    "tpr_with_field": 0.628958333
+   },
+   "modality": {
+    "bits_bought": 1.103773,
+    "bits_per_loss_bit": 5.04290044,
+    "loss_bits_spent": 0.21887662,
+    "tpr_with_field": 0.635833333
+   },
+   "patient": {
+    "bits_bought": 1.31034,
+    "bits_per_loss_bit": 5.574995,
+    "loss_bits_spent": 0.235038776,
+    "tpr_with_field": 0.62875
+   }
+  },
+  "contracts": {
+   "core6": {
+    "collision_entropy_bits": 7.289122,
+    "collision_floor": 0.00515018773,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.9,
+    "fields": 6,
+    "loss_bits_vs_core6": 0.0,
+    "mean_loss_bits": 0.434402824,
+    "mean_sentence_tpr": 0.74,
+    "specificity_bits_vs_core6": 0.0
+   },
+   "core6_minus_agent": {
+    "collision_entropy_bits": 5.481364,
+    "collision_floor": 0.021160826,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.9,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.122956213,
+    "mean_loss_bits": 0.311446611,
+    "mean_sentence_tpr": 0.805833333,
+    "specificity_bits_vs_core6": -1.807758
+   },
+   "core6_minus_attribution": {
+    "collision_entropy_bits": 5.895395,
+    "collision_floor": 0.0155694618,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.94,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.0313379665,
+    "mean_loss_bits": 0.403064858,
+    "mean_sentence_tpr": 0.75625,
+    "specificity_bits_vs_core6": -1.393727
+   },
+   "core6_minus_polarity": {
+    "collision_entropy_bits": 6.419662,
+    "collision_floor": 0.0104443054,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.9,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.00527049498,
+    "mean_loss_bits": 0.429132329,
+    "mean_sentence_tpr": 0.742708333,
+    "specificity_bits_vs_core6": -0.86946
+   },
+   "core6_minus_predicate": {
+    "collision_entropy_bits": 7.289122,
+    "collision_floor": 0.00515018773,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 1.0,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.188934061,
+    "mean_loss_bits": 0.245468763,
+    "mean_sentence_tpr": 0.843541667,
+    "specificity_bits_vs_core6": 0.0
+   },
+   "core6_minus_quantity": {
+    "collision_entropy_bits": 5.519114,
+    "collision_floor": 0.0205819775,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.94,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.0309404751,
+    "mean_loss_bits": 0.403462349,
+    "mean_sentence_tpr": 0.756041667,
+    "specificity_bits_vs_core6": -1.770008
+   },
+   "core6_minus_time_dir": {
+    "collision_entropy_bits": 6.408512,
+    "collision_floor": 0.0105350438,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.9,
+    "fields": 5,
+    "loss_bits_vs_core6": -0.0506820946,
+    "mean_loss_bits": 0.38372073,
+    "mean_sentence_tpr": 0.766458333,
+    "specificity_bits_vs_core6": -0.88061
+   },
+   "core6_plus_causation": {
+    "collision_entropy_bits": 8.405069,
+    "collision_floor": 0.00170212766,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.5,
+    "fields": 7,
+    "loss_bits_vs_core6": 0.234560825,
+    "mean_loss_bits": 0.668963649,
+    "mean_sentence_tpr": 0.628958333,
+    "specificity_bits_vs_core6": 1.115947
+   },
+   "core6_plus_modality": {
+    "collision_entropy_bits": 8.392895,
+    "collision_floor": 0.00172715895,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.7,
+    "fields": 7,
+    "loss_bits_vs_core6": 0.21887662,
+    "mean_loss_bits": 0.653279444,
+    "mean_sentence_tpr": 0.635833333,
+    "specificity_bits_vs_core6": 1.103773
+   },
+   "core6_plus_patient": {
+    "collision_entropy_bits": 8.599462,
+    "collision_floor": 0.00132978723,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.02,
+    "fields": 7,
+    "loss_bits_vs_core6": 0.235038776,
+    "mean_loss_bits": 0.6694416,
+    "mean_sentence_tpr": 0.62875,
+    "specificity_bits_vs_core6": 1.31034
+   },
+   "full9": {
+    "collision_entropy_bits": 9.454822,
+    "collision_floor": 0.000175219024,
+    "doc_attribution_max": 0.94,
+    "doc_attribution_min": 0.02,
+    "fields": 9,
+    "loss_bits_vs_core6": 0.700338181,
+    "mean_loss_bits": 1.134741,
+    "mean_sentence_tpr": 0.455416667,
+    "specificity_bits_vs_core6": 2.1657
+   },
+   "robust7": {
+    "collision_entropy_bits": 8.392895,
+    "collision_floor": 0.00172715895,
+    "doc_attribution_max": 1.0,
+    "doc_attribution_min": 0.7,
+    "fields": 7,
+    "loss_bits_vs_core6": 0.21887662,
+    "mean_loss_bits": 0.653279444,
+    "mean_sentence_tpr": 0.635833333,
+    "specificity_bits_vs_core6": 1.103773
+   }
+  },
+  "full9_over_core6": {
+   "bits_bought": 2.1657,
+   "bits_per_loss_bit": 3.09236318,
+   "loss_bits_spent": 0.700338181
+  },
+  "leave_one_out": {
+   "agent": {
+    "bits_bought": 1.807758,
+    "bits_per_loss_bit": 14.7024535,
+    "loss_bits_spent": 0.122956213,
+    "tpr_without_field": 0.805833333
+   },
+   "attribution": {
+    "bits_bought": 1.393727,
+    "bits_per_loss_bit": 44.4740726,
+    "loss_bits_spent": 0.0313379665,
+    "tpr_without_field": 0.75625
+   },
+   "polarity": {
+    "bits_bought": 0.86946,
+    "bits_per_loss_bit": 164.967428,
+    "loss_bits_spent": 0.00527049498,
+    "tpr_without_field": 0.742708333
+   },
+   "predicate": {
+    "bits_bought": 0.0,
+    "bits_per_loss_bit": 0.0,
+    "loss_bits_spent": 0.188934061,
+    "tpr_without_field": 0.843541667
+   },
+   "quantity": {
+    "bits_bought": 1.770008,
+    "bits_per_loss_bit": 57.2068785,
+    "loss_bits_spent": 0.0309404751,
+    "tpr_without_field": 0.756041667
+   },
+   "time_dir": {
+    "bits_bought": 0.88061,
+    "bits_per_loss_bit": 17.3751698,
+    "loss_bits_spent": 0.0506820946,
+    "tpr_without_field": 0.766458333
+   }
+  }
+ },
+ "open_domain_dissection": {
+  "clean": {
+   "agent_exact": 120,
+   "all9_pass": 73,
+   "cat4_pass": 92,
+   "core6_fail_fields": {
+    "agent": 0,
+    "attribution": 1,
+    "polarity": 11,
+    "predicate": 0,
+    "quantity": 0,
+    "time_dir": 19
+   },
+   "core6_fail_sentences": 28,
+   "core6_pass": 92,
+   "field_mismatches": {
+    "agent": 0,
+    "attribution": 1,
+    "causation": 13,
+    "modality": 1,
+    "patient": 8,
+    "polarity": 11,
+    "predicate": 0,
+    "quantity": 0,
+    "time_dir": 19
+   },
+   "mismatch_directions": {
+    "attribution": {
+     "vendor->none": 1
+    },
+    "causation": {
+     "cause->none": 1,
+     "none->cause": 2,
+     "none->purpose": 10
+    },
+    "modality": {
+     "asserted->necessary": 1
+    },
+    "patient": {
+     "advanced lithography machine->lithography machine": 1,
+     "chain cold warehouse->chain cold warehou": 1,
+     "deep network space->deep network space station": 1,
+     "farming fish license->farming fish licen": 1,
+     "generative guidance tool->document generative guidance tool": 1,
+     "load peak pricing->load peak pricing scheme": 1,
+     "reactor safety->protocol reactor safety": 1,
+     "storage technology->project storage technology": 1
+    },
+    "polarity": {
+     "negative->positive": 11
+    },
+    "time_dir": {
+     "following->none": 8,
+     "none->previous": 2,
+     "previous->none": 9
+    }
+   },
+   "n": 120,
+   "predicate_exact": 120,
+   "sentences_with_any_mismatch": 47
+  },
+  "clean_realized_by_condition": {
+   "para": {
+    "cat4_pass": 79,
+    "core6_fails": 87,
+    "core6_pass": 5,
+    "fail_direction_top": {
+     "causation:cause->none": 6,
+     "causation:none->purpose": 9,
+     "modality:necessary->asserted": 4,
+     "polarity:negative->positive": 10,
+     "predicate:APPROV->ENDOR": 3,
+     "predicate:DELAY->POSTPON": 3,
+     "predicate:FUND->FINANC": 5,
+     "predicate:INSPECT->EXAMIN": 6,
+     "predicate:PUBLISH->RELEA": 3,
+     "predicate:RELOCAT->MOV": 3,
+     "predicate:RESTRICT->LIMIT": 4,
+     "predicate:SUSPEND->HALT": 2
+    },
+    "fail_kind": {
+     "both": 33,
+     "closed_only": 0,
+     "open_only": 54
+    },
+    "field_mismatches_all92": {
+     "agent": 41,
+     "attribution": 3,
+     "causation": 17,
+     "modality": 7,
+     "patient": 59,
+     "polarity": 10,
+     "predicate": 85,
+     "quantity": 0,
+     "time_dir": 1
+    },
+    "field_mismatches_in_fails": {
+     "agent": 41,
+     "attribution": 3,
+     "causation": 17,
+     "modality": 6,
+     "patient": 56,
+     "polarity": 10,
+     "predicate": 85,
+     "quantity": 0,
+     "time_dir": 1
+    },
+    "n": 92,
+    "open_lexeme_relations_in_fails": {
+     "agent": {
+      "disjoint": 16,
+      "overlap": 25
+     },
+     "patient": {
+      "disjoint": 10,
+      "overlap": 49
+     },
+     "predicate": {
+      "disjoint": 85,
+      "overlap": 0
+     }
+    }
+   },
+   "t1_ar": {
+    "cat4_pass": 89,
+    "core6_fails": 44,
+    "core6_pass": 48,
+    "fail_direction_top": {
+     "agent:association industry trade->association industrial trade": 2,
+     "agent:board nuclear->council nuclear": 1,
+     "agent:legislature state->council legislative state": 1,
+     "causation:none->cause": 2,
+     "causation:none->purpose": 5,
+     "patient:grant renewable->energy grant renewable": 1,
+     "patient:reactor safety->protocol reactor safety": 1,
+     "predicate:DELAY->POSTPON": 1,
+     "predicate:ELEVAT->RAI": 1,
+     "predicate:INSPECT->EXAMIN": 2,
+     "predicate:REDUC->LOWER": 1,
+     "quantity:2->None": 1
+    },
+    "fail_kind": {
+     "both": 9,
+     "closed_only": 1,
+     "open_only": 34
+    },
+    "field_mismatches_all92": {
+     "agent": 34,
+     "attribution": 1,
+     "causation": 14,
+     "modality": 1,
+     "patient": 34,
+     "polarity": 0,
+     "predicate": 16,
+     "quantity": 2,
+     "time_dir": 1
+    },
+    "field_mismatches_in_fails": {
+     "agent": 34,
+     "attribution": 1,
+     "causation": 8,
+     "modality": 0,
+     "patient": 22,
+     "polarity": 0,
+     "predicate": 16,
+     "quantity": 2,
+     "time_dir": 1
+    },
+    "n": 92,
+    "open_lexeme_relations_in_fails": {
+     "agent": {
+      "disjoint": 1,
+      "overlap": 33
+     },
+     "patient": {
+      "disjoint": 1,
+      "overlap": 33
+     },
+     "predicate": {
+      "disjoint": 15,
+      "overlap": 1
+     }
+    }
+   },
+   "t1_de": {
+    "cat4_pass": 89,
+    "core6_fails": 51,
+    "core6_pass": 41,
+    "fail_direction_top": {
+     "agent:association industry trade->association industry": 2,
+     "agent:board nuclear->committee nuclear": 1,
+     "agent:commission utility->regulator utility": 1,
+     "agent:conglomerate oil->company oil": 1,
+     "causation:none->cause": 2,
+     "causation:none->purpose": 5,
+     "modality:necessary->possible": 3,
+     "patient:reactor safety->reactor regulation safety": 1,
+     "predicate:ELEVAT->INCREA": 1,
+     "predicate:FUND->FINANC": 7,
+     "predicate:REDUC->CUT": 3,
+     "predicate:REDUC->LOWER": 2
+    },
+    "fail_kind": {
+     "both": 9,
+     "closed_only": 2,
+     "open_only": 40
+    },
+    "field_mismatches_all92": {
+     "agent": 35,
+     "attribution": 1,
+     "causation": 13,
+     "modality": 8,
+     "patient": 33,
+     "polarity": 0,
+     "predicate": 22,
+     "quantity": 1,
+     "time_dir": 1
+    },
+    "field_mismatches_in_fails": {
+     "agent": 35,
+     "attribution": 1,
+     "causation": 8,
+     "modality": 3,
+     "patient": 20,
+     "polarity": 0,
+     "predicate": 22,
+     "quantity": 1,
+     "time_dir": 1
+    },
+    "n": 92,
+    "open_lexeme_relations_in_fails": {
+     "agent": {
+      "disjoint": 3,
+      "overlap": 32
+     },
+     "patient": {
+      "disjoint": 1,
+      "overlap": 32
+     },
+     "predicate": {
+      "disjoint": 21,
+      "overlap": 1
+     }
+    }
+   },
+   "t1_ko": {
+    "cat4_pass": 85,
+    "core6_fails": 52,
+    "core6_pass": 40,
+    "fail_direction_top": {
+     "agent:agency environmental->agency environment": 1,
+     "agent:commission utility->commission public utility": 1,
+     "agent:consumer council->committee consumer": 1,
+     "agent:legislature state->assembly state": 1,
+     "attribution:vendor->report": 2,
+     "causation:none->purpose": 4,
+     "patient:electricity tariff->electricity rate": 1,
+     "patient:grant renewable->energy renewable subsidy": 1,
+     "predicate:PUBLISH->ANNOUNC": 2,
+     "predicate:RESTRICT->LIMIT": 2,
+     "predicate:SUSPEND->DISCONTINU": 3,
+     "quantity:1->None": 2
+    },
+    "fail_kind": {
+     "both": 10,
+     "closed_only": 1,
+     "open_only": 41
+    },
+    "field_mismatches_all92": {
+     "agent": 39,
+     "attribution": 3,
+     "causation": 12,
+     "modality": 0,
+     "patient": 30,
+     "polarity": 0,
+     "predicate": 20,
+     "quantity": 2,
+     "time_dir": 2
+    },
+    "field_mismatches_in_fails": {
+     "agent": 39,
+     "attribution": 3,
+     "causation": 5,
+     "modality": 0,
+     "patient": 20,
+     "polarity": 0,
+     "predicate": 20,
+     "quantity": 2,
+     "time_dir": 2
+    },
+    "n": 92,
+    "open_lexeme_relations_in_fails": {
+     "agent": {
+      "disjoint": 5,
+      "overlap": 34
+     },
+     "patient": {
+      "disjoint": 2,
+      "overlap": 28
+     },
+     "predicate": {
+      "disjoint": 19,
+      "overlap": 1
+     }
+    }
+   },
+   "t1_zh": {
+    "cat4_pass": 91,
+    "core6_fails": 52,
+    "core6_pass": 40,
+    "fail_direction_top": {
+     "agent:authority regulatory->regulator": 1,
+     "agent:board environmental protection->agency environmental protection": 1,
+     "agent:board nuclear->commission energy nuclear": 1,
+     "agent:institute research->institution research": 2,
+     "causation:none->purpose": 7,
+     "patient:reactor safety->protocol reactor safety": 1,
+     "predicate:DELAY->EXTEND": 1,
+     "predicate:ELEVAT->RAI": 1,
+     "predicate:REDUC->CUT": 1,
+     "predicate:REDUC->LOWER": 1,
+     "predicate:RESTRICT->LIMIT": 3,
+     "predicate:WRIT->WRIT OFF": 1
+    },
+    "fail_kind": {
+     "both": 8,
+     "closed_only": 0,
+     "open_only": 44
+    },
+    "field_mismatches_all92": {
+     "agent": 41,
+     "attribution": 0,
+     "causation": 13,
+     "modality": 0,
+     "patient": 34,
+     "polarity": 0,
+     "predicate": 15,
+     "quantity": 0,
+     "time_dir": 1
+    },
+    "field_mismatches_in_fails": {
+     "agent": 41,
+     "attribution": 0,
+     "causation": 8,
+     "modality": 0,
+     "patient": 17,
+     "polarity": 0,
+     "predicate": 15,
+     "quantity": 0,
+     "time_dir": 1
+    },
+    "n": 92,
+    "open_lexeme_relations_in_fails": {
+     "agent": {
+      "disjoint": 2,
+      "overlap": 39
+     },
+     "patient": {
+      "disjoint": 1,
+      "overlap": 33
+     },
+     "predicate": {
+      "disjoint": 14,
+      "overlap": 1
+     }
+    }
+   }
+  },
+  "extractor": "X1"
+ },
+ "open_domain_edits": {
+  "core6": {
+   "agent": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 14,
+    "reads_edit": 0.714286
+   },
+   "attribution": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.461538
+   },
+   "causation": {
+    "false_accept": 0.692308,
+    "in_contract": false,
+    "n": 13,
+    "reads_edit": 0.692308
+   },
+   "modality": {
+    "false_accept": 0.615385,
+    "in_contract": false,
+    "n": 13,
+    "reads_edit": 0.615385
+   },
+   "patient": {
+    "false_accept": 0.928571,
+    "in_contract": false,
+    "n": 14,
+    "reads_edit": 0.928571
+   },
+   "polarity": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 1.0
+   },
+   "predicate": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 14,
+    "reads_edit": 0.857143
+   },
+   "quantity": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.538462
+   },
+   "time_dir": {
+    "false_accept": 0.384615,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.461538
+   }
+  },
+  "full9": {
+   "agent": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 14,
+    "reads_edit": 0.571429
+   },
+   "attribution": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.153846
+   },
+   "causation": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.615385
+   },
+   "modality": {
+    "false_accept": 0.153846,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.384615
+   },
+   "patient": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 14,
+    "reads_edit": 0.714286
+   },
+   "polarity": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.769231
+   },
+   "predicate": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 14,
+    "reads_edit": 0.714286
+   },
+   "quantity": {
+    "false_accept": 0.0,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.538462
+   },
+   "time_dir": {
+    "false_accept": 0.307692,
+    "in_contract": true,
+    "n": 13,
+    "reads_edit": 0.307692
+   }
+  }
+ },
+ "pareto_plane": {
+  "paraphrase_tuned_encoder": {
+   "model": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "points": {
+    "MinHash-hash": {
+     "tamper_rejection": 0.0,
+     "tamper_rejection_ci": [
+      0.0,
+      0.0188
+     ],
+     "translation_max_tpr": 0.7367,
+     "translation_mean_tpr_at_1pct_fpr": 0.122783333,
+     "translation_min_tpr": 0.0
+    },
+    "SemStamp": {
+     "tamper_rejection": null,
+     "tamper_rejection_ci": null,
+     "translation_max_tpr": 0.2133,
+     "translation_mean_tpr_at_1pct_fpr": 0.0927666667,
+     "translation_min_tpr": 0.03
+    },
+    "SimHash-hash": {
+     "tamper_rejection": 0.005,
+     "tamper_rejection_ci": [
+      0.0009,
+      0.0278
+     ],
+     "translation_max_tpr": 1.0,
+     "translation_mean_tpr_at_1pct_fpr": 0.997783333,
+     "translation_min_tpr": 0.99
+    },
+    "exact-hash": {
+     "tamper_rejection": 1.0,
+     "tamper_rejection_ci": [
+      0.9812,
+      1.0
+     ],
+     "translation_max_tpr": 0.02,
+     "translation_mean_tpr_at_1pct_fpr": 0.00333333333,
+     "translation_min_tpr": 0.0
+    },
+    "meaning-digest": {
+     "tamper_rejection": 1.0,
+     "tamper_rejection_ci": [
+      0.9812,
+      1.0
+     ],
+     "translation_max_tpr": 1.0,
+     "translation_mean_tpr_at_1pct_fpr": 1.0,
+     "translation_min_tpr": 1.0
+    }
+   },
+   "tamper_n": 200
+  },
+  "static_encoder": {
+   "model": "minishlab/potion-multilingual-128M",
+   "points": {
+    "MinHash-hash": {
+     "tamper_rejection": 0.0,
+     "tamper_rejection_ci": [
+      0.0,
+      0.0188
+     ],
+     "translation_max_tpr": 0.7367,
+     "translation_mean_tpr_at_1pct_fpr": 0.122783333,
+     "translation_min_tpr": 0.0
+    },
+    "SemStamp": {
+     "tamper_rejection": null,
+     "tamper_rejection_ci": null,
+     "translation_max_tpr": 0.3,
+     "translation_mean_tpr_at_1pct_fpr": 0.0788833333,
+     "translation_min_tpr": 0.02
+    },
+    "SimHash-hash": {
+     "tamper_rejection": 0.0,
+     "tamper_rejection_ci": [
+      0.0,
+      0.0188
+     ],
+     "translation_max_tpr": 0.9733,
+     "translation_mean_tpr_at_1pct_fpr": 0.463316667,
+     "translation_min_tpr": 0.05
+    },
+    "exact-hash": {
+     "tamper_rejection": 1.0,
+     "tamper_rejection_ci": [
+      0.9812,
+      1.0
+     ],
+     "translation_max_tpr": 0.02,
+     "translation_mean_tpr_at_1pct_fpr": 0.00333333333,
+     "translation_min_tpr": 0.0
+    },
+    "meaning-digest": {
+     "tamper_rejection": 1.0,
+     "tamper_rejection_ci": [
+      0.9812,
+      1.0
+     ],
+     "translation_max_tpr": 1.0,
+     "translation_mean_tpr_at_1pct_fpr": 1.0,
+     "translation_min_tpr": 1.0
+    }
+   },
+   "tamper_n": 200
+  }
+ }
+}
