@@ -216,12 +216,20 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   0.552→0.637→0.667 (DE 0.823→0.850→0.971; ZH/HI unchanged), and at 3B KO
   0.632→0.663→0.929, AR 0.588→0.626→0.686, DE 0.849→0.895→0.984; by a GPT‑2
   perplexity proxy the validated text is no less fluent than the unwatermarked
-  first sample (87.3 vs 95.6; `paper/results/same_text_quality.md`). Prepared for
-  the remaining fair-comparison step: `code/scripts/eval_same_text_7b.py` and
-  `handoff/Truthprint_SameText7B_Kaggle.ipynb` run a >=7B generator
-  (`Qwen/Qwen2.5-7B-Instruct`, or `Llama-3.1-8B-Instruct`) with KGW, context-free
-  Unigram, and open SynthID-Text scored at matched 1% and 5% FPR (procedure:
-  `handoff/KAGGLE_SAMETEXT7B_STEPS.md`; GPU run not yet executed).
+  first sample (87.3 vs 95.6; `paper/results/same_text_quality.md`).
+  The >=7B fair-comparison run (`code/scripts/eval_same_text_7b.py`,
+  `handoff/Truthprint_SameText7B_Kaggle.ipynb`) was executed on Kaggle GPU
+  T4 x2 (`truthprint-sametext-7b`, batch, fp16, torch 2.11.0, transformers
+  5.20.2; 1,353 s generation, 698 s translation, 92 s scoring) with
+  `Qwen/Qwen2.5-7B-Instruct`, four arms (`none`, KGW, context-free Unigram,
+  SynthID-Text), NLLB translation into ko/ar/de/zh/hi, and matched 1% and 5%
+  FPR thresholds calibrated on the 50 unwatermarked null documents
+  (`paper/results/same_text_qwen7b/`): validation accepts 1.000 of sentences
+  (800/800 at draw 1); at a matched 1% FPR all three token watermarks stay at
+  chance in every condition (clean TPR 0.000-0.040, translated 0.000-0.040;
+  ROC-AUC 0.436-0.585; joint bootstrap CI upper bounds <= 0.14) and at 5% FPR
+  TPR stays <= 0.080; Truthprint attributes 0.860-1.000 of translated
+  documents (0/50 false attributions; sentence authentication 0.588-0.845).
 - **Open-domain natural text with independent LLM extractors.** A 120-sentence benchmark over twelve news/technology/policy topics, written by two large generators (`openai/gpt-oss-120b` 117B, `meta-llama/llama-3.3-70b-instruct` 70B) from open-vocabulary specs, attacked by a separate LLM with free paraphrase, free translation (ko/zh/de/ar) and free single-field edits over all nine fields, and read by an independent instruction-LLM extractor (`gemini-3.1-flash-lite`; two further models on a six-sentence subset). Closed categorical fields authenticate translated sentences at 0.758 (document attribution 1.000); adding the open fields raises collision entropy from 6.86 to 17.71 (core6) and 27.41 bits (full9), lowering the contract-collision floor from 8.60e-3 to 4.66e-6 and 5.62e-9, and measured id-free false matches track it (817/85,680 for cat4, 202/85,680 for cat6, 0/85,680 for core6/full9). Free single-field edits are rejected at 0.938 (core6) / 0.950 (full9); exact open lexemes remain fragile under paraphrase and translation (core6 paraphrase TPR 0.042, translation 0.342–0.417). (`paper/results/open_domain.md`, `code/scripts/eval_open_domain.py`). A deterministic re-score of the committed extractions
   (`paper/results/open_domain_sensitivity.md`, `code/scripts/eval_open_domain_sensitivity.py`)
   prices each field (removing time direction or quantity raises the cat4 contract-collision

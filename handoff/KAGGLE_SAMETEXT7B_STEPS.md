@@ -1,5 +1,13 @@
 # Same-text ≥7B matched-FPR run — Kaggle / Colab procedure
 
+> **Status (2026-12-20): executed** on Kaggle GPU T4 x2 (batch notebook
+> `truthprint-sametext-7b`; git e78134b4; generation 1,353 s, translation
+> 698 s, scoring 92 s). Committed results: `paper/results/same_text_qwen7b/`
+> (see its `README.md`). Headline: validation 1.000 (800/800 at draw 1); at a
+> matched 1% FPR KGW, Unigram and SynthID-Text reach TPR 0.000-0.040 in every
+> condition; Truthprint document attribution 0.860-1.000 with 0/50 false
+> attributions.
+
 This run answers the remaining same-text fairness items: a **7B-class generator**,
 the context-free **Unigram** watermark alongside KGW and open SynthID-Text, and
 TPR at **matched 1% and 5% FPR** operating points.
