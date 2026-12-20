@@ -55,11 +55,13 @@ def _redrawn(gens: list[dict]) -> list[dict]:
 def translate_first(work: Path, conds: list[str]) -> None:
     import torch
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-    from eval_same_text import MT_MODEL, NLLB  # same translator and language codes
+    from eval_same_text import MT_MODEL, NLLB, _device  # same translator and language codes
     todo = _redrawn(_jsonl(work / "generations.jsonl"))
-    torch.set_num_threads(4)
+    device = _device()
+    if device == "cpu":
+        torch.set_num_threads(4)
     tok = AutoTokenizer.from_pretrained(MT_MODEL)
-    model = AutoModelForSeq2SeqLM.from_pretrained(MT_MODEL).eval()
+    model = AutoModelForSeq2SeqLM.from_pretrained(MT_MODEL).to(device).eval()
     tok.src_lang = NLLB["en"]
     rows = []
     for c in conds:
@@ -67,6 +69,7 @@ def translate_first(work: Path, conds: list[str]) -> None:
             batch = todo[i:i + 16]
             enc = tok([g["first_text"] for g in batch], return_tensors="pt", padding=True,
                       truncation=True, max_length=128)
+            enc = {k: v.to(device) for k, v in enc.items()}
             with torch.no_grad():
                 ids = model.generate(**enc, forced_bos_token_id=tok.convert_tokens_to_ids(NLLB[c]),
                                      max_length=160)
@@ -98,7 +101,9 @@ def evaluate(folder: Path, work: Path) -> dict:
             text[(t["condition"], t["sent_id"])] = t["text"]
     if exact:
         text.update(first_tr)
-    conds = ["clean"] + sorted({c for c, _ in text if c != "clean"}, key=["ko", "ar", "de"].index)
+    conds = ["clean"] + sorted({c for c, _ in text if c != "clean"},
+                               key=lambda c: (["ko", "ar", "de", "zh", "hi"].index(c)
+                                              if c in ["ko", "ar", "de", "zh", "hi"] else 99))
     index = defaultdict(set)
     for d, sids in docs.items():
         for sid in sids:
@@ -155,9 +160,10 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--translate", action="store_true",
                     help="translate the stored first samples of redrawn sentences first")
+    ap.add_argument("--conds", nargs="+", default=["ko", "ar", "de"])
     args = ap.parse_args()
     if args.translate:
-        translate_first(Path(args.work), ["ko", "ar", "de"])
+        translate_first(Path(args.work), args.conds)
     r = evaluate(Path(args.folder), Path(args.work))
     md = render(r)
     if args.out:

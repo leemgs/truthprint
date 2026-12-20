@@ -70,25 +70,46 @@ def record(inv: dict) -> tuple:
 
 
 # ----------------------------------------------------------------- generation
+def _device():
+    import torch
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 class KGWProcessor:
-    """Green-list logits bias seeded by the previous token."""
+    """Green-list logits bias seeded by the previous token.
+
+    The green list is a pure function of the previous token id (same generator,
+    same seed, same permutation), so membership is cached per previous token:
+    caching only skips recomputing an identical permutation and does not change
+    any score.
+    """
 
     def __init__(self, vocab: int):
         import torch
         self.torch, self.vocab, self.k = torch, vocab, int(GAMMA * vocab)
+        self._cache: dict[int, set] = {}
 
     def green(self, prev: int):
         g = self.torch.Generator()
         g.manual_seed((int(prev) * KGW_KEY) % (2 ** 63))
         return self.torch.randperm(self.vocab, generator=g)[: self.k]
 
+    def green_set(self, prev: int) -> set:
+        s = self._cache.get(prev)
+        if s is None:
+            s = set(self.green(prev).tolist())
+            self._cache[prev] = s
+        return s
+
     def __call__(self, input_ids, scores):
         for b in range(input_ids.shape[0]):
-            scores[b, self.green(input_ids[b, -1].item())] += DELTA
+            gi = self.green(input_ids[b, -1].item()).to(scores.device)
+            scores[b, gi] += DELTA
         return scores
 
 
-def generate(sources: list[dict], work: Path, tries: int, seed: int) -> None:
+def generate(sources: list[dict], work: Path, tries: int, seed: int,
+             gen_model: str = GEN_MODEL) -> None:
     import torch
     from transformers import (AutoModelForCausalLM, AutoTokenizer, LogitsProcessorList,
                               SynthIDTextWatermarkingConfig)
@@ -96,10 +117,18 @@ def generate(sources: list[dict], work: Path, tries: int, seed: int) -> None:
     done = {(r["sent_id"], r["variant"]) for r in read_jsonl(out)}
     if all((s["sent_id"], v) in done for s in sources for v in ("none", "kgw", "synthid")):
         return
-    torch.set_num_threads(4)
-    tok = AutoTokenizer.from_pretrained(GEN_MODEL)
+    device = _device()
+    if device == "cpu":
+        torch.set_num_threads(4)
+    tok = AutoTokenizer.from_pretrained(gen_model)
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(GEN_MODEL).eval()
+    if device == "cuda":
+        try:
+            model = AutoModelForCausalLM.from_pretrained(gen_model, torch_dtype=torch.float16).to(device).eval()
+        except TypeError:  # newer transformers renamed torch_dtype -> dtype
+            model = AutoModelForCausalLM.from_pretrained(gen_model, dtype=torch.float16).to(device).eval()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(gen_model).to(device).eval()
     vocab = model.get_output_embeddings().weight.shape[0]
     kgw = LogitsProcessorList([KGWProcessor(vocab)])
     synth = SynthIDTextWatermarkingConfig(keys=SYNTHID_KEYS, ngram_len=NGRAM)
@@ -108,6 +137,7 @@ def generate(sources: list[dict], work: Path, tries: int, seed: int) -> None:
         msgs = [[{"role": "user", "content": PROMPT.format(src=s["source_text"])}] for s in batch]
         enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt",
                                       padding=True, return_dict=True)
+        enc = {k: v.to(device) for k, v in enc.items()}
         with torch.no_grad():
             ids = model.generate(**enc, max_new_tokens=60, do_sample=True, top_k=0,
                                  temperature=0.7, pad_token_id=tok.eos_token_id, **kw)
@@ -155,9 +185,11 @@ def translate(work: Path, conds: list[str]) -> None:
     jobs = [(g, c) for g in gens for c in conds if (g["sent_id"], g["variant"], c) not in done]
     if not jobs:
         return
-    torch.set_num_threads(4)
+    device = _device()
+    if device == "cpu":
+        torch.set_num_threads(4)
     tok = AutoTokenizer.from_pretrained(MT_MODEL)
-    model = AutoModelForSeq2SeqLM.from_pretrained(MT_MODEL).eval()
+    model = AutoModelForSeq2SeqLM.from_pretrained(MT_MODEL).to(device).eval()
     tok.src_lang = NLLB["en"]
     B = 16
     for c in conds:
@@ -168,6 +200,7 @@ def translate(work: Path, conds: list[str]) -> None:
                 continue
             enc = tok([g["text"] for g in batch], return_tensors="pt", padding=True,
                       truncation=True, max_length=128)
+            enc = {k: v.to(device) for k, v in enc.items()}
             with torch.no_grad():
                 ids = model.generate(**enc, forced_bos_token_id=tok.convert_tokens_to_ids(NLLB[c]),
                                      max_length=160)
@@ -183,11 +216,13 @@ def roc_auc(pos: list[float], neg: list[float]) -> float:
     return wins / (len(pos) * len(neg))
 
 
-def score(sources: list[dict], work: Path, conds: list[str]) -> dict:
+def score(sources: list[dict], work: Path, conds: list[str], gen_model: str = GEN_MODEL) -> dict:
     import torch
-    from transformers import AutoTokenizer
+    from transformers import AutoConfig, AutoTokenizer
     from transformers.generation.logits_process import SynthIDTextWatermarkLogitsProcessor
-    tok = AutoTokenizer.from_pretrained(GEN_MODEL)
+    device = _device()
+    tok = AutoTokenizer.from_pretrained(gen_model)
+    vocab = AutoConfig.from_pretrained(gen_model).vocab_size
     gens = read_jsonl(work / "generations.jsonl")
     trans = read_jsonl(work / "translations.jsonl")
     text = {}  # (variant, condition, sent_id) -> text
@@ -201,10 +236,10 @@ def score(sources: list[dict], work: Path, conds: list[str]) -> dict:
     for s in sources:
         docs[s["doc_id"]].append(s["sent_id"])
         gold[s["sent_id"]] = s["gold"]
-    kgw = KGWProcessor(151936)
+    kgw = KGWProcessor(vocab)
     synth = SynthIDTextWatermarkLogitsProcessor(ngram_len=NGRAM, keys=SYNTHID_KEYS,
                                                 sampling_table_size=65536, sampling_table_seed=0,
-                                                context_history_size=1024, device=torch.device("cpu"))
+                                                context_history_size=1024, device=torch.device(device))
 
     def ids_of(doc: str, variant: str, cond: str) -> list[int]:
         joined = " ".join(text[(variant, cond, sid)] for sid in docs[doc])
@@ -214,18 +249,18 @@ def score(sources: list[dict], work: Path, conds: list[str]) -> dict:
         n = len(ids) - 1
         if n <= 0:
             return 0.0
-        hits = sum(1 for a, b in zip(ids, ids[1:]) if (kgw.green(a) == b).any().item())
+        hits = sum(1 for a, b in zip(ids, ids[1:]) if b in kgw.green_set(a))
         return (hits - GAMMA * n) / math.sqrt(n * GAMMA * (1 - GAMMA))
 
     def synth_mean(ids: list[int]) -> float:
-        x = torch.tensor([ids])
+        x = torch.tensor([ids], device=device)
         g = synth.compute_g_values(x)                      # (1, T-NGRAM+1, depth)
         m = synth.compute_context_repetition_mask(x)       # (1, T-NGRAM+1)
         m = m[:, :g.shape[1]].unsqueeze(-1).to(g.dtype)
         denom = m.sum() * g.shape[-1]
         return float((g * m).sum() / denom) if denom > 0 else 0.5
 
-    res = {"generator": GEN_MODEL, "translator": MT_MODEL, "docs": len(docs),
+    res = {"generator": gen_model, "translator": MT_MODEL, "docs": len(docs),
            "sentences": len(sources), "truthprint_valid_realization": wilson_ci(sum(valid.values()), len(valid)),
            "conditions": {}}
     for cond in ["clean"] + conds:
@@ -294,6 +329,8 @@ def main() -> int:
     ap.add_argument("--conds", nargs="+", default=["ko", "ar", "de"])
     ap.add_argument("--tries", type=int, default=4)
     ap.add_argument("--seed", type=int, default=20261023)
+    ap.add_argument("--model", default=GEN_MODEL,
+                    help="instruction generator (HF id); default is the committed 0.5B run")
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", default=None)
     ap.add_argument("--stage", choices=["all", "generate", "translate", "score"], default="all")
@@ -307,11 +344,11 @@ def main() -> int:
                             "gold": {k: v for k, v in f.items() if k != "sent_id"},
                             "source_text": doc["watermarked_text"][f["sent_id"]]})
     if args.stage in ("all", "generate"):
-        generate(sources, work, args.tries, args.seed)
+        generate(sources, work, args.tries, args.seed, gen_model=args.model)
     if args.stage in ("all", "translate"):
         translate(work, args.conds)
     if args.stage in ("all", "score"):
-        res = score(sources, work, args.conds)
+        res = score(sources, work, args.conds, gen_model=args.model)
         md = render(res)
         if args.out:
             Path(args.out + ".json").write_text(json.dumps(res, indent=2), encoding="utf-8")
