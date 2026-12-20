@@ -1,0 +1,37 @@
+{
+  "seed": 20261220,
+  "n": 50,
+  "source_sentences": 120,
+  "blinded_id_prefix": "ODH-",
+  "topics": {
+    "AI regulation": 4,
+    "agriculture and food security": 4,
+    "central banking and finance": 4,
+    "climate adaptation": 4,
+    "electricity grid and renewables": 5,
+    "energy policy": 4,
+    "ocean and fisheries": 4,
+    "public health": 4,
+    "semiconductor supply chains": 4,
+    "space exploration": 5,
+    "telecommunications": 4,
+    "urban transit": 4
+  },
+  "writers": {
+    "W1": 25,
+    "W2": 25
+  },
+  "languages": {
+    "ar": 13,
+    "de": 12,
+    "ko": 12,
+    "zh": 13
+  },
+  "extra_topic_docs": [
+    "OD05",
+    "OD07"
+  ],
+  "clean_core6_match": 40,
+  "trans_full9_match": 14,
+  "selection_sha256": "9c3485ba0de61397dcad1846a1dce22c22660f390ac4ac7b750a18c28529f611"
+}
