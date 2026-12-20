@@ -2,6 +2,21 @@
 import json
 from pathlib import Path
 
+def _close(a, b, tol=1e-9):
+    """Recursive comparison tolerant to cross-platform 1-ULP float differences."""
+    import math
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            return False
+        return all(_close(a[k], b[k], tol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_close(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(float(a), float(b), rel_tol=tol, abs_tol=tol)
+    return a == b
+
 from truthprint.canonical import extract_invariants_canonical
 from truthprint.multilingual import extract_invariants
 from truthprint.provenance import CONTRACTS
@@ -60,7 +75,7 @@ def test_same_text_diagnosis_matches_committed_result():
     res = json.loads(json.dumps(mod.evaluate(RESULTS / "realmt_b2", RESULTS / "same_text")))
     committed = json.loads((RESULTS / "same_text_diagnosis.json").read_text(encoding="utf-8"))
     for key in ("realization", "conditions", "template_control"):
-        assert res[key] == committed[key], key
+        assert _close(res[key], committed[key]), key
     r = committed["realization"]
     assert r["accepted_draw1"] == 487 and r["redrawn_draw2_4"] == 207 and r["no_valid_within_tries"] == 106
     # the first-sample decomposition must agree with the committed first-sample control

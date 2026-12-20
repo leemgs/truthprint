@@ -73,17 +73,18 @@ def _load_gold(folder: Path, used: set[str]) -> dict:
     return gold
 
 
-def _merge_translations(work: Path, base_name: str, extra_name: str, none_only: bool = False) -> dict:
+def _merge_translations(work: Path, base_name: str, extra_name: str, none_only: bool = False,
+                        extra_dir: Path | None = None) -> dict:
     text = {}
-    for name in (base_name, extra_name):
-        for r in _jsonl(work / name):
+    for d, name in ((work, base_name), (extra_dir or work, extra_name)):
+        for r in _jsonl(d / name):
             if none_only and r.get("variant", "none") != "none":
                 continue
             text[(r["condition"], r["sent_id"])] = r["text"]
     return text
 
 
-def evaluate(folder: Path, work: Path) -> dict:
+def evaluate(folder: Path, work: Path, extra_dir: Path | None = None) -> dict:
     gens_all = _jsonl(work / "generations.jsonl")
     gens = [g for g in gens_all if g["variant"] == "none"]
     used = {g["sent_id"] for g in gens}
@@ -117,8 +118,10 @@ def evaluate(folder: Path, work: Path) -> dict:
     }
 
     # translations: kept (validated) text and first samples
-    kept_tr = _merge_translations(work, "translations.jsonl", "translations_extra.jsonl", none_only=True)
-    first_extra = _merge_translations(work, "first_translations.jsonl", "first_translations_extra.jsonl")
+    kept_tr = _merge_translations(work, "translations.jsonl", "translations_extra.jsonl", none_only=True,
+                                  extra_dir=extra_dir)
+    first_extra = _merge_translations(work, "first_translations.jsonl", "first_translations_extra.jsonl",
+                                      extra_dir=extra_dir)
     first_tr = dict(kept_tr)
     first_tr.update(first_extra)  # redrawn sentences: their stored/translated first sample
     conds = [c for c in LANG_ORDER if any(k[0] == c for k in kept_tr) or any(k[0] == c for k in first_extra)]
@@ -263,8 +266,10 @@ def main() -> int:
     ap.add_argument("work", help="same-text work dir (generations.jsonl, translations)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--generator", default=None)
+    ap.add_argument("--extra-dir", default=None,
+                    help="optional directory with translations_extra.jsonl / first_translations_extra.jsonl")
     args = ap.parse_args()
-    res = evaluate(Path(args.folder), Path(args.work))
+    res = evaluate(Path(args.folder), Path(args.work), Path(args.extra_dir) if args.extra_dir else None)
     gen = args.generator or json.loads((Path(args.work) / "run_meta.json").read_text())["model"] \
         if (Path(args.work) / "run_meta.json").exists() else args.generator or "Qwen/Qwen2.5-0.5B-Instruct"
     md = render(res, gen)
