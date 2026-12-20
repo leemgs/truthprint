@@ -1,20 +1,21 @@
-# QUICKSTART — 복사/붙여넣기용 단계별 실행 가이드
+# QUICKSTART — Step-by-Step Copy/Paste Guide
 
-> **🚀 터미널이 부담되면 브라우저 노트북에서 셀만 실행하세요 (Kaggle/Colab 모두 지원):**
+> **🚀 If the terminal feels like a hassle, just run cells in a browser notebook (Kaggle and Colab both supported):**
 > - **Colab:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/leemgs/truthprint/blob/main/handoff/Truthprint_Handoff_Colab.ipynb)
-> - **Kaggle:** New Notebook → File → Import Notebook → Link 에
+> - **Kaggle:** New Notebook → File → Import Notebook → paste into Link
 >   `https://raw.githubusercontent.com/leemgs/truthprint/main/handoff/Truthprint_Handoff_Kaggle.ipynb`
->   붙여넣고, **Settings → Internet → On**.
+>   and set **Settings → Internet → On**.
 >
-> 노트북은 클론·설치·번역(무료 Google 번역)·주석 초안·검증·zip 다운로드까지 셀 실행만으로
-> 끝나며 환경을 자동 감지합니다. 아래는 로컬 터미널용 동일 절차입니다.
+> The notebook handles cloning, installation, translation (free Google Translate), annotation drafts,
+> validation, and zip download just by running cells, and detects the environment automatically.
+> Below is the same procedure for a local terminal.
 
-당신이 **직접 실행만 하면 되는** 순서입니다. 각 블록을 그대로 복사해 터미널에 붙여넣으세요.
-(macOS/Linux 기준. Windows는 PowerShell에서 `python3`→`python`으로 바꾸세요.)
+You only need to **run these yourself**. Copy each block directly into your terminal.
+(macOS/Linux. On Windows PowerShell, replace `python3` with `python`.)
 
 ---
 
-## STEP 0 — 저장소 받기 + 파이썬 준비
+## STEP 0 — Get the repository + prepare Python
 
 ```bash
 git clone https://github.com/leemgs/truthprint
@@ -26,34 +27,34 @@ cd code && python3 -m pip install -e ".[dev]" && cd ..
 
 ---
 
-## STEP 1 — 내가 만든 것들이 실제로 돌아가는지 확인 (선택이지만 권장)
+## STEP 1 — Confirm what I built actually runs (optional but recommended)
 
 ```bash
 cd code
 truthprint selftest          # P1–P4, L1–L3 => SELFTEST: PASS
-truthprint challenge         # 필드별 typed=1.000 / no_mac=0.000 / embed≈0.01
-pytest -q                    # 전체 테스트 통과
-python scripts/eval_challenge.py   # paper/results/challenge_results.md 재생성
+truthprint challenge         # per-field typed=1.000 / no_mac=0.000 / embed≈0.01
+pytest -q                    # full test suite passes
+python scripts/eval_challenge.py   # regenerate paper/results/challenge_results.md
 cd ..
 ```
 
 ---
 
-## STEP 2 — 작업 폴더 만들기 (예제 복사)
+## STEP 2 — Create a working folder (copy the examples)
 
 ```bash
 cp -r handoff/samples my_handoff_data
 ls my_handoff_data
 ```
 
-이제 `my_handoff_data/` 안의 파일을 **실제 데이터로** 채웁니다.
-`01_source_items.jsonl` 과 `split.json` 은 그대로 두세요(내가 제공).
+Now fill the files inside `my_handoff_data/` with **real data**.
+Leave `01_source_items.jsonl` and `split.json` as they are (provided by me).
 
 ---
 
-## STEP 3 — 번역할 원문 문장 목록 뽑기
+## STEP 3 — Extract the list of source sentences to translate
 
-아래를 실행하면 번역해야 할 영어 문장이 `to_translate.csv` 로 저장됩니다.
+Running the following saves the English sentences to translate into `to_translate.csv`.
 
 ```bash
 python3 - <<'PY'
@@ -73,33 +74,35 @@ PY
 
 ---
 
-## STEP 4 — 실제 번역기/패러프레이저로 변환하기  ⭐당신이 하는 핵심 작업
+## STEP 4 — Transform with a real translator/paraphraser  ⭐ your core task
 
-- `to_translate.csv` 의 `source_text` 를 **실제 시스템**(Google/DeepL/NLLB/GPT/Claude 등)으로
-  번역·패러프레이즈·요약합니다.
-- 그 결과를 `my_handoff_data/02_transformations.jsonl` 에 채웁니다.
-  예제 파일의 형식을 그대로 쓰되 다음 두 가지를 **반드시** 바꾸세요:
-  - `output_text` → 실제 변환 결과
-  - `system` → 실제 사용한 시스템 이름+버전 (`REPLACE...` 문구가 남아 있으면 안 됨)
-- 최소 언어쌍: EN→KO, EN→HI, KO→EN. 가능하면 round-trip / paraphrase / summary도.
+- Translate/paraphrase/summarize the `source_text` in `to_translate.csv` with a **real system**
+  (Google/DeepL/NLLB/GPT/Claude, etc.).
+- Fill the results into `my_handoff_data/02_transformations.jsonl`.
+  Use the example file's format, but **always change** these two:
+  - `output_text` → the actual transformed result
+  - `system` → the actual system name + version (no `REPLACE...` placeholder may remain)
+- Minimum language pairs: EN→KO, EN→HI, KO→EN. Also round-trip / paraphrase / summary if possible.
 
-형식 리마인더(한 줄에 JSON 하나):
+Format reminder (one JSON per line):
 
 ```json
-{"transform_id":"D0001-s1-ko","doc_id":"D0001","sent_id":"D0001-s1","transform_type":"translation","direction":"en->ko","system":"DeepL-2026.09","params":{},"output_text":"<실제 번역문>","round_trip":false}
+{"transform_id":"D0001-s1-ko","doc_id":"D0001","sent_id":"D0001-s1","transform_type":"translation","direction":"en->ko","system":"DeepL-2026.09","params":{},"output_text":"<actual translation>","round_trip":false}
 ```
 
 ---
 
-## STEP 5 — 변환문을 사람이 주석하기  ⭐당신이 하는 핵심 작업
+## STEP 5 — Human annotation of transformed sentences  ⭐ your core task
 
-- 각 `transform_id` 에 대해 변환문을 읽고 `my_handoff_data/03_annotations.jsonl` 을 채웁니다.
-- 채울 것: `invariants_observed`(6필드+agent/patient/predicate/quantity),
-  `carriers_observed`(voice active/passive, time_position front/end, reliable true/false),
-  `invariant_preserved`(의미 보존 여부). 필드 정의는 `handoff/schemas/SCHEMA_KO.md`.
-- 가능하면 주석자 2명(`annotator_id` 다르게).
+- For each `transform_id`, read the transformed sentence and fill
+  `my_handoff_data/03_annotations.jsonl`.
+- Fill: `invariants_observed` (6 fields + agent/patient/predicate/quantity),
+  `carriers_observed` (voice active/passive, time_position front/end, reliable true/false),
+  `invariant_preserved` (whether meaning was preserved). Field definitions are in
+  `handoff/schemas/SCHEMA_KO.md`.
+- If possible, use two annotators (different `annotator_id`).
 
-형식 리마인더:
+Format reminder:
 
 ```json
 {"transform_id":"D0001-s1-ko","annotator_id":"A1","invariants_observed":{"agent":"the developer","patient":"server error","predicate":"FIX","quantity":1,"polarity":"positive","time_dir":"previous","modality":"asserted","attribution":"none","causation":"none"},"carriers_observed":[{"carrier":"voice","value":"active","reliable":true},{"carrier":"time_position","value":"end","reliable":false}],"invariant_preserved":true,"notes":""}
@@ -107,52 +110,51 @@ PY
 
 ---
 
-## STEP 6 — (권장) 사람 의미동일성 판단 / (선택) baseline 출력
+## STEP 6 — (Recommended) Human meaning-equivalence judgment / (Optional) baseline outputs
 
 ```bash
-# 04_human_factuality.csv : benign/altering 쌍의 human_equivalent(1/0) 채우기
-# 05_baseline_outputs.jsonl : SynthID/SemStamp 등 공식 구현 검출 점수 (있으면)
+# 04_human_factuality.csv : fill human_equivalent(1/0) for benign/altering pairs
+# 05_baseline_outputs.jsonl : official baseline detector scores such as SynthID/SemStamp (if available)
 ```
 
-둘 다 예제 형식을 그대로 따르면 됩니다. 어려우면 STEP 6은 건너뛰어도 됩니다.
+Both just follow the example formats. If difficult, you can skip STEP 6.
 
 ---
 
-## STEP 7 — 검증기로 형식 점검 (에러 0이 될 때까지 반복)
+## STEP 7 — Check the format with the validator (repeat until 0 errors)
 
 ```bash
 python3 handoff/validate_handoff.py my_handoff_data
 ```
 
-- `RESULT: READY` 가 뜨면 완료.
-- `PLACEHOLDER` 경고가 남아 있으면 STEP 4에서 `output_text`/`system` 을 아직 안 바꾼 것.
-- `[ERROR]` 가 있으면 해당 줄을 고치고 다시 실행.
+- When `RESULT: READY` appears, you are done.
+- If `PLACEHOLDER` warnings remain, `output_text`/`system` in STEP 4 were not changed yet.
+- If `[ERROR]` appears, fix that line and run again.
 
 ---
 
-## STEP 8 — 나에게 전달
+## STEP 8 — Send it to me
 
-검증이 `READY` 가 되면, 이 세션에 이렇게 알려주세요:
+Once validation says `READY`, tell me in this session:
 
 ```
-my_handoff_data 채웠고 validate READY 떴어. 실측 실험 돌려서 논문 표 채워줘.
+Filled my_handoff_data and validate says READY. Please run the real experiments and fill the paper tables.
 ```
 
-- 폴더를 커밋해서 푸시하거나(예: `git checkout -b data/handoff && cp -r my_handoff_data handoff/real_data && git add -A && git commit -m "add real handoff data" && git push -u origin data/handoff`),
-  또는 파일을 첨부해 주세요.
-- 그러면 제가: 실제 변환문에 대해 검출 실행 → held-out 보정 → TPR@{1,0.1,0.01}%FPR +
-  bootstrap 95% CI → 필드별 지표·ValidRemoval·ablation → baseline 공정비교 →
-  `paper/main.tex` 표/본문에 **실측 수치**로 반영(+acl 동기화)합니다.
+- Commit and push the folder (e.g., `git checkout -b data/handoff && cp -r my_handoff_data handoff/real_data && git add -A && git commit -m "add real handoff data" && git push -u origin data/handoff`),
+  or attach the files.
+- Then I will: run detection on the real transformations → held-out calibration → TPR@{1, 0.1, 0.01}%FPR +
+  bootstrap 95% CI → per-field metrics/ValidRemoval/ablation → fair baseline comparison →
+  reflect **measured numbers** in `paper/main.tex` tables/body (+ ACL synchronization).
 
 ---
 
-## 자주 막히는 곳
+## Common Sticking Points
 
-- `pip install` 이 느리면 재시도하세요(네트워크). `-e "code/[dev]"` 는 repo 루트에서 실행.
-- JSONL은 **한 줄=JSON 하나**. 쉼표로 잇거나 배열로 감싸지 마세요.
-- `nonce_hex`/`key_id`/`message_bits` 는 절대 바꾸지 마세요(바꾸면 검출 실패).
-- 작게 시작해도 됩니다: 언어쌍당 5~10문서로 파일럿 → 파이프라인 확인 후 규모 확대.
-- **노트북 STEP 4에서 `TooManyRequests`(429)** 가 계속 뜨면(특히 Kaggle) 데이터센터 IP가
-  Google 무료 엔드포인트에서 차단된 것입니다. STEP 4는 이미 **MyMemory→Google** 순으로
-  폴백하지만, 둘 다 막히면 **STEP 4B(로컬 NLLB)** 셀을 실행하세요 — 모델을 내려받아
-  오프라인으로 번역하므로 IP 차단과 무관하게 동작합니다.
+- If `pip install` is slow, retry (network). `-e "code/[dev]"` is run from the repository root.
+- JSONL is **one JSON per line**. Do not join with commas or wrap in an array.
+- Never change `nonce_hex`/`key_id`/`message_bits` (changing them breaks detection).
+- Starting small is fine: 5–10 documents per language pair as a pilot → confirm the pipeline, then scale up.
+- If **`TooManyRequests` (429)** keeps appearing in notebook STEP 4 (especially on Kaggle), the data-center IP
+  is blocked by Google's free endpoint. STEP 4 already falls back **MyMemory → Google**, but if both are
+  blocked, run **STEP 4B (local NLLB)** — it downloads the model and translates **offline**, independent of IP blocks.

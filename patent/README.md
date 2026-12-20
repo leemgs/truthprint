@@ -13,7 +13,7 @@ of the Truthprint semantic provenance watermarking method and system.
 
 | Language | Title |
 |---|---|
-| 국문 | 의미 불변식 계약 기반 번역·패러프레이즈 강건 텍스트 출처 워터마킹 방법 및 장치 |
+| Korean | Meaning-invariant-contract-based translation- and paraphrase-robust text provenance watermarking method and apparatus |
 | English | Invariant-Constrained Semantic Provenance Watermarking for Robust Text Attribution |
 
 Reference number: **TP-2026-001**
@@ -102,4 +102,4 @@ while the invention survives and additionally authenticates:
 |---|---|
 | [`paper/`](../paper/) | IEEE Transactions on Computers manuscript — provides formal proofs (Thm. 1–2, Prop. 1–2) that support the novelty and inventive step arguments |
 | [`code/`](../code/) | Reference implementation — verifies properties P1–P4 and L1–L3 cited in the disclosure |
-| [`docs/`](../docs/) | Korean-language public explainer (GitHub Pages) |
+| [`docs/`](../docs/) | English-language public explainer (GitHub Pages) |

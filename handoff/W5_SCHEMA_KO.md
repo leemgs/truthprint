@@ -1,43 +1,42 @@
-# W5 neural 파서 — 데이터 스키마
+# W5 Neural Parser — Data Schema
 
-주 트랙 리뷰 W5("lexicon이 아닌 wide-coverage 파서")를 위한 산출물 스키마.
-노트북 `Truthprint_W5_NeuralParser_Kaggle.ipynb`가 아래를 생성하고,
-`code/scripts/eval_neural_parser.py`가 채점합니다.
+Output schema for main-track review W5 ("a wide-coverage parser, not a lexicon").
+The notebook `Truthprint_W5_NeuralParser_Kaggle.ipynb` produces the following, and
+`code/scripts/eval_neural_parser.py` scores it.
 
 ## `neural_parser_outputs.jsonl`
-한 줄 = 한 (문장, 조건) 레코드.
+One line = one (sentence, condition) record.
 
-| 필드 | 타입 | 의미 |
+| Field | Type | Meaning |
 |---|---|---|
-| `sent_id` | str | 문장 식별자 |
-| `lang` | str | `en`\|`ko`\|`hi`\|`zh`\|`ar`\|`de` (파서에 넘길 언어) |
+| `sent_id` | str | Sentence identifier |
+| `lang` | str | `en`\|`ko`\|`hi`\|`zh`\|`ar`\|`de` (language passed to the parser) |
 | `condition` | str | `clean`\|`rt`\|`ko`\|`hi`\|`zh`\|`ar`\|`de` |
-| `domain` | str | `template`(폐쇄 어휘) \| `open`(개방 도메인, out-of-vocabulary) |
-| `text` | str | (번역된) 문장 원문 |
-| `gold` | dict | 9개 불변 필드의 정답 (agent, patient, predicate, polarity, quantity, time_dir, modality, attribution, causation) |
-| `pred` | dict | neural 모델이 추출한 9개 필드 (JSON) |
+| `domain` | str | `template` (closed vocabulary) \| `open` (open domain, out-of-vocabulary) |
+| `text` | str | (Translated) sentence text |
+| `gold` | dict | Gold values for the nine invariant fields (agent, patient, predicate, polarity, quantity, time_dir, modality, attribution, causation) |
+| `pred` | dict | The nine fields extracted by the neural model (JSON) |
 
-## 채점기 사용
+## Using the scorer
 ```bash
 python3 code/scripts/eval_neural_parser.py neural_parser_outputs.jsonl --out paper/results
 ```
-출력 `neural_parser.{json,md}`:
-- **필드별 복원율**(pred==gold, Wilson CI) 및 all-exact,
-- **도메인별**(template vs open) 복원율,
-- **lexicon vs neural head-to-head** — 채점기가 동일 `text`에 리포의 어휘집
-  추출기(`multilingual.extract_invariants`)를 돌려 두 프론트엔드를 같은 입력에서 비교.
+Output `neural_parser.{json,md}`:
+- **Per-field recovery** (pred==gold, Wilson CI) and all-exact,
+- **Per-domain** (template vs. open) recovery,
+- **lexicon vs. neural head-to-head** — the scorer runs the repository's lexicon extractor
+  (`multilingual.extract_invariants`) on the same `text` to compare both frontends on the same input.
 
-## 핵심: 왜 이게 W5를 닫나
-- 어휘집 추출기는 폐쇄 도메인에선 강하지만 개방 도메인 어휘("central bank", "RAISE"
-  등)에서 abstain/오독합니다.
-- neural 파서(instruct LLM → 9필드 JSON, `truthprint.neural_parser`)는 **동일
-  드롭인 인터페이스**(`extract(text,lang)->dict`)라 provenance/authentication 코드를
-  바꾸지 않고 교체됩니다.
-- 결정적 결과는 `open` 도메인 행: 어휘집이 무너지는 곳에서 neural이 버티면, 논문이
-  "다음 단계"로 남겨둔 wide-coverage 파서가 실측됩니다.
+## Key: why this closes W5
+- The lexicon extractor is strong in the closed domain but abstains/misreads on open-domain vocabulary
+  ("central bank", "RAISE", etc.).
+- The neural parser (instruct LLM → nine-field JSON, `truthprint.neural_parser`) has the **same drop-in
+  interface** (`extract(text,lang)->dict`), so provenance/authentication code can be swapped without changes.
+- The decisive result is the `open` domain rows: where the lexicon breaks down, the neural parser holding
+  up measures the wide-coverage parser that the paper left as "future work."
 
-## 정직성 노트
-- open-domain gold는 노트북에 소량 하드코딩(6문장). 규모를 키우려면 문장·gold를 추가하고
-  요청 주세요. 실제 대규모 평가에는 사람 주석(κ 포함)이 권장됩니다(NEXT_STEPS B3).
-- `pred`는 모델 출력을 `neural_parser.parse_response`로 정규화한 것이며, 파싱 실패
-  필드는 정직하게 `None`(추측 아님)으로 남습니다.
+## Honesty notes
+- Open-domain gold is a small hardcoded set in the notebook (six sentences). To scale up, ask me to add sentences/gold.
+  Large-scale real evaluation should use human annotation (with κ; NEXT_STEPS B3).
+- `pred` is the model output normalized by `neural_parser.parse_response`; fields that fail parsing are
+  honestly left as `None` (not guessed).

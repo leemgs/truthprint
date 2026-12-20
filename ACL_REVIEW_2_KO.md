@@ -1,119 +1,126 @@
-# Truthprint ACL 모의 리뷰 2: 이론·보안 및 실증 관점
+# Truthprint ACL Mock Review 2: Theory, Security, and Empirical Perspectives
 
-## 총평
+## Overall Assessment
 
-**판정: Reject (2/5), 확신도 5/5.** 첫 번째 리뷰보다 이 리뷰는 아이디어의 매력보다
-주장과 증거 사이의 논리적 연결을 엄격하게 본다. typed invariant contract는 유용한
-설계 원칙이고 MAC/ECC 결합도 합리적이지만, 현재 논문은 완성된 NLP watermarking
-시스템의 평가라기보다 시스템 명세와 코딩 코어의 proof of concept에 가깝다. ACL main
-conference에서 요구할 핵심 증거인 실제 생성 품질, 다국어 parser 정확도, 변환 후 검출,
-공정한 baseline 비교가 없다.
+**Verdict: Reject (2/5), confidence 5/5.** More than the first review, this review
+scrutinizes the logical link between claims and evidence rather than the appeal of the
+idea. The typed invariant contract is a useful design principle and the MAC/ECC
+combination is reasonable, but the current paper is closer to a system specification
+and a proof of concept for the coding core than to an evaluation of a completed NLP
+watermarking system. It lacks the key evidence required at ACL main conference: real
+generation quality, multilingual parser accuracy, post-transformation detection, and
+fair baseline comparisons.
 
-## 점수와 근거
+## Scores and Rationale
 
-| 평가축 | 점수 | 근거 |
+| Evaluation axis | Score | Rationale |
 |---|---:|---|
-| 기여도 | 3/5 | 의미 보존을 field-level contract로 다룬 framing은 유용하지만 NLP frontend가 구현되지 않음 |
-| 기술적 건전성 | 2/5 | 조건부 정리 자체는 합리적이나 핵심 조건인 validator soundness가 검증되지 않음 |
-| novelty | 2.5/5 | 기존 semantic/structured watermark에 mutability typing, MAC, ECC를 결합한 system novelty; 새 학습법이나 decoding algorithm은 아님 |
-| 실험 | 1/5 | synthetic erasure와 closed template만으로 실제 MT/LLM robustness를 판단할 수 없음 |
-| 명료성 | 4/5 | 한계 표시는 좋아졌으나 본문에 roadmap과 미래 실험이 과도함 |
-| 재현성 | 4/5 (코어만) | 코딩·암호 계층은 재현 가능하지만 논문의 중심 NLP 주장은 재현 대상이 아님 |
+| Contribution | 3/5 | Field-level contract framing for meaning preservation is useful, but the NLP frontend is not implemented |
+| Technical soundness | 2/5 | The conditional theorems are reasonable, but the key condition—validator soundness—is unverified |
+| Novelty | 2.5/5 | System novelty from combining mutability typing, MAC, and ECC with existing semantic/structured watermarking; no new learning or decoding algorithm |
+| Experiments | 1/5 | Synthetic erasure and closed templates alone cannot judge real MT/LLM robustness |
+| Clarity | 4/5 | Limitation disclosure improved, but the body contains excessive roadmap and future experiments |
+| Reproducibility | 4/5 (core only) | The coding and cryptographic layers reproduce, but the paper's central NLP claims are not reproducible yet |
 
-## 강점
+## Strengths
 
-1. **실패를 erasure로 처리한다.** 불확실한 carrier를 억지로 bit로 읽지 않는 보수적
-   설계는 실제 provenance 시스템에 적합하다.
-2. **인증과 통계 검출을 분리할 가능성이 있다.** payload recovery 뒤 MAC을 확인하는
-   구조는 단순 similarity score보다 provenance claim을 명확하게 만들 수 있다.
-3. **의미 오류 유형이 구체적이다.** negation, number, temporal scope, modality,
-   attribution, causal direction을 별도 필드로 보는 것은 generic embedding similarity의
-   맹점을 잘 드러낸다.
-4. **재현 가능한 코어가 있다.** canonicalization, keyed mapping, GF(2) erasure decoding,
-   truncated HMAC의 조합은 실행 가능한 artifact로 제공된다.
+1. **Treats failure as erasure.** The conservative design that does not force an
+   uncertain carrier into a bit suits real provenance systems.
+2. **Promising separation of authentication and statistical detection.** Verifying a
+   MAC after payload recovery can make provenance claims clearer than a similarity score.
+3. **Specific meaning-error types.** Treating negation, number, temporal scope,
+   modality, attribution, and causal direction as separate fields well exposes the blind
+   spots of generic embedding similarity.
+4. **Reproducible core.** Canonicalization, keyed mapping, GF(2) erasure decoding, and
+   truncated HMAC are provided as a runnable artifact.
 
-## 주요 지적사항
+## Major Criticisms
 
-### 1. 정리의 가장 강한 가정이 실제 연구 문제와 동일하다
+### 1. The theorem's strongest assumption is the research problem itself
 
-protected-field fidelity는 sound parser/validator를 가정한다. 그러나 번역과
-패러프레이즈 뒤 negation, scope, attribution을 동일하게 복원하는 sound frontend가 바로
-해결해야 할 NLP 문제다. 이 가정 아래의 명제는 IR 내부 일관성을 보여주지만 자연어
-출력의 사실 보존을 증명하지 않는다.
+Protected-field fidelity assumes a sound parser/validator. However, a sound frontend
+that recovers negation, scope, and attribution identically after translation and
+paraphrasing is exactly the NLP problem that must be solved. A proposition under this
+assumption shows internal IR consistency, not factual preservation of natural-language
+output.
 
-**요구 실험:** field별 extraction precision/recall, 변환 전후 consistency, human
-factual-equivalence를 보고하고 parser confidence에 따른 fidelity--coverage curve를
-제시하라. 전체 문장을 하나의 accuracy로 합치지 말고 polarity, number, time,
-attribution, causality를 분리하라.
+**Required experiment:** Report per-field extraction precision/recall, pre/post
+consistency, and human factual equivalence, and show fidelity–coverage curves by parser
+confidence. Do not collapse the whole sentence into one accuracy; separate polarity,
+number, time, attribution, and causality.
 
-### 2. nonce를 detector가 어떻게 얻는지 정의되지 않았다
+### 2. How the detector obtains the nonce is undefined
 
-reference API는 nonce를 detector 입력으로 받는다. 실제 텍스트에서 nonce를 먼저 알아야
-keyed carrier mapping을 역산할 수 있으므로, out-of-band lookup인지 후보 nonce 탐색인지
-프로토콜이 필요하다. 후보 key--nonce 수가 늘면 tag verification 기회와 시스템 FPR도
-늘어난다.
+The reference API takes the nonce as detector input. In real text, the nonce must be
+known first to invert the keyed carrier mapping, so a protocol is needed: out-of-band
+lookup or candidate nonce search? As the number of candidate key–nonce pairs grows, tag
+verification opportunities and system FPR also grow.
 
-**요구 수정:** nonce discovery, key rotation, registry retention, collision/reuse 정책을
-명시하고 후보 수에 따른 latency와 false-positive budget을 평가하라.
+**Required fix:** Specify nonce discovery, key rotation, registry retention, and
+collision/reuse policies, and evaluate latency and false-positive budget by candidate
+count.
 
-### 3. 보안 게임에서 forgery, replay, splicing이 혼재한다
+### 3. Forgery, replay, and splicing are mixed in the security game
 
-유효한 기존 문서의 재전송은 MAC forgery가 아니다. 인증된 문단을 다른 문서에 삽입하는
-splicing도 document-level provenance와 paragraph-level provenance에서 의미가 다르다.
-기존 theorem의 fresh tuple 조건은 forgery만 다루므로, 배포 주장을 그보다 넓게 읽으면
-안 된다.
+Replaying a valid existing document is not MAC forgery. Splicing an authenticated
+paragraph into another document also means different things for document-level and
+paragraph-level provenance. The fresh-tuple condition in the theorem covers only
+forgery, so deployment claims must not be read more broadly.
 
-**요구 수정:** (a) fresh-payload forgery, (b) exact replay, (c) paragraph splicing,
-(d) detector-oracle removal을 별도 게임과 지표로 정의하라. paragraph ID와 document root
-binding을 포함한 대안을 ablation하라.
+**Required fix:** Define separate games and metrics for (a) fresh-payload forgery,
+(b) exact replay, (c) paragraph splicing, and (d) detector-oracle removal. Ablate
+alternatives including paragraph ID and document root binding.
 
-### 4. tag bound는 end-to-end FPR이 아니다
+### 4. The tag bound is not end-to-end FPR
 
-$2^{-\tau}$는 독립적인 한 candidate가 idealized tag check를 통과할 확률이다. parser가
-여러 후보 payload, nonce, key를 탐색하면 union bound의 시험 횟수가 필요하다. statistical
-fallback은 전혀 다른 calibration 문제다. MAC의 EUF-CMA advantage에 blind-guessing 항을
-다시 더하면 동일 위험을 이중 계산할 수도 있다.
+$2^{-\tau}$ is the probability that a single independent candidate passes the idealized
+tag check. If the parser searches over multiple candidate payloads, nonces, and keys, a
+union-bound trial count is needed. The statistical fallback is an entirely different
+calibration problem. Re-adding a blind-guessing term to the MAC's EUF-CMA advantage may
+double-count the same risk.
 
-**적용한 수정:** 원고는 fresh-payload EUF-CMA reduction과 ideal-PRF candidate bound를
-분리하고, guessing loss가 EUF-CMA advantage에 이미 포함됨을 명시하도록 수정했다.
+**Applied fix:** Revised the manuscript to separate the fresh-payload EUF-CMA reduction
+from the ideal-PRF candidate bound, and to state that the guessing loss is already
+included in the EUF-CMA advantage.
 
-### 5. novelty는 구성요소가 아니라 상호작용으로 입증해야 한다
+### 5. Novelty must be demonstrated through interaction, not components
 
-typed schema, MAC, ECC, semantic carrier는 각각 알려진 아이디어다. 따라서 novelty는
-결합이 만드는 새로운 Pareto improvement로 보여야 한다. 현재는 그 상호작용을 실제
-텍스트에서 검증하지 않았다.
+Typed schema, MAC, ECC, and semantic carriers are each known ideas. Novelty must
+therefore be shown as a new Pareto improvement created by the combination. That
+interaction has not been verified on real text.
 
-**필수 ablation:** full model, no validator, embedding-only validator, no invariant
-binding, no ECC, no erasure abstention, structure-only baseline을 같은 generation budget과
-고정 FPR에서 비교하라.
+**Required ablations:** Compare full model, no validator, embedding-only validator, no
+invariant binding, no ECC, no erasure abstention, and structure-only baseline under the
+same generation budget and fixed FPR.
 
-### 6. diagnostic baseline 표는 삭제 또는 appendix 이동이 낫다
+### 6. The diagnostic baseline table should be deleted or moved to the appendix
 
-token replacement parameter를 크게 설정하고 token proxy가 붕괴하는 결과는 channel
-정의의 직접적 귀결이다. 명확한 disclaimer가 있어도 독자는 숫자를 실제 baseline
-성능으로 오해할 수 있다. 특히 Truthprint만 실제 문장 BLEU를 보고하고 다른 방법은
-quality를 측정하지 않아 main result table로는 공정하지 않다.
+Setting token replacement parameters large and observing token proxies collapse is a
+direct consequence of the channel definition. Even with a clear disclaimer, readers may
+mistake the numbers for real baseline performance. In particular, only Truthprint
+reports real-sentence BLEU while other methods' quality is unmeasured, so it is not fair
+as a main result table.
 
-**권고:** 본문에서는 simulator regression test만 한 문장으로 언급하고 수치 표는
-appendix/artifact로 이동하라. 확보한 공간에 claim--evidence table과 실제 error case를
-배치하라.
+**Recommendation:** Mention the simulator only as a one-sentence regression test in the
+body and move the numeric table to the appendix/artifact. Use the freed space for a
+claim–evidence table and real error cases.
 
-## ACL 제출을 위한 최소 조건
+## Minimum Requirements for ACL Submission
 
-1. 실제 LLM 2종, MT 2종, 최소 3개 언어쌍의 end-to-end 결과.
-2. 공식 또는 저자가 검증한 baseline 구현과 동일 generation/quality budget.
-3. 문서 단위 held-out calibration 및 TPR@0.1%/0.01% FPR의 bootstrap confidence interval.
-4. semantic-field challenge set과 사람 주석 기반 frontend 평가.
-5. replay, splicing, adaptive removal 및 nonce-search 실험.
-6. full component ablation과 capacity/abstention/length curve.
+1. End-to-end results with two real LLMs, two MT systems, and at least three language pairs.
+2. Official or author-validated baseline implementations under the same generation/quality budget.
+3. Document-level held-out calibration and bootstrap confidence intervals for TPR at 0.1%/0.01% FPR.
+4. A semantic-field challenge set and human-annotated frontend evaluation.
+5. Experiments on replay, splicing, adaptive removal, and nonce search.
+6. Full component ablations and capacity/abstention/length curves.
 
-## 반영된 원고 변경
+## Manuscript Changes Reflected
 
-- demonstrated, conditional, not established를 구분하는 claim--evidence table을 추가했다.
-- EUF-CMA theorem에서 blind guessing을 중복 가산하지 않도록 fresh-forgery 표현을 고쳤다.
-- per-candidate tag bound와 end-to-end FPR/calibration을 분리했다.
-- nonce가 reference API에 out-of-band로 주어짐을 공개하고 nonce resolution, replay,
-  splicing의 배포 요구사항을 추가했다.
+- Added a claim–evidence table distinguishing demonstrated, conditional, and not established.
+- Fixed the EUF-CMA theorem's fresh-forgery formulation to avoid double-counting blind guessing.
+- Separated the per-candidate tag bound from end-to-end FPR/calibration.
+- Disclosed that the nonce is given to the reference API out-of-band, and added deployment
+  requirements for nonce resolution, replay, and splicing.
 
-이 변경은 논리적 범위를 더 정확히 만들지만 새로운 실험 증거를 만들지는 않는다.
-따라서 현재 판정은 유지한다.
+These changes make the logical scope more accurate but create no new experimental
+evidence. Therefore the current verdict stands.

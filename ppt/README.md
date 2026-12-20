@@ -7,12 +7,12 @@ audiences.
 
 | File | Language | Format | Audience |
 |---|---|---|---|
-| `truthprint_presentation_ko_20260723.pptx` | 한국어 | 12-slide deck | Team / internal sharing |
+| `truthprint_presentation_ko_20260723.pptx` | Korean | 12-slide deck | Team / internal sharing |
 | `truthprint-poster-en-1page.pptx` | English | 1-page poster (40 × 30 in) | Conference / research venue |
 
 ---
 
-## `truthprint_presentation_ko_20260723.pptx` — Korean presentation deck
+## `truthprint_presentation_ko_20260723.pptx` — Korean-language presentation deck
 
 **Purpose:** Internal sharing and team briefing on the Truthprint research idea.
 
@@ -20,17 +20,17 @@ audiences.
 
 | # | Section | Key message |
 |---|---|---|
-| 1 | Title | 번역·패러프레이즈에도 지워지지 않는 AI 생성 텍스트 출처 워터마킹 |
-| 2 | 왜 필요한가 | EU AI Act 제50조 규제 / 모델 붕괴 위험 / 기존 방식의 한계 |
-| 3 | 핵심 아이디어 | 토큰이 아니라 '의미(불변식)'에 워터마크를 새긴다 |
-| 4 | 동작 방식 | 인코딩 5단계 + 탐지 5단계 파이프라인 |
-| 5 | 왜 강건한가 | 번역·패러프레이즈는 ECC로 복구; 의미 훼손은 MAC 실패로 차단 |
-| 6 | 형식적 보장 | Thm. 1 위조 불가, Thm. 2 오탐 상한 2⁻ᵗᵃᵘ, Prop. 2 소거 절벽 |
-| 7 | 구현·검증 | P1–P4 + L1–L3 속성, 18/18 테스트 통과, 세밀 소거 절벽(42%→100%, 50%→29%) + 베이스라인 4종 대비 |
-| 8 | 기존 방식과 차이 | 측정된 번역 강건성: 토큰 방식(SynthID/KGW·DEW) TPR 0.00–0.02 붕괴 vs 의미층(SemStamp·SWAN·Truthprint) 생존, Truthprint만 인증(MAC) |
-| 9 | 실용성 | LLM 재학습 불필요, 인라인/비동기 배포, 단락별 위치 확인 |
-| 10 | 한계·로드맵 | Stage-1 한정 파서 / 고차수 캐리어 / 다국어 인터링구아 확장 |
-| 11 | 참고 자료 | 핵심 참고문헌 목록 |
+| 1 | Title | AI-generated text provenance watermarking that cannot be erased by translation or paraphrasing |
+| 2 | Why it matters | EU AI Act Article 50 regulation / model-collapse risk / limits of existing methods |
+| 3 | Core idea | Carve the watermark into 'meaning (invariants)', not tokens |
+| 4 | How it works | Five-step encoding + five-step detection pipeline |
+| 5 | Why it is robust | Translation/paraphrase recovered by ECC; meaning damage blocked by MAC failure |
+| 6 | Formal guarantees | Thm. 1 unforgeability, Thm. 2 false-positive bound 2⁻ᵗᵃᵘ, Prop. 2 erasure cliff |
+| 7 | Implementation and verification | P1–P4 + L1–L3 properties, 18/18 tests pass, fine-grained erasure cliff (42%→100%, 50%→29%) + comparison with 4 baselines |
+| 8 | Difference from existing methods | Measured translation robustness: token methods (SynthID/KGW·DEW) collapse at TPR 0.00–0.02 vs. meaning-layer methods (SemStamp·SWAN·Truthprint) survive; only Truthprint authenticates (MAC) |
+| 9 | Practicality | No LLM retraining needed, inline/asynchronous deployment, per-paragraph localization |
+| 10 | Limitations and roadmap | Stage-1-limited parser / higher-arity carriers / multilingual interlingua extension |
+| 11 | References | List of key references |
 | 12 | Q&A | — |
 
 ---
@@ -80,5 +80,5 @@ while semantic-layer marks survive — reproduced from `code/scripts/eval_baseli
 |---|---|
 | [`paper/`](../paper/) | Full manuscript with formal proofs backing the poster's claims |
 | [`code/`](../code/) | Reference implementation that produced the P1–P4 / L1–L3 numbers |
-| [`docs/`](../docs/) | Korean-language public homepage built from this presentation content |
+| [`docs/`](../docs/) | English-language public homepage built from this presentation content |
 | [`patent/`](../patent/) | Patent application preparation materials |

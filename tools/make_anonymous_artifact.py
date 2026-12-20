@@ -62,38 +62,7 @@ SCRUB = [
 ]
 HANGUL = re.compile("[\uac00-\ud7a3]")
 
-# The notebook that produced the committed NLLB run has Korean instructions and
-# comments (no Korean data); the artifact carries them in English.
-NOTEBOOK_EN = {
-    "다국어 의미기반 실측": "multilingual meaning-layer measurement",
-    "**사람 주석 불필요.** 소스 생성 → NLLB로 5개 언어(+round-trip) 번역 → eval 실행 → zip.":
-        "**No human annotation needed.** Generate sources → translate into 5 languages (+ round trip) with NLLB → run the evaluation → zip.",
-    "셀을 위에서부터 실행하세요.": "Run the cells from the top.",
-    "오른쪽 Settings → **Internet: On** (모델 다운로드 필요). Accelerator는":
-        "Settings (right) → **Internet: On** (needed to download the model). As accelerator,",
-    "None(CPU)로 충분하며, GPU가 있으면 번역이 더 빠릅니다.": "None (CPU) is enough; a GPU makes translation faster.",
-    "## 셀 1 — 환경 감지 + 클론 + 설치": "## Cell 1 — detect environment, clone, install",
-    "git clone 실패 -> 인터넷(Internet: On)을 확인하세요.": "git clone failed -> check that Internet is On.",
-    "## 셀 2 — 실제-규모 영어 소스 생성 (문서 수 조절 가능)": "## Cell 2 — generate the English sources (number of documents adjustable)",
-    "# 문서↑ = 신뢰구간(CI)↑. 50 권장(GPU면 ~5분). 파일럿은 10.": "# more documents = tighter CIs; 50 recommended (~5 min on a GPU); pilot: 10.",
-    "## 셀 3 — NLLB로 5개 언어 + round-trip 번역 (실제 MT, GPU 자동/배치)":
-        "## Cell 3 — translate into 5 languages + round trip with NLLB (real MT, GPU used automatically, batched)",
-    "모델 최초 다운로드는 약 2.4GB(1회). **GPU가 있으면 자동 사용**되어 훨씬 빠릅니다.":
-        "The first model download is about 2.4 GB (once). **A GPU is used automatically** if present and is much faster.",
-    "(Kaggle: 오른쪽 Settings → Accelerator → **GPU T4 x2** 권장. 없으면 CPU로도 동작.)":
-        "(Kaggle: Settings → Accelerator → **GPU T4 x2** recommended; CPU also works.)",
-    "# 대상 언어(추가/삭제 가능)": "# target languages (add or remove)",
-    "# GPU면 그대로, CPU 메모리 부족 시 8로 낮추세요.": "# keep on a GPU; lower to 8 if CPU memory is short.",
-    "## 셀 4 — 실측 실행 (필드 복원율 + 의미기반 provenance 인증)":
-        "## Cell 4 — run the measurement (field recovery + meaning-based provenance authentication)",
-    "두 표가 이 데이터의 정직한 실측입니다(ko/hi/zh/ar/de/round-trip).":
-        "The two tables are the measurement on this data (ko/hi/zh/ar/de/round trip).",
-    "## 셀 5 — 결과 zip 만들기 → 나에게 전달": "## Cell 5 — package the results as a zip",
-    "아래 링크 클릭해 다운로드 (Kaggle/로컬):": "Click the link below to download (Kaggle/local):",
-    "수동 다운로드 경로:": "Manual download path:",
-    "Kaggle이면 오른쪽 파일 패널에서 b2_results.zip 우클릭 -> Download 도 가능합니다.":
-        "On Kaggle you can also right-click b2_results.zip in the file panel -> Download.",
-}
+# The handoff notebooks are already written in English; no runtime translation is needed.
 
 README = """# Truthprint — anonymized supplementary artifact
 
@@ -216,9 +185,6 @@ def build(dest: Path) -> list[str]:
             text = data.decode("utf-8")
             for pat, rep in SCRUB:
                 text = pat.sub(rep, text)
-            if f.endswith(".ipynb"):
-                for ko, en in NOTEBOOK_EN.items():
-                    text = text.replace(ko, en)
             dst.write_text(text, encoding="utf-8")
         else:
             dst.write_bytes(data)

@@ -42,7 +42,7 @@ exactly this gap: a durable, authenticated provenance mark.
 
 ## Repository layout
 
-The four Korean mock reviews provide complementary ACL perspectives:
+The mock reviews provide complementary ACL perspectives:
 [`ACL_REVIEW_KO.md`](ACL_REVIEW_KO.md) focuses on empirical readiness,
 [`ACL_REVIEW_2_KO.md`](ACL_REVIEW_2_KO.md) audits theoretical scope, security
 games, nonce resolution, and novelty,
@@ -61,7 +61,7 @@ supporting materials.
 truthprint/
 ├── assets/     # project logo and shared images
 ├── code/       # reference implementation (Python, standard-library only) + tests
-├── docs/       # Korean-language explainer homepage (GitHub Pages ready)
+├── docs/       # English-language explainer homepage (GitHub Pages ready)
 ├── handoff/    # data handoff kit: what to collect for the real end-to-end eval
 ├── paper/      # IEEEtran LaTeX source, references, and compiled PDF
 ├── patent/     # patent presentation materials
@@ -71,7 +71,7 @@ truthprint/
 | Directory | Contents | Start here |
 |---|---|---|
 | [`code/`](code/) | The `truthprint` package, CLI, examples, tests, and CI. No runtime dependencies. | [`code/README.md`](code/README.md) |
-| [`docs/`](docs/) | 한국어 소개 홈페이지 — a Korean-language explainer of the research idea, built from the project slides. Enable GitHub Pages on `/docs` to publish it. | [`docs/index.html`](docs/index.html) |
+| [`docs/`](docs/) | English-language explainer homepage — an English-language explainer of the research idea, built from the project slides. Enable GitHub Pages on `/docs` to publish it. | [`docs/index.html`](docs/index.html) |
 | [`paper/`](paper/) | *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* — LaTeX source (`main.tex`), `references.bib`, and ACL submission source (`acl_main.tex`). | [`paper/README.md`](paper/README.md) |
 | [`handoff/`](handoff/) | Data handoff kit — example sample files, a field schema, and a validator describing exactly what real MT/paraphrase outputs and human annotations to collect for the real multilingual end-to-end evaluation. | [`handoff/README_KO.md`](handoff/README_KO.md) |
 | [`patent/`](patent/) | Patent presentation deck. | — |
