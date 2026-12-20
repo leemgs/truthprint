@@ -158,3 +158,34 @@ def test_cohen_kappa_known_values():
     assert math.isclose(out["kappa"], 0.0, abs_tol=1e-9)
     perfect = scor.cohen_kappa([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], weights="quadratic")
     assert perfect["kappa"] == 1.0
+
+
+def test_committed_scores_reproduce_from_committed_annotations():
+    scor = _load("sc_committed", "score_open_domain_human.py")
+    key_path = WORK / "human_verification_50_key.csv"
+    ann_path = WORK / "human_verification_50_annotations.csv"
+    res = scor.score([ann_path], key_path)
+    committed = json.loads((WORK / "human_verification_50_scores.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(res)) == committed
+    assert (WORK / "human_verification_50_scores.md").read_text(encoding="utf-8") == scor.render_md(res)
+
+    ann = list(csv.DictReader(ann_path.open(encoding="utf-8")))
+    assert len(ann) == 50 and {r["annotator_id"] for r in ann} == {"A1"}
+    pool = res["pooled"]
+    assert pool["semantic_preservation"]["successes"] == 44
+    assert pool["semantic_preservation"]["rate"] == [0.88, 0.762, 0.9438]
+    assert pool["fluency"]["mean"] == 4.62
+    assert pool["fluency"]["ci95"] == [4.46, 4.76]
+    assert pool["field_accuracy"]["mean"] == 8.84
+    assert pool["field_accuracy"]["all9_correct"]["successes"] == 43
+    assert res["inter_annotator_agreement"] == {}
+    ha = res["human_automatic_agreement"]["A1"]
+    assert ha["trans_cat4_match"]["kappa"] == 0.0741
+    assert ha["trans_core6_match"]["kappa"] == 0.0669
+    assert ha["trans_full9_match"]["kappa"] == 0.1007
+    strata = res["by_strata"]["A1"]["target_language"]
+    assert {k: v["n"] for k, v in strata.items()} == {"ar": 13, "de": 12, "ko": 12, "zh": 13}
+    assert strata["ar"]["semantic_preservation"]["successes"] == 13
+    assert strata["de"]["semantic_preservation"]["successes"] == 9
+    assert res["by_strata"]["A1"]["writer_role"]["W1"]["semantic_preservation"]["successes"] == 21
+    assert res["by_strata"]["A1"]["writer_role"]["W2"]["semantic_preservation"]["successes"] == 23

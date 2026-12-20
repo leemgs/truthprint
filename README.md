@@ -230,13 +230,21 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   (0 abstentions) vs 306/480 translated sentences (305 with a misread), and shows the
   six-sentence subset is slightly easier (full9 0.833/0.000/0.500/0.000 vs
   0.608/0.017/0.217/0.050 on full120) while the three extractors agree on 0.963–0.972
-  of shared fields. A deterministic stratified 50-sentence human-verification
+  of shared fields. A deterministic stratified 50-sentence verification
   sheet is prepared for independent semantic-preservation, fluency, and
   field-accuracy annotation: `paper/results/open_domain/human_verification_50.csv`
   (blinded, 50 rows), `human_verification_50_key.csv` (key), scoring
   `code/scripts/score_open_domain_human.py`, and instructions
-  `paper/results/open_domain/HUMAN_VERIFICATION_README.md`; no human labels are
-  collected yet.
+  `paper/results/open_domain/HUMAN_VERIFICATION_README.md`. One blinded
+  annotator (an LLM assistant whose returned identifier is normalized to `A1`)
+  labeled all 50 rows (`human_verification_50_annotations.csv`,
+  `human_verification_50_scores.json`/`.md`): semantic preservation 0.880
+  [Wilson 0.762, 0.944], fluency 4.62/5 [4.46, 4.76], field accuracy 8.84/9
+  (all nine correct 0.860 [0.738, 0.930]). Agreement with the automatic
+  contract match is weak because that criterion compares extraction with the
+  declared gold spec rather than the sentence (cat4 kappa 0.07, core6 0.07,
+  full9 0.10). No human rater has scored the sheet and no inter-annotator
+  kappa is measurable.
 - **Id‑free ledger search.** With no document id, sentence‑level search is not
   specific (a core6 sentence matches a wrong ledger entry 66–89% of the time), but
   the ≥50% document rule attributes translated documents at 0.90–1.00 (corpus re-translated after a generator plural fix; unchanged, see `paper/results/plural_artifact.md`) with 0/2,450

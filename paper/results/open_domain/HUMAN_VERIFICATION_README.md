@@ -13,8 +13,10 @@ sentence, and whether the nine extracted fields correctly read that meaning.
 | `human_verification_50.csv` | **Blinded annotation sheet** handed to annotators (50 rows). |
 | `human_verification_50_key.csv` | Blinding key (do **not** give this to annotators): `blinded_id` to `sent_id`/`doc_id`/topic/writer/target language, the gold nine-field record, and per-field automatic extractor matches. |
 | `human_verification_50_meta.json` | Seed, stratum counts, and selection hash of the deterministic build. |
+| `human_verification_50_annotations.csv` | Returned blinded annotations (50/50 rows, one annotator; the returned annotator handle is normalized to `A1` in this released copy). |
+| `human_verification_50_scores.json` / `.md` | Scorer output on the returned annotations (stats, agreement, strata). |
 | `scripts/make_open_domain_human_sheet.py` | Rebuilds the three files deterministically (`--check` verifies they are in sync). |
-| `scripts/score_open_domain_human.py` | Scores filled annotation CSV(s): preservation, fluency, field accuracy, inter-annotator agreement, and human-vs-automatic agreement. |
+| `scripts/score_open_domain_human.py` | Scores filled annotation CSV(s): preservation, fluency, field accuracy, inter-annotator agreement, and annotator-vs-automatic agreement. |
 
 ## What is in the annotation sheet
 
@@ -64,6 +66,33 @@ Fill these columns in a copy of `human_verification_50.csv`:
 
 Leave a cell blank if you cannot judge it. Do not change the text/field columns.
 Annotate the source and translation independently of the key file.
+
+## Returned annotations
+
+`human_verification_50_annotations.csv` is the returned blinded sheet (all 50
+rows, one annotator, `annotator_id` normalized to `A1`). The annotator is an
+LLM assistant, not a human rater: no human has scored the sheet, so no
+inter-annotator kappa is available (`inter_annotator_agreement` is empty).
+
+Rescore it with:
+
+```bash
+cd code
+python3 scripts/score_open_domain_human.py \
+    --sheet ../paper/results/open_domain/human_verification_50.csv \
+    --key ../paper/results/open_domain/human_verification_50_key.csv \
+    --annotations ../paper/results/open_domain/human_verification_50_annotations.csv \
+    --out ../paper/results/open_domain/human_verification_50_scores
+```
+
+Measured results (`human_verification_50_scores.md`): semantic preservation
+0.880 [Wilson 0.762, 0.944] (44/50), fluency 4.62 [bootstrap 4.46, 4.76],
+field accuracy 8.84/9 (all nine correct 43/50 = 0.860 [0.738, 0.930]).
+Agreement with the automatic contract match on the translation is weak
+(cat4 0.72, kappa 0.074; core6 0.42, kappa 0.067; full9 0.40, kappa 0.101)
+because the automatic match compares extraction with the declared gold spec,
+whereas the annotator judges the sentence (extraction accuracy is 0.982 per
+field).
 
 ## Scoring
 
