@@ -87,19 +87,27 @@ class KGWProcessor:
     def __init__(self, vocab: int):
         import torch
         self.torch, self.vocab, self.k = torch, vocab, int(GAMMA * vocab)
-        self._cache: dict[int, set] = {}
+        self._masks: dict[int, bytes] = {}
 
     def green(self, prev: int):
         g = self.torch.Generator()
         g.manual_seed((int(prev) * KGW_KEY) % (2 ** 63))
         return self.torch.randperm(self.vocab, generator=g)[: self.k]
 
-    def green_set(self, prev: int) -> set:
-        s = self._cache.get(prev)
-        if s is None:
-            s = set(self.green(prev).tolist())
-            self._cache[prev] = s
-        return s
+    def green_mask(self, prev: int) -> bytes:
+        """Bit-packed indicator of the green list (vocab bits = 19 KB per token)."""
+        m = self._masks.get(prev)
+        if m is None:
+            bits = bytearray((self.vocab + 7) // 8)
+            for t in self.green(prev).tolist():
+                bits[t >> 3] |= 1 << (t & 7)
+            m = bytes(bits)
+            self._masks[prev] = m
+        return m
+
+    def is_green(self, prev: int, tok: int) -> bool:
+        m = self.green_mask(prev)
+        return bool(m[tok >> 3] & (1 << (tok & 7)))
 
     def __call__(self, input_ids, scores):
         for b in range(input_ids.shape[0]):
@@ -249,7 +257,7 @@ def score(sources: list[dict], work: Path, conds: list[str], gen_model: str = GE
         n = len(ids) - 1
         if n <= 0:
             return 0.0
-        hits = sum(1 for a, b in zip(ids, ids[1:]) if b in kgw.green_set(a))
+        hits = sum(1 for a, b in zip(ids, ids[1:]) if kgw.is_green(a, b))
         return (hits - GAMMA * n) / math.sqrt(n * GAMMA * (1 - GAMMA))
 
     def synth_mean(ids: list[int]) -> float:
@@ -302,8 +310,9 @@ def score(sources: list[dict], work: Path, conds: list[str], gen_model: str = GE
 
 def render(res: dict) -> str:
     v = res["truthprint_valid_realization"]
+    dev = " (CPU)" if "0.5B" in res["generator"] else " (GPU)"
     L = ["# Same-text comparison: token watermarks vs Truthprint on one LLM's output", "",
-         f"Generator `{res['generator']}` (CPU) rewords the source facts of {res['docs']} committed documents "
+         f"Generator `{res['generator']}`{dev} rewords the source facts of {res['docs']} committed documents "
          f"({res['sentences']} sentences) in three variants (unwatermarked, KGW, SynthID-Text); translator "
          f"`{res['translator']}`. Detection per 16-sentence document. Token watermarks: TPR above the "
          "maximum unwatermarked score (empirical FPR 0 over the null documents) and ROC-AUC; Truthprint: "

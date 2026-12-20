@@ -201,8 +201,31 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   encoder, and only the typed digest also rejects single‑field tampers. On the
   same LLM text (Qwen2.5‑0.5B), KGW and SynthID‑Text fall to 0.00–0.14 after
   translation; Truthprint attributes 0.58–0.96 with its validation resampling but
-  only 0.16–0.66 on a single sample (50 documents) (`paper/results/same_text_noresample.md`); by a GPT‑2 perplexity proxy the validated text is no less fluent than the unwatermarked first sample (87.3 vs 95.6; `paper/results/same_text_quality.md`).
-- **Open-domain natural text with independent LLM extractors.** A 120-sentence benchmark over twelve news/technology/policy topics, written by two large generators (`openai/gpt-oss-120b` 117B, `meta-llama/llama-3.3-70b-instruct` 70B) from open-vocabulary specs, attacked by a separate LLM with free paraphrase, free translation (ko/zh/de/ar) and free single-field edits over all nine fields, and read by an independent instruction-LLM extractor (`gemini-3.1-flash-lite`; two further models on a six-sentence subset). Closed categorical fields authenticate translated sentences at 0.758 (document attribution 1.000); adding the open fields raises collision entropy from 6.86 to 17.71 (core6) and 27.41 bits (full9), lowering the contract-collision floor from 8.60e-3 to 4.66e-6 and 5.62e-9, and measured id-free false matches track it (817/85,680 for cat4, 202/85,680 for cat6, 0/85,680 for core6/full9). Free single-field edits are rejected at 0.938 (core6) / 0.950 (full9); exact open lexemes remain fragile under paraphrase and translation (core6 paraphrase TPR 0.042, translation 0.342–0.417). (`paper/results/open_domain.md`, `code/scripts/eval_open_domain.py`)
+  only 0.16–0.66 on a single sample (50 documents) (`paper/results/same_text_noresample.md`).
+  Scaling the same protocol 6× to **Qwen2.5‑3B‑Instruct** (GPU T4; 50 documents,
+  five languages ko/ar/de/zh/hi; `paper/results/same_text_qwen3b/`, notebook
+  `handoff/Truthprint_SameText_Kaggle.ipynb`) validation accepts 1.000 of sentences
+  (799/800 at draw 1), KGW/SynthID‑Text stay at chance after translation
+  (TPR 0.000–0.060; AUC 0.458–0.613), and Truthprint attributes 0.880–1.000 of
+  documents on both validated and single first samples (0/50 false attributions;
+  sentence auth 0.588–0.875). The deterministic gap diagnosis
+  (`paper/results/same_text_diagnosis.md`, now covering the 0.5B run in all five
+  languages) shows the 0.5B single-sample loss is realization drift (first sample
+  fails read-back on 313/800 sentences) plus frozen-lexicon normalisation gaps:
+  a post-hoc canonical/extended probe raises 0.5B KO 0.548→0.731→0.940 and AR
+  0.552→0.637→0.667 (DE 0.823→0.850→0.971; ZH/HI unchanged), and at 3B KO
+  0.632→0.663→0.929, AR 0.588→0.626→0.686, DE 0.849→0.895→0.984; by a GPT‑2
+  perplexity proxy the validated text is no less fluent than the unwatermarked
+  first sample (87.3 vs 95.6; `paper/results/same_text_quality.md`).
+- **Open-domain natural text with independent LLM extractors.** A 120-sentence benchmark over twelve news/technology/policy topics, written by two large generators (`openai/gpt-oss-120b` 117B, `meta-llama/llama-3.3-70b-instruct` 70B) from open-vocabulary specs, attacked by a separate LLM with free paraphrase, free translation (ko/zh/de/ar) and free single-field edits over all nine fields, and read by an independent instruction-LLM extractor (`gemini-3.1-flash-lite`; two further models on a six-sentence subset). Closed categorical fields authenticate translated sentences at 0.758 (document attribution 1.000); adding the open fields raises collision entropy from 6.86 to 17.71 (core6) and 27.41 bits (full9), lowering the contract-collision floor from 8.60e-3 to 4.66e-6 and 5.62e-9, and measured id-free false matches track it (817/85,680 for cat4, 202/85,680 for cat6, 0/85,680 for core6/full9). Free single-field edits are rejected at 0.938 (core6) / 0.950 (full9); exact open lexemes remain fragile under paraphrase and translation (core6 paraphrase TPR 0.042, translation 0.342–0.417). (`paper/results/open_domain.md`, `code/scripts/eval_open_domain.py`). A deterministic re-score of the committed extractions
+  (`paper/results/open_domain_sensitivity.md`, `code/scripts/eval_open_domain_sensitivity.py`)
+  prices each field (removing time direction or quantity raises the cat4 contract-collision
+  floor 3–8.7×; removing agent/predicate from core6 leaves 28/15 of 85,680 false matches
+  and drops translated sentence auth to 0.613/0.450), shows 28/120 clean sentences misread
+  (0 abstentions) vs 306/480 translated sentences (305 with a misread), and shows the
+  six-sentence subset is slightly easier (full9 0.833/0.000/0.500/0.000 vs
+  0.608/0.017/0.217/0.050 on full120) while the three extractors agree on 0.963–0.972
+  of shared fields.
 - **Id‑free ledger search.** With no document id, sentence‑level search is not
   specific (a core6 sentence matches a wrong ledger entry 66–89% of the time), but
   the ≥50% document rule attributes translated documents at 0.90–1.00 (corpus re-translated after a generator plural fix; unchanged, see `paper/results/plural_artifact.md`) with 0/2,450

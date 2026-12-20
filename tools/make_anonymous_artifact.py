@@ -132,6 +132,10 @@ python3 scripts/eval_semantic_baselines.py --b2 ../paper/results/realmt_b2 --mod
 python3 scripts/eval_same_text.py ../paper/results/realmt_b2 --docs 30 --work ../paper/results/same_text --stage score   # same-text KGW/SynthID-Text vs Truthprint (cached generations)
 python3 scripts/eval_same_text_fidelity.py ../paper/results/realmt_b2 ../paper/results/same_text   # same-text fact fidelity and draws per sentence
 python3 scripts/eval_same_text_noresample.py ../paper/results/realmt_b2 ../paper/results/same_text   # same-text, Truthprint on one sample (first draws stored)
+python3 scripts/eval_same_text_diagnosis.py ../paper/results/realmt_b2 ../paper/results/same_text --out ../paper/results/same_text_diagnosis --generator Qwen/Qwen2.5-0.5B-Instruct   # deterministic same-text gap diagnosis: realization drift vs translation loss vs lexicon normalisation (5 languages)
+python3 scripts/eval_same_text.py ../paper/results/realmt_b2 --docs 50 --tries 4 --seed 20261023 --model Qwen/Qwen2.5-3B-Instruct --conds ko ar de zh hi --work ../paper/results/same_text_qwen3b --out ../paper/results/same_text_qwen3b/same_text --stage score   # re-score the Qwen2.5-3B same-text run from its committed raw generations/translations (CPU re-score; needs transformers)
+python3 scripts/eval_same_text_noresample.py ../paper/results/realmt_b2 ../paper/results/same_text_qwen3b --out ../paper/results/same_text_qwen3b/same_text_noresample   # 3B first-sample control
+python3 scripts/eval_same_text_diagnosis.py ../paper/results/realmt_b2 ../paper/results/same_text_qwen3b --out ../paper/results/same_text_qwen3b/same_text_diagnosis --generator Qwen/Qwen2.5-3B-Instruct   # 3B gap diagnosis (no model, no network)
 python3 scripts/eval_threshold_sensitivity.py   # document-attribution threshold sensitivity (re-scores the committed corpus)
 python3 scripts/eval_doc_rule.py            # document rule and the field-product check (derived, no model)
 python3 scripts/eval_field_errors.py ../paper/results/realmt_b2   # field errors split into abstentions and misreads
@@ -142,6 +146,7 @@ python3 scripts/eval_frontier_analysis.py  # survival/tamper plane, CI widths, o
 python3 scripts/eval_paired_stats.py           # paired exact McNemar tests, cluster-bootstrap CIs, effect sizes (derived, no model)
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
+python3 scripts/eval_open_domain_sensitivity.py ../paper/results/open_domain ../paper/results/open_domain_sensitivity   # leave-one-field-out ablation, abstention/misread, subset vs full, extractor agreement (derived, no model)
 python3 scripts/eval_neural_defense.py --local --model Qwen/Qwen2.5-1.5B-Instruct --n 100 --seed 20261216 --cache ../paper/results/neural_defense_cache_local.jsonl --out ../paper/results/neural_defense_local_qwen15b.md   # local-model neural-defense negative control (cached extractions, no key)
 python3 scripts/eval_same_text_quality.py ../paper/results/same_text   # GPT-2 perplexity fluency proxy
 python3 scripts/eval_edited_tamper.py ../paper/results/realmt_b2 ../paper/results/edited_tamper   # edited-text tamper re-translated by NLLB

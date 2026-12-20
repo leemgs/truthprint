@@ -1,0 +1,277 @@
+{
+  "generator": "Qwen/Qwen2.5-3B-Instruct",
+  "translator": "facebook/nllb-200-distilled-600M",
+  "docs": 50,
+  "sentences": 800,
+  "truthprint_valid_realization": [
+    1.0,
+    0.9952211237920918,
+    1.0
+  ],
+  "conditions": {
+    "clean": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.14,
+          0.06950833425890346,
+          0.2618619371395048
+        ],
+        "roc_auc": 0.7448,
+        "mean_pos": 4.3657,
+        "mean_null": 3.5393,
+        "tpr_z_ge_4": [
+          0.64,
+          0.5014101687285786,
+          0.7586125035053739
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.02,
+          0.003539259270481737,
+          0.10495443592739594
+        ],
+        "roc_auc": 0.5076,
+        "mean_pos": 0.5086,
+        "mean_null": 0.5083
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9286524008355442,
+          1.0
+        ],
+        "sentence_authentication": [
+          1.0,
+          0.9952211237920918,
+          1.0
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "ko": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.04,
+          0.0110388843246612,
+          0.13460090690663823
+        ],
+        "roc_auc": 0.5318,
+        "mean_pos": -0.0279,
+        "mean_null": -0.1034,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.5436,
+        "mean_pos": 0.5021,
+        "mean_null": 0.5013
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.9,
+          0.7863976855921404,
+          0.956524235076295
+        ],
+        "sentence_authentication": [
+          0.63125,
+          0.5972642824743103,
+          0.6639812625211138
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "ar": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.04,
+          0.0110388843246612,
+          0.13460090690663823
+        ],
+        "roc_auc": 0.551,
+        "mean_pos": 1.4386,
+        "mean_null": 1.2401,
+        "tpr_z_ge_4": [
+          0.02,
+          0.003539259270481737,
+          0.10495443592739594
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.458,
+        "mean_pos": 0.4997,
+        "mean_null": 0.5003
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.88,
+          0.7619518261345741,
+          0.9438239985004393
+        ],
+        "sentence_authentication": [
+          0.5875,
+          0.5530479588710386,
+          0.6211157377925776
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "de": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.4884,
+        "mean_pos": 1.5622,
+        "mean_null": 1.5838,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.06,
+          0.02061497034419782,
+          0.16217091692052338
+        ],
+        "roc_auc": 0.5102,
+        "mean_pos": 0.4958,
+        "mean_null": 0.4956
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9286524008355442,
+          1.0
+        ],
+        "sentence_authentication": [
+          0.84875,
+          0.8222588139152133,
+          0.8719079199297707
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "zh": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.04,
+          0.0110388843246612,
+          0.13460090690663823
+        ],
+        "roc_auc": 0.5142,
+        "mean_pos": 0.1556,
+        "mean_null": 0.1113,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.5272,
+        "mean_pos": 0.499,
+        "mean_null": 0.4985
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.96,
+          0.8653990930933617,
+          0.9889611156753388
+        ],
+        "sentence_authentication": [
+          0.6525,
+          0.6188453739260819,
+          0.6846970688305062
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "hi": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.02,
+          0.003539259270481737,
+          0.10495443592739594
+        ],
+        "roc_auc": 0.613,
+        "mean_pos": -5.0339,
+        "mean_null": -5.2777,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.4856,
+        "mean_pos": 0.5017,
+        "mean_null": 0.5019
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9286524008355442,
+          1.0
+        ],
+        "sentence_authentication": [
+          0.875,
+          0.8502753870904441,
+          0.8961404557536247
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    }
+  }
+}

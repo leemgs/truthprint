@@ -147,3 +147,16 @@ python3 scripts/eval_field_errors.py ../paper/results/realmt_b2
 cd ../paper && python3 make_acl_source.py && pdflatex acl_main && bibtex acl_main && pdflatex acl_main && pdflatex acl_main
 python3 tools/check_submission.py acl_main.pdf && python3 tools/ink_audit.py acl_main.pdf
 ```
+
+---
+
+## 7. 이번 라운드 (2026-12-20): same-text 3B 스케일업 + open-domain 민감도
+
+| 항목 | 결과 |
+|---|---|
+| same-text 3B | `Qwen/Qwen2.5-3B-Instruct` (Kaggle T4, 동일 프로토콜·시드·문서 50×16·5개 언어 ko/ar/de/zh/hi): 검증 수용률 1.000(799/800이 1회차), KGW 번역 후 TPR 0.000–0.040(AUC 0.488–0.613), SynthID-Text 동등 수준(0.000–0.060, AUC 0.458–0.544), Truthprint 문서 귀속 0.880–1.000(검증/단일 샘플 동일, 오귀속 0/50), 문장 인증 0.588–0.875. `paper/results/same_text_qwen3b/` |
+| 0.5B 진단 | 첫 샘플 313/800 read-back 실패(작은 생성기 drift), 어휘 정규화 probe(canonical/extended)로 KO 0.548→0.731→0.940, AR 0.552→0.637→0.667, DE 0.823→0.850→0.971, ZH/HI 불변. 3B에서도 동일 정규화로 KO 0.632→0.929, AR 0.588→0.686, DE 0.849→0.984. `paper/results/same_text_diagnosis.*` (5개 언어) |
+| open-domain 민감도 | leave-one-field-out 25개 변형, 기권/오독 분해(clean 28/120 오독·기권 0; 번역 306/480), 6문장 부분집합 vs 전체 120 비교, 추출기 3개 일치도 0.963–0.972. `paper/results/open_domain_sensitivity.*` |
+| 빌드 | `acl_main.pdf` 40쪽, 본문 8쪽 종료, Overfull/미정의 0, `check_submission.py` 통과, 테스트 158 통과·3 skip |
+
+**남은 외부/사람 작업(이번 라운드에서 불가):** ① 사람 패러프레이즈·품질 평가(IRB/주석), ② 공식 SynthID 검출기·SWAN·SemStamp 등 학습 기반 기준선의 동일 텍스트 평가(유료 API/대형 GPU 필요), ③ 7B 이상 생성기 및 열린 도메인 human gold 검증.

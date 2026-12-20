@@ -138,7 +138,13 @@ extractions) is re-scored offline by
 to reproduce the body open-domain table (`tab:opendomain`) and Appendix `app:opendomain`; the
 edited-text tamper runs
 (`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
-(`paper/results/same_text/`) are committed with their scoring scripts. The NLLB
+(`paper/results/same_text/` for Qwen2.5-0.5B, `paper/results/same_text_qwen3b/` for the
+Qwen2.5-3B GPU scale-up) are committed with their scoring scripts;
+`scripts/eval_same_text_diagnosis.py` deterministically decomposes the same-text
+gap (realization drift vs translation loss vs lexicon normalisation) and
+`scripts/eval_open_domain_sensitivity.py` re-scores the committed open-domain
+extractions (leave-one-field-out ablation, abstention/misread taxonomy, subset
+vs. full-$120$ comparison, extractor agreement). The NLLB
 corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).
 Other evaluations ship seeded, cached scripts (see the artifact README). The KGW baseline
 row is the W4 notebook run on a Kaggle GPU T4

@@ -344,6 +344,228 @@
         "p_sentence": 0.51625,
         "predicted_doc_rate_if_independent": 0.6482970202238906
       }
+    },
+    "zh": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.42125,
+        "en_valid_n": 487,
+        "en_valid_retained": 326,
+        "en_valid_retained_rate": 0.6694045174537988,
+        "en_invalid_n": 313,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 16
+          },
+          "quantity": {
+            "misread": 3
+          },
+          "time_dir": {
+            "abstain": 38
+          },
+          "attribution": {
+            "misread": 25
+          },
+          "predicate": {
+            "abstain": 63
+          },
+          "agent": {
+            "abstain": 28
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.6694045174537988,
+          "k": 326,
+          "field_errors": {
+            "polarity": {
+              "misread": 16
+            },
+            "quantity": {
+              "misread": 3
+            },
+            "time_dir": {
+              "abstain": 38
+            },
+            "attribution": {
+              "misread": 25
+            },
+            "predicate": {
+              "abstain": 63
+            },
+            "agent": {
+              "abstain": 28
+            }
+          },
+          "sentence_auth_validated": 0.6585014409221902
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.6694045174537988,
+          "k": 326,
+          "field_errors": {
+            "polarity": {
+              "misread": 16
+            },
+            "quantity": {
+              "misread": 3
+            },
+            "time_dir": {
+              "abstain": 38
+            },
+            "attribution": {
+              "misread": 25
+            },
+            "predicate": {
+              "abstain": 63
+            },
+            "agent": {
+              "abstain": 28
+            }
+          },
+          "sentence_auth_validated": 0.6585014409221902
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.6694045174537988,
+          "k": 326,
+          "field_errors": {
+            "polarity": {
+              "misread": 16
+            },
+            "quantity": {
+              "misread": 3
+            },
+            "time_dir": {
+              "abstain": 38
+            },
+            "attribution": {
+              "misread": 25
+            },
+            "predicate": {
+              "abstain": 63
+            },
+            "agent": {
+              "abstain": 28
+            }
+          },
+          "sentence_auth_validated": 0.6585014409221902
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.42125,
+        "predicted_doc_rate_if_independent": 0.34657641954446583
+      }
+    },
+    "hi": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.4525,
+        "en_valid_n": 487,
+        "en_valid_retained": 351,
+        "en_valid_retained_rate": 0.7207392197125256,
+        "en_invalid_n": 313,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 36
+          },
+          "quantity": {
+            "misread": 98
+          },
+          "time_dir": {
+            "abstain": 2
+          },
+          "attribution": {
+            "misread": 1
+          },
+          "predicate": {
+            "abstain": 15
+          },
+          "agent": {
+            "abstain": 4
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.7207392197125256,
+          "k": 351,
+          "field_errors": {
+            "polarity": {
+              "misread": 36
+            },
+            "quantity": {
+              "misread": 98
+            },
+            "time_dir": {
+              "abstain": 2
+            },
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 15
+            },
+            "agent": {
+              "abstain": 4
+            }
+          },
+          "sentence_auth_validated": 0.7046109510086456
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.7207392197125256,
+          "k": 351,
+          "field_errors": {
+            "polarity": {
+              "misread": 36
+            },
+            "quantity": {
+              "misread": 95
+            },
+            "time_dir": {
+              "abstain": 2
+            },
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 15
+            },
+            "agent": {
+              "abstain": 4
+            }
+          },
+          "sentence_auth_validated": 0.7046109510086456
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.7207392197125256,
+          "k": 351,
+          "field_errors": {
+            "polarity": {
+              "misread": 36
+            },
+            "quantity": {
+              "misread": 95
+            },
+            "time_dir": {
+              "abstain": 2
+            },
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 15
+            },
+            "agent": {
+              "abstain": 4
+            }
+          },
+          "sentence_auth_validated": 0.7046109510086456
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.4525,
+        "predicted_doc_rate_if_independent": 0.4451640660946783
+      }
     }
   },
   "documents": 50,
