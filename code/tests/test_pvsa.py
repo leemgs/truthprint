@@ -3,10 +3,14 @@ selective disclosure, signatures, tamper evidence and ledger chain."""
 from __future__ import annotations
 
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
 from truthprint import pvsa
+
+RESULTS = Path(__file__).resolve().parents[2] / "paper" / "results"
 
 GOLD = {
     "D1-s1": {"polarity": "positive", "quantity": 3, "time_dir": "following",
@@ -183,3 +187,65 @@ def test_floor_helpers_match_proposition():
     assert pvsa.acceptance_probability(f, 128) - f < 1e-38
     assert pvsa.crossover_bits(f) == pytest.approx(7.584962500721156)
     assert pvsa.salt_guessing_work() == 2.0**128
+
+
+def test_compact_evidence_roundtrip_and_minimal_full_disclosure():
+    sk = pvsa.keygen(seed=bytes([3] * 32))
+    sents = [(f"D-s{j}", dict(GOLD["D1-s1"], quantity=j)) for j in range(4)]
+    rec, wit = pvsa.attest_document(sk, "D", "core6", sents, NONCE, salt_seed=bytes([7] * 32))
+    ext = {sid: inv for sid, inv in sents}
+    ev = pvsa.make_evidence(rec, wit)
+    blob = pvsa.pack_evidence(ev)
+    assert pvsa.unpack_evidence(blob) == ev
+    assert pvsa.verify_document(rec, sk.public, pvsa.unpack_evidence(blob), ext)["attributed"]
+    assert len(blob) < len(json.dumps(ev, separators=(",", ":"))) / 2
+    mn = pvsa.full_disclosure_minimal(rec, wit)
+    mb = pvsa.pack_minimal(mn)
+    assert pvsa.unpack_minimal(mb) == mn
+    res = pvsa.verify_full_disclosure(rec, sk.public, pvsa.unpack_minimal(mb), ext)
+    assert res["root_ok"] and res["attributed"] and res["accepted"] == 4
+    # tampering a value or a salt breaks the recomputed root
+    bad = dict(ext)
+    bad["D-s0"] = dict(ext["D-s0"], quantity=99)
+    assert not pvsa.verify_full_disclosure(rec, sk.public, mn, bad)["root_ok"]
+    mn2 = copy.deepcopy(mn)
+    mn2["salts"]["D-s0"]["polarity"] = "00" * 16
+    assert not pvsa.verify_full_disclosure(rec, sk.public, mn2, ext)["root_ok"]
+    # a spliced minimal proof takes one sentence's salts from another document
+    recB, witB = pvsa.attest_document(
+        sk, "DB", "core6", [(f"B-s{j}", dict(GOLD["D1-s1"], quantity=j + 10)) for j in range(4)],
+        NONCE, salt_seed=bytes([8] * 32))
+    mnB = pvsa.full_disclosure_minimal(recB, witB)
+    spliced = copy.deepcopy(mn)
+    spliced["salts"]["D-s0"] = mnB["salts"]["B-s0"]
+    assert not pvsa.verify_full_disclosure(rec, sk.public, spliced, ext)["root_ok"]
+
+
+def test_batch_signing_and_batch_evidence():
+    sk = pvsa.keygen(seed=bytes([4] * 32))
+    recs = []
+    for i in range(5):
+        r, _ = pvsa.attest_document(sk, f"B{i}", "core6",
+                                    [(f"B{i}-s1", dict(GOLD["D1-s1"], quantity=i))], NONCE,
+                                    salt_seed=bytes([i + 1] * 32))
+        recs.append(r)
+    batch = pvsa.attest_batch(sk, recs, NONCE)
+    assert pvsa.verify_batch(batch, recs, sk.public)
+    assert not pvsa.verify_batch(batch, list(reversed(recs)), sk.public)
+    bad = copy.deepcopy(recs)
+    bad[0]["doc_root"] = "00" * 32
+    assert not pvsa.verify_batch(batch, bad, sk.public)
+
+
+def test_pvsa_ops_probe_results_are_committed():
+    ops = json.loads((RESULTS / "pvsa_ops.json").read_text(encoding="utf-8"))
+    c = ops["compression"]
+    assert c["verify_ok"] == {"json": True, "binary": True, "binary_zlib": True, "minimal": True}
+    assert c["full_json_bytes"] > 55000
+    assert c["full_binary_bytes"] < c["full_json_bytes"] / 2
+    assert c["full_binary_zlib_bytes"] < c["full_json_bytes"] / 6
+    assert c["minimal_binary_bytes"] < c["full_json_bytes"] / 25
+    assert ops["batch"]["batch_valid"] and ops["batch"]["reorder_rejected"] and ops["batch"]["root_tamper_rejected"]
+    s = ops["splicing"]
+    assert s["all_rejected"] and s["rejected"] == s["total"] == 100
+    assert s["ledger_chain_valid"]

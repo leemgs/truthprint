@@ -44,6 +44,9 @@ __all__ = [
     "merkle_proof", "verify_inclusion",
     "attest_document", "sign_record", "verify_record", "make_evidence",
     "check_sentence", "verify_document",
+    "pack_evidence", "unpack_evidence",
+    "full_disclosure_minimal", "pack_minimal", "unpack_minimal", "verify_full_disclosure",
+    "batch_root", "attest_batch", "verify_batch",
     "ledger_entry_hash", "extend_ledger_head", "verify_ledger",
     "acceptance_probability", "crossover_bits", "salt_guessing_work",
 ]
@@ -524,3 +527,303 @@ def salt_guessing_work(salt_bits: int = SALT_BYTES * 8) -> float:
     computational parameter set by the salt, not by the value's entropy.
     """
     return float(2 ** salt_bits)
+
+
+# --------------------------------------------------------------------------- #
+# Compact binary evidence encoding, minimal full-disclosure proofs and batch
+# root sharing (added for operational cost accounting; see eval_pvsa.py).
+# --------------------------------------------------------------------------- #
+_MIN_MAGIC = b"TPM1"
+
+
+def _uv(n: int) -> bytes:
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def _rv(buf: bytes, pos: int) -> tuple[int, int]:
+    shift = 0
+    val = 0
+    while True:
+        b = buf[pos]
+        pos += 1
+        val |= (b & 0x7F) << shift
+        if not (b & 0x80):
+            return val, pos
+        shift += 7
+
+
+def _put_lp(out: bytearray, data: bytes) -> None:
+    out.extend(_uv(len(data)))
+    out.extend(data)
+
+
+def _get_lp(buf: bytes, pos: int) -> tuple[bytes, int]:
+    n, pos = _rv(buf, pos)
+    return buf[pos:pos + n], pos + n
+
+
+def pack_evidence(evidence: dict) -> bytes:
+    """Binary encoding of a standard (path-bearing) evidence dict.
+
+    Field names are mapped to a bitmask over the evidence's ``fields`` list,
+    salts and Merkle siblings are stored as raw bytes (not hex), inclusion
+    sides become a bitmask, and the whole record is a varint length-prefixed
+    stream.  The encoding is lossless and deterministic.
+    """
+    out = bytearray(b"TPE1")
+    _put_lp(out, evidence["scheme"].encode("utf-8"))
+    _put_lp(out, evidence["doc_id"].encode("utf-8"))
+    _put_lp(out, evidence["contract"].encode("utf-8"))
+    fields = list(evidence["fields"])
+    out.extend(_uv(len(fields)))
+    fpos = {f: i for i, f in enumerate(fields)}
+    for f in fields:
+        _put_lp(out, f.encode("utf-8"))
+    sents = evidence["sentences"]
+    out.extend(_uv(len(sents)))
+    for sid, items in sents.items():
+        _put_lp(out, sid.encode("utf-8"))
+        out.extend(_uv(len(items)))
+        for it in items:
+            has_val = bool(it.get("has_value"))
+            out.extend(_uv(int(fpos[it["field"]])))
+            out.extend(_uv(1 if has_val else 0))
+            salt = bytes.fromhex(it["salt"])
+            assert len(salt) == SALT_BYTES
+            out.extend(salt)
+            out.extend(_uv(int(it["leaf_index"])))
+            path = it["path"]
+            out.extend(_uv(len(path)))
+            sides = bytearray((len(path) + 7) // 8)
+            sibs = bytearray()
+            for k, (sib_hex, side) in enumerate(path):
+                if side in ("R", "right"):
+                    sides[k // 8] |= 1 << (k % 8)
+                elif side not in ("L", "left"):
+                    raise ValueError(f"bad side {side!r}")
+                sibs.extend(bytes.fromhex(sib_hex))
+            out.extend(sides)
+            out.extend(sibs)
+            if has_val:
+                _put_lp(out, json.dumps(it.get("value"), ensure_ascii=False).encode("utf-8"))
+    return bytes(out)
+
+
+def unpack_evidence(blob: bytes) -> dict:
+    """Inverse of :func:`pack_evidence`."""
+    if not blob.startswith(b"TPE1"):
+        raise ValueError("bad evidence magic")
+    pos = 4
+    scheme_b, pos = _get_lp(blob, pos)
+    doc_b, pos = _get_lp(blob, pos)
+    con_b, pos = _get_lp(blob, pos)
+    nf, pos = _rv(blob, pos)
+    fields = []
+    for _ in range(nf):
+        fb, pos = _get_lp(blob, pos)
+        fields.append(fb.decode("utf-8"))
+    ns, pos = _rv(blob, pos)
+    sentences: dict[str, list[dict]] = {}
+    for _ in range(ns):
+        sb, pos = _get_lp(blob, pos)
+        sid = sb.decode("utf-8")
+        ni, pos = _rv(blob, pos)
+        items = []
+        for _ in range(ni):
+            fidx, pos = _rv(blob, pos)
+            hv, pos = _rv(blob, pos)
+            field = fields[fidx] if fidx < len(fields) else f"__f{fidx}"
+            has_val = bool(hv)
+            salt = blob[pos:pos + SALT_BYTES]; pos += SALT_BYTES
+            leaf_index, pos = _rv(blob, pos)
+            depth, pos = _rv(blob, pos)
+            nb = (depth + 7) // 8
+            sides = blob[pos:pos + nb]; pos += nb
+            path = []
+            for k in range(depth):
+                sib = blob[pos:pos + 32]; pos += 32
+                side = "R" if (sides[k // 8] >> (k % 8)) & 1 else "L"
+                path.append([sib.hex(), side])
+            item = {"sent_id": sid, "field": field, "salt": salt.hex(),
+                    "leaf_index": leaf_index, "path": path}
+            if has_val:
+                vb, pos = _get_lp(blob, pos)
+                item["value"] = json.loads(vb.decode("utf-8"))
+                item["has_value"] = True
+            items.append(item)
+        sentences[sid] = items
+    return {"scheme": scheme_b.decode("utf-8"), "doc_id": doc_b.decode("utf-8"),
+            "contract": con_b.decode("utf-8"), "fields": fields, "sentences": sentences}
+
+
+def full_disclosure_minimal(record: dict, witness: dict) -> dict:
+    """Salt-only evidence for a *full* disclosure (all sentences, all fields).
+
+    When every leaf is disclosed, the verifier rebuilds the whole tree from the
+    recomputed leaves, so inclusion paths are redundant: only the 16-byte salt
+    per (sentence, field) leaf is needed.  The proof stays bound to the signed
+    ``doc_root``: any change of a value, a ``sent_id``, the sentence order or a
+    salt changes the computed root.
+    """
+    fields_all = PVSA_CONTRACTS[record["contract"]]
+    if record["doc_id"] != witness["doc_id"] or record["contract"] != witness["contract"]:
+        raise ValueError("witness does not match record")
+    if len(witness["sent_ids"]) != int(record["n_sentences"]):
+        raise ValueError("sentence count mismatch")
+    seed = bytes.fromhex(witness["salt_seed"])
+    salts = {}
+    for sid in witness["sent_ids"]:
+        salts[sid] = {f: salt_for(seed, sid, f).hex() for f in fields_all}
+    return {"scheme": SCHEME, "doc_id": record["doc_id"], "contract": record["contract"],
+            "fields": list(fields_all), "mode": "full_minimal", "salts": salts}
+
+
+def pack_minimal(ev: dict) -> bytes:
+    """Binary encoding of a minimal full-disclosure evidence (magic TPM1)."""
+    out = bytearray(_MIN_MAGIC)
+    _put_lp(out, ev["doc_id"].encode("utf-8"))
+    _put_lp(out, ev["contract"].encode("utf-8"))
+    fields = list(ev["fields"])
+    out.extend(_uv(len(fields)))
+    for f in fields:
+        _put_lp(out, f.encode("utf-8"))
+    sents = ev["salts"]
+    out.extend(_uv(len(sents)))
+    for sid, sal in sents.items():
+        _put_lp(out, sid.encode("utf-8"))
+        for f in fields:
+            out.extend(bytes.fromhex(sal[f]))
+    return bytes(out)
+
+
+def unpack_minimal(blob: bytes) -> dict:
+    if not blob.startswith(_MIN_MAGIC):
+        raise ValueError("bad minimal evidence magic")
+    pos = 4
+    db, pos = _get_lp(blob, pos)
+    cb, pos = _get_lp(blob, pos)
+    nf, pos = _rv(blob, pos)
+    fields = []
+    for _ in range(nf):
+        fb, pos = _get_lp(blob, pos)
+        fields.append(fb.decode("utf-8"))
+    ns, pos = _rv(blob, pos)
+    salts = {}
+    for _ in range(ns):
+        sb, pos = _get_lp(blob, pos)
+        sid = sb.decode("utf-8")
+        salts[sid] = {}
+        for f in fields:
+            salts[sid][f] = blob[pos:pos + SALT_BYTES].hex(); pos += SALT_BYTES
+    return {"scheme": SCHEME, "doc_id": db.decode("utf-8"), "contract": cb.decode("utf-8"),
+            "fields": fields, "mode": "full_minimal", "salts": salts}
+
+
+def verify_full_disclosure(record: dict, public: bytes, ev_min: dict,
+                           extracted_by_sent: dict[str, dict],
+                           backend: str = "pure") -> dict:
+    """Verify a salt-only full-disclosure proof against the signed root."""
+    if not verify_record(record, public, backend=backend):
+        return {"signature_valid": False, "accepted": 0, "attributed": False, "root_ok": False}
+    if ev_min.get("doc_id") != record["doc_id"] or ev_min.get("contract") != record["contract"]:
+        return {"signature_valid": True, "accepted": 0, "attributed": False, "root_ok": False}
+    fields_all = PVSA_CONTRACTS[record["contract"]]
+    salts = ev_min.get("salts", {})
+    n_sent = int(record["n_sentences"])
+    leaves: list[bytes] = []
+    flags: dict[str, bool] = {}
+    # salts are stored in the document's sentence order; when extracted text
+    # is supplied it must cover exactly those sentences
+    order = list(salts.keys())
+    if len(order) != n_sent or len(salts) != n_sent:
+        return {"signature_valid": True, "accepted": 0, "attributed": False, "root_ok": False}
+    for sid in order:
+        ex = extracted_by_sent.get(sid) if extracted_by_sent else None
+        ok = True
+        for f in fields_all:
+            try:
+                salt = bytes.fromhex(salts[sid][f])
+            except Exception:
+                ok = False
+                break
+            val = None if ex is None else ex.get(f, None)
+            if ex is None:
+                ok = False
+            leaves.append(field_commitment(sid, f, val, salt))
+        flags[sid] = ok
+    if not leaves:
+        return {"signature_valid": True, "accepted": 0, "attributed": False, "root_ok": False}
+    root = merkle_root(leaves)
+    root_ok = root.hex() == record["doc_root"]
+    accepted = sum(1 for v in flags.values() if v) if root_ok else 0
+    return {"signature_valid": True, "accepted": accepted, "root_ok": root_ok,
+            "attributed": root_ok and accepted * 2 >= n_sent, "sentence_flags": flags}
+
+
+def batch_root(records: Sequence[dict]) -> bytes:
+    """Merkle root over the ``doc_root`` values of a batch of records."""
+    if not records:
+        raise ValueError("empty batch")
+    return merkle_root([bytes.fromhex(r["doc_root"]) for r in records])
+
+
+def attest_batch(sk: SigningKey, records: Sequence[dict], nonce: bytes,
+                 doc_prefixes: Sequence[dict] | None = None,
+                 backend: str = "pure") -> dict:
+    """One Ed25519 signature covering many document roots (batch signing).
+
+    ``records`` are already-attested document records (their own signatures are
+    then optional); the batch record binds their ``doc_id``/``doc_root`` list in
+    order under a single root signature.  ``doc_prefixes`` optionally lists the
+    signed record fields (without signature) so a verifier can check them.
+    """
+    if not records:
+        raise ValueError("empty batch")
+    roots = [r["doc_root"] for r in records]
+    ids = [r["doc_id"] for r in records]
+    br = batch_root(records)
+    body = [SCHEME.encode("ascii") + b"-batch", _lp(sk.key_id.encode("utf-8")),
+            _lp(bytes(nonce)), len(records).to_bytes(4, "big")]
+    for did, ro in zip(ids, roots):
+        body.append(_lp(did.encode("utf-8")))
+        body.append(bytes.fromhex(ro))
+    msg = b"truthprint-pvsa-batch-v1" + b"".join(body)
+    sig = _sign_raw(sk.seed, msg, backend=backend).hex()
+    return {"scheme": SCHEME + "-batch", "key_id": sk.key_id, "nonce": bytes(nonce).hex(),
+            "n_docs": len(records), "batch_root": br.hex(),
+            "doc_ids": ids, "doc_roots": roots, "signature": sig}
+
+
+def verify_batch(batch: dict, records: Sequence[dict], public: bytes,
+                 backend: str = "pure") -> bool:
+    """Check a batch signature and that ``records`` match the signed roots."""
+    try:
+        if batch.get("scheme") != SCHEME + "-batch":
+            return False
+        if batch["key_id"] != key_id_of(public):
+            return False
+        if int(batch["n_docs"]) != len(records):
+            return False
+        ids = [r["doc_id"] for r in records]
+        roots = [r["doc_root"] for r in records]
+        if ids != batch["doc_ids"] or roots != batch["doc_roots"]:
+            return False
+        if batch_root(records).hex() != batch["batch_root"]:
+            return False
+        body = [SCHEME.encode("ascii") + b"-batch", _lp(batch["key_id"].encode("utf-8")),
+                _lp(bytes.fromhex(batch["nonce"])), len(records).to_bytes(4, "big")]
+        for did, ro in zip(ids, roots):
+            body.append(_lp(did.encode("utf-8")))
+            body.append(bytes.fromhex(ro))
+        msg = b"truthprint-pvsa-batch-v1" + b"".join(body)
+        return _verify_raw(public, msg, bytes.fromhex(batch["signature"]), backend=backend)
+    except (KeyError, ValueError, TypeError):
+        return False
