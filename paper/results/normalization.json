@@ -471,6 +471,91 @@
       }
     }
   },
+  "same_text_mistral_validated": {
+    "n": 742,
+    "conditions": {
+      "ko": {
+        "n": 742,
+        "frozen": 0.543126685,
+        "surface": 0.543126685,
+        "canonical": 0.725067385,
+        "extended": 0.905660377,
+        "committed_frozen": 0.5038,
+        "frozen_matches_committed": false,
+        "per800": {
+          "frozen": 0.50375,
+          "surface": 0.50375,
+          "canonical": 0.6725,
+          "extended": 0.84
+        },
+        "frozen_matches_committed_800": true
+      },
+      "ar": {
+        "n": 742,
+        "frozen": 0.607816712,
+        "surface": 0.611859838,
+        "canonical": 0.688679245,
+        "extended": 0.799191375,
+        "committed_frozen": 0.5637,
+        "frozen_matches_committed": false,
+        "per800": {
+          "frozen": 0.56375,
+          "surface": 0.5675,
+          "canonical": 0.63875,
+          "extended": 0.74125
+        },
+        "frozen_matches_committed_800": true
+      },
+      "de": {
+        "n": 742,
+        "frozen": 0.770889488,
+        "surface": 0.805929919,
+        "canonical": 0.805929919,
+        "extended": 0.865229111,
+        "committed_frozen": 0.715,
+        "frozen_matches_committed": false,
+        "per800": {
+          "frozen": 0.715,
+          "surface": 0.7475,
+          "canonical": 0.7475,
+          "extended": 0.8025
+        },
+        "frozen_matches_committed_800": true
+      },
+      "zh": {
+        "n": 742,
+        "frozen": 0.5606469,
+        "surface": 0.5606469,
+        "canonical": 0.5606469,
+        "extended": 0.5606469,
+        "committed_frozen": 0.52,
+        "frozen_matches_committed": false,
+        "per800": {
+          "frozen": 0.52,
+          "surface": 0.52,
+          "canonical": 0.52,
+          "extended": 0.52
+        },
+        "frozen_matches_committed_800": true
+      },
+      "hi": {
+        "n": 742,
+        "frozen": 0.621293801,
+        "surface": 0.617250674,
+        "canonical": 0.617250674,
+        "extended": 0.617250674,
+        "committed_frozen": 0.5763,
+        "frozen_matches_committed": false,
+        "per800": {
+          "frozen": 0.57625,
+          "surface": 0.5725,
+          "canonical": 0.5725,
+          "extended": 0.5725
+        },
+        "frozen_matches_committed_800": true
+      }
+    }
+  },
   "open_domain_taxonomy": {
     "conditions": {
       "clean": {

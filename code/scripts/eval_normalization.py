@@ -350,6 +350,24 @@ def _heldout_edited(results: Path) -> dict:
     return out
 
 
+def _mistral_same_text(results: Path, folder: Path) -> dict:
+    """Held-out generator family: Mistral-7B same-text validated sentences.
+
+    Only 742 of the 800 sentences are validated realizations; the committed
+    sentence-authentication rate divides by all 800 (invalid = fail), so both
+    the validated-only and the per-800 rates are reported."""
+    work = results / "same_text_mistral7b"
+    if not (work / "same_text_7b.json").exists():
+        return {}
+    committed = json.loads((work / "same_text_7b.json").read_text(encoding="utf-8"))
+    out = _same_text_validated(work, folder, committed)
+    for cond, row in out.get("conditions", {}).items():
+        n = row["n"]
+        row["per800"] = {lvl: q(row[lvl] * n / 800) for lvl in LEVELS}
+        row["frozen_matches_committed_800"] = abs(row["per800"]["frozen"] - row["committed_frozen"]) <= 5e-5
+    return out
+
+
 def evaluate(folder: Path, results: Path) -> dict:
     same = results / "same_text"
     diag = json.loads((results / "same_text_diagnosis.json").read_text(encoding="utf-8"))
@@ -362,6 +380,7 @@ def evaluate(folder: Path, results: Path) -> dict:
         "same_text_0.5b_first_sample": _first_sample_05b(same, folder, diag),
         "same_text_3b_validated": _same_text_validated(results / "same_text_qwen3b", folder, c3),
         "same_text_7b_validated": _same_text_validated(results / "same_text_qwen7b", folder, c7),
+        "same_text_mistral_validated": _mistral_same_text(results, folder),
         "open_domain_taxonomy": _open_taxonomy(results / "open_domain"),
         "heldout_edited": _heldout_edited(results),
     }
@@ -444,6 +463,11 @@ def render(res: dict) -> str:
         for cond, row in ho.get(name, {}).get("conditions", {}).items():
             L.append(f"| {name} | {cond} | {row['n']} | {row['frozen']:.4f} | {row['surface']:.4f} | "
                      f"{row['canonical']:.4f} | {row['extended']:.4f} |")
+    sm = res.get("same_text_mistral_validated", {})
+    for cond, row in sm.get("conditions", {}).items():
+        p8 = row.get("per800", row)
+        L.append(f"| same_text_mistral | {cond} | {row['n']} | {p8['frozen']:.4f} | {p8['surface']:.4f} | "
+                 f"{p8['canonical']:.4f} | {p8['extended']:.4f} |")
     tr = ho.get("edited_tamper", {}).get("sentence_transitions_total", {})
     if tr:
         L.append("")

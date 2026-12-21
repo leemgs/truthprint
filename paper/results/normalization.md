@@ -87,6 +87,11 @@ Pooled lexeme mismatches: 717 (shared token 450, disjoint 267; share 0.627615063
 | llm_edited_tamper | ko | 800 | 0.3425 | 0.3425 | 0.4625 | 0.5825 |
 | llm_edited_tamper | ar | 800 | 0.3600 | 0.3613 | 0.4050 | 0.4350 |
 | llm_edited_tamper | de | 800 | 0.5363 | 0.5525 | 0.5525 | 0.6088 |
+| same_text_mistral | ko | 742 | 0.5038 | 0.5038 | 0.6725 | 0.8400 |
+| same_text_mistral | ar | 742 | 0.5637 | 0.5675 | 0.6388 | 0.7412 |
+| same_text_mistral | de | 742 | 0.7150 | 0.7475 | 0.7475 | 0.8025 |
+| same_text_mistral | zh | 742 | 0.5200 | 0.5200 | 0.5200 | 0.5200 |
+| same_text_mistral | hi | 742 | 0.5763 | 0.5725 | 0.5725 | 0.5725 |
 
 edited_tamper sentence transitions: correct_frozen=3576, fixed_at_canonical=50, fixed_at_extended=320, fixed_at_surface=7, still_wrong=847.
 

@@ -97,3 +97,18 @@ def test_open_domain_residual_is_semantic_not_orthographic():
     for cond in ("clean", "para", "t1_ko", "t1_de"):
         row = res["open_domain_taxonomy"]["conditions"][cond]
         assert row["misread"] > 0.95 * row["field_mismatches"]
+
+
+def test_mistral_same_text_heldout_normalization():
+    """Held-out generator family: Mistral-7B same-text validated text (per-800 rates)."""
+    res = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
+    sm = res["same_text_mistral_validated"]["conditions"]
+    assert sm["ko"]["n"] == 742
+    for cond in ("ko", "ar", "de", "zh", "hi"):
+        row = sm[cond]
+        assert row["frozen_matches_committed_800"] is True
+        assert row["per800"]["canonical"] >= row["per800"]["frozen"] - 0.006
+    assert sm["ko"]["per800"]["canonical"] == 0.6725
+    assert sm["ar"]["per800"]["canonical"] == 0.63875
+    assert sm["de"]["per800"]["surface"] == 0.7475
+    assert sm["hi"]["per800"]["surface"] < sm["hi"]["per800"]["frozen"]
