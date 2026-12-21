@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/truthprint-logo.svg" alt="Truthprint logo" width="560">
+  <img src="assets/truthprint-logo.png" alt="Truthprint logo" width="900">
 </p>
 
 # Truthprint
