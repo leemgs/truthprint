@@ -104,14 +104,35 @@ python scripts/eval_paraphrase.py # regenerate the paraphrase/adaptive-attack ta
 python scripts/eval_retrieval.py # regenerate the ledger retrieval(+NLI) baseline
 python scripts/eval_neural_defense.py --use-cache # score the neural adaptive-defense from cache (no key)
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain # open-domain benchmark from committed cache (no key)
+python3 scripts/eval_pvsa.py    # public verification: MAC-ledger equivalence, selective disclosure, forgery probes
+python3 scripts/eval_tradeoff.py     # contract knapsack frontier and translation-channel MI (Figure 2)
+python3 scripts/eval_normalization.py # extractor error decomposition across the four normalization levels
 ```
 
-### Build the paper
+### Build the paper and run the submission checks
 
 ```bash
 cd paper
-make                         # runs pdflatex twice -> main.pdf
+make                         # runs pdflatex twice -> main.pdf (IEEEtran build)
+make acl                     # regenerates acl_main.tex and builds the anonymous ACL PDF (acl_main.pdf)
+python3 make_acl_source.py --check          # fails if acl_main.tex is stale
+python3 tools/check_submission.py acl_main.pdf  # A4, fonts, empty metadata, abstract, body <= 8 pages, no '??'
+python3 tools/ink_audit.py acl_main.pdf     # page-by-page ink audit (0 outside the text block)
 ```
+
+`make check` bundles `make_acl_source.py --check`, the anonymity grep, the
+LaTeX-warning check and `tools/check_submission.py`; `make audit` adds
+`tools/ink_audit.py`. On the committed ACL build the official `aclpubcheck -p
+long` in review mode reports only the expected margin errors from line numbers
+(0 other categories); on a `[final]` build of the same sources it reports **All
+Clear**. The anonymized supplementary artifact is built with
+`python3 tools/make_anonymous_artifact.py` (never modifies the repository).
+
+**Latest verification:** `pytest -q` 196 passed, 3 skipped; `truthprint
+selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 46
+pages, A4, Times, 0 Type 3, metadata empty, abstract 190 words, body ends by
+page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck`
+`[final]` All Clear.
 
 See [`code/README.md`](code/README.md) for the API, worked examples, and the
 architecture diagrams; see [`paper/README.md`](paper/README.md) for the paper's
@@ -127,7 +148,7 @@ formal analysis and reproducibility notes.
 | Unforgeability | Forging attribution reduces to forging the MAC (HMAC-SHA256) |
 | Bounded false positives | Cryptographic FP rate ≤ 2⁻ᵗᵃᵘ (0 observed over 20k trials at τ=32); the meaning-digest's operative floor is the *contract-collision* probability (contract entropy), not 2⁻ᵗᵃᵘ |
 | Translation-robust authentication | Meaning-digest re-verifies a keyed tag over the invariant contract; survives real NLLB MT where the surface parser reads 1/4,800 outputs |
-| Public verifiability | Per-field salted Merkle commitments + one Ed25519 signature per document; any public key verifies and fields can be selectively disclosed; semantic floor unchanged, tag term 2⁻¹²⁸ (Prop. 5) | `pvsa`, `ed25519_ref` |
+| Public verifiability | Per-field salted Merkle commitments + one Ed25519 signature per document (`pvsa`, `ed25519_ref`); any public key verifies and fields can be selectively disclosed; semantic floor unchanged, tag term 2⁻¹²⁸ (Prop. 5) |
 | Tamper rejection | A single-field change to a contract field breaks verification; similarity / robust-hash / store-and-retrieve baselines do not reject it (naming *which* field changed would need per-field tags or a stored record; not evaluated) |
 | Honest adaptive-attack accounting | Closed-lexicon removal is reported and localized; an extended-coverage frontend defends it (ValidRemoval 1.000→0.000) without weakening tamper rejection |
 | Erasure resilience | Full payload recovery to 42% carrier erasure, collapsing at the rate-½ cliff (≈50%) |
@@ -183,7 +204,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   (`paper/results/provenance_realmt.md`, `paper/results/stage2_multilingual.md`,
   `paper/results/realmt_b2/`)
 - **Paired significance tests and effect sizes.** On the same committed runs (`paper/results/paired_stats.md`, `code/scripts/eval_paired_stats.py`), 73 paired contrasts carry exact two-sided McNemar p-values, document-cluster bootstrap 95% CIs, discordant odds ratios, Cohen's h and Holm adjustment: the contract-width ordering is significant at the sentence level (core6 vs robust7 Δ = +0.104; core6 vs full9 +0.285; p < 10⁻¹⁵⁰) and the document level (pooled 0.96 vs 0.43; p < 10⁻⁴⁷), the closed-domain language gap is significant (HI vs AR +0.282, p = 2.1×10⁻³⁷), open-domain cat4 beats core6 under translation (+0.398, p = 6.4×10⁻⁵⁸) and paraphrase (+0.633), and widening core6 to full9 changes nothing on the 80 shared edits (p = 1.0). The body adds a tiered contract (robust cat4 category tier + specific open-lexeme entity tier) and a formal metric-ball limitation proposition (Appendix T, Table 31).
-- **Public verification, contract frontier, and extractor decomposition (2026-12-21).** `truthprint/pvsa.py` generalizes the MAC ledger to **Publicly Verifiable Semantic Attestation**: per-field 128-bit-salted commitments in a Merkle tree, one Ed25519 signature per document (stdlib RFC 8032 reference in `ed25519_ref.py`, checked against the RFC 8032 test vectors), public-key verification and selective disclosure. On the committed 4,800 NLLB translations it reproduces the MAC ledger verdicts exactly (14,400/14,400 agree for own, tamper and false-positive tests across core6/robust7/full9; 9/9 forgery probes rejected; the 150-record hash-chained ledger detects tamper and reorder); revealing only cat4 from core6 records keeps document attribution 1.000 in all six languages while hiding agent and predicate. Proposition 5 proves the semantic floor is unchanged and the 2⁻ᵗᵃᵘ tag term becomes 2⁻¹²⁸ (`paper/results/pvsa.md`). The contract frontier is formalized as a 0–1 knapsack inside the one-bit majority budget: the field-independence model predicts measured sentence TPR with MAE 0.010 (closed) and 0.004–0.010 (open), and the robust open-domain optimum {patient, polarity, quantity, modality, attribution} reaches 13.58 bits (translated TPR 0.540, document attribution 0.708) against cat6's 9.67 bits (0.642, 0.896) (`paper/results/tradeoff.md`, Figure 2). Extractor error decomposition shows vocabulary-independent normalization fixes 54 of 1,242 frozen NLLB failures and never lowers any 3B/7B language; open-domain mismatches are 99.5% misreads and 62.8% of open-lexeme errors share a token (`paper/results/normalization.md`).
+- **Public verification, contract frontier, and extractor decomposition (2026-12-21).** `truthprint/pvsa.py` generalizes the MAC ledger to **Publicly Verifiable Semantic Attestation**: per-field 128-bit-salted commitments in a Merkle tree, one Ed25519 signature per document (stdlib RFC 8032 reference in `ed25519_ref.py`, checked against the RFC 8032 test vectors), public-key verification and selective disclosure. On the committed 4,800 NLLB translations it reproduces the MAC ledger verdicts exactly (14,400/14,400 agree for own, tamper and false-positive tests across core6/robust7/full9; 9/9 forgery probes rejected; the 150-record hash-chained ledger detects tamper and reorder); revealing only cat4 from core6 records keeps document attribution 1.000 in all six languages while hiding agent and predicate. Proposition 5 proves the semantic floor is unchanged and the 2⁻ᵗᵃᵘ tag term becomes 2⁻¹²⁸ (`paper/results/pvsa.md`). The contract frontier is formalized as a 0–1 knapsack inside the one-bit majority budget: the field-independence model predicts measured sentence TPR with MAE 0.010 (closed) and 0.004–0.010 (open), and the robust open-domain optimum {patient, polarity, quantity, modality, attribution} reaches 13.58 bits (translated TPR 0.540, document attribution 0.708) against cat6's 9.67 bits (0.642, 0.896) (`paper/results/tradeoff.md`, Figure 2). Extractor error decomposition across four vocabulary-independent levels (frozen → surface → canonical → extended; `canonical.py`, `eval_normalization.py`) shows the surface and canonical levels fix 54 of 1,242 frozen NLLB failures (6 + 48), extended fixes 324 more, and no level lowers any 3B/7B language; open-domain mismatches are 99.5% misreads and 62.8% of open-lexeme errors share a token (`paper/results/normalization.md`).
 - **Real baseline comparison.** A **KGW** token watermark on GPT‑2 generations
   collapses under the same real NLLB translator (clean 1.00 → **0.00–0.26**
   translated on the W4 Kaggle GPU T4 run; 0.98 → 0.02–0.30 on the seeded CPU re-run),
