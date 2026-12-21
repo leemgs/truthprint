@@ -11,20 +11,21 @@ lexical / translation drift?
 It offers two cumulative levels, both applied symmetrically to the input text
 and to the lexicon markers so that matching stays a plain string comparison:
 
-``level="canonical"``
-    Language-general surface canonicalization only; no new vocabulary:
+``level="surface"``
+    Language-general surface canonicalization only, no new vocabulary and no
+    numeral morphology: Unicode NFKC and whitespace folding; lower-casing for
+    English/German; Arabic diacritics (tashkeel) and tatweel removal,
+    alef/ya/ta-marbuta unification and stripping of the definite article and
+    conjunction/preposition clitics; boundary-aware word matching with
+    explicit numerals preferred over the indefinite-article homograph
+    (German ``ein``, English ``a``).
 
-    * Unicode NFKC and whitespace folding;
-    * Arabic: strip diacritics (tashkeel) and tatweel, unify alef/ya/ta-marbuta
-      forms, strip the definite article and conjunction/preposition clitics
-      (و/ف/ب/ك/ل + ال) from word starts;
-    * numerals: boundary-aware word matching with explicit numerals preferred
-      over the indefinite-article homograph (German ``ein``, English ``a``),
-      and the standard morphological variants of the numerals already in the
-      lexicon (Korean attributive 두/세/네/한; Arabic construct-state
-      ثلاث/خمس/... and dual suffix ـين/ـان on a counted lexicon noun);
-    * Korean so an attached case particle or counter cannot break a match
-      (substring match already tolerates particles).
+``level="canonical"``
+    Surface canonicalization plus the standard morphological variants of the
+    numerals already in the lexicon: Korean attributive 두/세/네/한; Arabic
+    construct-state numerals ثلاث/خمس/... and the dual suffix ـين/ـان on a
+    counted lexicon noun; Korean so an attached case particle or counter
+    cannot break a match.
 
 ``level="extended"``
     Canonicalization plus standard dictionary renderings that the frozen
@@ -32,9 +33,10 @@ and to the lexicon markers so that matching stays a plain string comparison:
     "operator"; Arabic فشل/عدم as negators; German festsetzen/festlegen for
     fixing a configuration).
 
-Both levels were designed *after* inspecting the failures of the same-text
-0.5B run; they are a diagnostic ceiling, not a held-out estimate, and the
-frozen-lexicon numbers remain the primary reported results.
+Only ``surface`` and ``canonical`` are vocabulary-independent; ``extended``
+adds dictionary entries.  The levels are designed *after* inspecting the
+failures of the same-text 0.5B run; they are a diagnostic ceiling, not a
+held-out estimate, and the frozen-lexicon numbers remain the primary results.
 """
 from __future__ import annotations
 
@@ -43,7 +45,9 @@ import unicodedata
 
 from truthprint import multilingual as ml
 
-__all__ = ["extract_invariants_canonical", "ARABIC_NORM_NOTE"]
+__all__ = ["extract_invariants_canonical", "ARABIC_NORM_NOTE", "LEVELS"]
+
+LEVELS = ("surface", "canonical", "extended")
 
 ARABIC_NORM_NOTE = (
     "diacritics/tatweel removed; alef/ya/ta-marbuta unified; definite article "
@@ -117,7 +121,7 @@ def _strip_time(text: str, lang: str, mk) -> str:
     return re.sub(r"\s+", " ", out)
 
 
-def _quantity(text: str, lang: str, mk) -> int:
+def _quantity(text: str, lang: str, mk, morphology: bool = True) -> int:
     qtext = _strip_time(text, lang, mk)
     digits = qtext.translate(ml._ARABIC_DIGITS)
     m = re.search(r"\d+", digits)
@@ -129,7 +133,8 @@ def _quantity(text: str, lang: str, mk) -> int:
         order = [w for w in table if not w.strip().startswith("ein")] + \
                 [w for w in table if w.strip().startswith("ein")]
     elif lang == "en":
-        order = [w for w in table if w.strip() != "a"] + ["a"]
+        order = [w for w in table if w.strip() != "a"] + \
+                [w for w in table if w.strip() == "a"]
     else:
         order = list(table)
     for w in order:
@@ -139,6 +144,8 @@ def _quantity(text: str, lang: str, mk) -> int:
                 return table[w]
         elif _word_in(qtext, ww):
             return table[w]
+    if not morphology:
+        return 1
     if lang == "ko":
         m2 = _KO_PATTERN.search(qtext)
         if m2:
@@ -160,8 +167,8 @@ def extract_invariants_canonical(text: str, lang: str, level: str = "canonical")
     """Canonicalized variant of :func:`truthprint.multilingual.extract_invariants`."""
     if lang not in ml.LANGS:
         raise ValueError(f"lang must be one of {ml.LANGS}")
-    if level not in ("canonical", "extended"):
-        raise ValueError("level must be 'canonical' or 'extended'")
+    if level not in LEVELS:
+        raise ValueError("level must be 'surface', 'canonical' or 'extended'")
     norm = _norm(text, lang)
 
     def mk(m: str) -> str:
@@ -196,7 +203,7 @@ def extract_invariants_canonical(text: str, lang: str, level: str = "canonical")
     else:
         neg_hit = any(mk(m) in padded for m in neg_markers)
     out["polarity"] = "negative" if neg_hit else "positive"
-    out["quantity"] = _quantity(norm, lang, mk)
+    out["quantity"] = _quantity(norm, lang, mk, morphology=(level != "surface"))
     out["time_dir"] = first(ml._TIME)
     if any(mk(m) in norm for m in ml._MOD_POSSIBLE.get(lang, [])):
         out["modality"] = "possible"

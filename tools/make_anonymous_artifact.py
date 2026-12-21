@@ -113,6 +113,9 @@ python3 scripts/eval_scale_model.py         # document-level false attribution v
 python3 scripts/eval_floor_refine.py       # field-specificity bits, plug-in bias, exact tag-length acceptance, majority rule (derived, no model)
 python3 scripts/eval_frontier_analysis.py  # survival/tamper plane, CI widths, open-domain failure dissection, contract frontier (derived, no model)
 python3 scripts/eval_paired_stats.py           # paired exact McNemar tests, cluster-bootstrap CIs, effect sizes (derived, no model)
+python3 scripts/eval_pvsa.py                   # public verification: end-to-end real-MT re-score, selective disclosure, probes, benchmarks
+python3 scripts/eval_tradeoff.py               # contract frontier knapsack, translation-channel MI, Figure 2 (derived, no model)
+python3 scripts/eval_normalization.py          # extractor error decomposition across vocabulary-independent levels (derived, no model)
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
 python3 scripts/eval_open_domain_sensitivity.py ../paper/results/open_domain ../paper/results/open_domain_sensitivity   # leave-one-field-out ablation, abstention/misread, subset vs full, extractor agreement (derived, no model)

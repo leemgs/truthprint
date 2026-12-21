@@ -31,10 +31,11 @@ make audit      # make check + page-by-page ink audit (tools/ink_audit.py)
 make refs       # every references.bib entry vs arXiv / Crossref / ACL Anthology (network)
 ```
 
-`make refs` checks 42 of the 46 entries automatically (arXiv, Crossref, ACL
-Anthology); the four without an arXiv id, DOI or Anthology record --- the EU AI
-Act on EUR-Lex, the SynthID-Text GitHub repository, the Google SynthID page, and
-Pratihar & Mukhopadhyay (ICML, PMLR page) --- are checked by opening their URLs.
+`make refs` checks 42 of the 48 entries automatically (arXiv, Crossref, ACL
+Anthology); the six without an arXiv id, DOI or Anthology record --- the EU AI
+Act on EUR-Lex, the SynthID-Text GitHub repository, the Google SynthID page,
+Pratihar & Mukhopadhyay (ICML, PMLR page), and the two IETF RFCs (8032 Ed25519,
+6962 Certificate Transparency) --- are checked by opening their URLs.
 
 ## Anonymized supplementary artifact
 
@@ -80,7 +81,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 197 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
+  (currently 190 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings

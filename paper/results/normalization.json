@@ -1,0 +1,842 @@
+{
+  "levels": [
+    "frozen",
+    "surface",
+    "canonical",
+    "extended"
+  ],
+  "vocabulary_independent_levels": [
+    "surface",
+    "canonical"
+  ],
+  "template_nllb": {
+    "conditions": {
+      "ko": {
+        "n": 800,
+        "frozen": 0.68375,
+        "surface": 0.68375,
+        "canonical": 0.70125,
+        "extended": 0.9675
+      },
+      "hi": {
+        "n": 800,
+        "frozen": 0.90125,
+        "surface": 0.90125,
+        "canonical": 0.90125,
+        "extended": 0.90125
+      },
+      "zh": {
+        "n": 800,
+        "frozen": 0.66625,
+        "surface": 0.66625,
+        "canonical": 0.66625,
+        "extended": 0.66625
+      },
+      "ar": {
+        "n": 800,
+        "frozen": 0.61875,
+        "surface": 0.62125,
+        "canonical": 0.66375,
+        "extended": 0.66375
+      },
+      "de": {
+        "n": 800,
+        "frozen": 0.85,
+        "surface": 0.855,
+        "canonical": 0.855,
+        "extended": 0.99375
+      },
+      "rt": {
+        "n": 800,
+        "frozen": 0.72,
+        "surface": 0.72,
+        "canonical": 0.72,
+        "extended": 0.72
+      }
+    },
+    "sentence_transitions": {
+      "ko": {
+        "fixed_at_extended": 213,
+        "correct_frozen": 547,
+        "still_wrong": 26,
+        "fixed_at_canonical": 14
+      },
+      "hi": {
+        "correct_frozen": 721,
+        "still_wrong": 79
+      },
+      "zh": {
+        "still_wrong": 267,
+        "correct_frozen": 533
+      },
+      "ar": {
+        "correct_frozen": 495,
+        "still_wrong": 269,
+        "fixed_at_canonical": 34,
+        "fixed_at_surface": 2
+      },
+      "de": {
+        "correct_frozen": 680,
+        "fixed_at_extended": 111,
+        "fixed_at_surface": 4,
+        "still_wrong": 5
+      },
+      "rt": {
+        "correct_frozen": 576,
+        "still_wrong": 224
+      }
+    },
+    "field_transitions": {
+      "ko": {
+        "polarity": {
+          "correct_frozen": 793,
+          "still_wrong": 7
+        },
+        "quantity": {
+          "correct_frozen": 781,
+          "fixed_at_canonical": 19
+        },
+        "time_dir": {
+          "correct_frozen": 800
+        },
+        "attribution": {
+          "correct_frozen": 800
+        },
+        "predicate": {
+          "fixed_at_extended": 96,
+          "correct_frozen": 684,
+          "still_wrong": 20
+        },
+        "agent": {
+          "correct_frozen": 658,
+          "fixed_at_extended": 141,
+          "still_wrong": 1
+        }
+      },
+      "hi": {
+        "polarity": {
+          "correct_frozen": 800
+        },
+        "quantity": {
+          "correct_frozen": 800
+        },
+        "time_dir": {
+          "correct_frozen": 773,
+          "still_wrong": 27
+        },
+        "attribution": {
+          "correct_frozen": 800
+        },
+        "predicate": {
+          "correct_frozen": 760,
+          "still_wrong": 40
+        },
+        "agent": {
+          "correct_frozen": 786,
+          "still_wrong": 14
+        }
+      },
+      "zh": {
+        "polarity": {
+          "correct_frozen": 800
+        },
+        "quantity": {
+          "correct_frozen": 797,
+          "still_wrong": 3
+        },
+        "time_dir": {
+          "correct_frozen": 716,
+          "still_wrong": 84
+        },
+        "attribution": {
+          "correct_frozen": 800
+        },
+        "predicate": {
+          "correct_frozen": 679,
+          "still_wrong": 121
+        },
+        "agent": {
+          "still_wrong": 83,
+          "correct_frozen": 717
+        }
+      },
+      "ar": {
+        "polarity": {
+          "correct_frozen": 800
+        },
+        "quantity": {
+          "correct_frozen": 715,
+          "still_wrong": 43,
+          "fixed_at_canonical": 41,
+          "fixed_at_surface": 1
+        },
+        "time_dir": {
+          "correct_frozen": 800
+        },
+        "attribution": {
+          "correct_frozen": 681,
+          "still_wrong": 119
+        },
+        "predicate": {
+          "correct_frozen": 634,
+          "still_wrong": 164,
+          "fixed_at_surface": 2
+        },
+        "agent": {
+          "correct_frozen": 799,
+          "still_wrong": 1
+        }
+      },
+      "de": {
+        "polarity": {
+          "correct_frozen": 800
+        },
+        "quantity": {
+          "correct_frozen": 791,
+          "fixed_at_surface": 9
+        },
+        "time_dir": {
+          "correct_frozen": 799,
+          "still_wrong": 1
+        },
+        "attribution": {
+          "correct_frozen": 800
+        },
+        "predicate": {
+          "correct_frozen": 685,
+          "fixed_at_extended": 111,
+          "still_wrong": 4
+        },
+        "agent": {
+          "correct_frozen": 800
+        }
+      },
+      "rt": {
+        "polarity": {
+          "correct_frozen": 783,
+          "still_wrong": 17
+        },
+        "quantity": {
+          "correct_frozen": 800
+        },
+        "time_dir": {
+          "correct_frozen": 774,
+          "still_wrong": 26
+        },
+        "attribution": {
+          "correct_frozen": 788,
+          "still_wrong": 12
+        },
+        "predicate": {
+          "correct_frozen": 742,
+          "still_wrong": 58
+        },
+        "agent": {
+          "correct_frozen": 666,
+          "still_wrong": 134
+        }
+      }
+    },
+    "sentence_transitions_total": {
+      "fixed_at_extended": 324,
+      "correct_frozen": 3552,
+      "still_wrong": 870,
+      "fixed_at_canonical": 48,
+      "fixed_at_surface": 6
+    },
+    "field_transitions_total": {
+      "polarity": {
+        "correct_frozen": 4776,
+        "still_wrong": 24
+      },
+      "quantity": {
+        "correct_frozen": 4684,
+        "fixed_at_canonical": 60,
+        "still_wrong": 46,
+        "fixed_at_surface": 10
+      },
+      "time_dir": {
+        "correct_frozen": 4662,
+        "still_wrong": 138
+      },
+      "attribution": {
+        "correct_frozen": 4669,
+        "still_wrong": 131
+      },
+      "predicate": {
+        "fixed_at_extended": 207,
+        "correct_frozen": 4184,
+        "still_wrong": 407,
+        "fixed_at_surface": 2
+      },
+      "agent": {
+        "correct_frozen": 4426,
+        "fixed_at_extended": 141,
+        "still_wrong": 233
+      }
+    },
+    "pooled_field_accuracy": {
+      "frozen": {
+        "polarity": 0.995,
+        "quantity": 0.975833333,
+        "time_dir": 0.97125,
+        "attribution": 0.972708333,
+        "predicate": 0.871666667,
+        "agent": 0.922083333
+      },
+      "surface": {
+        "polarity": 0.995,
+        "quantity": 0.977916667,
+        "time_dir": 0.97125,
+        "attribution": 0.972708333,
+        "predicate": 0.872083333,
+        "agent": 0.922083333
+      },
+      "canonical": {
+        "polarity": 0.995,
+        "quantity": 0.990416667,
+        "time_dir": 0.97125,
+        "attribution": 0.972708333,
+        "predicate": 0.872083333,
+        "agent": 0.922083333
+      },
+      "extended": {
+        "polarity": 0.995,
+        "quantity": 0.990416667,
+        "time_dir": 0.97125,
+        "attribution": 0.972708333,
+        "predicate": 0.915208333,
+        "agent": 0.951458333
+      }
+    }
+  },
+  "same_text_0.5b_first_sample": {
+    "n_draw1": 487,
+    "conditions": {
+      "ko": {
+        "n": 487,
+        "frozen": 0.54825462,
+        "surface": 0.54825462,
+        "canonical": 0.73100616,
+        "extended": 0.940451745,
+        "committed_frozen": 0.54825462,
+        "frozen_matches_committed": true
+      },
+      "ar": {
+        "n": 487,
+        "frozen": 0.552361396,
+        "surface": 0.554414784,
+        "canonical": 0.636550308,
+        "extended": 0.667351129,
+        "committed_frozen": 0.552361396,
+        "frozen_matches_committed": true
+      },
+      "de": {
+        "n": 487,
+        "frozen": 0.823408624,
+        "surface": 0.850102669,
+        "canonical": 0.850102669,
+        "extended": 0.971252567,
+        "committed_frozen": 0.823408624,
+        "frozen_matches_committed": true
+      },
+      "zh": {
+        "n": 487,
+        "frozen": 0.669404517,
+        "surface": 0.669404517,
+        "canonical": 0.669404517,
+        "extended": 0.669404517,
+        "committed_frozen": 0.669404517,
+        "frozen_matches_committed": true
+      },
+      "hi": {
+        "n": 487,
+        "frozen": 0.72073922,
+        "surface": 0.72073922,
+        "canonical": 0.72073922,
+        "extended": 0.72073922,
+        "committed_frozen": 0.72073922,
+        "frozen_matches_committed": true
+      }
+    }
+  },
+  "same_text_3b_validated": {
+    "n": 800,
+    "conditions": {
+      "ko": {
+        "n": 800,
+        "frozen": 0.63125,
+        "surface": 0.63125,
+        "canonical": 0.6625,
+        "extended": 0.9275,
+        "committed_frozen": 0.63125,
+        "frozen_matches_committed": true
+      },
+      "ar": {
+        "n": 800,
+        "frozen": 0.5875,
+        "surface": 0.5925,
+        "canonical": 0.625,
+        "extended": 0.685,
+        "committed_frozen": 0.5875,
+        "frozen_matches_committed": true
+      },
+      "de": {
+        "n": 800,
+        "frozen": 0.84875,
+        "surface": 0.895,
+        "canonical": 0.895,
+        "extended": 0.98375,
+        "committed_frozen": 0.84875,
+        "frozen_matches_committed": true
+      },
+      "zh": {
+        "n": 800,
+        "frozen": 0.6525,
+        "surface": 0.6525,
+        "canonical": 0.6525,
+        "extended": 0.6525,
+        "committed_frozen": 0.6525,
+        "frozen_matches_committed": true
+      },
+      "hi": {
+        "n": 800,
+        "frozen": 0.875,
+        "surface": 0.875,
+        "canonical": 0.875,
+        "extended": 0.875,
+        "committed_frozen": 0.875,
+        "frozen_matches_committed": true
+      }
+    }
+  },
+  "same_text_7b_validated": {
+    "n": 800,
+    "conditions": {
+      "ko": {
+        "n": 800,
+        "frozen": 0.65375,
+        "surface": 0.65375,
+        "canonical": 0.67625,
+        "extended": 0.9525,
+        "committed_frozen": 0.6538,
+        "frozen_matches_committed": true
+      },
+      "ar": {
+        "n": 800,
+        "frozen": 0.5875,
+        "surface": 0.5875,
+        "canonical": 0.6325,
+        "extended": 0.6325,
+        "committed_frozen": 0.5875,
+        "frozen_matches_committed": true
+      },
+      "de": {
+        "n": 800,
+        "frozen": 0.80875,
+        "surface": 0.825,
+        "canonical": 0.825,
+        "extended": 0.99375,
+        "committed_frozen": 0.8087,
+        "frozen_matches_committed": true
+      },
+      "zh": {
+        "n": 800,
+        "frozen": 0.64875,
+        "surface": 0.64875,
+        "canonical": 0.64875,
+        "extended": 0.64875,
+        "committed_frozen": 0.6488,
+        "frozen_matches_committed": true
+      },
+      "hi": {
+        "n": 800,
+        "frozen": 0.845,
+        "surface": 0.845,
+        "canonical": 0.845,
+        "extended": 0.845,
+        "committed_frozen": 0.845,
+        "frozen_matches_committed": true
+      }
+    }
+  },
+  "open_domain_taxonomy": {
+    "conditions": {
+      "clean": {
+        "n": 120,
+        "field_mismatches": 53,
+        "abstain": 0,
+        "misread": 53,
+        "lexeme_mismatch": 8,
+        "lexeme_overlap": 8,
+        "lexeme_disjoint": 0,
+        "lexeme_overlap_share": 1.0,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 120
+          },
+          "patient": {
+            "n": 120,
+            "correct": 112,
+            "misread": 8,
+            "overlap": 8
+          },
+          "predicate": {
+            "n": 120,
+            "correct": 120
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 109,
+            "misread": 11
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 120
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 101,
+            "misread": 19
+          },
+          "modality": {
+            "n": 120,
+            "correct": 119,
+            "misread": 1
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 119,
+            "misread": 1
+          },
+          "causation": {
+            "n": 120,
+            "correct": 107,
+            "misread": 13
+          }
+        }
+      },
+      "para": {
+        "n": 120,
+        "field_mismatches": 302,
+        "abstain": 1,
+        "misread": 301,
+        "lexeme_mismatch": 234,
+        "lexeme_overlap": 92,
+        "lexeme_disjoint": 142,
+        "lexeme_overlap_share": 0.393162393,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 72,
+            "misread": 48,
+            "overlap": 30,
+            "disjoint": 18
+          },
+          "patient": {
+            "n": 120,
+            "correct": 46,
+            "misread": 74,
+            "overlap": 62,
+            "disjoint": 12
+          },
+          "predicate": {
+            "n": 120,
+            "misread": 112,
+            "disjoint": 112,
+            "correct": 8
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 98,
+            "misread": 22
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 119,
+            "abstain": 1
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 103,
+            "misread": 17
+          },
+          "modality": {
+            "n": 120,
+            "correct": 112,
+            "misread": 8
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 117,
+            "misread": 3
+          },
+          "causation": {
+            "n": 120,
+            "correct": 103,
+            "misread": 17
+          }
+        }
+      },
+      "t1_ko": {
+        "n": 120,
+        "field_mismatches": 173,
+        "abstain": 2,
+        "misread": 171,
+        "lexeme_mismatch": 123,
+        "lexeme_overlap": 85,
+        "lexeme_disjoint": 38,
+        "lexeme_overlap_share": 0.691056911,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 70,
+            "misread": 50,
+            "overlap": 45,
+            "disjoint": 5
+          },
+          "patient": {
+            "n": 120,
+            "correct": 78,
+            "misread": 42,
+            "overlap": 39,
+            "disjoint": 3
+          },
+          "predicate": {
+            "n": 120,
+            "correct": 89,
+            "misread": 31,
+            "disjoint": 30,
+            "overlap": 1
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 109,
+            "misread": 11
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 118,
+            "abstain": 2
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 101,
+            "misread": 19
+          },
+          "modality": {
+            "n": 120,
+            "correct": 120
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 116,
+            "misread": 4
+          },
+          "causation": {
+            "n": 120,
+            "correct": 106,
+            "misread": 14
+          }
+        }
+      },
+      "t1_zh": {
+        "n": 120,
+        "field_mismatches": 164,
+        "abstain": 0,
+        "misread": 164,
+        "lexeme_mismatch": 121,
+        "lexeme_overlap": 95,
+        "lexeme_disjoint": 26,
+        "lexeme_overlap_share": 0.785123967,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 68,
+            "misread": 52,
+            "overlap": 50,
+            "disjoint": 2
+          },
+          "patient": {
+            "n": 120,
+            "correct": 75,
+            "misread": 45,
+            "overlap": 44,
+            "disjoint": 1
+          },
+          "predicate": {
+            "n": 120,
+            "misread": 24,
+            "disjoint": 23,
+            "correct": 96,
+            "overlap": 1
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 109,
+            "misread": 11
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 120
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 103,
+            "misread": 17
+          },
+          "modality": {
+            "n": 120,
+            "correct": 120
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 119,
+            "misread": 1
+          },
+          "causation": {
+            "n": 120,
+            "correct": 106,
+            "misread": 14
+          }
+        }
+      },
+      "t1_de": {
+        "n": 120,
+        "field_mismatches": 178,
+        "abstain": 1,
+        "misread": 177,
+        "lexeme_mismatch": 123,
+        "lexeme_overlap": 87,
+        "lexeme_disjoint": 36,
+        "lexeme_overlap_share": 0.707317073,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 75,
+            "misread": 45,
+            "overlap": 42,
+            "disjoint": 3
+          },
+          "patient": {
+            "n": 120,
+            "correct": 75,
+            "misread": 45,
+            "overlap": 44,
+            "disjoint": 1
+          },
+          "predicate": {
+            "n": 120,
+            "misread": 33,
+            "disjoint": 32,
+            "correct": 87,
+            "overlap": 1
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 109,
+            "misread": 11
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 119,
+            "abstain": 1
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 102,
+            "misread": 18
+          },
+          "modality": {
+            "n": 120,
+            "correct": 110,
+            "misread": 10
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 118,
+            "misread": 2
+          },
+          "causation": {
+            "n": 120,
+            "correct": 107,
+            "misread": 13
+          }
+        }
+      },
+      "t1_ar": {
+        "n": 120,
+        "field_mismatches": 156,
+        "abstain": 1,
+        "misread": 155,
+        "lexeme_mismatch": 108,
+        "lexeme_overlap": 83,
+        "lexeme_disjoint": 25,
+        "lexeme_overlap_share": 0.768518519,
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "correct": 80,
+            "misread": 40,
+            "overlap": 39,
+            "disjoint": 1
+          },
+          "patient": {
+            "n": 120,
+            "correct": 76,
+            "misread": 44,
+            "overlap": 43,
+            "disjoint": 1
+          },
+          "predicate": {
+            "n": 120,
+            "correct": 96,
+            "misread": 24,
+            "disjoint": 23,
+            "overlap": 1
+          },
+          "polarity": {
+            "n": 120,
+            "correct": 109,
+            "misread": 11
+          },
+          "quantity": {
+            "n": 120,
+            "correct": 118,
+            "abstain": 1,
+            "misread": 1
+          },
+          "time_dir": {
+            "n": 120,
+            "correct": 103,
+            "misread": 17
+          },
+          "modality": {
+            "n": 120,
+            "correct": 119,
+            "misread": 1
+          },
+          "attribution": {
+            "n": 120,
+            "correct": 118,
+            "misread": 2
+          },
+          "causation": {
+            "n": 120,
+            "correct": 105,
+            "misread": 15
+          }
+        }
+      }
+    },
+    "lexeme_overlap_total": {
+      "lexeme_mismatch": 717,
+      "lexeme_overlap": 450,
+      "lexeme_disjoint": 267,
+      "abstain": 5,
+      "misread": 1021,
+      "lexeme_overlap_share": 0.627615063
+    }
+  }
+}

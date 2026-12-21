@@ -20,7 +20,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage{latexsym}
 \renewcommand{\ttdefault}{lmtt}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,multirow,array,tabularx,graphicx,xcolor,url,listings,enumitem,microtype,tikz}
+\usepackage{booktabs,multirow,array,tabularx,graphicx,xcolor,url,listings,enumitem,microtype,tikz,pgfplots}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \definecolor{codegray}{gray}{0.95}
 \lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codegray},frame=single,framesep=3pt,framerule=0.4pt,xleftmargin=3.4pt,xrightmargin=3.4pt,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=2}

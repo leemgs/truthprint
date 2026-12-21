@@ -1,0 +1,77 @@
+"""Extractor error decomposition and vocabulary-independent normalization:
+committed results regenerate, levels are monotone, and frozen numbers match
+the committed runs (no contradiction with the 3B/7B/NLLB results)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import math
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[2] / "paper" / "results"
+
+
+def _close(a, b, tol=1e-9):
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(float(a), float(b), rel_tol=tol, abs_tol=tol)
+    if isinstance(a, dict) and isinstance(b, dict):
+        return set(a) == set(b) and all(_close(a[k], b[k], tol) for k in a)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(_close(x, y, tol) for x, y in zip(a, b))
+    return a == b
+
+
+def _mod():
+    path = Path(__file__).resolve().parent.parent / "scripts" / "eval_normalization.py"
+    spec = importlib.util.spec_from_file_location("eval_normalization", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_normalization_committed_result_regenerates():
+    mod = _mod()
+    committed = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
+    regen = mod.evaluate(RESULTS / "realmt_b2", RESULTS)
+    assert _close(regen, committed)
+
+
+def test_levels_are_monotone_and_frozen_matches_committed_runs():
+    res = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
+    levels = ["frozen", "surface", "canonical", "extended"]
+    blocks = [
+        res["template_nllb"]["conditions"],
+        res["same_text_0.5b_first_sample"]["conditions"],
+        res["same_text_3b_validated"]["conditions"],
+        res["same_text_7b_validated"]["conditions"],
+    ]
+    for block in blocks:
+        for cond, row in block.items():
+            vals = [row[lvl] for lvl in levels]
+            assert all(b >= a - 1e-9 for a, b in zip(vals, vals[1:])), (cond, vals)
+            if "frozen_matches_committed" in row:
+                assert row["frozen_matches_committed"] is True, cond
+    # NLLB template: vocabulary-independent levels fix 54 of 1,242 frozen
+    # failures; the rest need dictionary entries or are translator drift.
+    st = res["template_nllb"]["sentence_transitions_total"]
+    assert st["fixed_at_surface"] == 6 and st["fixed_at_canonical"] == 48
+    assert st["fixed_at_extended"] == 324 and st["still_wrong"] == 870
+    # 7B: surface normalization helps German and never hurts any language
+    row7 = res["same_text_7b_validated"]["conditions"]
+    assert row7["de"]["surface"] > row7["de"]["frozen"]
+    assert row7["ko"]["canonical"] > row7["ko"]["frozen"]
+    for cond in ("zh", "hi"):
+        assert row7[cond]["canonical"] == row7[cond]["frozen"]
+
+
+def test_open_domain_residual_is_semantic_not_orthographic():
+    res = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
+    tax = res["open_domain_taxonomy"]["lexeme_overlap_total"]
+    assert tax["lexeme_mismatch"] == 717
+    assert 0.55 < tax["lexeme_overlap_share"] < 0.70
+    # the LLM extractor almost never abstains: failures are misreads
+    for cond in ("clean", "para", "t1_ko", "t1_de"):
+        row = res["open_domain_taxonomy"]["conditions"][cond]
+        assert row["misread"] > 0.95 * row["field_mismatches"]
