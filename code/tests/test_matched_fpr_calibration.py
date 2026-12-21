@@ -48,16 +48,38 @@ def test_pooled_null_expands_the_null_sample():
     res = _res()
     pools = res["pooled_null"]["pools"]
     for cond in ("clean", "ko", "ar", "de"):
-        assert pools[cond]["n_null"] == 150 and pools[cond]["runs"] == ["0.5b", "3b", "7b"]
+        assert pools[cond]["n_null"] == 200 and pools[cond]["runs"] == ["0.5b", "3b", "7b", "mistral7b"]
     for cond in ("zh", "hi"):
-        assert pools[cond]["n_null"] == 100 and pools[cond]["runs"] == ["3b", "7b"]
+        assert pools[cond]["n_null"] == 150 and pools[cond]["runs"] == ["3b", "7b", "mistral7b"]
     for cond in CONDS:
-        for m in METHODS:
+        for m in ("KGW", "Unigram"):
             p = res["pooled_null"]["conditions"][cond][m]
-            assert p["one_pct_cut"]["exceedances"] <= 1
-            assert p["one_pct_cut"]["tpr"][0] <= 0.04
-    assert res["summary"]["pooled_null_max_tpr_at_1pct"] <= 0.04
-    assert res["summary"]["pooled_null_max_tpr_at_5pct"] <= 0.14
+            assert p["n_null"] in (200, 150) and p["n_pooled_runs"] == (4 if cond in ("clean", "ko", "ar", "de") else 3)
+            assert p["one_pct_cut"]["exceedances"] <= 2
+            assert p["one_pct_cut"]["tpr"][0] <= 0.06
+            assert "mistral_pos" in p
+        # Mistral SynthID is device-dependent and excluded from the CPU re-score
+        sm = res["pooled_null"]["conditions"][cond]["SynthID-Text"]
+        assert sm["n_null"] in (150, 100) and "mistral_pos" not in sm
+    assert res["summary"]["pooled_null_max_tpr_at_1pct"] <= 0.06
+    assert res["summary"]["pooled_null_max_tpr_at_5pct"] <= 0.20
+
+
+def test_mistral_second_family_calibration():
+    res = _res()
+    com = json.loads((RESULTS / "same_text_mistral7b" / "same_text_7b.json").read_text(encoding="utf-8"))["conditions"]
+    for cond in CONDS:
+        for m in ("KGW", "Unigram"):
+            a, b = res["mistral_7b_only"][cond][m], com[cond][m]
+            assert abs(a["one_pct_cut"]["threshold"] - b["threshold_fpr_1pct"]) < 1.5e-4, (cond, m)
+            assert a["one_pct_cut"]["tpr"] == b["tpr_at_1pct_fpr"], (cond, m)
+            assert a["roc_auc"] == b["roc_auc"], (cond, m)
+        # SynthID is not re-scored for Mistral on CPU
+        assert "SynthID-Text" not in res["mistral_7b_only"][cond]
+    clean = res["mistral_7b_only"]["clean"]
+    assert clean["KGW"]["one_pct_cut"]["tpr"][0] == 0.62
+    assert clean["Unigram"]["one_pct_cut"]["tpr"][0] == 0.66
+    assert res["summary"]["mistral_7b_only_max_translated_tpr_at_1pct"] <= 0.12
 
 
 def test_calibration_markdown_and_paper_quote():

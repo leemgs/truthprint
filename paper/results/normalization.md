@@ -73,3 +73,20 @@ Field transitions (pooled, core6 fields):
 | t1_ar | 156 | 1 | 155 | 108 | 83 | 25 | 0.769 |
 
 Pooled lexeme mismatches: 717 (shared token 450, disjoint 267; share 0.627615063).
+
+## 5. Held-out check: later translations of edited sentences (before the canonicalizer was designed)
+
+| dataset | cond | n | frozen | surface | canonical | extended |
+|---|---|---:|---|---|---|---|
+| edited_tamper | ko | 800 | 0.6750 | 0.6750 | 0.6963 | 0.9675 |
+| edited_tamper | hi | 800 | 0.9062 | 0.9062 | 0.9062 | 0.9062 |
+| edited_tamper | zh | 800 | 0.6863 | 0.6863 | 0.6863 | 0.6863 |
+| edited_tamper | ar | 800 | 0.6288 | 0.6325 | 0.6737 | 0.6737 |
+| edited_tamper | de | 800 | 0.8600 | 0.8650 | 0.8650 | 0.9938 |
+| edited_tamper | rt | 800 | 0.7137 | 0.7137 | 0.7137 | 0.7137 |
+| llm_edited_tamper | ko | 800 | 0.3425 | 0.3425 | 0.4625 | 0.5825 |
+| llm_edited_tamper | ar | 800 | 0.3600 | 0.3613 | 0.4050 | 0.4350 |
+| llm_edited_tamper | de | 800 | 0.5363 | 0.5525 | 0.5525 | 0.6088 |
+
+edited_tamper sentence transitions: correct_frozen=3576, fixed_at_canonical=50, fixed_at_extended=320, fixed_at_surface=7, still_wrong=847.
+

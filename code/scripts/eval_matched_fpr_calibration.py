@@ -56,10 +56,12 @@ from truthprint.stats import wilson_ci  # noqa: E402
 TOKENIZER = "Qwen/Qwen2.5-7B-Instruct"
 CONDS = ["clean", "ko", "ar", "de", "zh", "hi"]
 METHODS = (("KGW", "kgw"), ("Unigram", "unigram"), ("SynthID-Text", "synthid"))
+MISTRAL = "mistralai/Mistral-7B-Instruct-v0.3"
 RUNS = (
-    ("0.5b", "Qwen2.5-0.5B-Instruct", "same_text"),
-    ("3b", "Qwen2.5-3B-Instruct", "same_text_qwen3b"),
-    ("7b", "Qwen2.5-7B-Instruct", "same_text_qwen7b"),
+    ("0.5b", "Qwen2.5-0.5B-Instruct", "same_text", TOKENIZER),
+    ("3b", "Qwen2.5-3B-Instruct", "same_text_qwen3b", TOKENIZER),
+    ("7b", "Qwen2.5-7B-Instruct", "same_text_qwen7b", TOKENIZER),
+    ("mistral7b", "Mistral-7B-Instruct-v0.3", "same_text_mistral7b", MISTRAL),
 )
 
 
@@ -211,14 +213,16 @@ def _block(pos: list[float], null: list[float], thr: float) -> dict:
 def evaluate(results: Path, docs: int = 50) -> dict:
     doc_sents = load_sources(results, docs)
     doc_ids = list(doc_sents)
-    texts = {key: load_texts(results / d) for key, _, d in RUNS}
+    texts = {key: load_texts(results / d) for key, _, d, _ in RUNS}
     sc = Scorers()
+    scorers = {run: (Scorers(MISTRAL) if model == MISTRAL else sc)
+               for run, _g, _d, model in RUNS}
 
     def doc_ids_of(run: str, variant: str, cond: str, doc: str) -> list[int] | None:
         t = texts[run]
         if (variant, cond, doc_sents[doc][0]) not in t:
             return None
-        return sc.ids(" ".join(t[(variant, cond, sid)] for sid in doc_sents[doc]))
+        return scorers[run].ids(" ".join(t[(variant, cond, sid)] for sid in doc_sents[doc]))
 
     out: dict = {
         "description": "Calibration bounds for the 50-null matched-FPR thresholds of the same-text "
@@ -229,33 +233,41 @@ def evaluate(results: Path, docs: int = 50) -> dict:
         "calibration_bounds": calibration_bounds(len(doc_ids)),
         "runs": {},
         "seven_b_only": {},
+        "mistral_7b_only": {},
         "pooled_null": {"pools": {}, "conditions": {}},
     }
 
     # null/positive document scores per run and condition, method and variant
     scores: dict[tuple[str, str, str, str], float] = {}
-    for run, _, _ in RUNS:
+    for run, _, _, _model in RUNS:
+        sc_run = scorers[run]
         for cond in CONDS:
             for doc in doc_ids:
                 ids_none = doc_ids_of(run, "none", cond, doc)
                 if ids_none is None:
                     continue
-                sc_none = sc.score_all(ids_none)
+                sc_none = sc_run.score_all(ids_none)
                 for method, variant in METHODS:
+                    if run == "mistral7b" and method == "SynthID-Text":
+                        # SynthID's sampling table is drawn on the generating device
+                        # (CUDA in the run); the CPU re-score does not reproduce it, so
+                        # only the committed GPU-scored SynthID numbers are used for
+                        # Mistral (see the note in the rendered markdown).
+                        continue
                     scores[(run, cond, doc, method + ":null")] = sc_none[method]
                     ids_pos = doc_ids_of(run, variant, cond, doc)
                     if ids_pos is None:
                         scores[(run, cond, doc, method + ":pos")] = None
                         continue
                     if method == "KGW":
-                        val = sc.kgw_z(ids_pos)
+                        val = sc_run.kgw_z(ids_pos)
                     elif method == "Unigram":
-                        val = sc.unigram_z(ids_pos)
+                        val = sc_run.unigram_z(ids_pos)
                     else:
-                        val = sc.synthid_mean(ids_pos)
+                        val = sc_run.synthid_mean(ids_pos)
                     scores[(run, cond, doc, method + ":pos")] = val
         # record which variants each run carries
-        out["runs"][run] = {"dir": dict((k, d) for k, _, d in RUNS)[run],
+        out["runs"][run] = {"dir": dict((k, d) for k, _, d, _ in RUNS)[run],
                             "variants": sorted({k[0] for k in texts[run]})}
 
     for cond in CONDS:
@@ -274,30 +286,61 @@ def evaluate(results: Path, docs: int = 50) -> dict:
                 "one_pct_cut": b1, "five_pct_cut": b5,
             }
 
+    # per-run calibration for the Mistral 7B family (its own 50 nulls and its own tokenizer)
+    for cond in CONDS:
+        out["mistral_7b_only"][cond] = {}
+        for method, _ in METHODS:
+            if ("mistral7b", cond, doc_ids[0], method + ":null") not in scores:
+                continue
+            nullm = [scores[("mistral7b", cond, d, method + ":null")] for d in doc_ids]
+            posm = [scores[("mistral7b", cond, d, method + ":pos")] for d in doc_ids]
+            t1 = threshold_at_fpr(nullm, 0.01)
+            t5 = threshold_at_fpr(nullm, 0.05)
+            out["mistral_7b_only"][cond][method] = {
+                "n_null": len(nullm), "n_pos": len(posm),
+                "mean_null": round(sum(nullm) / len(nullm), 4),
+                "mean_pos": round(sum(posm) / len(posm), 4),
+                "roc_auc": round(base.roc_auc(posm, nullm), 4),
+                "one_pct_cut": _block(posm, nullm, t1), "five_pct_cut": _block(posm, nullm, t5),
+            }
+
     # pooled null: unwatermarked documents of every committed run that has the condition
     for cond in CONDS:
-        avail = [run for run, _, _ in RUNS
+        avail = [run for run, _, _, _ in RUNS
                  if scores.get((run, cond, doc_ids[0], "KGW:null")) is not None]
         if cond not in out["pooled_null"]["pools"]:
             out["pooled_null"]["pools"][cond] = {
                 "n_null": len(avail) * len(doc_ids),
                 "runs": avail,
-                "generators": [g for k, g, _ in RUNS if k in avail],
+                "generators": [g for k, g, _, _ in RUNS if k in avail],
             }
         out["pooled_null"]["conditions"][cond] = {}
         for method, _ in METHODS:
-            null_p = [scores[(run, cond, d, method + ":null")] for run in avail for d in doc_ids]
+            avail_m = [run for run in avail
+                       if (run, cond, doc_ids[0], method + ":null") in scores]
+            null_p = [scores[(run, cond, d, method + ":null")] for run in avail_m for d in doc_ids]
             pos7 = [scores[("7b", cond, d, method + ":pos")] for d in doc_ids]
+            posm = ([scores[("mistral7b", cond, d, method + ":pos")] for d in doc_ids]
+                    if ("mistral7b", cond, doc_ids[0], method + ":null") in scores else None)
             t1 = threshold_at_fpr(null_p, 0.01)
             t5 = threshold_at_fpr(null_p, 0.05)
             b1, b5 = _block(pos7, null_p, t1), _block(pos7, null_p, t5)
-            out["pooled_null"]["conditions"][cond][method] = {
-                "n_null": len(null_p), "n_pos": len(pos7),
+            node = {
+                "n_null": len(null_p), "n_pooled_runs": len(avail_m), "n_pos": len(pos7),
                 "mean_null": round(sum(null_p) / len(null_p), 4),
                 "mean_pos": round(sum(pos7) / len(pos7), 4),
                 "roc_auc": round(base.roc_auc(pos7, null_p), 4),
                 "one_pct_cut": b1, "five_pct_cut": b5,
             }
+            if posm is not None:
+                bm1, bm5 = _block(posm, null_p, t1), _block(posm, null_p, t5)
+                node["mistral_pos"] = {
+                    "n_pos": len(posm),
+                    "mean_pos": round(sum(posm) / len(posm), 4),
+                    "roc_auc": round(base.roc_auc(posm, null_p), 4),
+                    "one_pct_cut": bm1, "five_pct_cut": bm5,
+                }
+            out["pooled_null"]["conditions"][cond][method] = node
 
     # summary maxima
     def _max(nested: dict, key: str, path: str) -> float:
@@ -310,11 +353,23 @@ def evaluate(results: Path, docs: int = 50) -> dict:
                 vals.append(node[0] if isinstance(node, list) else node)
         return round(max(vals), 4)
 
+    mistral_tpr1 = max(x["one_pct_cut"]["tpr"][0]
+                       for c in CONDS for x in out["mistral_7b_only"][c].values())
+    mistral_tpr5 = max(x["five_pct_cut"]["tpr"][0]
+                       for c in CONDS for x in out["mistral_7b_only"][c].values())
+    mistral_tpr1_translated = max(
+        out["mistral_7b_only"][c][m]["one_pct_cut"]["tpr"][0]
+        for c in CONDS if c != "clean" for m in out["mistral_7b_only"][c])
     out["summary"] = {
         "seven_b_only_max_tpr_at_1pct": _max(out["seven_b_only"], "tpr", "one_pct_cut.tpr"),
         "seven_b_only_max_tpr_at_5pct": _max(out["seven_b_only"], "tpr", "five_pct_cut.tpr"),
+        "mistral_7b_only_max_tpr_at_1pct": round(mistral_tpr1, 4),
+        "mistral_7b_only_max_tpr_at_5pct": round(mistral_tpr5, 4),
         "pooled_null_max_tpr_at_1pct": _max(out["pooled_null"]["conditions"], "tpr", "one_pct_cut.tpr"),
         "pooled_null_max_tpr_at_5pct": _max(out["pooled_null"]["conditions"], "tpr", "five_pct_cut.tpr"),
+        "mistral_7b_only_max_translated_tpr_at_1pct": round(mistral_tpr1_translated, 4),
+        "pooled_null_min_n": min(x["n_null"] for c in CONDS for x in out["pooled_null"]["conditions"][c].values()),
+        "pooled_null_max_n": max(x["n_null"] for c in CONDS for x in out["pooled_null"]["conditions"][c].values()),
         "cp95_upper_one_sided_at_1pct_cut_50_null": out["calibration_bounds"]["one_pct_cut"]["cp95_one_sided_upper"],
         "cp95_upper_one_sided_at_5pct_cut_50_null": out["calibration_bounds"]["five_pct_cut"]["cp95_one_sided_upper"],
     }
@@ -360,27 +415,29 @@ def render(res: dict) -> str:
         "",
         "## 2. Pooled-null sensitivity check (7B positives scored against pooled nulls)",
         "",
-        "Unwatermarked documents of the committed Qwen2.5-0.5B, 3B and 7B runs are re-scored with the three "
-        "detectors and pooled as a larger null sample; thresholds are recalibrated on the pooled nulls and "
-        "the 7B watermarked documents are then scored at that threshold. Pooling mixes three generator "
-        "distributions, so this is a sensitivity check only.",
+        "Unwatermarked documents of the committed Qwen2.5-0.5B, 3B, 7B and Mistral-7B runs are re-scored with "
+        "the three detectors (each run with its own tokenizer) and pooled as a larger null sample; thresholds "
+        "are recalibrated on the pooled nulls and the Qwen2.5-7B and Mistral-7B watermarked documents are then "
+        "scored at that threshold. Pooling mixes generator distributions, so this is a sensitivity check only.",
         "",
         "| condition | null pool (n) | method | 7B-only 1% cut TPR@1% | pooled 1% cut thr | pooled TPR@1% | pooled FPR@1% (CP95 upper) | pooled TPR@5% |",
         "|---|---:|---|---:|---:|---:|---|---:|",
     ]
     for cond in CONDS:
-        pool = res["pooled_null"]["pools"][cond]
         for method, _ in METHODS:
             a = res["seven_b_only"][cond][method]
             p = res["pooled_null"]["conditions"][cond][method]
-            L.append(f"| {cond} | {pool['n_null']} | {method} | {_ci(a['one_pct_cut']['tpr'])} | "
+            L.append(f"| {cond} | {p['n_null']} | {method} | {_ci(a['one_pct_cut']['tpr'])} | "
                      f"{p['one_pct_cut']['threshold']:.3f} | {_ci(p['one_pct_cut']['tpr'])} | "
                      f"{p['one_pct_cut']['empirical_fpr']:.3f} ({p['one_pct_cut']['cp95_one_sided_upper']:.3f}) | "
                      f"{p['five_pct_cut']['tpr'][0]:.3f} |")
     L += [
         "",
-        f"Pooled nulls (n = {res['pooled_null']['pools']['clean']['n_null']} for clean/ko/ar/de, "
-        f"{res['pooled_null']['pools']['zh']['n_null']} for zh/hi): the largest TPR at the pooled 1% cut is "
+        f"Pooled nulls (KGW/Unigram: n = {res['pooled_null']['conditions']['clean']['KGW']['n_null']} for "
+        f"clean/ko/ar/de and {res['pooled_null']['conditions']['zh']['KGW']['n_null']} for zh/hi; SynthID: "
+        f"{res['pooled_null']['conditions']['clean']['SynthID-Text']['n_null']} / "
+        f"{res['pooled_null']['conditions']['zh']['SynthID-Text']['n_null']} because Mistral SynthID is not "
+        "reproducible on CPU): the largest Qwen2.5-7B TPR at the pooled 1% cut is "
         f"{res['summary']['pooled_null_max_tpr_at_1pct']:.3f} and at the pooled 5% cut "
         f"{res['summary']['pooled_null_max_tpr_at_5pct']:.3f}; the 7B-only maxima are "
         f"{res['summary']['seven_b_only_max_tpr_at_1pct']:.3f} and "
@@ -399,7 +456,35 @@ def render(res: dict) -> str:
                      f"{_ci(a['one_pct_cut']['tpr'])} | {a['one_pct_cut']['empirical_fpr']:.3f} | "
                      f"{a['five_pct_cut']['threshold']:.3f} | {a['five_pct_cut']['tpr'][0]:.3f} | "
                      f"{a['five_pct_cut']['empirical_fpr']:.3f} |")
-    L.append("")
+    L += [
+        "",
+        "## 4. Second 7B family: Mistral-7B-Instruct-v0.3 (own tokenizer, 50 nulls; and pooled-null positives)",
+        "",
+        "| condition | method | AUC | 1% cut thr | Mistral TPR@1% | 5% cut thr | Mistral TPR@5% | pooled-null TPR@1% (Mistral pos.) | pooled-null TPR@5% (Mistral pos.) |",
+        "|---|---|---:|---:|---|---:|---|---:|---:|",
+    ]
+    for cond in CONDS:
+        for method, _ in METHODS:
+            if method not in res["mistral_7b_only"][cond]:
+                continue
+            a = res["mistral_7b_only"][cond][method]
+            p = res["pooled_null"]["conditions"][cond][method].get("mistral_pos")
+            ptpr1 = f"{p['one_pct_cut']['tpr'][0]:.3f}" if p else "n/a"
+            ptpr5 = f"{p['five_pct_cut']['tpr'][0]:.3f}" if p else "n/a"
+            L.append(f"| {cond} | {method} | {a['roc_auc']:.3f} | {a['one_pct_cut']['threshold']:.3f} | "
+                     f"{_ci(a['one_pct_cut']['tpr'])} | {a['five_pct_cut']['threshold']:.3f} | "
+                     f"{a['five_pct_cut']['tpr'][0]:.3f} | {ptpr1} | {ptpr5} |")
+    L += [
+        "",
+        f"Mistral-7B-only maxima: TPR@1% {res['summary']['mistral_7b_only_max_tpr_at_1pct']:.3f} (clean text only), "
+        f"TPR@5% {res['summary']['mistral_7b_only_max_tpr_at_5pct']:.3f}; all translated conditions stay "
+        f"at or below {res['summary']['mistral_7b_only_max_translated_tpr_at_1pct']:.3f} at the 1% cut.",
+        "SynthID-Text is excluded from the Mistral re-score: its sampling table is drawn on the generating "
+        "device (CUDA) and a CPU re-score does not reproduce it (it flips the g-values to an independent "
+        "table). The committed GPU-scored Mistral SynthID numbers are in `same_text_mistral7b/same_text_7b.json` "
+        "(clean: AUC 0.925, TPR@1% 0.460; translated: TPR@1% <= 0.040, AUC 0.344-0.597).",
+        "",
+    ]
     return "\n".join(L)
 
 

@@ -291,6 +291,65 @@ def _open_taxonomy(work: Path) -> dict:
     return out
 
 
+def _edited_gold(folder: Path) -> dict[str, dict]:
+    gold = {}
+    for r in _jsonl(folder / "01_edited_items.jsonl"):
+        for f in r["facts"]:
+            gold[f["sent_id"]] = {k: f[k] for k in FIELDS}
+    return gold
+
+
+def _heldout_edited(results: Path) -> dict:
+    """Held-out check: the 4,800 later NLLB translations of edited sentences
+    (paper/results/edited_tamper, committed 2026-11-09, before the canonicalizer
+    was designed) and the 2,400 LLM-reworded translations (llm_edited_tamper)."""
+    folder = results / "edited_tamper"
+    out = {"edited_tamper": {"conditions": {}, "sentence_transitions_total": {}},
+           "llm_edited_tamper": {"conditions": {}}}
+    if not (folder / "01_edited_items.jsonl").exists():
+        return out
+    gold = _edited_gold(folder)
+    rows = _jsonl(folder / "02_transformations.jsonl")
+    by_cond = defaultdict(list)
+    for r in rows:
+        cond = r["transform_id"].rsplit("-", 1)[1]
+        if cond in LANG and r["sent_id"] in gold:
+            by_cond[cond].append(r)
+    sent_tot = Counter()
+    for cond in TEMPLATE_LANGS:
+        sub = by_cond.get(cond, [])
+        if not sub:
+            continue
+        ok = {lvl: [] for lvl in LEVELS}
+        for r in sub:
+            g = gold[r["sent_id"]]
+            for lvl in LEVELS:
+                ok[lvl].append(_rec(_extract(r["output_text"], LANG[cond], lvl)) == _rec(g))
+        for i in range(len(sub)):
+            sent_tot[_transitions([ok[lvl][i] for lvl in LEVELS])] += 1
+        n = len(sub)
+        out["edited_tamper"]["conditions"][cond] = {"n": n, **{lvl: q(sum(ok[lvl]) / n) for lvl in LEVELS}}
+    out["edited_tamper"]["sentence_transitions_total"] = dict(sent_tot)
+    llm = results / "llm_edited_tamper"
+    if (llm / "translations.jsonl").exists():
+        trows = _jsonl(llm / "translations.jsonl")
+        tby = defaultdict(list)
+        for r in trows:
+            tby[r["condition"]].append(r)
+        for cond in ("ko", "ar", "de"):
+            sub = [r for r in tby.get(cond, []) if r["sent_id"] in gold]
+            if not sub:
+                continue
+            ok = {lvl: [] for lvl in LEVELS}
+            for r in sub:
+                g = gold[r["sent_id"]]
+                for lvl in LEVELS:
+                    ok[lvl].append(_rec(_extract(r["text"], LANG[cond], lvl)) == _rec(g))
+            n = len(sub)
+            out["llm_edited_tamper"]["conditions"][cond] = {"n": n, **{lvl: q(sum(ok[lvl]) / n) for lvl in LEVELS}}
+    return out
+
+
 def evaluate(folder: Path, results: Path) -> dict:
     same = results / "same_text"
     diag = json.loads((results / "same_text_diagnosis.json").read_text(encoding="utf-8"))
@@ -304,6 +363,7 @@ def evaluate(folder: Path, results: Path) -> dict:
         "same_text_3b_validated": _same_text_validated(results / "same_text_qwen3b", folder, c3),
         "same_text_7b_validated": _same_text_validated(results / "same_text_qwen7b", folder, c7),
         "open_domain_taxonomy": _open_taxonomy(results / "open_domain"),
+        "heldout_edited": _heldout_edited(results),
     }
     st = res["template_nllb"]["sentence_transitions_total"]
     n_total = sum(st.values())
@@ -377,6 +437,18 @@ def render(res: dict) -> str:
     L += ["", f"Pooled lexeme mismatches: {tot['lexeme_mismatch']} (shared token "
           f"{tot['lexeme_overlap']}, disjoint {tot['lexeme_disjoint']}; share "
           f"{tot['lexeme_overlap_share']})."]
+    L += ["", "## 5. Held-out check: later translations of edited sentences (before the canonicalizer was designed)", "",
+          "| dataset | cond | n | frozen | surface | canonical | extended |", "|---|---|---:|---|---|---|---|"]
+    ho = res.get("heldout_edited", {})
+    for name in ("edited_tamper", "llm_edited_tamper"):
+        for cond, row in ho.get(name, {}).get("conditions", {}).items():
+            L.append(f"| {name} | {cond} | {row['n']} | {row['frozen']:.4f} | {row['surface']:.4f} | "
+                     f"{row['canonical']:.4f} | {row['extended']:.4f} |")
+    tr = ho.get("edited_tamper", {}).get("sentence_transitions_total", {})
+    if tr:
+        L.append("")
+        L.append("edited_tamper sentence transitions: " + ", ".join(f"{k}={v}" for k, v in sorted(tr.items())) + ".")
+    L.append("")
     return "\n".join(L) + "\n"
 
 

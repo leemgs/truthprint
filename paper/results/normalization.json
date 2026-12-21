@@ -849,5 +849,85 @@
       "misread": 1021,
       "lexeme_overlap_share": 0.627615063
     }
+  },
+  "heldout_edited": {
+    "edited_tamper": {
+      "conditions": {
+        "ko": {
+          "n": 800,
+          "frozen": 0.675,
+          "surface": 0.675,
+          "canonical": 0.69625,
+          "extended": 0.9675
+        },
+        "hi": {
+          "n": 800,
+          "frozen": 0.90625,
+          "surface": 0.90625,
+          "canonical": 0.90625,
+          "extended": 0.90625
+        },
+        "zh": {
+          "n": 800,
+          "frozen": 0.68625,
+          "surface": 0.68625,
+          "canonical": 0.68625,
+          "extended": 0.68625
+        },
+        "ar": {
+          "n": 800,
+          "frozen": 0.62875,
+          "surface": 0.6325,
+          "canonical": 0.67375,
+          "extended": 0.67375
+        },
+        "de": {
+          "n": 800,
+          "frozen": 0.86,
+          "surface": 0.865,
+          "canonical": 0.865,
+          "extended": 0.99375
+        },
+        "rt": {
+          "n": 800,
+          "frozen": 0.71375,
+          "surface": 0.71375,
+          "canonical": 0.71375,
+          "extended": 0.71375
+        }
+      },
+      "sentence_transitions_total": {
+        "correct_frozen": 3576,
+        "fixed_at_extended": 320,
+        "still_wrong": 847,
+        "fixed_at_canonical": 50,
+        "fixed_at_surface": 7
+      }
+    },
+    "llm_edited_tamper": {
+      "conditions": {
+        "ko": {
+          "n": 800,
+          "frozen": 0.3425,
+          "surface": 0.3425,
+          "canonical": 0.4625,
+          "extended": 0.5825
+        },
+        "ar": {
+          "n": 800,
+          "frozen": 0.36,
+          "surface": 0.36125,
+          "canonical": 0.405,
+          "extended": 0.435
+        },
+        "de": {
+          "n": 800,
+          "frozen": 0.53625,
+          "surface": 0.5525,
+          "canonical": 0.5525,
+          "extended": 0.60875
+        }
+      }
+    }
   }
 }

@@ -66,6 +66,28 @@ def test_levels_are_monotone_and_frozen_matches_committed_runs():
         assert row7[cond]["canonical"] == row7[cond]["frozen"]
 
 
+def test_heldout_edited_tamper_translations():
+    """Held-out check: translations of edited sentences committed 2026-11-09,
+    before the canonicalizer was designed; the same fixed rules must help."""
+    res = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
+    ho = res["heldout_edited"]["edited_tamper"]
+    st = ho["sentence_transitions_total"]
+    assert st["correct_frozen"] == 3576
+    assert st["fixed_at_surface"] == 7 and st["fixed_at_canonical"] == 50
+    assert st["fixed_at_extended"] == 320 and st["still_wrong"] == 847
+    assert 3576 + 7 + 50 + 320 + 847 == 4800
+    for cond, row in ho["conditions"].items():
+        assert row["n"] == 800
+        assert row["surface"] >= row["frozen"] - 1e-9
+        assert row["canonical"] >= row["surface"] - 1e-9
+        assert row["extended"] >= row["canonical"] - 1e-9
+    # the vocabulary-independent levels fix 57 of 1,224 frozen failures (4.7%)
+    assert st["fixed_at_surface"] + st["fixed_at_canonical"] == 57
+    llm = res["heldout_edited"]["llm_edited_tamper"]["conditions"]
+    assert llm["ko"]["canonical"] > llm["ko"]["frozen"]
+    assert llm["ar"]["canonical"] > llm["ar"]["frozen"]
+
+
 def test_open_domain_residual_is_semantic_not_orthographic():
     res = json.loads((RESULTS / "normalization.json").read_text(encoding="utf-8"))
     tax = res["open_domain_taxonomy"]["lexeme_overlap_total"]

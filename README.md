@@ -253,6 +253,19 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   ROC-AUC 0.436-0.585; joint bootstrap CI upper bounds <= 0.14) and at 5% FPR
   TPR stays <= 0.080; Truthprint attributes 0.860-1.000 of translated
   documents (0/50 false attributions; sentence authentication 0.588-0.845).
+  The same protocol was repeated with a second generator family,
+  `mistralai/Mistral-7B-Instruct-v0.3` (Apache-2.0, ungated; Kaggle
+  `truthprint-sametext-mistral-7b`; `paper/results/same_text_mistral7b/`):
+  validation accepts 742/800 sentences within four draws (0.927); on clean
+  text the three token watermarks are detectable at 1% FPR (KGW 0.620,
+  Unigram 0.660, SynthID-Text 0.460; AUC 0.925-0.960), translation still
+  collapses them (translated TPR@1% 0.000-0.120), and Truthprint attributes
+  0.640-1.000 of translated documents (0/50 false attributions; sentence
+  authentication 0.504-0.715). The calibration re-score now pools four
+  generator runs (150-200 null documents) and the fixed canonicalizer is
+  also evaluated on the held-out edited-tamper translations
+  (`paper/results/edited_tamper/`, committed before the canonicalizer):
+  57 of 1,224 frozen failures fixed (4.7%) and 377/1,224 (30.8%) in total.
 - **Open-domain natural text with independent LLM extractors.** A 120-sentence benchmark over twelve news/technology/policy topics, written by two large generators (`openai/gpt-oss-120b` 117B, `meta-llama/llama-3.3-70b-instruct` 70B) from open-vocabulary specs, attacked by a separate LLM with free paraphrase, free translation (ko/zh/de/ar) and free single-field edits over all nine fields, and read by an independent instruction-LLM extractor (`gemini-3.1-flash-lite`; two further models on a six-sentence subset). Closed categorical fields authenticate translated sentences at 0.758 (document attribution 1.000); adding the open fields raises collision entropy from 6.86 to 17.71 (core6) and 27.41 bits (full9), lowering the contract-collision floor from 8.60e-3 to 4.66e-6 and 5.62e-9, and measured id-free false matches track it (817/85,680 for cat4, 202/85,680 for cat6, 0/85,680 for core6/full9). Free single-field edits are rejected at 0.938 (core6) / 0.950 (full9); exact open lexemes remain fragile under paraphrase and translation (core6 paraphrase TPR 0.042, translation 0.342–0.417). (`paper/results/open_domain.md`, `code/scripts/eval_open_domain.py`). A deterministic re-score of the committed extractions
   (`paper/results/open_domain_sensitivity.md`, `code/scripts/eval_open_domain_sensitivity.py`)
   prices each field (removing time direction or quantity raises the cat4 contract-collision
