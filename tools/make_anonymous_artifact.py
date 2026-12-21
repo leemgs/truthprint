@@ -116,6 +116,7 @@ python3 scripts/eval_paired_stats.py           # paired exact McNemar tests, clu
 python3 scripts/eval_pvsa.py                   # public verification: end-to-end real-MT re-score, selective disclosure, probes, benchmarks
 python3 scripts/eval_tradeoff.py               # contract frontier knapsack, translation-channel MI, Figure 2 (derived, no model)
 python3 scripts/eval_normalization.py          # extractor error decomposition across vocabulary-independent levels (derived, no model)
+python3 scripts/eval_matched_fpr_calibration.py  # calibration bounds of the 50-null matched-FPR thresholds and pooled-null sensitivity (offline re-score; cached Qwen2.5 tokenizer + transformers on CPU)
 python3 scripts/eval_contract_ablation.py   # contract-width ablation, field dependence and boundary fragility
 python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain   # open-domain benchmark (cached extractions, no key): tables and numbers
 python3 scripts/eval_open_domain_sensitivity.py ../paper/results/open_domain ../paper/results/open_domain_sensitivity   # leave-one-field-out ablation, abstention/misread, subset vs full, extractor agreement (derived, no model)

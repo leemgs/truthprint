@@ -18,6 +18,8 @@ Sentence transitions (frozen-correct vs first level that fixes a frozen failure)
 - fixed_at_surface: 6
 - still_wrong: 870
 
+Frozen failures = 4800 - 3552 = 1248 = 6 surface + 48 canonical + 324 extended + 870 still wrong. Vocabulary-independent levels fix 54/1248 (4.3%); all levels fix 378/1248 (30.3%).
+
 Field transitions (pooled, core6 fields):
 
 | field | correct@frozen | fixed@surface | fixed@canonical | fixed@extended | still wrong |

@@ -30,6 +30,11 @@ Files:
 - `same_text_7b.json/.md` - main scoring, re-scored on CPU from the raw files
   above with
   `python3 code/scripts/eval_same_text_7b.py paper/results/realmt_b2 --docs 50 --tries 4 --seed 20261023 --model Qwen/Qwen2.5-7B-Instruct --conds ko ar de zh hi --work paper/results/same_text_qwen7b --out paper/results/same_text_qwen7b/same_text_7b --stage score`.
+- `paper/results/matched_fpr_calibration.{json,md}` - derived calibration bounds for the 50-null thresholds
+  (Clopper-Pearson 95% one-sided upper bound 5.8% at the 1% cut; exchangeability bound 1/51) and a
+  pooled-null sensitivity check (unwatermarked documents of the 0.5B/3B/7B runs re-scored and pooled:
+  150 nulls for clean/ko/ar/de, 100 for zh/hi; largest token-watermark TPR at the pooled 1% cut 0.040),
+  from `code/scripts/eval_matched_fpr_calibration.py` (offline re-score; no model call).
 - `same_text_7b_gpu_selfscore.json/.md` - the notebook's GPU self-score on the
   same outputs. KGW, Unigram and Truthprint scores are identical to the CPU
   re-score; SynthID-Text differs by a few documents at the chance level (mean

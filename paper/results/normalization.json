@@ -308,6 +308,17 @@
         "predicate": 0.915208333,
         "agent": 0.951458333
       }
+    },
+    "sentence_transitions_summary": {
+      "total_sentences": 4800,
+      "correct_frozen": 3552,
+      "frozen_failures": 1248,
+      "fixed_at_surface": 6,
+      "fixed_at_canonical": 48,
+      "fixed_at_extended": 324,
+      "still_wrong": 870,
+      "vocabulary_independent_fixed": 54,
+      "all_levels_fixed": 378
     }
   },
   "same_text_0.5b_first_sample": {

@@ -296,7 +296,7 @@ def evaluate(folder: Path, results: Path) -> dict:
     diag = json.loads((results / "same_text_diagnosis.json").read_text(encoding="utf-8"))
     c3 = json.loads((results / "same_text_qwen3b" / "same_text.json").read_text(encoding="utf-8"))
     c7 = json.loads((results / "same_text_qwen7b" / "same_text_7b.json").read_text(encoding="utf-8"))
-    return {
+    res = {
         "levels": LEVELS,
         "vocabulary_independent_levels": ["surface", "canonical"],
         "template_nllb": _template_pack(folder),
@@ -305,6 +305,21 @@ def evaluate(folder: Path, results: Path) -> dict:
         "same_text_7b_validated": _same_text_validated(results / "same_text_qwen7b", folder, c7),
         "open_domain_taxonomy": _open_taxonomy(results / "open_domain"),
     }
+    st = res["template_nllb"]["sentence_transitions_total"]
+    n_total = sum(st.values())
+    fixed = st.get("fixed_at_surface", 0) + st.get("fixed_at_canonical", 0) + st.get("fixed_at_extended", 0)
+    res["template_nllb"]["sentence_transitions_summary"] = {
+        "total_sentences": n_total,
+        "correct_frozen": st.get("correct_frozen", 0),
+        "frozen_failures": n_total - st.get("correct_frozen", 0),
+        "fixed_at_surface": st.get("fixed_at_surface", 0),
+        "fixed_at_canonical": st.get("fixed_at_canonical", 0),
+        "fixed_at_extended": st.get("fixed_at_extended", 0),
+        "still_wrong": st.get("still_wrong", 0),
+        "vocabulary_independent_fixed": st.get("fixed_at_surface", 0) + st.get("fixed_at_canonical", 0),
+        "all_levels_fixed": fixed,
+    }
+    return res
 
 
 def render(res: dict) -> str:
@@ -316,9 +331,18 @@ def render(res: dict) -> str:
                  f"{row['canonical']:.4f} | {row['extended']:.4f} |")
     L.append("")
     st = res["template_nllb"]["sentence_transitions_total"]
+    sm = res["template_nllb"]["sentence_transitions_summary"]
     L.append("Sentence transitions (frozen-correct vs first level that fixes a frozen failure):")
     for k, v in sorted(st.items()):
         L.append(f"- {k}: {v}")
+    L.append("")
+    L.append(f"Frozen failures = {sm['total_sentences']} - {sm['correct_frozen']} = {sm['frozen_failures']} "
+             f"= {sm['fixed_at_surface']} surface + {sm['fixed_at_canonical']} canonical + "
+             f"{sm['fixed_at_extended']} extended + {sm['still_wrong']} still wrong. "
+             f"Vocabulary-independent levels fix {sm['vocabulary_independent_fixed']}/{sm['frozen_failures']} "
+             f"({100 * sm['vocabulary_independent_fixed'] / sm['frozen_failures']:.1f}%); all levels fix "
+             f"{sm['all_levels_fixed']}/{sm['frozen_failures']} "
+             f"({100 * sm['all_levels_fixed'] / sm['frozen_failures']:.1f}%).")
     L += ["", "Field transitions (pooled, core6 fields):", "",
           "| field | correct@frozen | fixed@surface | fixed@canonical | fixed@extended | still wrong |",
           "|---|---|---|---|---|---|"]

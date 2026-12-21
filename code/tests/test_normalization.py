@@ -53,8 +53,8 @@ def test_levels_are_monotone_and_frozen_matches_committed_runs():
             assert all(b >= a - 1e-9 for a, b in zip(vals, vals[1:])), (cond, vals)
             if "frozen_matches_committed" in row:
                 assert row["frozen_matches_committed"] is True, cond
-    # NLLB template: vocabulary-independent levels fix 54 of 1,242 frozen
-    # failures; the rest need dictionary entries or are translator drift.
+    # NLLB template: 4,800 - 3,552 = 1,248 frozen failures; vocabulary-independent levels
+    # fix 54 of 1,248 (6 surface + 48 canonical); extended fixes 324 and 870 remain drift.
     st = res["template_nllb"]["sentence_transitions_total"]
     assert st["fixed_at_surface"] == 6 and st["fixed_at_canonical"] == 48
     assert st["fixed_at_extended"] == 324 and st["still_wrong"] == 870
