@@ -23,10 +23,15 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
   (Appendix Table, "Claim–Evidence Boundary") separating demonstrated,
   conditional, and hypothesized claims.
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
-  and/or writing?** **Author to confirm.** Recommended disclosure if used:
-  "AI coding/writing assistants were used for software scaffolding and editing;
-  all claims, experiments, and numbers were verified by the authors against the
-  committed artifact."
+  and/or writing?** **Yes** — AI assistants (Claude) were used to prepare the code
+  and the manuscript, including drafting and editing prose. The paper's
+  *Ethical Considerations* now carries a dedicated "Use of AI assistants"
+  paragraph that separates (i) research use of LLMs (generators, extractors,
+  attacker, neural parsers, blinded evaluator A1, with verification status) from
+  (ii) writing/editing assistance. All claims, experiments, and numbers were
+  verified by the authors against the committed artifact; the authors take full
+  responsibility for the content. Transcribe this answer into the venue's exact
+  form wording at submission time.
 
 ## B. Scientific artifacts
 
@@ -103,7 +108,9 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
 
 ## E. Notes for the author before submitting
 
-1. Confirm A4 (AI-assistant disclosure) in the venue's exact wording.
+1. A4 (AI-assistant disclosure) is answered Yes in this checklist and disclosed in
+   the paper's *Ethical Considerations* ("Use of AI assistants"); check the venue's
+   exact wording and transcribe it.
 2. B2/B3/C4 are now answered in the appendix; check the wording against the
    venue form.
 3. C1: the CPU times are measured; the original Kaggle GPU and API runs were not
