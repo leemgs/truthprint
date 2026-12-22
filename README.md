@@ -288,7 +288,14 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   contract match is weak because that criterion compares extraction with the
   declared gold spec rather than the sentence (cat4 kappa 0.07, core6 0.07,
   full9 0.10). No human rater has scored the sheet and no inter-annotator
-  kappa is measurable.
+  kappa is measurable. A separate two-annotator blind human packet over the
+  same 50 sentence–language pairs (`TPH-001`–`TPH-050`, row-shuffle seed
+  20261222, empty response columns, 0 human responses collected to date) is
+  frozen locally; its schema/return-sheet validator and the analytical
+  precision/power numbers quoted in the appendix human-protocol section
+  (Appendix Y, Table 52 of the ACL build) are in
+  `code/scripts/human_eval_protocol.py`, with unit tests in
+  `code/tests/test_human_eval_protocol.py`.
 - **Id‑free ledger search.** With no document id, sentence‑level search is not
   specific (a core6 sentence matches a wrong ledger entry 66–89% of the time), but
   the ≥50% document rule attributes translated documents at 0.90–1.00 (corpus re-translated after a generator plural fix; unchanged, see `paper/results/plural_artifact.md`) with 0/2,450
