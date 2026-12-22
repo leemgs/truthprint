@@ -291,7 +291,8 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   kappa is measurable. A separate two-annotator blind human packet over the
   same 50 sentence–language pairs (`TPH-001`–`TPH-050`, row-shuffle seed
   20261222, empty response columns, 0 human responses collected to date) is
-  frozen locally; its schema/return-sheet validator and the analytical
+  frozen locally (the packet files, `checksums.sha256` and `build_blind_packet.py`
+  are not committed to this anonymous repository); its schema/return-sheet validator and the analytical
   precision/power numbers quoted in the appendix human-protocol section
   (Appendix Y, Table 52 of the ACL build) are in
   `code/scripts/human_eval_protocol.py`, with unit tests in
