@@ -1,0 +1,839 @@
+{
+  "config": {
+    "folder": "realmt_b2",
+    "contracts": [
+      "core6",
+      "robust7",
+      "full9"
+    ],
+    "policies": [
+      "single",
+      "ambig",
+      "variants",
+      "langs",
+      "all"
+    ],
+    "tau_bits": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "q_levels": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "n_keys": 4,
+    "n_nonces": 16
+  },
+  "semantic_floor": {
+    "candidate_set_sizes": {
+      "single": {
+        "mean_q": 1.0,
+        "max_q": 1,
+        "texts_with_q_gt_1": 0,
+        "n_texts": 4800
+      },
+      "ambig": {
+        "mean_q": 1.0219,
+        "max_q": 2,
+        "texts_with_q_gt_1": 105,
+        "n_texts": 4800
+      },
+      "variants": {
+        "mean_q": 1.0835,
+        "max_q": 3,
+        "texts_with_q_gt_1": 391,
+        "n_texts": 4800
+      },
+      "langs": {
+        "mean_q": 2.1969,
+        "max_q": 3,
+        "texts_with_q_gt_1": 4800,
+        "n_texts": 4800
+      },
+      "all": {
+        "mean_q": 2.3004,
+        "max_q": 5,
+        "texts_with_q_gt_1": 4800,
+        "n_texts": 4800
+      }
+    },
+    "core6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "predicate",
+        "agent"
+      ],
+      "n_gold": 800,
+      "trials_total": 3835200,
+      "policies": {
+        "single": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 15730,
+          "sentence_fpr": [
+            0.004101,
+            0.004038,
+            0.004166
+          ],
+          "queries_with_any_unrelated_match": [
+            3666,
+            4800,
+            0.7638
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.004169,
+            "de": 0.004576,
+            "hi": 0.004811,
+            "ko": 0.003639,
+            "rt": 0.003858,
+            "zh": 0.003556
+          }
+        },
+        "ambig": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 15977,
+          "sentence_fpr": [
+            0.004166,
+            0.004102,
+            0.004231
+          ],
+          "queries_with_any_unrelated_match": [
+            3670,
+            4800,
+            0.7646
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.004169,
+            "de": 0.004595,
+            "hi": 0.004811,
+            "ko": 0.003639,
+            "rt": 0.004226,
+            "zh": 0.003556
+          }
+        },
+        "variants": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 17454,
+          "sentence_fpr": [
+            0.004551,
+            0.004484,
+            0.004619
+          ],
+          "queries_with_any_unrelated_match": [
+            3999,
+            4800,
+            0.8331
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.00441,
+            "de": 0.00536,
+            "hi": 0.004811,
+            "ko": 0.005311,
+            "rt": 0.003858,
+            "zh": 0.003556
+          }
+        },
+        "langs": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 15730,
+          "sentence_fpr": [
+            0.004101,
+            0.004038,
+            0.004166
+          ],
+          "queries_with_any_unrelated_match": [
+            3666,
+            4800,
+            0.7638
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.004169,
+            "de": 0.004576,
+            "hi": 0.004811,
+            "ko": 0.003639,
+            "rt": 0.003858,
+            "zh": 0.003556
+          }
+        },
+        "all": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 17689,
+          "sentence_fpr": [
+            0.004612,
+            0.004545,
+            0.004681
+          ],
+          "queries_with_any_unrelated_match": [
+            4002,
+            4800,
+            0.8337
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.00441,
+            "de": 0.00536,
+            "hi": 0.004811,
+            "ko": 0.005311,
+            "rt": 0.004226,
+            "zh": 0.003556
+          }
+        }
+      }
+    },
+    "robust7": {
+      "fields": [
+        "agent",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution"
+      ],
+      "n_gold": 800,
+      "trials_total": 3835200,
+      "policies": {
+        "single": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 4921,
+          "sentence_fpr": [
+            0.001283,
+            0.001248,
+            0.001319
+          ],
+          "queries_with_any_unrelated_match": [
+            2780,
+            4800,
+            0.5792
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.001342,
+            "de": 0.001438,
+            "hi": 0.001497,
+            "ko": 0.001148,
+            "rt": 0.001219,
+            "zh": 0.001054
+          }
+        },
+        "ambig": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 5016,
+          "sentence_fpr": [
+            0.001308,
+            0.001272,
+            0.001345
+          ],
+          "queries_with_any_unrelated_match": [
+            2796,
+            4800,
+            0.5825
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.001342,
+            "de": 0.001446,
+            "hi": 0.001505,
+            "ko": 0.001148,
+            "rt": 0.001352,
+            "zh": 0.001054
+          }
+        },
+        "variants": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 5485,
+          "sentence_fpr": [
+            0.00143,
+            0.001393,
+            0.001468
+          ],
+          "queries_with_any_unrelated_match": [
+            3039,
+            4800,
+            0.6331
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.001403,
+            "de": 0.001705,
+            "hi": 0.001497,
+            "ko": 0.001702,
+            "rt": 0.001219,
+            "zh": 0.001054
+          }
+        },
+        "langs": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 4921,
+          "sentence_fpr": [
+            0.001283,
+            0.001248,
+            0.001319
+          ],
+          "queries_with_any_unrelated_match": [
+            2780,
+            4800,
+            0.5792
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.001342,
+            "de": 0.001438,
+            "hi": 0.001497,
+            "ko": 0.001148,
+            "rt": 0.001219,
+            "zh": 0.001054
+          }
+        },
+        "all": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 5575,
+          "sentence_fpr": [
+            0.001454,
+            0.001416,
+            0.001492
+          ],
+          "queries_with_any_unrelated_match": [
+            3054,
+            4800,
+            0.6362
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 0.001403,
+            "de": 0.001705,
+            "hi": 0.001505,
+            "ko": 0.001702,
+            "rt": 0.001352,
+            "zh": 0.001054
+          }
+        }
+      }
+    },
+    "full9": {
+      "fields": [
+        "agent",
+        "patient",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution",
+        "causation"
+      ],
+      "n_gold": 800,
+      "trials_total": 3835200,
+      "policies": {
+        "single": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 380,
+          "sentence_fpr": [
+            9.9e-05,
+            9e-05,
+            0.00011
+          ],
+          "queries_with_any_unrelated_match": [
+            351,
+            4800,
+            0.0731
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 6.1e-05,
+            "de": 0.000135,
+            "hi": 0.0001,
+            "ko": 0.000117,
+            "rt": 0.000111,
+            "zh": 7e-05
+          }
+        },
+        "ambig": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 386,
+          "sentence_fpr": [
+            0.000101,
+            9.1e-05,
+            0.000111
+          ],
+          "queries_with_any_unrelated_match": [
+            356,
+            4800,
+            0.0742
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 6.1e-05,
+            "de": 0.000135,
+            "hi": 0.0001,
+            "ko": 0.000117,
+            "rt": 0.00012,
+            "zh": 7e-05
+          }
+        },
+        "variants": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 439,
+          "sentence_fpr": [
+            0.000114,
+            0.000104,
+            0.000126
+          ],
+          "queries_with_any_unrelated_match": [
+            399,
+            4800,
+            0.0831
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 6.9e-05,
+            "de": 0.000161,
+            "hi": 0.0001,
+            "ko": 0.000175,
+            "rt": 0.000111,
+            "zh": 7e-05
+          }
+        },
+        "langs": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 380,
+          "sentence_fpr": [
+            9.9e-05,
+            9e-05,
+            0.00011
+          ],
+          "queries_with_any_unrelated_match": [
+            351,
+            4800,
+            0.0731
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 6.1e-05,
+            "de": 0.000135,
+            "hi": 0.0001,
+            "ko": 0.000117,
+            "rt": 0.000111,
+            "zh": 7e-05
+          }
+        },
+        "all": {
+          "sentence_null_trials": 3835200,
+          "sentence_null_accepts": 445,
+          "sentence_fpr": [
+            0.000116,
+            0.000106,
+            0.000127
+          ],
+          "queries_with_any_unrelated_match": [
+            404,
+            4800,
+            0.0842
+          ],
+          "doc_pairs": 14700,
+          "doc_false_pairs": 0,
+          "doc_fpr_per_pair": [
+            0.0,
+            0.0,
+            0.0002613
+          ],
+          "query_docs_with_any_false_doc": [
+            0,
+            300,
+            0.0
+          ],
+          "sentence_fpr_by_condition": {
+            "ar": 6.9e-05,
+            "de": 0.000161,
+            "hi": 0.0001,
+            "ko": 0.000175,
+            "rt": 0.00012,
+            "zh": 7e-05
+          }
+        }
+      }
+    }
+  },
+  "tag_guess_scaling": {
+    "contract": "core6",
+    "tag_bits": 32,
+    "keys": 4,
+    "nonces": 16,
+    "tag_guess_trials": 3819470,
+    "sum_w2": 78729726,
+    "semantic_collision_trials_excluded": 15730,
+    "rows": {
+      "8": {
+        "1": {
+          "observed": 14847,
+          "expected": 14919.805,
+          "ratio": 0.9951,
+          "z": -0.13,
+          "fpr": 0.0038871885366294277,
+          "predicted_fpr": 0.00390625
+        },
+        "4": {
+          "observed": 60428,
+          "expected": 59330.446,
+          "ratio": 1.0185,
+          "z": 1.0,
+          "fpr": 0.01582104323374709,
+          "predicted_fpr": 0.015533685451373458
+        },
+        "16": {
+          "observed": 236220,
+          "expected": 231849.102,
+          "ratio": 1.0189,
+          "z": 2.06,
+          "fpr": 0.06184627710127321,
+          "predicted_fpr": 0.06070190410618359
+        },
+        "64": {
+          "observed": 854690,
+          "expected": 846319.655,
+          "ratio": 1.0099,
+          "z": 2.27,
+          "fpr": 0.223771884580845,
+          "predicted_fpr": 0.22158039064455715
+        }
+      },
+      "16": {
+        "1": {
+          "observed": 9,
+          "expected": 58.28,
+          "ratio": 0.1544,
+          "z": -1.42,
+          "fpr": 2.35634787025425e-06,
+          "predicted_fpr": 1.52587890625e-05
+        },
+        "4": {
+          "observed": 185,
+          "expected": 233.117,
+          "ratio": 0.7936,
+          "z": -0.69,
+          "fpr": 4.843603955522625e-05,
+          "predicted_fpr": 6.103375928034893e-05
+        },
+        "16": {
+          "observed": 901,
+          "expected": 932.381,
+          "ratio": 0.9663,
+          "z": -0.23,
+          "fpr": 0.00023589660345545326,
+          "predicted_fpr": 0.00024411268731217017
+        },
+        "64": {
+          "observed": 3993,
+          "expected": 3728.159,
+          "ratio": 1.071,
+          "z": 0.96,
+          "fpr": 0.0010454330051028022,
+          "predicted_fpr": 0.0009760932614082396
+        }
+      },
+      "24": {
+        "1": {
+          "observed": 0,
+          "expected": 0.228,
+          "ratio": 0.0,
+          "z": -0.11,
+          "fpr": 0.0,
+          "predicted_fpr": 5.960464477539063e-08
+        },
+        "4": {
+          "observed": 0,
+          "expected": 0.911,
+          "ratio": 0.0,
+          "z": -0.21,
+          "fpr": 0.0,
+          "predicted_fpr": 2.3841855778528043e-07
+        },
+        "16": {
+          "observed": 0,
+          "expected": 3.643,
+          "ratio": 0.0,
+          "z": -0.42,
+          "fpr": 0.0,
+          "predicted_fpr": 9.536738900806085e-07
+        },
+        "64": {
+          "observed": 0,
+          "expected": 14.57,
+          "ratio": 0.0,
+          "z": -0.84,
+          "fpr": 0.0,
+          "predicted_fpr": 3.8146901033542235e-06
+        }
+      },
+      "32": {
+        "1": {
+          "observed": 0,
+          "expected": 0.001,
+          "ratio": 0.0,
+          "z": -0.01,
+          "fpr": 0.0,
+          "predicted_fpr": 2.3283064365386963e-10
+        },
+        "4": {
+          "observed": 0,
+          "expected": 0.004,
+          "ratio": 0.0,
+          "z": -0.01,
+          "fpr": 0.0,
+          "predicted_fpr": 9.313225746154785e-10
+        },
+        "16": {
+          "observed": 0,
+          "expected": 0.014,
+          "ratio": 0.0,
+          "z": -0.03,
+          "fpr": 0.0,
+          "predicted_fpr": 3.725290298461914e-09
+        },
+        "64": {
+          "observed": 0,
+          "expected": 0.057,
+          "ratio": 0.0,
+          "z": -0.05,
+          "fpr": 0.0,
+          "predicted_fpr": 1.4901161082825354e-08
+        }
+      }
+    },
+    "tau32_zero_upper_bound_95": 7.84331621539458e-07,
+    "predicted_tau32_q64": 1.4901161193847656e-08
+  },
+  "fallback_calibration": {
+    "doc_len_sentences": 48,
+    "n_carriers": 96,
+    "k_bits": 48,
+    "n_docs": 2000,
+    "source_sentences": 800,
+    "carrier_bits": {
+      "voice_passive_share": 0.0,
+      "time_end_share": 0.0
+    },
+    "conditions": {
+      "no_erasure": {
+        "erase_prob": 0.0,
+        "decoded_frac": 1.0,
+        "attributed_frac": 0.0,
+        "mean_reliable_carriers": 96.0,
+        "z_nominal_h0": {
+          "mean": 4.899,
+          "sd": 0.7071
+        },
+        "z_measured": {
+          "mean": 4.8709,
+          "sd": 0.7265,
+          "min": 2.4495,
+          "q01": 3.266,
+          "q99": 6.532,
+          "max": 7.1443,
+          "frac_at_or_above_2.326": 1.0
+        },
+        "z_corrected_measured": {
+          "mean": -0.0397,
+          "sd": 1.0274,
+          "min": -3.4641,
+          "q01": -2.3094,
+          "q99": 2.3094,
+          "max": 3.1754,
+          "frac_at_or_above_2.326": 0.0085
+        }
+      },
+      "erasure_25pct": {
+        "erase_prob": 0.25,
+        "decoded_frac": 1.0,
+        "attributed_frac": 0.0,
+        "mean_reliable_carriers": 72.14,
+        "z_nominal_h0": {
+          "mean": 5.6514,
+          "sd": 0.5785
+        },
+        "z_measured": {
+          "mean": 5.6586,
+          "sd": 0.6007,
+          "min": 3.2222,
+          "q01": 4.1964,
+          "q99": 6.9516,
+          "max": 7.6967,
+          "frac_at_or_above_2.326": 1.0
+        },
+        "z_corrected_measured": {
+          "mean": -0.0023,
+          "sd": 1.0037,
+          "min": -3.3075,
+          "q01": -2.2678,
+          "q99": 2.2,
+          "max": 3.4412,
+          "frac_at_or_above_2.326": 0.0085
+        }
+      }
+    }
+  }
+}
