@@ -359,7 +359,9 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   **committed in [`human_eval_packet/`](human_eval_packet/)**: the six blind
   files with their `checksums.sha256` and a deterministic
   `build_blind_packet.py` that rebuilds the three CSV sheets byte-for-byte from
-  the committed benchmark (SHA-256 = Table 53 of the ACL build); its schema/return-sheet validator and the analytical
+  the committed benchmark (SHA-256 = Table 53 of the ACL build), plus an English
+  convenience rendering of the one-page instructions
+  (`INSTRUCTIONS_1PAGE_EN.md`; not one of the six archival files); its schema/return-sheet validator and the analytical
   precision/power numbers quoted in the appendix human-protocol section
   (Appendix Y, Table 52 of the ACL build) are in
   `code/scripts/human_eval_protocol.py`, with unit tests in
@@ -444,11 +446,25 @@ families, additional languages, and attack evaluations. Please run
 
 ## License & citation
 
-Code in [`code/`](code/) is MIT licensed (see [`code/LICENSE`](code/LICENSE) and
-`code/pyproject.toml`); the repository-root [`LICENSE.md`](LICENSE.md) is the
-Apache License 2.0 and carries no scope note, so the two licences coexist.
-NLLB-derived translations follow the CC-BY-NC-4.0 terms of
-NLLB-200-distilled-600M (non-commercial research use). See §7 of
-[`DATA_CARD.md`](DATA_CARD.md) for the exact state and per-model licences. If
+The repository records a component license scope at the top of
+[`LICENSE.md`](LICENSE.md) (*Component License Scope*) and in §7 of
+[`DATA_CARD.md`](DATA_CARD.md):
+
+- **`code/` and `tools/` — MIT.** The `truthprint` package, `code/scripts/`,
+  `code/tests/` and the artifact builder in `tools/` are MIT licensed (see
+  [`code/LICENSE`](code/LICENSE) and `code/pyproject.toml`).
+- **Original documentation, manuscript and project-authored data — Apache-2.0.**
+  The manuscript sources under `paper/`, `DATA_CARD.md`, `README.md`, the
+  `human_eval_packet/` documentation and blank sheets, and the project-authored
+  benchmark/result data are Apache-2.0 (the license text in
+  [`LICENSE.md`](LICENSE.md)), unless a file says otherwise.
+- **NLLB-200-derived translations — CC-BY-NC-4.0.** Translations produced by
+  NLLB-200-distilled-600M follow its CC-BY-NC-4.0 terms (non-commercial research
+  use) and are not relicensed here.
+- **Hosted LLM outputs — provider terms.** Text from hosted models (open-domain
+  documents, paraphrases, translations, edits, cached extractions) remains
+  subject to the respective provider's terms.
+
+See §7 of [`DATA_CARD.md`](DATA_CARD.md) for the per-model licences. If
 you use this work, please cite the accompanying paper (see
 [`code/CITATION.cff`](code/CITATION.cff)).

@@ -66,6 +66,9 @@ SCRUB = [
 HANGUL = re.compile("[\uac00-\ud7a3]")
 # Annotator instructions in the blind packet are written in the annotators'
 # language (Korean) by design: an evaluation artifact, not a working note.
+# human_eval_packet/INSTRUCTIONS_1PAGE_EN.md is the English convenience
+# rendering of the same one-page instructions; it is ordinary English, carries
+# no identifying string, and is scanned like every other file (no exemption).
 HANGUL_EXEMPT = {"human_eval_packet/INSTRUCTIONS_1PAGE.md"}
 
 # The handoff notebooks are already written in English; no runtime translation is needed.
@@ -83,6 +86,9 @@ on a CPU from the files here.
 |---|---|
 | `code/` | Python package `truthprint` (extractors, provenance scheme, coding layer), evaluation scripts in `code/scripts/`, tests |
 | `paper/results/` | Committed result files and the raw real-MT run (`realmt_b2/`: 50 source documents x 16 sentences, 4,800 NLLB-200-distilled-600M translations); `open_domain/` holds the open-domain benchmark (120 LLM-written sentences, attacks, cached LLM extractions) |
+| `data/` | `MANIFEST_SHA256.csv` (43 dataset files with rows, bytes and SHA-256) and `dataset_audit.json` (hygiene, lexical-overlap audit, 0 human responses) |
+| `DATA_CARD.md` | Datasheet-style card: provenance, schemas, licences, snapshot gaps, lexical-overlap audit, and a deployment preconditions checklist |
+| `human_eval_packet/` | Pre-registered blank blind packet (TPH-001...TPH-050; 6 archival blind files, `checksums.sha256`, deterministic builder, README, English convenience rendering of the Korean instructions); 0 human responses collected |
 | `paper/acl_main.tex` | Paper source (anonymous); `make -C paper` builds `acl_main.pdf` |
 | `handoff/` | GPU notebooks used to produce the translations, the token-watermark (KGW) baseline and the cached neural extractions; schemas and samples |
 

@@ -4,20 +4,45 @@ Draft answers for the submission portal. Transcribe into START/OpenReview at
 submission time; wording may need to match the venue's current form. Section and
 table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`).
 
+**State of the current build (2026-12-23).** `paper/acl_main.pdf` is **57 pages**:
+the body ends on p.8 (Conclusion), *Limitations* starts on p.9, *Ethical
+Considerations* and *Use of AI assistants* start on p.11; References and
+appendices run to p.57 (Table 52 analytical power on p.56; Table 53 closed
+checksums on p.57; Appendix W deployment preconditions on p.42; Appendix Y
+independent human-evaluation protocol on p.44–45). Public data: `DATA_CARD.md`,
+`data/MANIFEST_SHA256.csv` (**43 dataset files, 94,876 rows, 24,228,963 bytes**),
+`data/dataset_audit.json` (hygiene 0 errors), `code/scripts/audit_datasets.py
+--check`, and `human_eval_packet/` (six archival blind files byte-identical to
+Table 53; `checksums.sha256` 9 entries; `build_blind_packet.py --check`;
+English companion `INSTRUCTIONS_1PAGE_EN.md`). Independent human responses:
+**0** (the packet is blank and pre-registered; A1 is one LLM assistant, not a
+human rater). No hosted provider snapshot ID or Hugging Face revision hash was
+recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
+*Component License Scope* notice (also `DATA_CARD.md` §7).
+
 ## A. For every submission
 
 - **A1. Did you discuss the limitations of your work?** **Yes** — unnumbered
-  *Limitations* section (after the Conclusion). It states the closed-domain,
-  small-scale scope; imperfect multilingual parsing; low carrier capacity in
-  constrained text; the fixed-lexicon adaptive-attack vulnerability and its
-  open-vocabulary defense; and that comparative robustness and deployment
-  readiness at wide coverage are not established.
-- **A2. Did you discuss any potential risks of your work?** **Yes** —
-  unnumbered *Ethical Considerations* section: misuse of a provenance detector
+  *Limitations* section (after the Conclusion, p.9–10). It states the
+  closed-domain, small-scale scope and the measured shared-vocabulary overlap
+  (lexicon matches 1.000 of closed-domain sources on an open-class family vs
+  0.063 open-class on open-domain text); imperfect multilingual parsing; the
+  open-domain collapse of open lexemes (core6 paraphrase 0.042, full9 document
+  attribution 0.062); low carrier capacity in constrained text; the fixed-lexicon
+  adaptive-attack vulnerability and its open-vocabulary defense; that the
+  end-to-end FPR is a closed-domain null and the corrected fallback statistic
+  `z_corr` is calibrated only on template carrier observations; that no hosted
+  snapshot ID or Hugging Face revision was recorded (hosted outputs may drift);
+  that human evaluation is pending with **0 responses**; and that comparative
+  robustness and deployment readiness at wide coverage are not established
+  (App. W, "Remaining assumptions").
+- **A2. Did you discuss any potential risks of your work?** **Yes** — unnumbered
+  *Ethical Considerations* section (p.11): misuse of a provenance detector
   (false accusation, censorship, automated discipline), dual-use of public
   carrier families and over-detailed payloads, and mitigations (treat a positive
   as evidence about a participating keyed generator only, calibrated error rates,
-  appeal path, no personal identifiers in payloads).
+  appeal path, no personal identifiers in payloads). The pre-registered blind
+  packet holds no personal data and no responses.
 - **A3. Do the abstract and introduction summarize the paper's claims?**
   **Yes** — the abstract and §1, with an explicit claim–evidence boundary
   (Appendix Table, "Claim–Evidence Boundary") separating demonstrated,
@@ -25,8 +50,8 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
   and/or writing?** **Yes** — AI assistants (Claude) were used to prepare the code
   and the manuscript, including drafting and editing prose. The paper's
-  *Ethical Considerations* now carries a dedicated "Use of AI assistants"
-  paragraph that separates (i) research use of LLMs (generators, extractors,
+  *Ethical Considerations* carries a dedicated "Use of AI assistants" paragraph
+  (p.11) that separates (i) research use of LLMs (generators, extractors,
   attacker, neural parsers, blinded evaluator A1, with verification status) from
   (ii) writing/editing assistance. All claims, experiments, and numbers were
   verified by the authors against the committed artifact; the authors take full
@@ -48,27 +73,61 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
   "Models, Data, and Licenses" lists every model's license (NLLB-200
   CC-BY-NC-4.0; GPT-2 MIT; Qwen2.5-0.5B-Instruct, `transformers`, MiniLM
   encoder Apache-2.0; potion encoder MIT; GPT-4o-mini API terms; Llama 3.3
-  Community License). The released code is MIT (`code/LICENSE`).
+  Community License). **Component license scope** is now stated explicitly at
+  the top of repository-root `LICENSE.md` ("Component License Scope") and in
+  `DATA_CARD.md` §7: `code/` (the `truthprint` package, `code/scripts/`,
+  `code/tests/`) and `tools/` are MIT (`code/LICENSE`, unchanged); original
+  documentation, manuscript sources and project-authored benchmark/result data
+  are Apache-2.0 (the license text in `LICENSE.md`); NLLB-200-derived
+  translations are CC-BY-NC-4.0 and not relicensed here; hosted-LLM outputs
+  remain subject to their providers' terms.
 - **B3. Did you discuss whether your use was consistent with intended use?**
   **Yes** — same appendix: every use is research evaluation within these terms,
   and because of the NLLB license the measured pipeline is not a deployable
-  commercial system.
+  commercial system. `DATA_CARD.md` §8 lists intended and discouraged/prohibited
+  uses of the released data.
 - **B4. Did you discuss steps for PII / offensive content?** **Yes** — the
-  evaluation uses **synthetic template facts only**: no personal data, no human
-  subjects, no user content (stated in §Ethical Considerations). Payloads are
-  specified to exclude personal identifiers, prompts, and exact timestamps.
+  evaluation uses **synthetic template facts** and LLM-written open-domain
+  benchmark text only: no personal data, no human subjects, no user content
+  (stated in *Ethical Considerations*). Payloads are specified to exclude
+  personal identifiers, prompts, and exact timestamps. The blind packet's
+  response cells are empty (0 responses) and contain no annotator identifiers.
 - **B5. Did you provide documentation of the artifacts?** **Yes** — the
   repository ships the code, seeded scripts, cached extractions, the full raw
   real-MT run under `paper/results/realmt_b2/` (and the pre-fix run under
-  `realmt_b2_legacy/`); the appendix gives the reproducibility/notation map
-  and the "Evaluation Coverage" section.
-- **B6. Did you report statistics about the data?** **Yes** — 50 source
-  documents × 16 sentences = 800 items; 4,800 real NLLB translations across six
-  conditions (ko/hi/zh/ar/de + round-trip); an edited-text tamper corpus (800
-  edited sources, 4,800 translations) and its LLM rewording (800 sentences,
-  2,400 translations); the same-text run (50 documents, 800 sentences, three
-  variants); paraphrase/adaptive corpora sizes and seeds are stated per
-  experiment.
+  `realmt_b2_legacy/`); `DATA_CARD.md` documents provenance, splits, schemas,
+  counts, recorded model identifiers, lexical-overlap audit, licenses,
+  intended/prohibited uses and a Deployment Preconditions Checklist;
+  `data/MANIFEST_SHA256.csv` indexes all **43 dataset files** with row counts,
+  byte sizes, SHA-256, columns, split and generator; `data/dataset_audit.json`
+  records hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV
+  rows) and **0 independent human responses**; `code/scripts/audit_datasets.py
+  --check` verifies the manifest offline. `human_eval_packet/` ships the six
+  archival blind files byte-identical to Table 53 (`checksums.sha256`, 9
+  entries; `build_blind_packet.py --check` rebuilds the three CSV sheets
+  byte-for-byte) plus an English convenience rendering of the Korean
+  instructions (`INSTRUCTIONS_1PAGE_EN.md`, not one of the six archival files).
+  Hosted-model identifiers are model-id strings only — **no hosted provider
+  snapshot ID or Hugging Face revision hash is stored** (`DATA_CARD.md` §6).
+  The appendix gives the reproducibility/notation map and the "Evaluation
+  Coverage" section.
+- **B6. Did you report statistics about the data?** **Yes** — **43 committed
+  dataset files, 94,876 rows, 24,228,963 bytes** (`data/MANIFEST_SHA256.csv`,
+  `data/dataset_audit.json`): 50 source documents × 16 sentences = 800
+  closed-domain items; 4,800 real NLLB translations across six conditions
+  (ko/hi/zh/ar/de + round-trip); an edited-text tamper corpus (800 edited
+  sources, 4,800 translations) and its LLM rewording (800 sentences, 2,400
+  translations); same-text runs with four generators (Qwen2.5-0.5B/3B/7B,
+  Mistral-7B; 2,400–3,200 generations and up to 16,000 translations per run);
+  open-domain benchmark (12 specs, 120 sentences, 120 paraphrases, 480
+  translations, 120 edits, 888 cached extractions); 50-sentence verification
+  sheet and A1 LLM-assistant reference labels (50 rows, not human); blank
+  TPH-001–TPH-050 blind packet (50 rows × 27 columns, **0 human responses**).
+  The measured lexical-overlap audit is reported in `DATA_CARD.md` §5 (closed
+  sources 1.000 any-family / 6.53 of 8 families; pooled NLLB translations 5.84;
+  unseen-template stress 0.514 with open-class 0.000; open-domain pooled 0.774
+  any-family but open-class 0.063 and time 0.000). Paraphrase/adaptive corpora
+  sizes and seeds are stated per experiment.
 
 ## C. Computational experiments
 
@@ -86,7 +145,8 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
   runs did not record wall-clock time; state that if the form asks.
 - **C2. Did you report the experimental setup and hyperparameters?** **Yes** —
   KGW γ=0.25, δ=2.0; contracts core6/robust7/full9; τ=32-bit tags; matched 1%
-  FPR calibration; seeds fixed; full protocol in Appendix (Extended Evaluation
+  FPR calibration; seeds fixed (including blind-packet selection seed 20261220
+  and row-shuffle seed 20261222); full protocol in Appendix (Extended Evaluation
   Protocol).
 - **C3. Did you report descriptive statistics (e.g., CIs, multiple runs)?**
   **Yes** — Wilson 95% confidence intervals throughout; seeded determinism; the
@@ -100,20 +160,33 @@ table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`
 
 ## D. Human annotators / crowdsourcing
 
-- **Not applicable.** No human annotators, crowdsourcing, or human subjects were
-  used; all data are synthetic template facts and their machine translations.
-  (Any future scaled evaluation adding human factual-equivalence annotation must
-  use licensed/consented text and compensated, documented annotation — stated in
-  §Ethical Considerations.)
+- **None used in the reported experiments (0 responses).** All reported data are
+  synthetic template facts, their machine translations, and LLM-written
+  open-domain benchmark text. A pre-registered two-annotator blind human packet
+  (TPH-001–TPH-050, Appendix Y) is frozen with every response cell empty;
+  **zero independent human responses have been collected** and no human
+  accuracy, agreement or inter-annotator κ is reported. The single blinded LLM
+  assistant reading (id A1) is not a human rater and is never substituted for
+  one. Any future collection must use compensated, documented annotators under
+  the pre-registered protocol — stated in *Ethical Considerations*.
 
 ## E. Notes for the author before submitting
 
 1. A4 (AI-assistant disclosure) is answered Yes in this checklist and disclosed in
-   the paper's *Ethical Considerations* ("Use of AI assistants"); check the venue's
-   exact wording and transcribe it.
-2. B2/B3/C4 are now answered in the appendix; check the wording against the
-   venue form.
+   the paper's *Ethical Considerations* ("Use of AI assistants", p.11); check the
+   venue's exact wording and transcribe it.
+2. B2/B3/C4 are answered in the appendix and `DATA_CARD.md` §7–§8; check the
+   wording against the venue form.
 3. C1: the CPU times are measured; the original Kaggle GPU and API runs were not
    timed, so answer "not recorded" for those if asked.
 4. The *Limitations* section is present and unnumbered; the 8-page body excludes
-   it, the references, and the appendices, per ACL policy.
+   it, the references, and the appendices, per ACL policy. Current build: 57
+   pages, Conclusion ends p.8, Limitations starts p.9.
+5. Before submitting, re-run the data checks on the commit being submitted:
+   `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
+   && sha256sum -c checksums.sha256` (9/9 OK); `python3
+   human_eval_packet/build_blind_packet.py --check` (3 CSV byte-identical);
+   `cd code && pytest -q` (233 passed, 3 skipped). The six Table 53 digests are
+   unchanged.
+6. The portal checklist is a separate form field, not part of the PDF; copy from
+   this draft.

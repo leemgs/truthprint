@@ -20,9 +20,10 @@ rater, and are never substituted for human validation.
 | `annotator_A_sheet.csv` | Copy for annotator A (`annotator_id = Annotator_A`) | 50 × 27 |
 | `annotator_B_sheet.csv` | Copy for annotator B (`annotator_id = Annotator_B`) | 50 × 27 |
 | `truthprint_human_validation_kit.xlsx` | Spreadsheet kit (Instructions, Annotation_Annotator_A/B, Field_Guide; dropdown validation) | 4 sheets |
-| `INSTRUCTIONS_1PAGE.md`, `INSTRUCTIONS_1PAGE.pdf` | One-page annotator instructions (written in Korean because the annotator pool is Korean-speaking) | 1 page |
+| `INSTRUCTIONS_1PAGE.md`, `INSTRUCTIONS_1PAGE.pdf` | One-page annotator instructions (written in Korean because the annotator pool is Korean-speaking); frozen archival files (Table 53) | 1 page |
+| `INSTRUCTIONS_1PAGE_EN.md` | English convenience rendering of the one-page instructions for double-blind reviewers; added after the packet was frozen, not one of the six archival blind files (the Korean original governs) | 1 page |
 | `build_blind_packet.py` | Cleaned public builder: regenerates the three CSV sheets byte-for-byte from committed repository data | — |
-| `checksums.sha256` | SHA-256 of every file in this directory (`sha256sum -c checksums.sha256`) | 8 entries |
+| `checksums.sha256` | SHA-256 of every file in this directory (`sha256sum -c checksums.sha256`) | 9 entries |
 
 The sheet columns are exactly:
 
@@ -77,6 +78,16 @@ and the original packet builder (which also wrote the withheld key folder) are
 not committed byte-identically; this directory ships a cleaned public README and
 builder instead, and `checksums.sha256` here therefore differs from the authors'
 local archival manifest.
+
+`INSTRUCTIONS_1PAGE_EN.md` is an English convenience rendering of the frozen
+Korean one-page instructions for double-blind reviewers (the annotator
+instructions were originally written in Korean for the annotator pool). It was
+added to this directory after the packet was frozen for review; it is **not**
+one of the six archival blind files whose digests appear in Table 53, and the
+Korean `INSTRUCTIONS_1PAGE.md` / `INSTRUCTIONS_1PAGE.pdf` remain unchanged.
+Its digest is included in this directory's `checksums.sha256` (9 entries:
+the six archival blind files, the two cleaned public files, and this English
+companion). No author identifier, key, gold value or response appears in it.
 
 ## Using the packet
 

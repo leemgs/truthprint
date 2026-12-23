@@ -2281,7 +2281,7 @@ no erasure & 1.000 & 96.0 & (4.90, 0.71) & (4.87, 0.73) & 3.27--6.53 & 1.000 & (
 \end{tabular*}
 \end{table*}
 
-\paragraph{Remaining assumptions.} The measured bound covers the semantic floor under parser search and the tag term over tested key--nonce pairs on the closed-domain null, not a deployment estimate: nonce resolution (a bounded time-bucket search sets $Q$), a replay registry, the corpus-specific $f_{\mathcal C}$, and carrier dependence in real text remain assumptions to be fixed per deployment.
+\paragraph{Remaining assumptions.} The measured bound covers the semantic floor under parser search and the tag term over tested key--nonce pairs on the closed-domain null, not a deployment estimate: nonce resolution (a bounded time-bucket search sets $Q$), a replay registry, the corpus-specific $f_{\mathcal C}$, and carrier dependence in real text remain assumptions to be fixed per deployment. Two further preconditions apply to any deployment or accuracy claim: hosted models must be pinned to immutable snapshot revisions and logged per output (no hosted snapshot ID or Hugging Face revision was recorded for the runs here), and any human-accuracy claim requires responses from independent annotators under the pre-registered protocol of App.~\ref{app:humanprotocol} (zero collected). \texttt{DATA\_CARD.md} collects these items as a Deployment Preconditions Checklist (nonce resolution, replay registry, corpus-specific $f_{\mathcal C}$, hosted snapshot pinning, human adjudication).
 
 \section{Same-Text Deterministic Robust-Hash Baselines and Unseen-Template Stress Check}
 \label{app:sametextdet}
@@ -2337,7 +2337,7 @@ unseen & extended cov. & 0.000 & 0.000 & 0.000 & 1.000 & 0.795 & 0.000 & 0.330 &
 \paragraph{Status.}
 The blinded $50$-sentence verification sheet of App.~\ref{app:opendomain} was scored by one blinded LLM assistant (id~A1); that reading is not a human validation.
 To add an independent human evaluation without inventing any result, we prepared and froze a two-annotator blind human packet over the same $50$ sentence--language pairs (\texttt{TPH-001}--\texttt{TPH-050}), with every response column empty.
-The packet is committed to the artifact under \texttt{human\_eval\_packet/} (six blind files, \texttt{checksums.sha256}, a deterministic builder and a README).
+The packet is committed to the artifact under \texttt{human\_eval\_packet/} (six blind files, \texttt{checksums.sha256}, a deterministic builder, a README and an English convenience rendering of the one-page instructions).
 At the time of writing \textbf{zero independent human responses have been collected} for this packet: it is pre-registered for collection after submission (camera-ready or the next cycle), and no human accuracy, agreement or inter-annotator $\kappa$ is reported here.
 The A1 LLM-assistant labels in \texttt{paper/results/open\_domain/} are kept only as a reference comparison and are never substituted for human raters.
 
@@ -2399,6 +2399,7 @@ max power ($\delta{=}1$) & 0.384 & 0.952 & 0.999 & \\
 The six blind files given to annotators---\texttt{truthprint\_human\_validation\_sheet.csv}, \texttt{annotator\_A\_sheet.csv}, \texttt{annotator\_B\_sheet.csv}, \texttt{truthprint\_human\_validation\_kit.xlsx}, \texttt{INSTRUCTIONS\_1PAGE.md} and \texttt{INSTRUCTIONS\_1PAGE.pdf}---are committed byte-for-byte in the artifact under \texttt{human\_eval\_packet/}, together with their \texttt{checksums.sha256} manifest and a deterministic \texttt{build\_blind\_packet.py} (no model, no network, no key) that rebuilds the three CSV sheets byte-for-byte from the committed open-domain benchmark (selection seed $20261220$, row-shuffle seed $20261222$).
 Their SHA-256 digests are listed in Table~\ref{tab:humanchecksums} and can be recomputed from the released files (\texttt{cd human\_eval\_packet \&\& sha256sum -c checksums.sha256}; \texttt{build\_blind\_packet.py -{}-check} and the test suite verify the rebuild).
 The authors' original coordinator copies of \texttt{README.md} and the key-emitting local builder are not committed byte-identically; the committed \texttt{README.md} and \texttt{build\_blind\_packet.py} are cleaned public versions, and the committed \texttt{checksums.sha256} covers the files released here.
+An English convenience rendering of the one-page instructions (\texttt{INSTRUCTIONS\_1PAGE\_EN.md}) is included for double-blind readers; it was added after the packet was frozen, is not one of the six archival blind files, and the Korean \texttt{INSTRUCTIONS\_1PAGE.md}/\texttt{.pdf} remain the Table~\ref{tab:humanchecksums} files.
 No key file, gold field, A1 label or author identifier enters the blind packet.
 All response cells are empty: the pre-registered packet carries \textbf{zero human responses}.
 

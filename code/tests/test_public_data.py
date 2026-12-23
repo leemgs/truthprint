@@ -185,6 +185,7 @@ def test_new_public_data_files_have_no_author_identifiers():
              REPO / "data" / "dataset_audit.json",
              PACKET / "README.md", PACKET / "build_blind_packet.py",
              PACKET / "checksums.sha256", PACKET / "INSTRUCTIONS_1PAGE.md",
+             PACKET / "INSTRUCTIONS_1PAGE_EN.md",
              CODE / "scripts" / "audit_datasets.py",
              Path(__file__)]
     for p in files:

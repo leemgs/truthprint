@@ -1,7 +1,7 @@
 # Truthprint — Data Card
 
 **Dataset name:** Truthprint semantic-provenance benchmark and result corpora
-**Version:** 1.0 (release of 2026-12-23; repository commit and per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
+**Version:** 1.1 (editorial revision of 2026-12-23: English instruction companion, component license scope, deployment preconditions checklist; dataset files unchanged from 1.0; repository commit and per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
 **Paper:** *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* (anonymous ACL 2027 submission; source in `paper/`)
 **Language of documentation:** English.
 
@@ -21,7 +21,7 @@ responses); nothing here is imputed, simulated or invented.
 | Total bytes | 24,228,963 (≈24.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / NaN / Infinity tokens / ragged CSV rows | **0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Independent human responses collected | **0** | `data/dataset_audit.json` → `human_responses.summary` |
-| Blind packet files committed (TPH-001 … TPH-050) | 6 (+ builder, README, checksums) | `human_eval_packet/` |
+| Blind packet archival files committed (TPH-001 … TPH-050) | 6 (+ English instruction companion, builder, README, checksums) | `human_eval_packet/` |
 | Closed-domain synthetic template facts | 800 sentences (50 docs × 16) | `paper/results/realmt_b2/01_source_items.jsonl` |
 | Real NLLB translations of the closed domain | 4,800 = 800 × 6 conditions | `paper/results/realmt_b2/02_transformations.jsonl` |
 | Open-domain sentences | 120 (12 docs × 10) by 2 LLM writers | `paper/results/open_domain/01_documents.jsonl` |
@@ -136,6 +136,11 @@ object holding 16 facts, one row = one document).
   (`checksums.sha256`, SHA-256 = paper Table 53), and
   `human_eval_packet/build_blind_packet.py --check` regenerates the three CSV
   sheets byte-for-byte from `paper/results/open_domain/`.
+  `human_eval_packet/INSTRUCTIONS_1PAGE_EN.md` is an English convenience
+  rendering of the frozen Korean one-page instructions for double-blind
+  reviewers, added after the packet was frozen; it is not one of the six Table 53
+  files, the Korean `INSTRUCTIONS_1PAGE.md`/`.pdf` remain unchanged, and its
+  digest is recorded in `human_eval_packet/checksums.sha256` (9 entries).
 
 ## 4. Schemas
 
@@ -233,22 +238,31 @@ model revision).
 | `open_domain` extractions | extractor X1 (840), X2 (24), X3 (24) | `gemini-3.1-flash-lite`; `gemini-3.6-flash`; `nvidia/nemotron-3-ultra-550b-a55b:free` | `model` field | No (hosted; may drift) |
 | `neural_defense` | neural frontends | `openai/gpt-4o-mini\|prov-schema-v1` (240), `meta-llama/llama-3.3-70b-instruct\|prov-schema-v1` (60), `local:Qwen/Qwen2.5-1.5B-Instruct\|prov-schema-v1` (600) | `model` field | No |
 
-## 7. Licences (exact state of the repository — nothing changed)
+## 7. Licences (component scope — stated in `LICENSE.md`)
 
-* **Code (`code/`):** MIT — `code/LICENSE`, `code/pyproject.toml` (`license = {text = "MIT"}`),
+* **`code/` (MIT).** `code/LICENSE`, `code/pyproject.toml` (`license = {text = "MIT"}`),
   README badge `license-MIT` → `code/LICENSE`, `code/CITATION.cff` (`license: MIT`).
-* **Repository root:** `LICENSE.md` is the **Apache License 2.0** (added in commit
-  `c5e0dcb`) and has no scope note. It therefore coexists with the MIT licence of
-  `code/`; the repository does not state which of the two governs `paper/results/`
-  data files. This card does not alter or replace either licence — it records the
-  inconsistency so users can see it and ask before relying on a term.
-* **Model-derived text:** the 4,800 + 4,800 + 4,800 + 2,400 + 600 NLLB translations
+  The Python package `truthprint`, its scripts (`code/scripts/`), its tests
+  (`code/tests/`) and the artifact builder in `tools/` are MIT licensed.
+* **Original documentation, manuscript and project-authored data (Apache-2.0).**
+  The repository-root `LICENSE.md` is the **Apache License 2.0** (added in commit
+  `c5e0dcb`) and now opens with a **Component License Scope** notice that states
+  the boundaries explicitly: the manuscript sources (`paper/`), this card,
+  `README.md`, the `human_eval_packet/` documentation and blank sheets, and the
+  project-authored benchmark and result data are Apache-2.0 unless a file says
+  otherwise. This notice resolves the earlier ambiguity (a root licence with no
+  scope note next to the MIT `code/LICENSE`); neither licence text was modified
+  and `code/LICENSE` is unchanged.
+* **NLLB-200-derived translations (CC-BY-NC-4.0).** The 4,800 + 4,800 + 4,800 + 2,400 + 600 NLLB translations
   are outputs of NLLB-200-distilled-600M, distributed under **CC-BY-NC-4.0**
-  (non-commercial research use); the paper states that the measured pipeline is
-  therefore not a deployable commercial system (App. R, "Models, Data, and
-  Licenses"). Open-domain text comes from hosted models under their own terms
-  (Google API terms, Llama 3.3 Community License, and the respective open-model
-  licences).
+  (non-commercial research use); they are not relicensed by this repository,
+  and the paper states that the measured pipeline is therefore not a deployable
+  commercial system (App. R, "Models, Data, and Licenses").
+* **Hosted LLM outputs (provider terms).** Open-domain documents, paraphrases,
+  translations, edits, cached extractions and cached neural-frontend outputs
+  come from hosted models under their own terms (Google API terms, Llama 3.3
+  Community License, and the respective open-model licences) and are not
+  relicensed here.
 
 ## 8. Intended and discouraged uses
 
@@ -352,8 +366,24 @@ python3 ../human_eval_packet/build_blind_packet.py --check
   responses** have been collected.
 * It does not claim provider-level model reproducibility: no hosted snapshot
   ID or HF revision hash was recorded at collection time.
-* It does not resolve the MIT (code) vs Apache-2.0 (root) licence overlap; it
-  only states it.
+* It does not relicense model-derived text: `LICENSE.md` records the component
+  scope (§7), while NLLB-derived translations remain CC-BY-NC-4.0 and hosted-LLM
+  outputs remain under their providers' terms.
 * It does not add any new experiment or number to the paper: every figure above
   comes from the committed files and is reproducible offline from the commands
   listed in §1 and §10.
+
+## 12. Deployment preconditions checklist
+
+These items are **assumptions, not results** of the paper. Each is a
+precondition for any deployment or human-accuracy claim; none is established by
+the committed experiments (paper App. W, "Remaining assumptions"; App. Y).
+
+| # | Precondition | Requirement | State in this repository |
+|---|---|---|---|
+| 1 | **Nonce resolution** | Resolve a text to its `(key, nonce)` record without identifier collision; a bounded time-bucket search sets the number Q of tested key–nonce pairs (the tag term of the FPR bound is Q·2^−τ). | Not measured; deployment assumption (App. W). |
+| 2 | **Replay registry** | Record issued `(key, nonce, contract)` entries and reject replayed tags; a ledger record must not be accepted twice. | Not implemented in this reference; deployment assumption (App. W). |
+| 3 | **Corpus-specific `f_C`** | Re-estimate the contract-collision floor `f_C` for the deployment contract and text; `5.15×10^−3` (core6, collision entropy 7.29 bits) is this closed-domain 192-value contract's measured floor, not an open-domain accuracy. The end-to-end sentence bound is `q·f_C + Q·2^−τ`, with `q` from parser search. | Measured only for this benchmark (App. W; §5 lexical-overlap audit). |
+| 4 | **Hosted model snapshot pinning** | Future runs must pin hosted models to immutable snapshot / revision IDs (or Hugging Face commit hashes) and log them with every output row. | **No hosted provider snapshot ID or HF revision hash was recorded** for the committed outputs (§6); identifiers are model-id strings only and may drift on re-query. |
+| 5 | **Human adjudication** | Any human accuracy, agreement or inter-annotator κ claim requires returned sheets from independent annotators under the pre-registered protocol (App. Y, TPH-001–TPH-050); the A1 sheet is one LLM assistant, not a human rater. | **0 independent human responses collected**; packet frozen and blank (§3.4; App. Y). |
+| 6 | **In-text fallback statistic** | Calibrate the `k`-adjusted residual `z_corr` (or its empirical null) on the deployment's own carrier observations before using the fallback path. | Calibrated only on parsed template carrier observations (App. W-C); real carrier-bearing text not evaluated. |

@@ -165,15 +165,22 @@ above chance; MarkLLM SynthID/SIR were not run.
 
 `DATA_CARD.md` documents every committed dataset (provenance, schemas, counts,
 licences, recorded model identifiers, lexical-overlap audit, intended and
-prohibited uses); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
+prohibited uses, and a deployment preconditions checklist: nonce resolution,
+replay registry, corpus-specific `f_C`, hosted snapshot pinning, human
+adjudication); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
 bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
 hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
 human-response count (0). Regenerate or verify with
 `python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
 blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
-`build_blind_packet.py`) rebuilds its three CSV sheets byte-for-byte with
+`build_blind_packet.py`, and an English convenience rendering of the Korean
+one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that is not one of the six
+archival files) rebuilds its three CSV sheets byte-for-byte with
 `python3 human_eval_packet/build_blind_packet.py --check`; its six SHA-256
-digests are those of Table 53 of the ACL build.
+digests are those of Table 53 of the ACL build. The repository-root `LICENSE.md`
+opens with a Component License Scope notice (code MIT; original docs/manuscript/
+data Apache-2.0; NLLB-derived text CC-BY-NC-4.0; hosted-LLM outputs under
+provider terms).
 
 ## Camera-ready
 
