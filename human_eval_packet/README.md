@@ -64,7 +64,7 @@ extractions) and the committed stratified selection key
 
 ```bash
 python3 human_eval_packet/build_blind_packet.py --check   # verify byte-identity of the 3 CSV sheets
-sha256sum -c human_eval_packet/checksums.sha256          # verify all packet files
+(cd human_eval_packet && sha256sum -c checksums.sha256)  # verify all packet files
 python3 code/scripts/human_eval_protocol.py              # blind-sheet schema + analytical design numbers (Table 52)
 ```
 

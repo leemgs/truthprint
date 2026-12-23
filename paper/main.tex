@@ -2397,7 +2397,7 @@ max power ($\delta{=}1$) & 0.384 & 0.952 & 0.999 & \\
 
 \paragraph{Frozen packet checksums.}
 The six blind files given to annotators---\texttt{truthprint\_human\_validation\_sheet.csv}, \texttt{annotator\_A\_sheet.csv}, \texttt{annotator\_B\_sheet.csv}, \texttt{truthprint\_human\_validation\_kit.xlsx}, \texttt{INSTRUCTIONS\_1PAGE.md} and \texttt{INSTRUCTIONS\_1PAGE.pdf}---are committed byte-for-byte in the artifact under \texttt{human\_eval\_packet/}, together with their \texttt{checksums.sha256} manifest and a deterministic \texttt{build\_blind\_packet.py} (no model, no network, no key) that rebuilds the three CSV sheets byte-for-byte from the committed open-domain benchmark (selection seed $20261220$, row-shuffle seed $20261222$).
-Their SHA-256 digests are listed in Table~\ref{tab:humanchecksums} and can be recomputed from the released files (\texttt{sha256sum -c human\_eval\_packet/checksums.sha256}; \texttt{build\_blind\_packet.py -{}-check} and the test suite verify the rebuild).
+Their SHA-256 digests are listed in Table~\ref{tab:humanchecksums} and can be recomputed from the released files (\texttt{cd human\_eval\_packet \&\& sha256sum -c checksums.sha256}; \texttt{build\_blind\_packet.py -{}-check} and the test suite verify the rebuild).
 The authors' original coordinator copies of \texttt{README.md} and the key-emitting local builder are not committed byte-identically; the committed \texttt{README.md} and \texttt{build\_blind\_packet.py} are cleaned public versions, and the committed \texttt{checksums.sha256} covers the files released here.
 No key file, gold field, A1 label or author identifier enters the blind packet.
 All response cells are empty: the pre-registered packet carries \textbf{zero human responses}.
