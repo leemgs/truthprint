@@ -12,8 +12,17 @@ source of truth in `main.tex`; the ACL source is generated from it.
 ## Build
 
 ```bash
-make acl        # make_acl_source.py + pdflatex + bibtex + 2x pdflatex -> acl_main.pdf
+make acl        # make_acl_source.py + pdflatex + bibtex + pdflatex until acl_main.aux stops changing -> acl_main.pdf
 ```
+
+`make acl` repeats `pdflatex` until `acl_main.aux` stops changing (at most
+`ACL_MAXPASS=8` passes after `bibtex`). `acl.sty` loads `lineno` with
+`[switch,mathlines]`, so which margin a line number goes to (column 1 left,
+column 2 right) is looked up in the lineno table that the previous pass wrote
+to `acl_main.aux`. A fixed 3-pass build stops one pass early: lineno warns
+"Line number reference failed, re-run to get it right" and draws the
+truthprint right-column numbers inside the text column. `make check` fails on
+that warning.
 
 After editing `main.tex`, regenerate and verify synchronization:
 
