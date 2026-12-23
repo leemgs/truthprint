@@ -4,12 +4,13 @@ Draft answers for the submission portal. Transcribe into START/OpenReview at
 submission time; wording may need to match the venue's current form. Section and
 table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`).
 
-**State of the current build (2026-12-23).** `paper/acl_main.pdf` is **57 pages**:
+**State of the current build (2026-12-23, post-SBPA hardening).** `paper/acl_main.pdf` is **58 pages**:
 the body ends on p.8 (Conclusion), *Limitations* starts on p.9, *Ethical
 Considerations* and *Use of AI assistants* start on p.11; References and
-appendices run to p.57 (Table 52 analytical power on p.56; Table 53 closed
-checksums on p.57; Appendix W deployment preconditions on p.42; Appendix Y
-independent human-evaluation protocol on p.44–45). Public data: `DATA_CARD.md`,
+appendices run to p.58 (Table 52 analytical power on p.57; Table 53 closed
+checksums on p.58; Appendix Z lexical-overlap audit and Table 54 on p.45/p.58;
+Appendix W deployment preconditions on p.42; Appendix Y independent
+human-evaluation protocol on p.44–45). Public data: `DATA_CARD.md`,
 `data/MANIFEST_SHA256.csv` (**43 dataset files, 94,876 rows, 24,228,963 bytes**),
 `data/dataset_audit.json` (hygiene 0 errors), `code/scripts/audit_datasets.py
 --check`, and `human_eval_packet/` (six archival blind files byte-identical to
@@ -30,8 +31,18 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
   open-domain collapse of open lexemes (core6 paraphrase 0.042, full9 document
   attribution 0.062); low carrier capacity in constrained text; the fixed-lexicon
   adaptive-attack vulnerability and its open-vocabulary defense; that the
-  end-to-end FPR is a closed-domain null and the corrected fallback statistic
-  `z_corr` is calibrated only on template carrier observations; that no hosted
+  end-to-end FPR is a closed-domain template null over 3,835,200 semantic +
+  3,819,470 tag trials (7,654,670) and the corrected fallback statistic
+  `z_corr` is calibrated only on parsed template carrier observations
+  (voice/time-position), not on natural carrier-bearing text; that the
+  shared-vocabulary overlap is audited (Table 54: 1.000 sources / 0.996 NLLB /
+  0.000 unseen template / 0.063 open-domain open-class) and the two failure
+  causes are separated (unseen 0/800 a dictionary/pattern ceiling; open-domain
+  core6 paraphrase 0.042 / full9 document 0.062 the LLM extractor's
+  canonicalization limit on substituted lexemes; §8.4); that official
+  KGW/SemStamp same-text implementations are not run (tokenizer-matched
+  per-model null calibration; original encoder and region threshold; own
+  re-implementations only, no superiority claim); that no hosted
   snapshot ID or Hugging Face revision was recorded (hosted outputs may drift);
   that human evaluation is pending with **0 responses**; and that comparative
   robustness and deployment readiness at wide coverage are not established
@@ -123,11 +134,12 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
   translations, 120 edits, 888 cached extractions); 50-sentence verification
   sheet and A1 LLM-assistant reference labels (50 rows, not human); blank
   TPH-001–TPH-050 blind packet (50 rows × 27 columns, **0 human responses**).
-  The measured lexical-overlap audit is reported in `DATA_CARD.md` §5 (closed
-  sources 1.000 any-family / 6.53 of 8 families; pooled NLLB translations 5.84;
-  unseen-template stress 0.514 with open-class 0.000; open-domain pooled 0.774
-  any-family but open-class 0.063 and time 0.000). Paraphrase/adaptive corpora
-  sizes and seeds are stated per experiment.
+  The measured lexical-overlap audit is reported in `DATA_CARD.md` §5 and in the
+  paper's Appendix Z / Table 54 and §8.4 failure-mode paragraph (closed
+  sources 1.000 any-family / 6.53 of 8 families; pooled NLLB translations 0.996
+  open-class any / 5.84; unseen-template stress 0.514 with open-class 0.000;
+  open-domain pooled 0.774 any-family but open-class 0.063 and time 0.000).
+  Paraphrase/adaptive corpora sizes and seeds are stated per experiment.
 
 ## C. Computational experiments
 
@@ -180,7 +192,7 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
 3. C1: the CPU times are measured; the original Kaggle GPU and API runs were not
    timed, so answer "not recorded" for those if asked.
 4. The *Limitations* section is present and unnumbered; the 8-page body excludes
-   it, the references, and the appendices, per ACL policy. Current build: 57
+   it, the references, and the appendices, per ACL policy. Current build: 58
    pages, Conclusion ends p.8, Limitations starts p.9.
 5. Before submitting, re-run the data checks on the commit being submitted:
    `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
@@ -190,3 +202,59 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
    unchanged.
 6. The portal checklist is a separate form field, not part of the PDF; copy from
    this draft.
+
+## F. Response to the 2026-12-23 SBPA review (70/100 → hardening pass)
+
+All four deductions were addressed by scoping text, tables and captions to the
+evidence actually measured; no new experiment, no invented label and no new
+number was added (the only new numbers are the already-committed offline audit
+figures from `data/dataset_audit.json`, now printed in Table 54).
+
+1. **Shared-vocabulary closed-domain templates (99.6% overlap).** §8.4 now has a
+   *Failure modes and their cause* paragraph tied to Table 54 and the summary
+   table caption; Appendix Z (p.45) and Table 54 (p.58) print the offline
+   lexical-overlap audit (396 markers; 1.000 sources / 0.996 NLLB / 0.000 unseen
+   template / 0.063 open-domain open-class any; families 6.53/5.84/0.51/1.43).
+   The unseen-template 0/800 is attributed to dictionary/pattern scope (only
+   closed-class negation 0.514 survives); the open-domain collapse (core6
+   paraphrase 0.042, full9 document 0.062) to the independent LLM extractor's
+   canonicalization limit on substituted open lexemes (all 115/120 paraphrase
+   core6 failures; 87/87 after conditioning; 5 of 1,026 mismatches are
+   abstentions). Abstract, introduction, contributions, §8 setup, §8.3, §8.4,
+   conclusion and Limitations now say “typed contract re-extraction validated
+   under shared-vocabulary closed-domain templates” wherever a generalization
+   could be read; a claims-table row states the scope explicitly.
+2. **Independent human labels = 0.** Abstract, §8.4 *Blinded verification*,
+   conclusion, Limitations, Table claims part 1 (new row *Independent human
+   validation*), Table claims part 2 (FPR row) and Appendix Y *Status* now use
+   one consistent boundary: gold records are declared specs (not human
+   annotations); the only labels are one blinded LLM assistant's reference
+   reading (A1; agreement with the automatic contract match κ ≤ 0.10); the
+   pre-registered TPH-001–050 packet is blank (0 responses, 0 filled cells;
+   `audit_datasets.py --check`); no human accuracy, human IAA or inter-annotator
+   κ is reported.
+3. **No official KGW/SemStamp same-text comparison.** §2 (related work), §8.5,
+   App. protocol (*Not evaluated*), the captions of Table 32 (positioning), Table 34 (matched FPR) and Table 36 (token vs meaning digest), and Limitations now state the reason: official KGW needs
+   tokenizer-matched per-model null calibration and official SemStamp the
+   original encoder and region threshold; our arms are own re-implementations,
+   so they support same-text statements within our implementation stack only,
+   not superiority over the official systems.
+4. **`z_corr` covers the parsed template carrier only.** Abstract, §7
+   (Proposition 2 paragraph), §8.2 conclusion, Limitations *Calibration scope*,
+   App. W (A/B/C and *Remaining assumptions*) and the claims tables all state
+   the same scope: the 3,835,200 semantic + 3,819,470 tag trials
+   (7,654,670) are a closed-domain template null, and `z_corr` is calibrated
+   only on parsed template carrier observations (voice/time-position,
+   96 carriers per 48-sentence document), not on natural carrier-bearing text.
+
+**Build verification after the pass:** `make_acl_source.py --check` OK;
+`check_submission.py`: 58 pages, A4, Times, 0 Type 3, metadata empty, abstract
+199 words, body ends p.8, no `??`; 0 Overfull, 0 “Float too large”, 0
+undefined references/citations; `aclpubcheck -p long` on a `[final]` build of
+the same sources **All Clear** (review build reports only the expected
+line-number margin category); `audit_datasets.py --check` OK (43 files,
+independent human responses 0, blind-packet filled cells 0);
+`sha256sum -c human_eval_packet/checksums.sha256` 9/9 OK;
+`build_blind_packet.py --check` OK; `pytest -q` 233 passed, 3 skipped. The six
+archival Table 53 digests and the packet files are unchanged (Table 54 is the
+new audit table appended after Table 53).

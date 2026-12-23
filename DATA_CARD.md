@@ -172,6 +172,10 @@ This audit measures how often a sentence contains at least one lexicon marker
 of each field family in its language, matched exactly as the extractor matches
 (lower-cased for en/de, space-padded negation markers). It is lexical overlap,
 **not** extraction accuracy. Regenerate: `python3 scripts/audit_datasets.py --markdown`.
+The paper reports this audit in Appendix Z and Table 54 and interprets it in the
+section 8.4 failure-mode paragraph (unseen 0/800 = dictionary/pattern ceiling;
+open-domain core6 paraphrase 0.042, full9 document 0.062 = LLM extractor
+canonicalization limit on substituted open lexemes).
 
 Lexicon marker counts: en 69, ko 57, hi 49, zh 66, ar 86, de 69.
 

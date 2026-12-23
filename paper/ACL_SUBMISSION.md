@@ -170,7 +170,12 @@ replay registry, corpus-specific `f_C`, hosted snapshot pinning, human
 adjudication); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
 bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
 hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
-human-response count (0). Regenerate or verify with
+human-response count (0). The same audit is printed in the paper's Appendix Z
+/ Table 54 (p.45/p.58); section 8.4 separates the dictionary-scope unseen
+ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
+paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
+official-baseline and `z_corr` claims are scoped to what was measured
+(`acl_main.pdf`: 58 pages, abstract 199 words, body ends p.8). Regenerate or verify with
 `python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
 blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
 `build_blind_packet.py`, and an English convenience rendering of the Korean

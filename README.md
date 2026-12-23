@@ -136,15 +136,18 @@ Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
 **Latest verification:** `pytest -q` 233 passed, 3 skipped; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 56
-pages, A4, Times, 0 Type 3, metadata empty, abstract 195 words, body ends by
+selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 58
+pages, A4, Times, 0 Type 3, metadata empty, abstract 199 words, body ends by
 page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
 on the review build reports only the expected line-number margin category, and
 on a `[final]` build of the same sources **All Clear**; `audit_datasets.py
 --check` verifies all 43 manifest files (0 human responses);
 `human_eval_packet/build_blind_packet.py --check` reproduces the three blind
 CSV sheets byte-for-byte and `sha256sum -c human_eval_packet/checksums.sha256`
-passes.
+passes. The paper's Appendix Z / Table 54 prints the offline lexical-overlap
+audit (1.000 sources / 0.996 NLLB / 0.000 unseen template / 0.063 open-domain
+open-class overlap) and scopes all generalization, human-label, official-baseline
+and `z_corr` claims to what was measured.
 
 See [`code/README.md`](code/README.md) for the API, worked examples, and the
 architecture diagrams; see [`paper/README.md`](paper/README.md) for the paper's
