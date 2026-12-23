@@ -16,7 +16,10 @@ make acl        # make_acl_source.py + pdflatex + bibtex + pdflatex until acl_ma
 ```
 
 `make acl` repeats `pdflatex` until `acl_main.aux` stops changing (at most
-`ACL_MAXPASS=8` passes after `bibtex`). `acl.sty` loads `lineno` with
+`ACL_MAXPASS=8` passes after `bibtex`; the reference build uses the TeX Live
+2026 pdfTeX 1.40.29 toolchain, where `lineno`'s LaTeX column hook writes the
+column switch before the column's lines; an older TeX Live 2025 format leaves
+the switch one column late and draws right-column numbers inside the text). `acl.sty` loads `lineno` with
 `[switch,mathlines]`, so which margin a line number goes to (column 1 left,
 column 2 right) is looked up in the lineno table that the previous pass wrote
 to `acl_main.aux`. A fixed 3-pass build stops one pass early: lineno warns
@@ -180,18 +183,19 @@ adjudication); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
 bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
 hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
 human-response count (0). The same audit is printed in the paper's Appendix Z
-/ Table 54 (p.45/p.58); section 8.4 separates the dictionary-scope unseen
+/ Table 59; section 8.4 separates the dictionary-scope unseen
 ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
 paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
 official-baseline and `z_corr` claims are scoped to what was measured
-(`acl_main.pdf`: 58 pages, abstract 199 words, body ends p.8). Regenerate or verify with
+(`acl_main.pdf`: 63 pages, abstract 199 words, body ends p.8; 4,272 line
+numbers all in the outer margins, 0 inside a text column). Regenerate or verify with
 `python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
 blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
 `build_blind_packet.py`, and an English convenience rendering of the Korean
 one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that is not one of the six
 archival files) rebuilds its three CSV sheets byte-for-byte with
 `python3 human_eval_packet/build_blind_packet.py --check`; its six SHA-256
-digests are those of Table 53 of the ACL build. The repository-root `LICENSE.md`
+digests are those of Table 57 of the ACL build. The repository-root `LICENSE.md`
 opens with a Component License Scope notice (code MIT; original docs/manuscript/
 data Apache-2.0; NLLB-derived text CC-BY-NC-4.0; hosted-LLM outputs under
 provider terms).

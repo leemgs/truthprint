@@ -1,0 +1,706 @@
+{
+  "closed_tier": {
+    "contracts": {
+      "cat4": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "per_condition": {
+          "rt": {
+            "sentence_tpr": 0.93125,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.100458496432,
+            "loss_open_bits": 0.0
+          },
+          "ko": {
+            "sentence_tpr": 0.9675,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.047356585703,
+            "loss_open_bits": 0.0
+          },
+          "hi": {
+            "sentence_tpr": 0.96625,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.04953158585,
+            "loss_open_bits": 0.0
+          },
+          "zh": {
+            "sentence_tpr": 0.89125,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.165460688295,
+            "loss_open_bits": 0.0
+          },
+          "ar": {
+            "sentence_tpr": 0.76375,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.394401959872,
+            "loss_open_bits": 0.0
+          },
+          "de": {
+            "sentence_tpr": 0.9875,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.018126802149,
+            "loss_open_bits": 0.0
+          }
+        },
+        "mean_sentence_tpr": 0.917916666667,
+        "min_document_attribution": 1.0,
+        "max_document_attribution": 1.0,
+        "loss_bits": 0.123564910795,
+        "within_budget": true,
+        "predicted_tail_from_mean_s": 0.999998867585,
+        "collision_floor": 0.021160826033,
+        "collision_entropy_bits": 5.481364152837,
+        "distinct_values": 48
+      },
+      "cat6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "per_condition": {
+          "rt": {
+            "sentence_tpr": 0.55625,
+            "n": 800,
+            "document_attribution": 0.76,
+            "n_doc": 50,
+            "loss_closed_bits": 0.941475245272,
+            "loss_open_bits": 0.0
+          },
+          "ko": {
+            "sentence_tpr": 0.61,
+            "n": 800,
+            "document_attribution": 0.9,
+            "n_doc": 50,
+            "loss_closed_bits": 0.768063595006,
+            "loss_open_bits": 0.0
+          },
+          "hi": {
+            "sentence_tpr": 0.8775,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.188251092477,
+            "loss_open_bits": 0.0
+          },
+          "zh": {
+            "sentence_tpr": 0.5075,
+            "n": 800,
+            "document_attribution": 0.68,
+            "n_doc": 50,
+            "loss_closed_bits": 0.844701649922,
+            "loss_open_bits": 0.0
+          },
+          "ar": {
+            "sentence_tpr": 0.75875,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.407053804887,
+            "loss_open_bits": 0.0
+          },
+          "de": {
+            "sentence_tpr": 0.76,
+            "n": 800,
+            "document_attribution": 0.98,
+            "n_doc": 50,
+            "loss_closed_bits": 0.415859975327,
+            "loss_open_bits": 0.0
+          }
+        },
+        "mean_sentence_tpr": 0.678333333333,
+        "min_document_attribution": 0.68,
+        "max_document_attribution": 1.0,
+        "loss_bits": 0.55993370623,
+        "within_budget": true,
+        "predicted_tail_from_mean_s": 0.959932472884,
+        "collision_floor": 0.002299749687,
+        "collision_entropy_bits": 8.139235797371,
+        "distinct_values": 360
+      },
+      "core6": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "per_condition": {
+          "rt": {
+            "sentence_tpr": 0.72,
+            "n": 800,
+            "document_attribution": 0.98,
+            "n_doc": 50,
+            "loss_closed_bits": 0.100458496432,
+            "loss_open_bits": 0.373058635857
+          },
+          "ko": {
+            "sentence_tpr": 0.68375,
+            "n": 800,
+            "document_attribution": 0.94,
+            "n_doc": 50,
+            "loss_closed_bits": 0.047356585703,
+            "loss_open_bits": 0.507916090928
+          },
+          "hi": {
+            "sentence_tpr": 0.90125,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.04953158585,
+            "loss_open_bits": 0.09947126896
+          },
+          "zh": {
+            "sentence_tpr": 0.66625,
+            "n": 800,
+            "document_attribution": 0.94,
+            "n_doc": 50,
+            "loss_closed_bits": 0.165460688295,
+            "loss_open_bits": 0.394615306603
+          },
+          "ar": {
+            "sentence_tpr": 0.61875,
+            "n": 800,
+            "document_attribution": 0.9,
+            "n_doc": 50,
+            "loss_closed_bits": 0.394401959872,
+            "loss_open_bits": 0.337321656482
+          },
+          "de": {
+            "sentence_tpr": 0.85,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.018126802149,
+            "loss_open_bits": 0.223896011927
+          }
+        },
+        "mean_sentence_tpr": 0.74,
+        "min_document_attribution": 0.9,
+        "max_document_attribution": 1.0,
+        "loss_bits": 0.434402824146,
+        "within_budget": true,
+        "predicted_tail_from_mean_s": 0.990182205092,
+        "collision_floor": 0.005150187735,
+        "collision_entropy_bits": 7.289121949804,
+        "distinct_values": 191
+      },
+      "robust7": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "per_condition": {
+          "rt": {
+            "sentence_tpr": 0.5675,
+            "n": 800,
+            "document_attribution": 0.82,
+            "n_doc": 50,
+            "loss_closed_bits": 0.426902072442,
+            "loss_open_bits": 0.373058635857
+          },
+          "ko": {
+            "sentence_tpr": 0.5375,
+            "n": 800,
+            "document_attribution": 0.7,
+            "n_doc": 50,
+            "loss_closed_bits": 0.33366077086,
+            "loss_open_bits": 0.507916090928
+          },
+          "hi": {
+            "sentence_tpr": 0.89375,
+            "n": 800,
+            "document_attribution": 1.0,
+            "n_doc": 50,
+            "loss_closed_bits": 0.064031155545,
+            "loss_open_bits": 0.09947126896
+          },
+          "zh": {
+            "sentence_tpr": 0.54,
+            "n": 800,
+            "document_attribution": 0.72,
+            "n_doc": 50,
+            "loss_closed_bits": 0.460588723838,
+            "loss_open_bits": 0.394615306603
+          },
+          "ar": {
+            "sentence_tpr": 0.61625,
+            "n": 800,
+            "document_attribution": 0.9,
+            "n_doc": 50,
+            "loss_closed_bits": 0.401633529103,
+            "loss_open_bits": 0.337321656482
+          },
+          "de": {
+            "sentence_tpr": 0.66,
+            "n": 800,
+            "document_attribution": 0.94,
+            "n_doc": 50,
+            "loss_closed_bits": 0.41405547848,
+            "loss_open_bits": 0.223896011927
+          }
+        },
+        "mean_sentence_tpr": 0.635833333333,
+        "min_document_attribution": 0.7,
+        "max_document_attribution": 1.0,
+        "loss_bits": 0.653279443661,
+        "within_budget": true,
+        "predicted_tail_from_mean_s": 0.915429820802,
+        "collision_floor": 0.001727158949,
+        "collision_entropy_bits": 8.392894616242,
+        "distinct_values": 436
+      },
+      "full9": {
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "per_condition": {
+          "rt": {
+            "sentence_tpr": 0.3825,
+            "n": 800,
+            "document_attribution": 0.28,
+            "n_doc": 50,
+            "loss_closed_bits": 0.941475245272,
+            "loss_open_bits": 0.603286896608
+          },
+          "ko": {
+            "sentence_tpr": 0.41625,
+            "n": 800,
+            "document_attribution": 0.32,
+            "n_doc": 50,
+            "loss_closed_bits": 0.768063595006,
+            "loss_open_bits": 0.57812509321
+          },
+          "hi": {
+            "sentence_tpr": 0.69375,
+            "n": 800,
+            "document_attribution": 0.94,
+            "n_doc": 50,
+            "loss_closed_bits": 0.188251092477,
+            "loss_open_bits": 0.377005244489
+          },
+          "zh": {
+            "sentence_tpr": 0.325,
+            "n": 800,
+            "document_attribution": 0.08,
+            "n_doc": 50,
+            "loss_closed_bits": 0.844701649922,
+            "loss_open_bits": 0.510994490317
+          },
+          "ar": {
+            "sentence_tpr": 0.25625,
+            "n": 800,
+            "document_attribution": 0.02,
+            "n_doc": 50,
+            "loss_closed_bits": 0.407053804887,
+            "loss_open_bits": 1.632449692026
+          },
+          "de": {
+            "sentence_tpr": 0.65875,
+            "n": 800,
+            "document_attribution": 0.94,
+            "n_doc": 50,
+            "loss_closed_bits": 0.415859975327,
+            "loss_open_bits": 0.225700508774
+          }
+        },
+        "mean_sentence_tpr": 0.455416666667,
+        "min_document_attribution": 0.02,
+        "max_document_attribution": 0.94,
+        "loss_bits": 1.134741004824,
+        "within_budget": false,
+        "predicted_tail_from_mean_s": 0.454593036719,
+        "collision_floor": 0.000175219024,
+        "collision_entropy_bits": 9.454822365385,
+        "distinct_values": 748
+      }
+    },
+    "field_rates": {
+      "agent": {
+        "rate": 0.922083333333,
+        "n": 4800,
+        "loss_bits_per_field": 0.117030954695
+      },
+      "patient": {
+        "rate": 0.826458333333,
+        "n": 4800,
+        "loss_bits_per_field": 0.274986008351
+      },
+      "predicate": {
+        "rate": 0.871666666667,
+        "n": 4800,
+        "loss_bits_per_field": 0.198151554249
+      },
+      "polarity": {
+        "rate": 0.995,
+        "n": 4800,
+        "loss_bits_per_field": 0.007231569231
+      },
+      "quantity": {
+        "rate": 0.975833333333,
+        "n": 4800,
+        "loss_bits_per_field": 0.035293329995
+      },
+      "time_dir": {
+        "rate": 0.97125,
+        "n": 4800,
+        "loss_bits_per_field": 0.042085401367
+      },
+      "modality": {
+        "rate": 0.862916666667,
+        "n": 4800,
+        "loss_bits_per_field": 0.212706852275
+      },
+      "attribution": {
+        "rate": 0.972708333333,
+        "n": 4800,
+        "loss_bits_per_field": 0.039920817254
+      },
+      "causation": {
+        "rate": 0.853125,
+        "n": 4800,
+        "loss_bits_per_field": 0.229170953968
+      }
+    }
+  },
+  "open_budget": {
+    "contracts": {
+      "cat4": {
+        "clean_tpr": 0.766667,
+        "para_tpr": 0.675,
+        "trans_tpr": 0.75833325,
+        "clean_doc": 1.0,
+        "para_doc": 1.0,
+        "trans_doc": 1.0,
+        "loss_clean": 0.383328012293,
+        "loss_para": 0.567040592724,
+        "loss_trans": 0.399096113948,
+        "within_budget_clean": true,
+        "within_budget_para": true,
+        "within_budget_trans": true
+      },
+      "cat6": {
+        "clean_tpr": 0.658333,
+        "para_tpr": 0.5,
+        "trans_tpr": 0.6416665,
+        "clean_doc": 0.916667,
+        "para_doc": 0.583333,
+        "trans_doc": 0.8958335,
+        "loss_clean": 0.60311057791,
+        "loss_para": 1.0,
+        "loss_trans": 0.64010442964,
+        "within_budget_clean": true,
+        "within_budget_para": false,
+        "within_budget_trans": true
+      },
+      "core6": {
+        "clean_tpr": 0.766667,
+        "para_tpr": 0.041667,
+        "trans_tpr": 0.360417,
+        "clean_doc": 1.0,
+        "para_doc": 0.0,
+        "trans_doc": 0.25,
+        "loss_clean": 0.383328012293,
+        "loss_para": 4.584950959207,
+        "loss_trans": 1.472261033688,
+        "within_budget_clean": true,
+        "within_budget_para": false,
+        "within_budget_trans": false
+      },
+      "robust7": {
+        "clean_tpr": 0.758333,
+        "para_tpr": 0.033333,
+        "trans_tpr": 0.34791675,
+        "clean_doc": 1.0,
+        "para_doc": 0.0,
+        "trans_doc": 0.22916675,
+        "loss_clean": 0.399096589562,
+        "loss_para": 4.906905022631,
+        "loss_trans": 1.523185957579,
+        "within_budget_clean": true,
+        "within_budget_para": false,
+        "within_budget_trans": false
+      },
+      "full9": {
+        "clean_tpr": 0.608333,
+        "para_tpr": 0.016667,
+        "trans_tpr": 0.2020835,
+        "clean_doc": 0.833333,
+        "para_doc": 0.0,
+        "trans_doc": 0.0625,
+        "loss_clean": 0.717066827247,
+        "loss_para": 5.906861741996,
+        "loss_trans": 2.30697656357,
+        "within_budget_clean": true,
+        "within_budget_para": false,
+        "within_budget_trans": false
+      }
+    },
+    "per_field": {
+      "agent": {
+        "clean": 1.0,
+        "para": 0.6,
+        "trans": 0.610416666667,
+        "loss_trans": 0.712133741186,
+        "loss_para": 0.736965594166
+      },
+      "patient": {
+        "clean": 0.933333333333,
+        "para": 0.383333333333,
+        "trans": 0.633333333333,
+        "loss_trans": 0.658963082165,
+        "loss_para": 1.383328639552
+      },
+      "predicate": {
+        "clean": 1.0,
+        "para": 0.066666666667,
+        "trans": 0.766666666667,
+        "loss_trans": 0.383328639552,
+        "loss_para": 3.906890595609
+      },
+      "polarity": {
+        "clean": 0.908333333333,
+        "para": 0.816666666667,
+        "trans": 0.908333333333,
+        "loss_trans": 0.138706270832,
+        "loss_para": 0.292180751493
+      },
+      "quantity": {
+        "clean": 1.0,
+        "para": 0.991666666667,
+        "trans": 0.989583333333,
+        "loss_trans": 0.01510689239,
+        "loss_para": 0.012072832301
+      },
+      "time_dir": {
+        "clean": 0.841666666667,
+        "para": 0.858333333333,
+        "trans": 0.852083333333,
+        "loss_trans": 0.230933562667,
+        "loss_para": 0.220390068425
+      },
+      "modality": {
+        "clean": 0.991666666667,
+        "para": 0.933333333333,
+        "trans": 0.977083333333,
+        "loss_trans": 0.033446483093,
+        "loss_para": 0.099535673551
+      },
+      "attribution": {
+        "clean": 0.991666666667,
+        "para": 0.975,
+        "trans": 0.98125,
+        "loss_trans": 0.027307345996,
+        "loss_para": 0.036525876025
+      },
+      "causation": {
+        "clean": 0.891666666667,
+        "para": 0.858333333333,
+        "trans": 0.883333333333,
+        "loss_trans": 0.178970141045,
+        "loss_para": 0.220390068425
+      }
+    },
+    "loss_split_trans": {
+      "closed": 0.624470696025,
+      "open": 1.754425462902
+    },
+    "loss_split_para": {
+      "closed": 0.881095270221,
+      "open": 6.02718482932
+    }
+  },
+  "dependence": {
+    "closed_gold_within_doc": {
+      "n_docs": 50,
+      "distinct_core6_min": 13,
+      "distinct_core6_max": 16,
+      "distinct_core6_mean": 15.28,
+      "repeated_sentence_share": 0.0875,
+      "distinct_agent_mean_of_16": 3.94,
+      "distinct_predicate": [
+        1
+      ]
+    },
+    "open_gold_within_doc": {
+      "n_docs": 12,
+      "distinct_core6_min": 10,
+      "distinct_core6_max": 10,
+      "distinct_core6_mean": 10.0,
+      "repeated_sentence_share": 0.0,
+      "distinct_agent_mean_of_10": 10.0,
+      "repeated_agent_sentence_share": 0.0
+    },
+    "core6_floor": 0.005150187735,
+    "iid_model": {
+      "q_per_sentence": 0.079295306191,
+      "pair_false_attribution_predicted": 1.1233258e-05,
+      "measured_over_3e7_pairs": 5.1e-06
+    },
+    "block_model": {
+      "1": {
+        "block_size": 1,
+        "independent_blocks_per_doc": 16,
+        "blocks_needed": 8,
+        "pair_false_attribution": 1.2775013e-05,
+        "ratio_to_iid_model": 1.137249187958
+      },
+      "2": {
+        "block_size": 2,
+        "independent_blocks_per_doc": 8,
+        "blocks_needed": 4,
+        "pair_false_attribution": 0.002244180871,
+        "ratio_to_iid_model": 199.780058715834
+      },
+      "4": {
+        "block_size": 4,
+        "independent_blocks_per_doc": 4,
+        "blocks_needed": 2,
+        "pair_false_attribution": 0.034616714446,
+        "ratio_to_iid_model": 3081.627391614664
+      },
+      "8": {
+        "block_size": 8,
+        "independent_blocks_per_doc": 2,
+        "blocks_needed": 1,
+        "pair_false_attribution": 0.153871940158,
+        "ratio_to_iid_model": 13697.891125238015
+      },
+      "16": {
+        "block_size": 16,
+        "independent_blocks_per_doc": 1,
+        "blocks_needed": 1,
+        "pair_false_attribution": 0.080155921964,
+        "ratio_to_iid_model": 7135.59009511894
+      }
+    },
+    "block_model_assumption": "uniform core6 over 192 values (measured 191/192; f=5.15e-3 vs 1/192=5.21e-3); ledger documents i.i.d.; query document has m independent contract values, each repeated s times; exact occupancy enumeration of D distinct ledger values",
+    "both_docs_single_value": 0.005150187735
+  },
+  "fpr_cluster_bootstrap": {
+    "contract": "core6",
+    "policies": {
+      "single": {
+        "n_clusters_cond_doc": 300,
+        "n_clusters_doc": 50,
+        "sentence_trials": 3835200,
+        "sentence_accepts": 15730,
+        "sentence_fpr": 0.004101481018,
+        "cluster_bootstrap_ci_cond_doc": [
+          0.004000834376,
+          0.00419717355
+        ],
+        "cluster_bootstrap_ci_doc": [
+          0.003952336254,
+          0.004252711723
+        ],
+        "n_boot": 2000,
+        "seed": 20261223
+      },
+      "all": {
+        "n_clusters_cond_doc": 300,
+        "n_clusters_doc": 50,
+        "sentence_trials": 3835200,
+        "sentence_accepts": 17689,
+        "sentence_fpr": 0.004612275761,
+        "cluster_bootstrap_ci_cond_doc": [
+          0.004498331247,
+          0.004723873592
+        ],
+        "cluster_bootstrap_ci_doc": [
+          0.004461827284,
+          0.0047588131
+        ],
+        "n_boot": 2000,
+        "seed": 20261223
+      }
+    }
+  },
+  "kappa": {
+    "n": 50,
+    "a1_preserved": 44,
+    "criteria": {
+      "cat4": {
+        "auto_positive": 38,
+        "both_positive": 34,
+        "a1_preserved_auto_fail": 10,
+        "a1_not_preserved_auto_pass": 4,
+        "both_negative": 2,
+        "raw_agreement": 0.72,
+        "kappa": 0.074074074074,
+        "pos_agreement": 0.772727272727,
+        "a1_preserved_but_auto_fail_all9_correct": 7,
+        "positive_prevalence": 0.88,
+        "auto_positive_rate": 0.76
+      },
+      "core6": {
+        "auto_positive": 17,
+        "both_positive": 16,
+        "a1_preserved_auto_fail": 28,
+        "a1_not_preserved_auto_pass": 1,
+        "both_negative": 5,
+        "raw_agreement": 0.42,
+        "kappa": 0.066924066924,
+        "pos_agreement": 0.363636363636,
+        "a1_preserved_but_auto_fail_all9_correct": 23,
+        "positive_prevalence": 0.88,
+        "auto_positive_rate": 0.34
+      },
+      "full9": {
+        "auto_positive": 14,
+        "both_positive": 14,
+        "a1_preserved_auto_fail": 30,
+        "a1_not_preserved_auto_pass": 0,
+        "both_negative": 6,
+        "raw_agreement": 0.4,
+        "kappa": 0.10071942446,
+        "pos_agreement": 0.318181818182,
+        "a1_preserved_but_auto_fail_all9_correct": 25,
+        "positive_prevalence": 0.88,
+        "auto_positive_rate": 0.28
+      }
+    },
+    "all9_vs_auto_full9": {
+      "a1_all9_correct": 43,
+      "auto_full9_positive": 14,
+      "both_positive": 14,
+      "a1_all9_only": 29,
+      "auto_only": 0,
+      "agreement": 0.42
+    }
+  }
+}
