@@ -59,23 +59,29 @@ supporting materials.
 
 ```
 truthprint/
-├── assets/     # project logo and shared images
-├── code/       # reference implementation (Python, standard-library only) + tests
-├── docs/       # English-language explainer homepage (GitHub Pages ready)
-├── handoff/    # data handoff kit: what to collect for the real end-to-end eval
-├── paper/      # IEEEtran LaTeX source, references, and compiled PDF
-├── patent/     # patent presentation materials
-└── ppt/        # project presentation slides
+├── assets/            # project logo and shared images
+├── code/              # reference implementation (Python, standard-library only) + tests
+├── data/              # dataset manifest (SHA-256) and the reproducible dataset audit
+├── docs/              # English-language explainer homepage (GitHub Pages ready)
+├── handoff/           # data handoff kit: what to collect for the real end-to-end eval
+├── human_eval_packet/ # pre-registered blind human-evaluation packet (TPH-001..050, 0 responses)
+├── paper/             # IEEEtran LaTeX source, references, and compiled PDF
+├── patent/            # patent presentation materials
+├── ppt/               # project presentation slides
+└── DATA_CARD.md       # datasheet-style card for every committed dataset
 ```
 
 | Directory | Contents | Start here |
 |---|---|---|
 | [`code/`](code/) | The `truthprint` package, CLI, examples, tests, and CI. No runtime dependencies. | [`code/README.md`](code/README.md) |
+| [`data/`](data/) | Machine-readable dataset manifest `MANIFEST_SHA256.csv` (43 files: rows, bytes, SHA-256, schema, split, generator) and `dataset_audit.json` (hygiene, human-response count, lexical-overlap audit, model inventory). | [`DATA_CARD.md`](DATA_CARD.md) |
+| [`human_eval_packet/`](human_eval_packet/) | Pre-registered two-annotator blind packet `TPH-001`–`TPH-050` (blank sheets, 0 human responses), its `checksums.sha256` and the deterministic `build_blind_packet.py` that rebuilds the three CSV sheets byte-for-byte. | [`human_eval_packet/README.md`](human_eval_packet/README.md) |
 | [`docs/`](docs/) | English-language explainer homepage — an English-language explainer of the research idea, built from the project slides. Enable GitHub Pages on `/docs` to publish it. | [`docs/index.html`](docs/index.html) |
 | [`paper/`](paper/) | *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* — LaTeX source (`main.tex`), `references.bib`, and ACL submission source (`acl_main.tex`). | [`paper/README.md`](paper/README.md) |
 | [`handoff/`](handoff/) | Data handoff kit — example sample files, a field schema, and a validator describing exactly what real MT/paraphrase outputs and human annotations to collect for the real multilingual end-to-end evaluation. | [`handoff/README_KO.md`](handoff/README_KO.md) |
 | [`patent/`](patent/) | Patent presentation deck. | — |
 | [`ppt/`](ppt/) | Project presentation slides. | — |
+| [`DATA_CARD.md`](DATA_CARD.md) | Data card for all committed datasets: provenance, schemas, counts, lexical-overlap audit, licences, model snapshots, intended/prohibited uses. | [`DATA_CARD.md`](DATA_CARD.md) |
 
 ---
 
@@ -107,6 +113,7 @@ python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_d
 python3 scripts/eval_pvsa.py    # public verification: MAC-ledger equivalence, selective disclosure, forgery probes
 python3 scripts/eval_tradeoff.py     # contract knapsack frontier and translation-channel MI (Figure 2)
 python3 scripts/eval_normalization.py # extractor error decomposition across the four normalization levels
+python3 scripts/audit_datasets.py --check    # verify the 43-file dataset manifest, hygiene and 0 human responses
 ```
 
 ### Build the paper and run the submission checks
@@ -128,15 +135,73 @@ long` in review mode reports only the expected margin errors from line numbers
 Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
-**Latest verification:** `pytest -q` 196 passed, 3 skipped; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 46
-pages, A4, Times, 0 Type 3, metadata empty, abstract 190 words, body ends by
-page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck`
-`[final]` All Clear.
+**Latest verification:** `pytest -q` 233 passed, 3 skipped; `truthprint
+selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 56
+pages, A4, Times, 0 Type 3, metadata empty, abstract 195 words, body ends by
+page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
+on the review build reports only the expected line-number margin category, and
+on a `[final]` build of the same sources **All Clear**; `audit_datasets.py
+--check` verifies all 43 manifest files (0 human responses);
+`human_eval_packet/build_blind_packet.py --check` reproduces the three blind
+CSV sheets byte-for-byte and `sha256sum -c human_eval_packet/checksums.sha256`
+passes.
 
 See [`code/README.md`](code/README.md) for the API, worked examples, and the
 architecture diagrams; see [`paper/README.md`](paper/README.md) for the paper's
 formal analysis and reproducibility notes.
+
+---
+
+## Datasets and the data card
+
+Every committed dataset is documented in [`DATA_CARD.md`](DATA_CARD.md)
+(provenance, splits, schemas, lexical-overlap audit, licences, model
+snapshots, intended and prohibited uses) and indexed file by file in
+[`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv) (43 files, row count,
+bytes, SHA-256, columns, split, tier, generator). Both files and
+`data/dataset_audit.json` are regenerated deterministically by
+`code/scripts/audit_datasets.py` from committed files only.
+
+| Corpus (`paper/results/…`) | Rows | Content |
+|---|---:|---|
+| `realmt_b2/` | 800 facts + 4,800 | Closed-domain synthetic templates (50 docs × 16) and real NLLB-200-distilled-600M translations (ko, hi, zh, ar, de, en round-trip) |
+| `edited_tamper/` + `llm_edited_tamper/` | 800 + 4,800 + 800 + 2,400 | Single-field edited sources, their NLLB translations, LLM-reworded edits (Qwen2.5-0.5B) and ko/ar/de translations |
+| `same_text/`, `same_text_qwen3b/`, `same_text_qwen7b/`, `same_text_mistral7b/` | 2,400–16,000 each | Same-text generator runs (0.5B/3B/7B Qwen2.5, Mistral-7B) with token-watermark arms and 5-language NLLB translations |
+| `open_domain/` | 120 + 480 + 120 + 120 + 888 | Open-domain sentences (2 LLM writers), paraphrases, 4-language translations, edits, cached LLM extractions, ODH-050 verification sheet/key/A1 reference labels |
+| `w4_kaggle_gpu/`, `kgw_gpt2/`, `neural_defense*`, `neural_parser_*` | 96–7,650 | Baseline generations/translations/scores and cached neural parser extractions |
+| [`human_eval_packet/`](human_eval_packet/) | 50 × 3 sheets | Pre-registered blind packet `TPH-001`–`TPH-050`: 27 columns, **response cells empty, 0 human responses** (indexed in the manifest as dataset `human_eval_packet`) |
+
+**Data hygiene, measured** (`data/dataset_audit.json`): 0 JSONL parse
+errors, 0 NaN/Infinity tokens, 0 ragged CSV rows, **0 independent human
+responses** (the only filled annotation sheet, `human_verification_50_annotations.csv`,
+holds the reference labels of one blinded LLM assistant, id `A1`, not a human
+rater).
+
+**Lexical overlap with the closed-domain lexicon, measured** (fraction of
+sentences with ≥1 lexicon marker of any field family; full per-family table in
+`DATA_CARD.md` §5): closed-domain English sources 1.000 and closed-domain NLLB
+translations 1.000 (mean 6.53 and 5.84 of 8 families per sentence);
+unseen-template stress wording **0.514** — only closed-class negation words,
+all open-class families 0.000; open-domain 840 texts **0.774** any family but
+only **0.063** on the open-class families (agent/patient/predicate) and 0.000
+on time. The positive closed-domain numbers therefore depend on the shared
+vocabulary, as the paper states.
+
+```python
+import json
+def load_jsonl(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8") if line.strip()]
+sources = load_jsonl("paper/results/realmt_b2/01_source_items.jsonl")      # 50 docs, 800 facts, 800 EN sentences
+nllb = load_jsonl("paper/results/realmt_b2/02_transformations.jsonl")      # 4,800 outputs, 6 conditions
+open_docs = load_jsonl("paper/results/open_domain/01_documents.jsonl")     # 120 open-domain sentences
+extractions = load_jsonl("paper/results/open_domain/05_extractions.jsonl") # 888 cached LLM extractions
+```
+
+(More loader variants, including Hugging Face `datasets`, are in
+`DATA_CARD.md` §10.) Verify the release with
+`python3 code/scripts/audit_datasets.py --check`,
+`python3 human_eval_packet/build_blind_packet.py --check` and
+`(cd human_eval_packet && sha256sum -c checksums.sha256)`.
 
 ---
 
@@ -291,8 +356,10 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   kappa is measurable. A separate two-annotator blind human packet over the
   same 50 sentence–language pairs (`TPH-001`–`TPH-050`, row-shuffle seed
   20261222, empty response columns, 0 human responses collected to date) is
-  frozen locally (the packet files, `checksums.sha256` and `build_blind_packet.py`
-  are not committed to this anonymous repository); its schema/return-sheet validator and the analytical
+  **committed in [`human_eval_packet/`](human_eval_packet/)**: the six blind
+  files with their `checksums.sha256` and a deterministic
+  `build_blind_packet.py` that rebuilds the three CSV sheets byte-for-byte from
+  the committed benchmark (SHA-256 = Table 53 of the ACL build); its schema/return-sheet validator and the analytical
   precision/power numbers quoted in the appendix human-protocol section
   (Appendix Y, Table 52 of the ACL build) are in
   `code/scripts/human_eval_protocol.py`, with unit tests in
@@ -377,5 +444,11 @@ families, additional languages, and attack evaluations. Please run
 
 ## License & citation
 
-MIT licensed (see [`code/LICENSE`](code/LICENSE)). If you use this work, please
-cite the accompanying paper (see [`code/CITATION.cff`](code/CITATION.cff)).
+Code in [`code/`](code/) is MIT licensed (see [`code/LICENSE`](code/LICENSE) and
+`code/pyproject.toml`); the repository-root [`LICENSE.md`](LICENSE.md) is the
+Apache License 2.0 and carries no scope note, so the two licences coexist.
+NLLB-derived translations follow the CC-BY-NC-4.0 terms of
+NLLB-200-distilled-600M (non-commercial research use). See §7 of
+[`DATA_CARD.md`](DATA_CARD.md) for the exact state and per-model licences. If
+you use this work, please cite the accompanying paper (see
+[`code/CITATION.cff`](code/CITATION.cff)).

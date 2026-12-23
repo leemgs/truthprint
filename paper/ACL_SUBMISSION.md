@@ -44,7 +44,8 @@ cd paper && make artifact   # -> dist/truthprint-anonymous-artifact.zip
 ```
 
 `tools/make_anonymous_artifact.py` never touches the repository. It copies an
-allow-list of tracked files (code, `paper/results/`, the ACL source and style
+allow-list of tracked files (code, `paper/results/`, `data/`,
+`human_eval_packet/`, `DATA_CARD.md`, the ACL source and style
 files, the three GPU notebooks behind paper results, schemas and samples) into
 a fresh tree, drops `code/CITATION.cff`, Korean working notes and the generic
 hand-off notebooks, replaces repository URLs with `<ANONYMIZED-REPOSITORY-URL>`,
@@ -159,6 +160,20 @@ generations and logs the git SHA and config hash. A seeded CPU re-run
 (`scripts/eval_kgw_gpt2.py`, `paper/results/kgw_gpt2/`) reproduces the row. A
 `transformers` SynthID-Text arm on the same GPT-2 protocol shows no mean g-value signal
 above chance; MarkLLM SynthID/SIR were not run.
+
+## Data card and dataset audit
+
+`DATA_CARD.md` documents every committed dataset (provenance, schemas, counts,
+licences, recorded model identifiers, lexical-overlap audit, intended and
+prohibited uses); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
+bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
+hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
+human-response count (0). Regenerate or verify with
+`python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
+blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
+`build_blind_packet.py`) rebuilds its three CSV sheets byte-for-byte with
+`python3 human_eval_packet/build_blind_packet.py --check`; its six SHA-256
+digests are those of Table 53 of the ACL build.
 
 ## Camera-ready
 

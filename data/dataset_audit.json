@@ -1,0 +1,723 @@
+{
+  "human_responses": {
+    "human_eval_packet/annotator_A_sheet.csv": {
+      "annotator_ids": [
+        "Annotator_A"
+      ],
+      "filled_response_cells": 0,
+      "response_cells": 650,
+      "rows": 50
+    },
+    "human_eval_packet/annotator_B_sheet.csv": {
+      "annotator_ids": [
+        "Annotator_B"
+      ],
+      "filled_response_cells": 0,
+      "response_cells": 650,
+      "rows": 50
+    },
+    "human_eval_packet/truthprint_human_validation_sheet.csv": {
+      "annotator_ids": [],
+      "filled_response_cells": 0,
+      "response_cells": 650,
+      "rows": 50
+    },
+    "paper/results/open_domain/human_verification_50.csv": {
+      "annotator_ids": [],
+      "filled_response_cells": 0,
+      "response_cells": 650,
+      "rows": 50
+    },
+    "paper/results/open_domain/human_verification_50_annotations.csv": {
+      "annotator_ids": [
+        "A1"
+      ],
+      "filled_response_cells": 613,
+      "response_cells": 650,
+      "rows": 50
+    },
+    "summary": {
+      "blind_packet_filled_response_cells": 0,
+      "independent_human_response_rows": 0,
+      "llm_assistant_A1_annotation_rows": 50,
+      "note": "A1 labels are one blinded LLM assistant's reference labels (not a human rater); the pre-registered TPH-001..050 packet has 0 human responses.",
+      "odh50_sheet_filled_response_cells": 0
+    }
+  },
+  "hygiene": {
+    "csv_width_errors": 0,
+    "jsonl_parse_errors": 0,
+    "n_files": 43,
+    "nan_or_infinity_tokens": 0,
+    "rows_total": 94876
+  },
+  "lexical_overlap": {
+    "definition": "A field-family hit means the sentence contains at least one surface marker of the frozen Stage-2 lexicon (truthprint.multilingual) for that family in that language, matched exactly as the extractor matches (lower-cased for en/de, space-padded negation markers). Hit rate is lexical overlap, not extraction accuracy. Unseen-template wording is regenerated deterministically from the same 800 gold facts with scripts/eval_unseen_template_stress.realize_unseen.",
+    "lexicon_marker_counts": {
+      "ar": {
+        "agent": 10,
+        "attribution": 16,
+        "causation": 8,
+        "modality": 12,
+        "negation": 5,
+        "patient": 21,
+        "predicate": 8,
+        "time": 6,
+        "total": 86
+      },
+      "de": {
+        "agent": 5,
+        "attribution": 9,
+        "causation": 9,
+        "modality": 17,
+        "negation": 2,
+        "patient": 10,
+        "predicate": 9,
+        "time": 8,
+        "total": 69
+      },
+      "en": {
+        "agent": 4,
+        "attribution": 10,
+        "causation": 10,
+        "modality": 14,
+        "negation": 10,
+        "patient": 6,
+        "predicate": 8,
+        "time": 7,
+        "total": 69
+      },
+      "hi": {
+        "agent": 5,
+        "attribution": 7,
+        "causation": 7,
+        "modality": 11,
+        "negation": 2,
+        "patient": 7,
+        "predicate": 5,
+        "time": 5,
+        "total": 49
+      },
+      "ko": {
+        "agent": 4,
+        "attribution": 8,
+        "causation": 10,
+        "modality": 9,
+        "negation": 4,
+        "patient": 9,
+        "predicate": 6,
+        "time": 7,
+        "total": 57
+      },
+      "zh": {
+        "agent": 8,
+        "attribution": 12,
+        "causation": 9,
+        "modality": 8,
+        "negation": 4,
+        "patient": 11,
+        "predicate": 5,
+        "time": 9,
+        "total": 66
+      }
+    },
+    "rows": [
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 1.0,
+          "attribution": 0.6637,
+          "causation": 0.6775,
+          "modality": 0.67,
+          "negation": 0.5138,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "time": 1.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 6.525,
+        "n": 800,
+        "name": "closed_en_source",
+        "open_class_any": 1.0
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.8225,
+          "attribution": 0.6637,
+          "causation": 0.4387,
+          "modality": 0.5262,
+          "negation": 0.52,
+          "patient": 0.9525,
+          "predicate": 0.855,
+          "time": 1.0
+        },
+        "lang": "ko",
+        "mean_families_per_sentence": 5.779,
+        "n": 800,
+        "name": "closed_nllb_ko",
+        "open_class_any": 0.9875
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.9825,
+          "attribution": 0.6637,
+          "causation": 0.595,
+          "modality": 0.67,
+          "negation": 0.5138,
+          "patient": 0.825,
+          "predicate": 0.95,
+          "time": 0.9663
+        },
+        "lang": "hi",
+        "mean_families_per_sentence": 6.166,
+        "n": 800,
+        "name": "closed_nllb_hi",
+        "open_class_any": 1.0
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.8962,
+          "attribution": 0.6637,
+          "causation": 0.4437,
+          "modality": 0.49,
+          "negation": 0.5138,
+          "patient": 0.9225,
+          "predicate": 0.8488,
+          "time": 0.895
+        },
+        "lang": "zh",
+        "mean_families_per_sentence": 5.674,
+        "n": 800,
+        "name": "closed_nllb_zh",
+        "open_class_any": 0.9988
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.9988,
+          "attribution": 0.515,
+          "causation": 0.6737,
+          "modality": 0.665,
+          "negation": 0.5138,
+          "patient": 0.4075,
+          "predicate": 0.7925,
+          "time": 1.0
+        },
+        "lang": "ar",
+        "mean_families_per_sentence": 5.566,
+        "n": 800,
+        "name": "closed_nllb_ar",
+        "open_class_any": 1.0
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 1.0,
+          "attribution": 0.6637,
+          "causation": 0.6763,
+          "modality": 0.4375,
+          "negation": 0.5138,
+          "patient": 0.9988,
+          "predicate": 0.8562,
+          "time": 0.9988
+        },
+        "lang": "de",
+        "mean_families_per_sentence": 6.145,
+        "n": 800,
+        "name": "closed_nllb_de",
+        "open_class_any": 1.0
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.8325,
+          "attribution": 0.6488,
+          "causation": 0.3825,
+          "modality": 0.5737,
+          "negation": 0.505,
+          "patient": 0.8525,
+          "predicate": 0.9275,
+          "time": 0.9675
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 5.69,
+        "n": 800,
+        "name": "closed_nllb_en_roundtrip",
+        "open_class_any": 0.9875
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 0.9221,
+          "attribution": 0.6365,
+          "causation": 0.535,
+          "modality": 0.5604,
+          "negation": 0.5133,
+          "patient": 0.8265,
+          "predicate": 0.8717,
+          "time": 0.9712
+        },
+        "lang": "6-cond pooled",
+        "mean_families_per_sentence": 5.837,
+        "n": 4800,
+        "name": "closed_nllb_pooled",
+        "open_class_any": 0.9956
+      },
+      {
+        "any_family": 0.5138,
+        "family_hit_rates": {
+          "agent": 0.0,
+          "attribution": 0.0,
+          "causation": 0.0,
+          "modality": 0.0,
+          "negation": 0.5138,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "time": 0.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 0.514,
+        "n": 800,
+        "name": "unseen_template_stress_en",
+        "open_class_any": 0.0
+      },
+      {
+        "any_family": 0.8,
+        "family_hit_rates": {
+          "agent": 0.05,
+          "attribution": 0.05,
+          "causation": 0.4583,
+          "modality": 0.5,
+          "negation": 0.4,
+          "patient": 0.0,
+          "predicate": 0.0083,
+          "time": 0.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 1.467,
+        "n": 120,
+        "name": "open_domain_en_clean",
+        "open_class_any": 0.0583
+      },
+      {
+        "any_family": 0.525,
+        "family_hit_rates": {
+          "agent": 0.0333,
+          "attribution": 0.0583,
+          "causation": 0.2,
+          "modality": 0.2583,
+          "negation": 0.1083,
+          "patient": 0.0,
+          "predicate": 0.0083,
+          "time": 0.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 0.667,
+        "n": 120,
+        "name": "open_domain_en_paraphrase",
+        "open_class_any": 0.0417
+      },
+      {
+        "any_family": 0.8417,
+        "family_hit_rates": {
+          "agent": 0.0417,
+          "attribution": 0.075,
+          "causation": 0.4917,
+          "modality": 0.5167,
+          "negation": 0.4,
+          "patient": 0.0,
+          "predicate": 0.0167,
+          "time": 0.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 1.542,
+        "n": 120,
+        "name": "open_domain_en_edit",
+        "open_class_any": 0.0583
+      },
+      {
+        "any_family": 0.8833,
+        "family_hit_rates": {
+          "agent": 0.0333,
+          "attribution": 0.3417,
+          "causation": 0.5667,
+          "modality": 0.3667,
+          "negation": 0.4333,
+          "patient": 0.0,
+          "predicate": 0.0083,
+          "time": 0.0
+        },
+        "lang": "ko",
+        "mean_families_per_sentence": 1.75,
+        "n": 120,
+        "name": "open_domain_transl_ko",
+        "open_class_any": 0.0417
+      },
+      {
+        "any_family": 0.8333,
+        "family_hit_rates": {
+          "agent": 0.05,
+          "attribution": 0.375,
+          "causation": 0.4167,
+          "modality": 0.375,
+          "negation": 0.4167,
+          "patient": 0.0,
+          "predicate": 0.0167,
+          "time": 0.0
+        },
+        "lang": "zh",
+        "mean_families_per_sentence": 1.65,
+        "n": 120,
+        "name": "open_domain_transl_zh",
+        "open_class_any": 0.0667
+      },
+      {
+        "any_family": 0.8083,
+        "family_hit_rates": {
+          "agent": 0.05,
+          "attribution": 0.3667,
+          "causation": 0.3583,
+          "modality": 0.325,
+          "negation": 0.375,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "time": 0.0
+        },
+        "lang": "de",
+        "mean_families_per_sentence": 1.475,
+        "n": 120,
+        "name": "open_domain_transl_de",
+        "open_class_any": 0.05
+      },
+      {
+        "any_family": 0.725,
+        "family_hit_rates": {
+          "agent": 0.05,
+          "attribution": 0.2917,
+          "causation": 0.4333,
+          "modality": 0.35,
+          "negation": 0.2333,
+          "patient": 0.0,
+          "predicate": 0.075,
+          "time": 0.0
+        },
+        "lang": "ar",
+        "mean_families_per_sentence": 1.433,
+        "n": 120,
+        "name": "open_domain_transl_ar",
+        "open_class_any": 0.125
+      },
+      {
+        "any_family": 0.7738,
+        "family_hit_rates": {
+          "agent": 0.044,
+          "attribution": 0.2226,
+          "causation": 0.4179,
+          "modality": 0.3845,
+          "negation": 0.3381,
+          "patient": 0.0,
+          "predicate": 0.019,
+          "time": 0.0
+        },
+        "lang": "en+ko+zh+de+ar pooled",
+        "mean_families_per_sentence": 1.426,
+        "n": 840,
+        "name": "open_domain_pooled_840",
+        "open_class_any": 0.0631
+      },
+      {
+        "any_family": 1.0,
+        "family_hit_rates": {
+          "agent": 1.0,
+          "attribution": 0.6637,
+          "causation": 0.6775,
+          "modality": 0.67,
+          "negation": 0.5138,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "time": 1.0
+        },
+        "lang": "en",
+        "mean_families_per_sentence": 6.525,
+        "n": 800,
+        "name": "seen_template_control_en",
+        "open_class_any": 1.0
+      }
+    ]
+  },
+  "manifest": "data/MANIFEST_SHA256.csv",
+  "models": [
+    {
+      "corpus": "realmt_b2, edited_tamper, w4_kaggle_gpu, kgw_gpt2, same_text*",
+      "evidence_file": "paper/results/realmt_b2/02_transformations.jsonl (system field)",
+      "immutable_snapshot_recorded": "no (public HF weights; no revision hash stored)",
+      "model_identifier": "facebook/nllb-200-distilled-600M",
+      "role": "translator"
+    },
+    {
+      "corpus": "same_text_qwen3b, same_text_qwen7b, same_text_mistral7b",
+      "evidence_file": "*/run_meta.json (translator field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "facebook/nllb-200-distilled-600M",
+      "role": "translator"
+    },
+    {
+      "corpus": "closed_template sources",
+      "evidence_file": "paper/results/realmt_b2/01_source_items.jsonl",
+      "immutable_snapshot_recorded": "n/a (deterministic code)",
+      "model_identifier": "deterministic renderer (no model)",
+      "role": "generator"
+    },
+    {
+      "corpus": "llm_edited_tamper",
+      "evidence_file": "code/scripts/eval_llm_edited_tamper.py",
+      "immutable_snapshot_recorded": "no (HF id only)",
+      "model_identifier": "Qwen/Qwen2.5-0.5B-Instruct (eval_llm_edited_tamper.GEN_MODEL)",
+      "role": "reworder"
+    },
+    {
+      "corpus": "same_text_qwen3b",
+      "evidence_file": "paper/results/same_text_qwen3b/run_meta.json (git_sha c8e012c, transformers 5.20.2, torch 2.11.0+cu130)",
+      "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
+      "model_identifier": "Qwen/Qwen2.5-3B-Instruct",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "same_text_qwen7b",
+      "evidence_file": "paper/results/same_text_qwen7b/run_meta.json (git_sha e78134b, transformers 5.20.2, torch 2.11.0+cu130)",
+      "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
+      "model_identifier": "Qwen/Qwen2.5-7B-Instruct",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "same_text_mistral7b",
+      "evidence_file": "paper/results/same_text_mistral7b/run_meta.json (git_sha 22b7142, transformers 5.20.2, torch 2.11.0+cu130)",
+      "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
+      "model_identifier": "mistralai/Mistral-7B-Instruct-v0.3",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "same_text",
+      "evidence_file": "code/scripts/eval_same_text.py (GEN_MODEL)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "Qwen/Qwen2.5-0.5B-Instruct",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "kgw_gpt2",
+      "evidence_file": "code/scripts/eval_kgw_gpt2.py (GPT='gpt2')",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "gpt2 (124M) + self-contained KGW",
+      "role": "token-watermark generator"
+    },
+    {
+      "corpus": "w4_kaggle_gpu",
+      "evidence_file": "paper/results/w4_kaggle_gpu/05_baseline_outputs.jsonl (impl field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "gpt2 (124M) + self-contained KGW; transformers SynthID-Text",
+      "role": "token-watermark generator"
+    },
+    {
+      "corpus": "open_domain/00_specs, 02_paraphrases, 03_translations, 04_edits",
+      "evidence_file": "paper/results/open_domain/*.jsonl (model field)",
+      "immutable_snapshot_recorded": "no (hosted API; model id only, may drift)",
+      "model_identifier": "gemini-3.5-flash-lite (hosted API)",
+      "role": "spec drafter, paraphraser, translator, free editor"
+    },
+    {
+      "corpus": "open_domain/01_documents",
+      "evidence_file": "01_documents.jsonl (writer_model field)",
+      "immutable_snapshot_recorded": "no (hosted/router; model id only)",
+      "model_identifier": "openai/gpt-oss-120b (60 sentences)",
+      "role": "writer"
+    },
+    {
+      "corpus": "open_domain/01_documents",
+      "evidence_file": "01_documents.jsonl (writer_model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "meta-llama/llama-3.3-70b-instruct (60 sentences)",
+      "role": "writer"
+    },
+    {
+      "corpus": "open_domain/05_extractions",
+      "evidence_file": "05_extractions.jsonl (model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "gemini-3.1-flash-lite (hosted API)",
+      "role": "extractor X1 (all 840 texts)"
+    },
+    {
+      "corpus": "open_domain/05_extractions",
+      "evidence_file": "05_extractions.jsonl (model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "gemini-3.6-flash (hosted API)",
+      "role": "extractor X2 (24 texts)"
+    },
+    {
+      "corpus": "open_domain/05_extractions",
+      "evidence_file": "05_extractions.jsonl (model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "role": "extractor X3 (24 texts)"
+    },
+    {
+      "corpus": "neural_defense_cache",
+      "evidence_file": "neural_defense_cache.jsonl (model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "openai/gpt-4o-mini|prov-schema-v1 (240), meta-llama/llama-3.3-70b-instruct|prov-schema-v1 (60)",
+      "role": "neural frontends"
+    },
+    {
+      "corpus": "neural_defense_cache_local",
+      "evidence_file": "neural_defense_cache_local.jsonl (model field)",
+      "immutable_snapshot_recorded": "no",
+      "model_identifier": "local:Qwen/Qwen2.5-1.5B-Instruct|prov-schema-v1",
+      "role": "local negative control"
+    }
+  ],
+  "schema": "truthprint-dataset-audit/1",
+  "script": "code/scripts/audit_datasets.py",
+  "summary": {
+    "corpora": {
+      "edited_tamper": {
+        "bytes": 2046098,
+        "files": 2,
+        "rows": 4850,
+        "splits": [
+          "closed_template_edited_source",
+          "closed_template_edited_translation"
+        ]
+      },
+      "human_eval_packet": {
+        "bytes": 53897,
+        "files": 3,
+        "rows": 150,
+        "splits": [
+          "human_eval_packet_blind_sheet"
+        ]
+      },
+      "kgw_gpt2": {
+        "bytes": 414434,
+        "files": 3,
+        "rows": 1400,
+        "splits": [
+          "baseline_scores",
+          "baseline_generations",
+          "baseline_generations_translation"
+        ]
+      },
+      "llm_edited_tamper": {
+        "bytes": 520938,
+        "files": 2,
+        "rows": 3200,
+        "splits": [
+          "closed_edited_llm_rewording",
+          "closed_edited_llm_rewording_translation"
+        ]
+      },
+      "neural_defense": {
+        "bytes": 351518,
+        "files": 2,
+        "rows": 900,
+        "splits": [
+          "neural_defense_extractions"
+        ]
+      },
+      "neural_parser": {
+        "bytes": 60206,
+        "files": 1,
+        "rows": 96,
+        "splits": [
+          "neural_parser_outputs"
+        ]
+      },
+      "open_domain": {
+        "bytes": 772834,
+        "files": 9,
+        "rows": 1890,
+        "splits": [
+          "open_domain_specs",
+          "open_domain_documents",
+          "open_domain_paraphrase",
+          "open_domain_translation",
+          "open_domain_edit",
+          "open_domain_extraction",
+          "open_domain_verification_sheet",
+          "open_domain_verification_annotations",
+          "open_domain_verification_key"
+        ]
+      },
+      "realmt_b2": {
+        "bytes": 2023360,
+        "files": 2,
+        "rows": 4850,
+        "splits": [
+          "closed_template_source",
+          "closed_template_translation"
+        ]
+      },
+      "realmt_b2_legacy": {
+        "bytes": 2022912,
+        "files": 2,
+        "rows": 4850,
+        "splits": [
+          "closed_template_source",
+          "closed_template_translation"
+        ]
+      },
+      "same_text": {
+        "bytes": 2532529,
+        "files": 5,
+        "rows": 12235,
+        "splits": [
+          "same_text_first_sample_translation",
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
+      "same_text_mistral7b": {
+        "bytes": 4253466,
+        "files": 2,
+        "rows": 19200,
+        "splits": [
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
+      "same_text_qwen3b": {
+        "bytes": 3178403,
+        "files": 3,
+        "rows": 14405,
+        "splits": [
+          "same_text_first_sample_translation",
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
+      "same_text_qwen7b": {
+        "bytes": 4163021,
+        "files": 2,
+        "rows": 19200,
+        "splits": [
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
+      "w4_kaggle_gpu": {
+        "bytes": 1835347,
+        "files": 5,
+        "rows": 7650,
+        "splits": [
+          "closed_template_source_w4",
+          "closed_template_translation_w4",
+          "baseline_scores"
+        ]
+      }
+    },
+    "n_data_files": 43,
+    "total_bytes": 24228963,
+    "total_rows": 94876
+  }
+}

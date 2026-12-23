@@ -31,6 +31,9 @@ TOP = "truthprint-artifact"
 INCLUDE = [
     "code/*",
     "paper/results/*",
+    "data/*",
+    "human_eval_packet/*",
+    "DATA_CARD.md",
     "paper/acl_main.tex", "paper/references.bib", "paper/acl.sty", "paper/acl_natbib.bst",
     "paper/tools/ink_audit.py", "paper/tools/check_refs.py",
     "handoff/*.ipynb", "handoff/schemas/*", "handoff/samples/*", "handoff/validate_handoff.py",
@@ -61,6 +64,9 @@ SCRUB = [
     (re.compile(r"hand this folder to Claude"), "run the evaluation scripts on this folder"),
 ]
 HANGUL = re.compile("[\uac00-\ud7a3]")
+# Annotator instructions in the blind packet are written in the annotators'
+# language (Korean) by design: an evaluation artifact, not a working note.
+HANGUL_EXEMPT = {"human_eval_packet/INSTRUCTIONS_1PAGE.md"}
 
 # The handoff notebooks are already written in English; no runtime translation is needed.
 
@@ -208,7 +214,8 @@ def leaks(dest: Path) -> list[str]:
                 found.append(f"{p.relative_to(dest)}:{line}: {m.group(0)!r}")
             # Korean is an evaluation language (data, lexicon, tests); only prose
             # documents must not carry Korean-language working notes.
-            h = HANGUL.search(data) if p.suffix in (".md", ".ipynb") else None
+            rel = p.relative_to(dest).as_posix()
+            h = HANGUL.search(data) if (p.suffix in (".md", ".ipynb") and rel not in HANGUL_EXEMPT) else None
             if h:
                 found.append(f"{p.relative_to(dest)}: Korean text {h.group(0)!r}")
     return found
