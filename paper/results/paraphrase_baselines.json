@@ -1,0 +1,757 @@
+{
+ "config": {
+  "seed": 20261224,
+  "n": 800,
+  "binfo": {
+   "lsa_components": 32,
+   "word_vocab": 36
+  },
+  "source": "paper/results/realmt_b2/01_source_items.jsonl (English sources)",
+  "tamper_source": "paper/results/edited_tamper/01_edited_items.jsonl (English)",
+  "benign_families": [
+   "benign_voice",
+   "benign_timepos",
+   "benign_verb",
+   "benign_time",
+   "benign_attr",
+   "benign_combo"
+  ],
+  "ood_families": [
+   "ood_entity",
+   "ood_predicate",
+   "ood_time",
+   "ood_attr",
+   "ood_open",
+   "ood_all"
+  ],
+  "metrics": [
+   "char3_cosine",
+   "tfidf_word_cosine",
+   "tfidf_char_cosine",
+   "bm25",
+   "jaccard",
+   "lsa_cosine",
+   "edit_similarity"
+  ],
+  "ood_verb_pool": [
+   "took care of",
+   "sorted out",
+   "dealt with",
+   "cleared up"
+  ],
+  "excluded_ood_verb": "straightened out (lexicon number-word substring reads 'ten')",
+  "lexicon": "frozen Stage-2 English lexicon (truthprint.multilingual)",
+  "note": "accept_at_95benign: threshold = 5th percentile of that benign family's similarity; tamper_accept = fraction of the 800 committed single-field edits whose similarity to the original stays above the threshold."
+ },
+ "truthprint": {
+  "benign_voice": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "benign_timepos": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "benign_verb": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "benign_time": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "benign_attr": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "benign_combo": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 1.0,
+    "robust7": 1.0,
+    "full9": 1.0
+   }
+  },
+  "ood_entity": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 0.0,
+    "patient": 0.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 0.0,
+    "robust7": 0.0,
+    "full9": 0.0
+   }
+  },
+  "ood_predicate": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 0.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 0.0,
+    "robust7": 0.0,
+    "full9": 0.0
+   }
+  },
+  "ood_time": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 0.66625,
+    "time_dir": 0.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 0.0,
+    "cat6": 0.0,
+    "core6": 0.0,
+    "robust7": 0.0,
+    "full9": 0.0
+   }
+  },
+  "ood_attr": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 1.0,
+    "patient": 1.0,
+    "predicate": 1.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 0.33625,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 0.33625,
+    "cat6": 0.33625,
+    "core6": 0.33625,
+    "robust7": 0.33625,
+    "full9": 0.33625
+   }
+  },
+  "ood_open": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 0.0,
+    "patient": 0.0,
+    "predicate": 0.0,
+    "polarity": 1.0,
+    "quantity": 1.0,
+    "time_dir": 1.0,
+    "modality": 1.0,
+    "attribution": 1.0,
+    "causation": 1.0
+   },
+   "auth_rate": {
+    "cat4": 1.0,
+    "cat6": 1.0,
+    "core6": 0.0,
+    "robust7": 0.0,
+    "full9": 0.0
+   }
+  },
+  "ood_all": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 0.0,
+    "patient": 0.0,
+    "predicate": 0.0,
+    "polarity": 1.0,
+    "quantity": 0.66625,
+    "time_dir": 0.0,
+    "modality": 1.0,
+    "attribution": 0.33625,
+    "causation": 0.3225
+   },
+   "auth_rate": {
+    "cat4": 0.0,
+    "cat6": 0.0,
+    "core6": 0.0,
+    "robust7": 0.0,
+    "full9": 0.0
+   }
+  },
+  "tamper": {
+   "n": 800,
+   "field_recovery": {
+    "agent": 0.875,
+    "patient": 0.875,
+    "predicate": 1.0,
+    "polarity": 0.875,
+    "quantity": 0.875,
+    "time_dir": 0.875,
+    "modality": 0.875,
+    "attribution": 0.875,
+    "causation": 0.875
+   },
+   "auth_rate": {
+    "cat4": 0.5,
+    "cat6": 0.25,
+    "core6": 0.375,
+    "robust7": 0.25,
+    "full9": 0.0
+   },
+   "tamper_rejection": {
+    "cat4": {
+     "n_edits_in_contract": 400,
+     "rejection": 1.0
+    },
+    "cat6": {
+     "n_edits_in_contract": 600,
+     "rejection": 1.0
+    },
+    "core6": {
+     "n_edits_in_contract": 500,
+     "rejection": 1.0
+    },
+    "robust7": {
+     "n_edits_in_contract": 600,
+     "rejection": 1.0
+    },
+    "full9": {
+     "n_edits_in_contract": 800,
+     "rejection": 1.0
+    }
+   },
+   "note": "auth_rate[contract] over all 800 edits = acceptance (the edit lies outside the contract or is not read back); tamper_rejection is 1 - auth among the edits whose edited field is inside the contract"
+  }
+ },
+ "baselines": {
+  "char3_cosine": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.925143,
+     "threshold_95benign": 0.861841,
+     "tamper_accept_at_95benign": 0.97375,
+     "tamper_accept_at_100benign": 0.9975,
+     "auroc_vs_tamper": 0.44897
+    },
+    "benign_timepos": {
+     "benign_mean": 0.964114,
+     "threshold_95benign": 0.939618,
+     "tamper_accept_at_95benign": 0.4075,
+     "tamper_accept_at_100benign": 0.58625,
+     "auroc_vs_tamper": 0.784488
+    },
+    "benign_verb": {
+     "benign_mean": 0.946711,
+     "threshold_95benign": 0.911439,
+     "tamper_accept_at_95benign": 0.7675,
+     "tamper_accept_at_100benign": 0.865,
+     "auroc_vs_tamper": 0.6316
+    },
+    "benign_time": {
+     "benign_mean": 0.949864,
+     "threshold_95benign": 0.891179,
+     "tamper_accept_at_95benign": 0.85625,
+     "tamper_accept_at_100benign": 0.9975,
+     "auroc_vs_tamper": 0.624547
+    },
+    "benign_attr": {
+     "benign_mean": 0.966879,
+     "threshold_95benign": 0.869697,
+     "tamper_accept_at_95benign": 0.96125,
+     "tamper_accept_at_100benign": 0.98875,
+     "auroc_vs_tamper": 0.734091
+    },
+    "benign_combo": {
+     "benign_mean": 0.777089,
+     "threshold_95benign": 0.640076,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.014837
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.932227
+   },
+   "union_threshold_95all_benign": 0.640076,
+   "tamper_accept_at_union95": 1.0
+  },
+  "tfidf_word_cosine": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.976944,
+     "threshold_95benign": 0.844409,
+     "tamper_accept_at_95benign": 0.79875,
+     "tamper_accept_at_100benign": 0.88875,
+     "auroc_vs_tamper": 0.844501
+    },
+    "benign_timepos": {
+     "benign_mean": 1.0,
+     "threshold_95benign": 1.0,
+     "tamper_accept_at_95benign": 0.06625,
+     "tamper_accept_at_100benign": 0.0675,
+     "auroc_vs_tamper": 0.965279
+    },
+    "benign_verb": {
+     "benign_mean": 0.979238,
+     "threshold_95benign": 0.931664,
+     "tamper_accept_at_95benign": 0.435,
+     "tamper_accept_at_100benign": 0.61125,
+     "auroc_vs_tamper": 0.884317
+    },
+    "benign_time": {
+     "benign_mean": 0.982234,
+     "threshold_95benign": 0.964553,
+     "tamper_accept_at_95benign": 0.15125,
+     "tamper_accept_at_100benign": 0.25125,
+     "auroc_vs_tamper": 0.906444
+    },
+    "benign_attr": {
+     "benign_mean": 0.990721,
+     "threshold_95benign": 0.96392,
+     "tamper_accept_at_95benign": 0.1525,
+     "tamper_accept_at_100benign": 0.2125,
+     "auroc_vs_tamper": 0.933948
+    },
+    "benign_combo": {
+     "benign_mean": 0.940184,
+     "threshold_95benign": 0.829327,
+     "tamper_accept_at_95benign": 0.82125,
+     "tamper_accept_at_100benign": 0.9075,
+     "auroc_vs_tamper": 0.694483
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.899511
+   },
+   "union_threshold_95all_benign": 0.829327,
+   "tamper_accept_at_union95": 0.82125
+  },
+  "tfidf_char_cosine": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.942882,
+     "threshold_95benign": 0.79294,
+     "tamper_accept_at_95benign": 0.8525,
+     "tamper_accept_at_100benign": 0.94875,
+     "auroc_vs_tamper": 0.742575
+    },
+    "benign_timepos": {
+     "benign_mean": 0.956782,
+     "threshold_95benign": 0.865147,
+     "tamper_accept_at_95benign": 0.66,
+     "tamper_accept_at_100benign": 0.85375,
+     "auroc_vs_tamper": 0.748034
+    },
+    "benign_verb": {
+     "benign_mean": 0.981811,
+     "threshold_95benign": 0.97077,
+     "tamper_accept_at_95benign": 0.1525,
+     "tamper_accept_at_100benign": 0.21375,
+     "auroc_vs_tamper": 0.859295
+    },
+    "benign_time": {
+     "benign_mean": 0.96555,
+     "threshold_95benign": 0.933789,
+     "tamper_accept_at_95benign": 0.28875,
+     "tamper_accept_at_100benign": 0.47875,
+     "auroc_vs_tamper": 0.840775
+    },
+    "benign_attr": {
+     "benign_mean": 0.980491,
+     "threshold_95benign": 0.932263,
+     "tamper_accept_at_95benign": 0.29,
+     "tamper_accept_at_100benign": 0.36375,
+     "auroc_vs_tamper": 0.913977
+    },
+    "benign_combo": {
+     "benign_mean": 0.869367,
+     "threshold_95benign": 0.722537,
+     "tamper_accept_at_95benign": 0.93375,
+     "tamper_accept_at_100benign": 0.985,
+     "auroc_vs_tamper": 0.424173
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.884697
+   },
+   "union_threshold_95all_benign": 0.722537,
+   "tamper_accept_at_union95": 0.93375
+  },
+  "bm25": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 9.660131,
+     "threshold_95benign": 4.724016,
+     "tamper_accept_at_95benign": 0.9925,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.541209
+    },
+    "benign_timepos": {
+     "benign_mean": 10.485804,
+     "threshold_95benign": 7.236946,
+     "tamper_accept_at_95benign": 0.90625,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.60175
+    },
+    "benign_verb": {
+     "benign_mean": 11.348347,
+     "threshold_95benign": 10.100361,
+     "tamper_accept_at_95benign": 0.55375,
+     "tamper_accept_at_100benign": 0.81,
+     "auroc_vs_tamper": 0.779973
+    },
+    "benign_time": {
+     "benign_mean": 11.318007,
+     "threshold_95benign": 9.666229,
+     "tamper_accept_at_95benign": 0.66375,
+     "tamper_accept_at_100benign": 0.84375,
+     "auroc_vs_tamper": 0.729007
+    },
+    "benign_attr": {
+     "benign_mean": 11.237025,
+     "threshold_95benign": 9.272548,
+     "tamper_accept_at_95benign": 0.72375,
+     "tamper_accept_at_100benign": 0.8575,
+     "auroc_vs_tamper": 0.704359
+    },
+    "benign_combo": {
+     "benign_mean": 8.68342,
+     "threshold_95benign": 4.909187,
+     "tamper_accept_at_95benign": 0.9925,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.309258
+    }
+   },
+   "tamper_scores": {
+    "mean": 9.968257
+   },
+   "union_threshold_95all_benign": 4.724016,
+   "tamper_accept_at_union95": 0.9925
+  },
+  "jaccard": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.779117,
+     "threshold_95benign": 0.526316,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.46662
+    },
+    "benign_timepos": {
+     "benign_mean": 0.754371,
+     "threshold_95benign": 0.692308,
+     "tamper_accept_at_95benign": 0.95125,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.194179
+    },
+    "benign_verb": {
+     "benign_mean": 0.868967,
+     "threshold_95benign": 0.833333,
+     "tamper_accept_at_95benign": 0.6125,
+     "tamper_accept_at_100benign": 0.74,
+     "auroc_vs_tamper": 0.65363
+    },
+    "benign_time": {
+     "benign_mean": 0.876864,
+     "threshold_95benign": 0.733333,
+     "tamper_accept_at_95benign": 0.915,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.630191
+    },
+    "benign_attr": {
+     "benign_mean": 0.900028,
+     "threshold_95benign": 0.647059,
+     "tamper_accept_at_95benign": 0.9875,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.698845
+    },
+    "benign_combo": {
+     "benign_mean": 0.453096,
+     "threshold_95benign": 0.294118,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.000403
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.829312
+   },
+   "union_threshold_95all_benign": 0.294118,
+   "tamper_accept_at_union95": 1.0
+  },
+  "lsa_cosine": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.976944,
+     "threshold_95benign": 0.844409,
+     "tamper_accept_at_95benign": 0.79875,
+     "tamper_accept_at_100benign": 0.88875,
+     "auroc_vs_tamper": 0.846082
+    },
+    "benign_timepos": {
+     "benign_mean": 1.0,
+     "threshold_95benign": 1.0,
+     "tamper_accept_at_95benign": 0.0675,
+     "tamper_accept_at_100benign": 0.0675,
+     "auroc_vs_tamper": 0.966916
+    },
+    "benign_verb": {
+     "benign_mean": 0.984803,
+     "threshold_95benign": 0.969245,
+     "tamper_accept_at_95benign": 0.1425,
+     "tamper_accept_at_100benign": 0.16875,
+     "auroc_vs_tamper": 0.920794
+    },
+    "benign_time": {
+     "benign_mean": 0.982248,
+     "threshold_95benign": 0.964581,
+     "tamper_accept_at_95benign": 0.15125,
+     "tamper_accept_at_100benign": 0.25125,
+     "auroc_vs_tamper": 0.906993
+    },
+    "benign_attr": {
+     "benign_mean": 0.992387,
+     "threshold_95benign": 0.970313,
+     "tamper_accept_at_95benign": 0.14125,
+     "tamper_accept_at_100benign": 0.1525,
+     "auroc_vs_tamper": 0.941717
+    },
+    "benign_combo": {
+     "benign_mean": 0.942348,
+     "threshold_95benign": 0.831115,
+     "tamper_accept_at_95benign": 0.82,
+     "tamper_accept_at_100benign": 0.9075,
+     "auroc_vs_tamper": 0.708097
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.899511
+   },
+   "union_threshold_95all_benign": 0.831115,
+   "tamper_accept_at_union95": 0.82
+  },
+  "edit_similarity": {
+   "by_benign_family": {
+    "benign_voice": {
+     "benign_mean": 0.72764,
+     "threshold_95benign": 0.573533,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.003288
+    },
+    "benign_timepos": {
+     "benign_mean": 0.773625,
+     "threshold_95benign": 0.676692,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.000714
+    },
+    "benign_verb": {
+     "benign_mean": 0.952172,
+     "threshold_95benign": 0.92852,
+     "tamper_accept_at_95benign": 0.56875,
+     "tamper_accept_at_100benign": 0.705,
+     "auroc_vs_tamper": 0.611805
+    },
+    "benign_time": {
+     "benign_mean": 0.956589,
+     "threshold_95benign": 0.903614,
+     "tamper_accept_at_95benign": 0.7325,
+     "tamper_accept_at_100benign": 0.95375,
+     "auroc_vs_tamper": 0.65764
+    },
+    "benign_attr": {
+     "benign_mean": 0.959102,
+     "threshold_95benign": 0.852273,
+     "tamper_accept_at_95benign": 0.95375,
+     "tamper_accept_at_100benign": 0.9875,
+     "auroc_vs_tamper": 0.714386
+    },
+    "benign_combo": {
+     "benign_mean": 0.471451,
+     "threshold_95benign": 0.283784,
+     "tamper_accept_at_95benign": 1.0,
+     "tamper_accept_at_100benign": 1.0,
+     "auroc_vs_tamper": 0.0
+    }
+   },
+   "tamper_scores": {
+    "mean": 0.932322
+   },
+   "union_threshold_95all_benign": 0.283784,
+   "tamper_accept_at_union95": 1.0
+  }
+ },
+ "examples": {
+  "benign_voice": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the memory leak must not have been fixed by the developer because of the outage."
+  },
+  "benign_timepos": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, the developer must not have fixed the memory leak because of the outage on the following day."
+  },
+  "benign_verb": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the developer must not have addressed the memory leak because of the outage."
+  },
+  "benign_time": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the next day, the developer must not have fixed the memory leak because of the outage."
+  },
+  "benign_attr": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage."
+  },
+  "benign_combo": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, the memory leak must not have been addressed by the developer because of the outage on the next day."
+  },
+  "ood_entity": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the programmer must not have fixed the memory drain because of the outage."
+  },
+  "ood_predicate": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the developer must not have taken care of the memory leak because of the outage."
+  },
+  "ood_time": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on a day from then, the developer must not have fixed the memory leak because of the outage."
+  },
+  "ood_attr": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "As the merchant put it, on the following day, the developer must not have fixed the memory leak because of the outage."
+  },
+  "ood_open": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the programmer must not have taken care of the memory drain because of the outage."
+  },
+  "ood_all": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "As the merchant put it, on a day from then, the programmer must not have taken care of the memory drain thanks to the outage."
+  },
+  "tamper": {
+   "original": "According to the vendor, on the following day, the developer must not have fixed the memory leak because of the outage.",
+   "variant": "According to the vendor, on the following day, the developer must have fixed the memory leak because of the outage."
+  }
+ }
+}

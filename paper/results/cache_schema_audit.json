@@ -1,0 +1,1245 @@
+{
+ "config": {
+  "n_jsonl_files": 37,
+  "root": "paper/results",
+  "model_fields": [
+   "model",
+   "system",
+   "provider",
+   "extractor",
+   "impl",
+   "translator",
+   "writer_model",
+   "writer"
+  ],
+  "provenance_fields": [
+   "response_id",
+   "id",
+   "timestamp",
+   "created",
+   "revision",
+   "snapshot",
+   "request_id",
+   "usage"
+  ]
+ },
+ "summary": {
+  "files": 37,
+  "rows_total": 94576,
+  "files_with_model_field": 6,
+  "files_with_any_identifier_field": 15,
+  "files_without_model_id": 22,
+  "files_with_provenance_field": 0,
+  "files_with_response_id": 0,
+  "files_with_timestamp": 0,
+  "files_with_revision_or_snapshot": 0,
+  "schema_inconsistent_files": [
+   "same_text/generations.jsonl",
+   "same_text_mistral7b/generations.jsonl",
+   "same_text_qwen3b/generations.jsonl",
+   "same_text_qwen7b/generations.jsonl"
+  ],
+  "parse_error_files": [],
+  "nan_inf_lines_total": 0,
+  "per_directory": {
+   "edited_tamper": {
+    "files": 2,
+    "rows": 4850,
+    "with_model_field": 0,
+    "with_any_identifier_field": 1
+   },
+   "kgw_gpt2": {
+    "files": 3,
+    "rows": 1400,
+    "with_model_field": 0,
+    "with_any_identifier_field": 1
+   },
+   "llm_edited_tamper": {
+    "files": 2,
+    "rows": 3200,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   ".": {
+    "files": 3,
+    "rows": 996,
+    "with_model_field": 2,
+    "with_any_identifier_field": 2
+   },
+   "open_domain": {
+    "files": 6,
+    "rows": 1740,
+    "with_model_field": 4,
+    "with_any_identifier_field": 6
+   },
+   "realmt_b2": {
+    "files": 2,
+    "rows": 4850,
+    "with_model_field": 0,
+    "with_any_identifier_field": 1
+   },
+   "realmt_b2_legacy": {
+    "files": 2,
+    "rows": 4850,
+    "with_model_field": 0,
+    "with_any_identifier_field": 1
+   },
+   "same_text": {
+    "files": 5,
+    "rows": 12235,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "same_text_mistral7b": {
+    "files": 2,
+    "rows": 19200,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "same_text_qwen3b": {
+    "files": 3,
+    "rows": 14405,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "same_text_qwen7b": {
+    "files": 2,
+    "rows": 19200,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "w4_kaggle_gpu": {
+    "files": 5,
+    "rows": 7650,
+    "with_model_field": 0,
+    "with_any_identifier_field": 3
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "edited_tamper/01_edited_items.jsonl",
+   "rows": 50,
+   "bytes": 299609,
+   "sha256": "0afeb2041ca05477f90debbd3c5280592228f70a9aba3d31211b1db0ce24eea6",
+   "columns": [
+    "doc_id",
+    "lang_src",
+    "facts",
+    "edited_field",
+    "watermarked_text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "edited_tamper/02_transformations.jsonl",
+   "rows": 4800,
+   "bytes": 1746489,
+   "sha256": "e207cda083f8f9feb7dd1a2b88fd257398318e57089cb9bfe46672ce05e61884",
+   "columns": [
+    "transform_id",
+    "doc_id",
+    "sent_id",
+    "transform_type",
+    "direction",
+    "system",
+    "params",
+    "output_text",
+    "round_trip"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "system"
+   ],
+   "model_id_values": {
+    "system": {
+     "n_nonempty": 4800,
+     "values": [
+      "HuggingFace/facebook/nllb-200-distilled-600M"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "kgw_gpt2/05_baseline_outputs.jsonl",
+   "rows": 700,
+   "bytes": 166073,
+   "sha256": "86d7ca0e5befc76a9d06d30d0756f9602cedef43de9abde740aadd6732f55ffb",
+   "columns": [
+    "method",
+    "impl",
+    "doc_id",
+    "condition",
+    "watermarked",
+    "score"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "impl"
+   ],
+   "model_id_values": {
+    "impl": {
+     "n_nonempty": 700,
+     "values": [
+      "self-contained KGW (Kirchenbauer 2023), gamma=0.25 delta=2.0, LLM=gpt2, NLLB=distilled-600M (CPU re-run, scripts/eval_kgw_gpt2.py)"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "kgw_gpt2/generations.jsonl",
+   "rows": 100,
+   "bytes": 30349,
+   "sha256": "da86f3bbb8d502c5941f37db9fd462010e549357841fc2e1a402dbe530afd258",
+   "columns": [
+    "doc_id",
+    "watermarked",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "kgw_gpt2/translations.jsonl",
+   "rows": 600,
+   "bytes": 218012,
+   "sha256": "acec22903931f98de02496e9284cbd24771cc6d1ea05e76965189ac311ec3ba1",
+   "columns": [
+    "doc_id",
+    "watermarked",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "llm_edited_tamper/generations.jsonl",
+   "rows": 800,
+   "bytes": 118540,
+   "sha256": "af99680287dd35b55009e3b985da7bb6d04c885e64d50bbdcfd2def3200066e8",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "llm_edited_tamper/translations.jsonl",
+   "rows": 2400,
+   "bytes": 402398,
+   "sha256": "2befb83f395f95612c346e8f713c053b0f0e5a83328ccb10c53adaf904decb1d",
+   "columns": [
+    "sent_id",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "neural_defense_cache.jsonl",
+   "rows": 300,
+   "bytes": 114517,
+   "sha256": "851260ce7b554dc4484ee2a513f70808ecadf6b3f9d3ca1ae61a7fd93a26359a",
+   "columns": [
+    "model",
+    "lang",
+    "text",
+    "fields"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 300,
+     "values": [
+      "meta-llama/llama-3.3-70b-instruct|prov-schema-v1",
+      "openai/gpt-4o-mini|prov-schema-v1"
+     ],
+     "n_distinct": 2
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "neural_defense_cache_local.jsonl",
+   "rows": 600,
+   "bytes": 237001,
+   "sha256": "7390a33e5b7cbb36d1cd353f7a074fdb96968cdde9b263041aa95a46c0938a6a",
+   "columns": [
+    "model",
+    "lang",
+    "text",
+    "fields"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 600,
+     "values": [
+      "local:Qwen/Qwen2.5-1.5B-Instruct|prov-schema-v1"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "neural_parser_llmmt_outputs.jsonl",
+   "rows": 96,
+   "bytes": 60206,
+   "sha256": "cd334e50afe42f95e72db9a112698f63d4e178e6eed8b4a9b02a054534326ce7",
+   "columns": [
+    "sent_id",
+    "lang",
+    "condition",
+    "domain",
+    "text",
+    "gold",
+    "pred"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/00_specs.jsonl",
+   "rows": 12,
+   "bytes": 30949,
+   "sha256": "0867ff6d6ded6f7602faf4c83bceb5fc418abda4c056c92a6b0e213abdc9f8d4",
+   "columns": [
+    "doc_id",
+    "topic",
+    "writer",
+    "specs"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "writer"
+   ],
+   "model_id_values": {
+    "writer": {
+     "n_nonempty": 12,
+     "values": [
+      "W1",
+      "W2"
+     ],
+     "n_distinct": 2
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/01_documents.jsonl",
+   "rows": 120,
+   "bytes": 59367,
+   "sha256": "2df5a52d3ce6fc4b748d72d41b4016116477ca75aed8631339ff72971423cf72",
+   "columns": [
+    "doc_id",
+    "sent_id",
+    "writer_role",
+    "writer_model",
+    "topic",
+    "gold",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "writer_model"
+   ],
+   "model_id_values": {
+    "writer_model": {
+     "n_nonempty": 120,
+     "values": [
+      "meta-llama/llama-3.3-70b-instruct",
+      "openai/gpt-oss-120b"
+     ],
+     "n_distinct": 2
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/02_paraphrases.jsonl",
+   "rows": 120,
+   "bytes": 25264,
+   "sha256": "8058af4c050511a0e0f9a073c0254d7ee4c886d6a3f323dd4dda5c991ab801d8",
+   "columns": [
+    "doc_id",
+    "sent_id",
+    "model",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 120,
+     "values": [
+      "gemini-3.5-flash-lite"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/03_translations.jsonl",
+   "rows": 480,
+   "bytes": 118993,
+   "sha256": "74592ba437c8e48f37970492d911f4d8c009254cc26598a18847f33f81a3f620",
+   "columns": [
+    "doc_id",
+    "sent_id",
+    "translator",
+    "model",
+    "lang",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model",
+    "translator"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 480,
+     "values": [
+      "gemini-3.5-flash-lite"
+     ],
+     "n_distinct": 1
+    },
+    "translator": {
+     "n_nonempty": 480,
+     "values": [
+      "T1"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/04_edits.jsonl",
+   "rows": 120,
+   "bytes": 61275,
+   "sha256": "ae6c5300ceb2cccd21357060393c7e6ede0d9e153478a5fd0247a46f3d46766f",
+   "columns": [
+    "doc_id",
+    "sent_id",
+    "model",
+    "field",
+    "old_value",
+    "new_value",
+    "text",
+    "gold_edited"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 120,
+     "values": [
+      "gemini-3.5-flash-lite"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "open_domain/05_extractions.jsonl",
+   "rows": 888,
+   "bytes": 427407,
+   "sha256": "51d7b010e0ed5340d3608121b1f017fdc4c198b6a89289e4f44f80482f4fdf75",
+   "columns": [
+    "extractor",
+    "model",
+    "condition",
+    "sent_id",
+    "text",
+    "raw_ok",
+    "pred"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "model",
+    "extractor"
+   ],
+   "model_id_values": {
+    "model": {
+     "n_nonempty": 888,
+     "values": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.6-flash",
+      "nvidia/nemotron-3-ultra-550b-a55b:free"
+     ],
+     "n_distinct": 3
+    },
+    "extractor": {
+     "n_nonempty": 888,
+     "values": [
+      "X1",
+      "X2",
+      "X3"
+     ],
+     "n_distinct": 3
+    }
+   },
+   "carries_model_field": true,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "realmt_b2/01_source_items.jsonl",
+   "rows": 50,
+   "bytes": 278901,
+   "sha256": "1b2bd0cb22d00577792cfd00fefa499d06608e733b7ec3821eebda38c877a41b",
+   "columns": [
+    "doc_id",
+    "lang_src",
+    "facts",
+    "watermarked_text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "realmt_b2/02_transformations.jsonl",
+   "rows": 4800,
+   "bytes": 1744459,
+   "sha256": "c56e438021c6b0027a32499a3c0c6b7ae073c392d7780505de291d5b660e7d7c",
+   "columns": [
+    "transform_id",
+    "doc_id",
+    "sent_id",
+    "transform_type",
+    "direction",
+    "system",
+    "params",
+    "output_text",
+    "round_trip"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "system"
+   ],
+   "model_id_values": {
+    "system": {
+     "n_nonempty": 4800,
+     "values": [
+      "HuggingFace/facebook/nllb-200-distilled-600M"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "realmt_b2_legacy/01_source_items.jsonl",
+   "rows": 50,
+   "bytes": 278748,
+   "sha256": "d09f33b1fb220766802f2741e72bb41ade588d3244d7b8ed3e82e135eaf8f631",
+   "columns": [
+    "doc_id",
+    "lang_src",
+    "facts",
+    "watermarked_text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "realmt_b2_legacy/02_transformations.jsonl",
+   "rows": 4800,
+   "bytes": 1744164,
+   "sha256": "c3c3fe9577c2799800ea88ac9a0690d08336e6f3528fcc17e31672b97ba7769c",
+   "columns": [
+    "transform_id",
+    "doc_id",
+    "sent_id",
+    "transform_type",
+    "direction",
+    "system",
+    "params",
+    "output_text",
+    "round_trip"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "system"
+   ],
+   "model_id_values": {
+    "system": {
+     "n_nonempty": 4800,
+     "values": [
+      "HuggingFace/facebook/nllb-200-distilled-600M"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text/first_translations.jsonl",
+   "rows": 621,
+   "bytes": 103040,
+   "sha256": "f5e52b022e0242c422175f7e0c081af4fad6b83a6194eb5322fee942eb95f7cc",
+   "columns": [
+    "sent_id",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text/first_translations_extra.jsonl",
+   "rows": 414,
+   "bytes": 82276,
+   "sha256": "4b48c68b798ee6763dfb9c3386f52935544611a10531e057dc82391d4bdd837f",
+   "columns": [
+    "condition",
+    "sent_id",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text/generations.jsonl",
+   "rows": 2400,
+   "bytes": 520243,
+   "sha256": "08191591da4c5aeda458dd20f216b5504a2b1b1abbec2a87da57209cf459f82c",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text",
+    "valid",
+    "tries",
+    "first_text"
+   ],
+   "schema_consistent": false,
+   "key_set_groups": [
+    {
+     "n_keys": 4,
+     "rows": 1600,
+     "extra_keys": [],
+     "variants": [
+      "kgw",
+      "synthid"
+     ]
+    },
+    {
+     "n_keys": 7,
+     "rows": 800,
+     "extra_keys": [
+      "first_text",
+      "tries",
+      "valid"
+     ],
+     "variants": [
+      "none"
+     ]
+    }
+   ],
+   "distinct_key_orders": 2,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text/translations.jsonl",
+   "rows": 7200,
+   "bytes": 1508934,
+   "sha256": "f3fad6d35ec44a87f64ea4ba2d21272c9075549093ff3c2a22bc898b6862e8a6",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text/translations_extra.jsonl",
+   "rows": 1600,
+   "bytes": 318036,
+   "sha256": "27a0b29282c601333ecb7fd77396a4bffe1905796048068816622de59f6685f4",
+   "columns": [
+    "condition",
+    "sent_id",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_mistral7b/generations.jsonl",
+   "rows": 3200,
+   "bytes": 669829,
+   "sha256": "5950de411aa1b389c1b14c35232f20da6ff87c78cf65c245777c88aaf042a83a",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text",
+    "valid",
+    "tries",
+    "first_text"
+   ],
+   "schema_consistent": false,
+   "key_set_groups": [
+    {
+     "n_keys": 4,
+     "rows": 2400,
+     "extra_keys": [],
+     "variants": [
+      "kgw",
+      "synthid",
+      "unigram"
+     ]
+    },
+    {
+     "n_keys": 7,
+     "rows": 800,
+     "extra_keys": [
+      "first_text",
+      "tries",
+      "valid"
+     ],
+     "variants": [
+      "none"
+     ]
+    }
+   ],
+   "distinct_key_orders": 2,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_mistral7b/translations.jsonl",
+   "rows": 16000,
+   "bytes": 3583637,
+   "sha256": "8f5a7d0c7dd5f29bb515b4bde1ddbb1a0b3f04353b30cbe92303208da57ae90f",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_qwen3b/first_translations.jsonl",
+   "rows": 5,
+   "bytes": 1034,
+   "sha256": "9be6ac6b63a7858bc6162c56684a8c77feae8b803add534f624f6788eb901ad3",
+   "columns": [
+    "sent_id",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_qwen3b/generations.jsonl",
+   "rows": 2400,
+   "bytes": 527867,
+   "sha256": "936d5134267353d5f1e0336a457239f9438e214de57499deb4f05e27adf03e10",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text",
+    "valid",
+    "tries",
+    "first_text"
+   ],
+   "schema_consistent": false,
+   "key_set_groups": [
+    {
+     "n_keys": 4,
+     "rows": 1600,
+     "extra_keys": [],
+     "variants": [
+      "kgw",
+      "synthid"
+     ]
+    },
+    {
+     "n_keys": 7,
+     "rows": 800,
+     "extra_keys": [
+      "first_text",
+      "tries",
+      "valid"
+     ],
+     "variants": [
+      "none"
+     ]
+    }
+   ],
+   "distinct_key_orders": 2,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_qwen3b/translations.jsonl",
+   "rows": 12000,
+   "bytes": 2649502,
+   "sha256": "469f4811845bc83d107c65313f5398310825dafd8c7680b82cc93d491af26e3d",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_qwen7b/generations.jsonl",
+   "rows": 3200,
+   "bytes": 658624,
+   "sha256": "7f807270a4391739c887b3316c075a32faf33fcd4503e39ae790c4eec22115b4",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text",
+    "valid",
+    "tries",
+    "first_text"
+   ],
+   "schema_consistent": false,
+   "key_set_groups": [
+    {
+     "n_keys": 4,
+     "rows": 2400,
+     "extra_keys": [],
+     "variants": [
+      "kgw",
+      "synthid",
+      "unigram"
+     ]
+    },
+    {
+     "n_keys": 7,
+     "rows": 800,
+     "extra_keys": [
+      "first_text",
+      "tries",
+      "valid"
+     ],
+     "variants": [
+      "none"
+     ]
+    }
+   ],
+   "distinct_key_orders": 2,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_qwen7b/translations.jsonl",
+   "rows": 16000,
+   "bytes": 3504397,
+   "sha256": "862ba25f26397261f907f153ef6653b055d23d21c4654d9106bb8441181e507b",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "w4_kaggle_gpu/01_source_items.jsonl",
+   "rows": 50,
+   "bytes": 186411,
+   "sha256": "79b765657ee043a5ceeac38a7fd10a6d0aad866ff1a9e82209897d1458e34671",
+   "columns": [
+    "doc_id",
+    "facts"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "w4_kaggle_gpu/02_transformations.jsonl",
+   "rows": 4800,
+   "bytes": 1020500,
+   "sha256": "c042f050d8fc5291d6f39baf275f65ba83e6bd309fd8932afa9491a389942fe9",
+   "columns": [
+    "transform_id",
+    "sent_id",
+    "doc_id",
+    "output_text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "w4_kaggle_gpu/05_baseline_outputs.jsonl",
+   "rows": 700,
+   "bytes": 147112,
+   "sha256": "00df177d8611fc20b25821a3413c50dba87c5f86c0df96b67d4c6b41ca143e00",
+   "columns": [
+    "method",
+    "impl",
+    "doc_id",
+    "condition",
+    "watermarked",
+    "score"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "impl"
+   ],
+   "model_id_values": {
+    "impl": {
+     "n_nonempty": 700,
+     "values": [
+      "self-contained KGW (Kirchenbauer 2023), gamma=0.25 delta=2.0, LLM=gpt2, NLLB=distilled-600M"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "w4_kaggle_gpu/05_baseline_outputs_all.jsonl",
+   "rows": 1400,
+   "bytes": 314218,
+   "sha256": "7a1c9933bc183802798d3da4443b3b4b8eb0b4f95c7a89d70c4d45e6cf4144c6",
+   "columns": [
+    "method",
+    "impl",
+    "doc_id",
+    "condition",
+    "watermarked",
+    "score"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "impl"
+   ],
+   "model_id_values": {
+    "impl": {
+     "n_nonempty": 1400,
+     "values": [
+      "self-contained KGW (Kirchenbauer 2023), gamma=0.25 delta=2.0, LLM=gpt2, NLLB=distilled-600M",
+      "transformers SynthID-Text (tournament sampling, ngram=5, 30 keys), LLM=gpt2, NLLB=distilled-600M; score=mean g-value"
+     ],
+     "n_distinct": 2
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "w4_kaggle_gpu/06_synthid_outputs.jsonl",
+   "rows": 700,
+   "bytes": 167106,
+   "sha256": "ddbbb57395dae9421d29ae69ac591911540ea679c714f92a61f0ac65df60b46c",
+   "columns": [
+    "method",
+    "impl",
+    "doc_id",
+    "condition",
+    "watermarked",
+    "score"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [
+    "impl"
+   ],
+   "model_id_values": {
+    "impl": {
+     "n_nonempty": 700,
+     "values": [
+      "transformers SynthID-Text (tournament sampling, ngram=5, 30 keys), LLM=gpt2, NLLB=distilled-600M; score=mean g-value"
+     ],
+     "n_distinct": 1
+    }
+   },
+   "carries_model_field": false,
+   "carries_model_id": true,
+   "provenance_fields_present": []
+  }
+ ]
+}

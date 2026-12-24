@@ -1,0 +1,569 @@
+{
+ "config": {
+  "seed": 20261224,
+  "bootstrap_resamples": 2000,
+  "threshold": 0.5,
+  "conditions": [
+   "rt",
+   "ko",
+   "hi",
+   "zh",
+   "ar",
+   "de"
+  ],
+  "n_docs": 50,
+  "n_sentences": 800,
+  "closed_run": "paper/results/realmt_b2",
+  "note": "document-cluster bootstrap resamples the 50 documents (sentences within a document are not independent); i.i.d. bootstrap resamples the 4,800 sentence-condition items directly"
+ },
+ "bootstrap": {
+  "document_attribution": {
+   "cat4": {
+    "threshold": 0.5,
+    "pooled": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "per_condition": {
+     "rt": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ko": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "hi": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "zh": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "ar": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "de": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "cat6": {
+    "threshold": 0.5,
+    "pooled": [
+     0.886667,
+     0.846667,
+     0.923333
+    ],
+    "per_condition": {
+     "rt": [
+      0.76,
+      0.64,
+      0.88
+     ],
+     "ko": [
+      0.9,
+      0.8,
+      0.98
+     ],
+     "hi": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "zh": [
+      0.68,
+      0.54,
+      0.8
+     ],
+     "ar": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "de": [
+      0.98,
+      0.94,
+      1.0
+     ]
+    }
+   },
+   "core6": {
+    "threshold": 0.5,
+    "pooled": [
+     0.96,
+     0.936667,
+     0.98
+    ],
+    "per_condition": {
+     "rt": [
+      0.98,
+      0.94,
+      1.0
+     ],
+     "ko": [
+      0.94,
+      0.86,
+      1.0
+     ],
+     "hi": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "zh": [
+      0.94,
+      0.86,
+      1.0
+     ],
+     "ar": [
+      0.9,
+      0.82,
+      0.98
+     ],
+     "de": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "robust7": {
+    "threshold": 0.5,
+    "pooled": [
+     0.846667,
+     0.8,
+     0.89
+    ],
+    "per_condition": {
+     "rt": [
+      0.82,
+      0.7,
+      0.92
+     ],
+     "ko": [
+      0.7,
+      0.56,
+      0.82
+     ],
+     "hi": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "zh": [
+      0.72,
+      0.6,
+      0.84
+     ],
+     "ar": [
+      0.9,
+      0.82,
+      0.98
+     ],
+     "de": [
+      0.94,
+      0.86,
+      1.0
+     ]
+    }
+   },
+   "full9": {
+    "threshold": 0.5,
+    "pooled": [
+     0.43,
+     0.39,
+     0.47
+    ],
+    "per_condition": {
+     "rt": [
+      0.28,
+      0.16,
+      0.42
+     ],
+     "ko": [
+      0.32,
+      0.2,
+      0.46
+     ],
+     "hi": [
+      0.94,
+      0.86,
+      1.0
+     ],
+     "zh": [
+      0.08,
+      0.02,
+      0.16
+     ],
+     "ar": [
+      0.02,
+      0.0,
+      0.06
+     ],
+     "de": [
+      0.94,
+      0.86,
+      1.0
+     ]
+    }
+   }
+  },
+  "sentence_tpr": {
+   "cat4": {
+    "pooled": 0.917917,
+    "n": 4800,
+    "wilson": [
+     0.917917,
+     0.909813,
+     0.925352
+    ],
+    "cluster_bootstrap_ci": [
+     0.917917,
+     0.911458,
+     0.925
+    ],
+    "iid_bootstrap_ci": [
+     0.917917,
+     0.910208,
+     0.925625
+    ],
+    "design_effect_var_ratio": 0.771553
+   },
+   "cat6": {
+    "pooled": 0.678333,
+    "n": 4800,
+    "wilson": [
+     0.678333,
+     0.664981,
+     0.691401
+    ],
+    "cluster_bootstrap_ci": [
+     0.678333,
+     0.65875,
+     0.696875
+    ],
+    "iid_bootstrap_ci": [
+     0.678333,
+     0.664792,
+     0.691667
+    ],
+    "design_effect_var_ratio": 2.012439
+   },
+   "core6": {
+    "pooled": 0.74,
+    "n": 4800,
+    "wilson": [
+     0.74,
+     0.727403,
+     0.752213
+    ],
+    "cluster_bootstrap_ci": [
+     0.74,
+     0.722708,
+     0.758125
+    ],
+    "iid_bootstrap_ci": [
+     0.74,
+     0.728333,
+     0.751667
+    ],
+    "design_effect_var_ratio": 2.303802
+   },
+   "robust7": {
+    "pooled": 0.635833,
+    "n": 4800,
+    "wilson": [
+     0.635833,
+     0.622117,
+     0.649333
+    ],
+    "cluster_bootstrap_ci": [
+     0.635833,
+     0.617292,
+     0.653333
+    ],
+    "iid_bootstrap_ci": [
+     0.635833,
+     0.622292,
+     0.648958
+    ],
+    "design_effect_var_ratio": 1.826745
+   },
+   "full9": {
+    "pooled": 0.455417,
+    "n": 4800,
+    "wilson": [
+     0.455417,
+     0.441369,
+     0.469535
+    ],
+    "cluster_bootstrap_ci": [
+     0.455417,
+     0.436875,
+     0.474167
+    ],
+    "iid_bootstrap_ci": [
+     0.455417,
+     0.44125,
+     0.468958
+    ],
+    "design_effect_var_ratio": 1.811428
+   }
+  },
+  "paired_contrasts": {
+   "cat4_minus_core6": {
+    "doc_attribution_delta": [
+     0.04,
+     0.016667,
+     0.066667
+    ],
+    "sentence_tpr_delta": [
+     0.177917,
+     0.161458,
+     0.194167
+    ]
+   },
+   "core6_minus_robust7": {
+    "doc_attribution_delta": [
+     0.113333,
+     0.07,
+     0.156667
+    ],
+    "sentence_tpr_delta": [
+     0.104167,
+     0.09,
+     0.11875
+    ]
+   },
+   "core6_minus_full9": {
+    "doc_attribution_delta": [
+     0.53,
+     0.49,
+     0.57
+    ],
+    "sentence_tpr_delta": [
+     0.284583,
+     0.268125,
+     0.302917
+    ]
+   },
+   "cat4_minus_full9": {
+    "doc_attribution_delta": [
+     0.57,
+     0.53,
+     0.606667
+    ],
+    "sentence_tpr_delta": [
+     0.4625,
+     0.443958,
+     0.481667
+    ]
+   }
+  }
+ },
+ "matched_fpr_independent": {
+  "null_docs_total": 300,
+  "null_score_histogram": {
+   "0.0": 273,
+   "0.0625": 27
+  },
+  "pooled_threshold_at_1pct": 0.0625,
+  "pooled_threshold_raw": 0.062500000001,
+  "null_share_at_one_match": 0.09,
+  "expected_doc_any_match_from_floor": 0.079295,
+  "per_condition": {
+   "rt": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0625,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.72,
+    "mean_null_score": 0.005
+   },
+   "ko": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0625,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.68375,
+    "mean_null_score": 0.005
+   },
+   "hi": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0625,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.90125,
+    "mean_null_score": 0.00625
+   },
+   "zh": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0625,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.66625,
+    "mean_null_score": 0.00625
+   },
+   "ar": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0938,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.61875,
+    "mean_null_score": 0.005
+   },
+   "de": {
+    "n_docs": 50,
+    "tpr_at_pooled_threshold": 1.0,
+    "tp": 50,
+    "wilson": [
+     1.0,
+     0.928652,
+     1.0
+    ],
+    "cluster_boot_ci": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "null_fp_at_pooled_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "committed_threshold": 0.0625,
+    "tpr_at_committed_threshold": 1.0,
+    "null_fp_at_committed_threshold": {
+     "fp": 0,
+     "n": 50
+    },
+    "mean_pos_score": 0.85,
+    "mean_null_score": 0.00625
+   }
+  },
+  "pooled": {
+   "tpr_at_pooled_threshold": 1.0,
+   "tp": 300,
+   "n": 300,
+   "wilson": [
+    1.0,
+    0.987357,
+    1.0
+   ],
+   "cluster_boot_ci": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "null_fp": {
+    "fp": 0,
+    "n": 300
+   }
+  }
+ }
+}
