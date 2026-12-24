@@ -280,6 +280,38 @@ def _keys_and_nonces():
     return keys, nonces
 
 
+def _binom_logpmf(k: int, n: int, p: float) -> float:
+    return (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+            + k * math.log(p) + (n - k) * math.log1p(-p))
+
+
+def _binom_exact_tests(n: int, k: int, p: float) -> tuple[float, float, float]:
+    """Exact binomial tails for K ~ Binomial(n, p) observed at k.
+
+    Returns (p_lower = P(K <= k), p_upper = P(K >= k), p_two_sided), where the
+    two-sided value sums every outcome no more likely than k (the standard
+    exact-test convention; matches scipy.stats.binomtest to <1e-9).  The sum
+    runs outward from the mode so no probability underflows.
+    """
+    if p <= 0.0:
+        return (1.0 if k >= 0 else 0.0, 1.0 if k <= 0 else 0.0, 1.0)
+    if p >= 1.0:
+        return (1.0 if k >= n else 0.0, 1.0 if k <= n else 0.0, 1.0)
+    mode = min(n, max(0, int(math.floor((n + 1) * p))))
+    sd = math.sqrt(max(n * p * (1.0 - p), 1e-12))
+    span = int(math.ceil(12.0 * sd + 40))
+    lo = min(max(0, mode - span), max(0, k - span))
+    hi = max(min(n, mode + span), min(n, k + span))
+    l0 = _binom_logpmf(mode, n, p)
+    pm = {j: math.exp(_binom_logpmf(j, n, p) - l0) for j in range(lo, hi + 1)}
+    tot = sum(pm.values())
+    p_lower = sum(v for j, v in pm.items() if j <= k) / tot
+    p_upper = sum(v for j, v in pm.items() if j >= k) / tot
+    pk = pm.get(k, 0.0)
+    p_two = sum(v for v in pm.values() if v <= pk * (1.0 + 1e-7)) / tot
+    return (min(1.0, p_lower), min(1.0, p_upper), min(1.0, p_two))
+
+
 def tag_guess_scaling(gold: dict, trs: list[dict]) -> dict:
     """Null tag-accept rate over Q tested key--nonce pairs, tau' in 8..32.
 
@@ -287,8 +319,120 @@ def tag_guess_scaling(gold: dict, trs: list[dict]) -> dict:
     (K0, n0), tag = HMAC-SHA256(K0, digest || n0 || sent_id).  Query: the
     4,800 single-parser extracted records of the translations.  Trials with a
     digest equal to the entry's own gold digest are *semantic collisions*
-    (Part A) and are excluded here, leaving 3,819,470 tag-guess trials.
+    (Part A) and are excluded here.
+
+    The 4,800 translations collapse to a few hundred distinct extracted
+    digests, so the same HMAC comparison repeats across translations.  A
+    translation-weighted count (sum of multiplicities ww, 3,819,470) is
+    therefore NOT an independent trial count: its variance is
+    sum(ww^2) q(1-q).  We report both: the weighted counts (keys ``observed``,
+    ``expected``, ``z``) and the independent unit -- one Bernoulli trial per
+    distinct (digest, gold entry) comparison (keys ``observed_distinct``,
+    ``expected_distinct``, ``z_distinct``, exact binomial p-values).
     """
+    fields = CONTRACTS["core6"]
+    gdig = {sid: contract_digest(g, fields) for sid, g in gold.items()}
+    sids = sorted(gold)
+    nd = Counter()
+    n_e_d = defaultdict(Counter)
+    for t in trs:
+        lang = _LANG[t["transform_id"].rsplit("-", 1)[-1]]
+        d = contract_digest(extract_invariants(t["output_text"], lang), fields)
+        nd[d] += 1
+        n_e_d[t["sent_id"]][d] += 1
+
+    keys, nonces = _keys_and_nonces()
+    pair_idx = [(ki, ni) for ki in range(N_KEYS) for ni in range(N_NONCES)]
+    qsets = {
+        "1": [0],
+        "4": list(range(4)),                      # K0 x nonces 0..3
+        "16": [ki * N_NONCES + ni for ki in range(4) for ni in range(4)],
+        "64": list(range(len(pair_idx))),            # 4 keys x 16 nonces
+    }
+    taus = list(TAU_BITS)
+    nbytes = {t: t // 8 for t in taus}
+    reg = {s: hmac.digest(keys[0], gdig[s] + nonces[0] + s.encode(), "sha256")
+           for s in sids}
+
+    obs = {t: {q: 0 for q in qsets} for t in taus}
+    obs_d = {t: {q: 0 for q in qsets} for t in taus}
+    trials = 0
+    sum_w2 = 0
+    active_pairs = 0
+    semantic_distinct = 0
+    max_w = 0
+    for d, w in nd.items():
+        for s in sids:
+            ww = w - n_e_d[s].get(d, 0)
+            if ww <= 0:
+                continue
+            if d == gdig[s]:
+                semantic_distinct += 1
+                continue
+            trials += ww
+            sum_w2 += ww * ww
+            active_pairs += 1
+            max_w = max(max_w, ww)
+            r = reg[s]
+            mask = {t: 0 for t in taus}
+            for pi, (ki, ni) in enumerate(pair_idx):
+                c = hmac.digest(keys[ki], d + nonces[ni] + s.encode(), "sha256")
+                for t in taus:
+                    if c[:nbytes[t]] == r[:nbytes[t]]:
+                        mask[t] |= (1 << pi)
+            for t in taus:
+                m = mask[t]
+                for q, qidx in qsets.items():
+                    if any(m & (1 << pi) for pi in qidx):
+                        obs[t][q] += ww
+                        obs_d[t][q] += 1
+
+    rows = {}
+    for t in taus:
+        rows[str(t)] = {}
+        for q in qsets:
+            Q = int(q)
+            p_one = 2.0 ** (-t)
+            q_any = 1.0 - (1.0 - p_one) ** Q
+            exp = trials * q_any
+            var = sum_w2 * q_any * (1.0 - q_any)
+            sd = math.sqrt(var) if var > 0 else 0.0
+            o = obs[t][q]
+            exp_d = active_pairs * q_any
+            var_d = active_pairs * q_any * (1.0 - q_any)
+            sd_d = math.sqrt(var_d) if var_d > 0 else 0.0
+            o_d = obs_d[t][q]
+            p_low, p_up, p_two = _binom_exact_tests(active_pairs, o_d, q_any)
+            rows[str(t)][q] = {
+                "observed": o, "expected": round(exp, 3),
+                "ratio": round(o / exp, 4) if exp > 0 else None,
+                "z": round((o - exp) / sd, 2) if sd > 0 else None,
+                "fpr": o / trials,
+                "observed_distinct": o_d,
+                "expected_distinct": round(exp_d, 4),
+                "ratio_distinct": round(o_d / exp_d, 4) if exp_d > 0 else None,
+                "z_distinct": round((o_d - exp_d) / sd_d, 2) if sd_d > 0 else None,
+                "fpr_distinct": o_d / active_pairs,
+                "p_lower_distinct": p_low,
+                "p_upper_distinct": p_up,
+                "p_two_sided_distinct": p_two,
+                "predicted_fpr": q_any,
+            }
+    # exact one-sided 95% upper bound for 0 observed events (Clopper-Pearson)
+    ub_zero = 1.0 - 0.05 ** (1.0 / trials)
+    ub_zero_distinct = 1.0 - 0.05 ** (1.0 / active_pairs)
+    return {"contract": "core6", "tag_bits": 32, "keys": N_KEYS, "nonces": N_NONCES,
+            "tag_guess_trials": trials, "sum_w2": sum_w2,
+            "distinct_extracted_digests": len(nd),
+            "active_distinct_pairs": active_pairs,
+            "semantic_collision_distinct_pairs": semantic_distinct,
+            "weighted_mean_multiplicity": round(trials / active_pairs, 2) if active_pairs else None,
+            "weighted_max_multiplicity": max_w,
+            "semantic_collision_trials_excluded": len(trs) * (len(gold) - 1) - trials,
+            "rows": rows,
+            "tau32_zero_upper_bound_95": ub_zero,
+            "tau32_zero_upper_bound_95_distinct": ub_zero_distinct,
+            "predicted_tau32_q64": 64 * 2.0 ** -32}
     fields = CONTRACTS["core6"]
     gdig = {sid: contract_digest(g, fields) for sid, g in gold.items()}
     sids = sorted(gold)
@@ -498,23 +642,45 @@ def _render_rows(res: dict) -> str:
     tg = res["tag_guess_scaling"]
     L += ["## B. Tag-guess scaling with Q tested key--nonce pairs (real HMAC-SHA256, core6)",
           "",
-          f"Non-collision null trials: {tg['tag_guess_trials']} (semantic-collision trials "
-          f"{tg['semantic_collision_trials_excluded']} excluded). Ledger registered under "
-          f"(K0, n0); {tg['keys']} keys x {tg['nonces']} nonces = 64 pairs; nested Q levels. "
-          "The same HMAC outputs are truncated to tau' bits so the 2^-tau law is measurable.", "",
-          "| tau' | Q | observed | expected | obs/exp | z | measured FPR | predicted FPR |",
-          "|---:|---:|---:|---:|---:|---:|---:|---:|"]
+          f"Translation-weighted non-collision null trials: {tg['tag_guess_trials']} "
+          f"(semantic-collision weighted trials {tg['semantic_collision_trials_excluded']} excluded). "
+          f"The 4,800 translations collapse to {tg['distinct_extracted_digests']} distinct extracted "
+          f"digests, so the independent unit is one Bernoulli comparison per distinct "
+          f"(digest, gold entry) pair: {tg['active_distinct_pairs']} active non-collision pairs "
+          f"({tg['semantic_collision_distinct_pairs']} distinct semantic-collision pairs excluded; "
+          f"multiplicity mean {tg['weighted_mean_multiplicity']}, max {tg['weighted_max_multiplicity']}). "
+          f"Ledger registered under (K0, n0); {tg['keys']} keys x {tg['nonces']} nonces = 64 pairs; "
+          "nested Q levels. The same HMAC outputs are truncated to tau' bits so the 2^-tau law is measurable.",
+          "",
+          "| tau' | Q | obs distinct | exp distinct | obs/exp | z | p_lower | p_upper | p_two | FPR (distinct) | predicted FPR |",
+          "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for t in ("8", "16", "24", "32"):
+        for q in ("1", "4", "16", "64"):
+            r = tg["rows"][t][q]
+            ratio = "--" if r["ratio_distinct"] is None else f"{r['ratio_distinct']:.3f}"
+            zs = "--" if r["z_distinct"] is None else f"{r['z_distinct']:.2f}"
+            L.append(f"| {t} | {q} | {r['observed_distinct']} | {r['expected_distinct']:.1f} | {ratio} | "
+                     f"{zs} | {r['p_lower_distinct']:.3g} | {r['p_upper_distinct']:.3g} | "
+                     f"{r['p_two_sided_distinct']:.3g} | {r['fpr_distinct']:.3e} | "
+                     f"{r['predicted_fpr']:.3e} |")
+    L += ["",
+          "Translation-weighted counts (not independent; variance sum w^2 q(1-q)):",
+          "",
+          "| tau' | Q | observed | expected | obs/exp | z (cluster-robust) |",
+          "|---:|---:|---:|---:|---:|---:|"]
     for t in ("8", "16", "24", "32"):
         for q in ("1", "4", "16", "64"):
             r = tg["rows"][t][q]
             ratio = "--" if r["ratio"] is None else f"{r['ratio']:.3f}"
             zs = "--" if r["z"] is None else f"{r['z']:.2f}"
-            L.append(f"| {t} | {q} | {r['observed']} | {r['expected']:.1f} | {ratio} | {zs} | "
-                     f"{r['fpr']:.3e} | {r['predicted_fpr']:.3e} |")
+            L.append(f"| {t} | {q} | {r['observed']} | {r['expected']:.1f} | {ratio} | {zs} |")
     L += ["",
-          f"At tau = 32 no accidental tag match occurred in {tg['tag_guess_trials']} null trials "
-          f"for Q up to 64 (predicted {tg['predicted_tau32_q64']:.2e}); the exact one-sided 95% "
-          f"upper bound for 0 events is {tg['tau32_zero_upper_bound_95']:.2e} per sentence.", ""]
+          f"At tau = 32 no accidental tag match occurred in {tg['active_distinct_pairs']} distinct "
+          f"non-collision comparisons ({tg['tag_guess_trials']} translation-weighted trials) "
+          f"for Q up to 64 (predicted {tg['predicted_tau32_q64']:.2e} per comparison); the exact "
+          f"one-sided 95% upper bound for 0 events is {tg['tau32_zero_upper_bound_95_distinct']:.2e} "
+          f"per comparison (the translation-weighted bound {tg['tau32_zero_upper_bound_95']:.2e} "
+          f"would assume independent repeats that do not hold).", ""]
     fb = res["fallback_calibration"]
     L += ["## C. Fallback score calibration (in-text carrier path, real parsed carrier observations)",
           "",

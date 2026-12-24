@@ -62,8 +62,31 @@ def test_tag_guess_scaling_obeys_the_2_minus_tau_law():
     # at tau = 32 no accidental tag match was observed
     for q in ("1", "4", "16", "64"):
         assert rows["32"][q]["observed"] == 0
+        assert rows["32"][q]["observed_distinct"] == 0
     assert tg["predicted_tau32_q64"] == 64 * 2.0 ** -32
     assert abs(tg["tau32_zero_upper_bound_95"] - (1 - 0.05 ** (1 / tg["tag_guess_trials"]))) < 1e-12
+
+    # independent trial unit: distinct (digest, entry) pairs, not weighted repeats
+    assert tg["distinct_extracted_digests"] == 449
+    assert tg["active_distinct_pairs"] == 358322
+    assert tg["tag_guess_trials"] == 3819470
+    assert tg["weighted_mean_multiplicity"] > 10.0
+    assert abs(tg["tau32_zero_upper_bound_95_distinct"]
+               - (1 - 0.05 ** (1 / tg["active_distinct_pairs"]))) < 1e-12
+    # tau'=16: the distinct-pair counts are within 1.5 sigma of the prediction
+    # (the old weighted count 9 vs 58.3 was the same comparison repeated ~10.7x)
+    assert rows["16"]["1"]["observed_distinct"] == 2
+    assert abs(rows["16"]["1"]["expected_distinct"] - 5.4676) < 0.01
+    for q in ("1", "4", "16", "64"):
+        assert abs(rows["16"][q]["z_distinct"]) <= 1.5
+        assert rows["16"][q]["p_two_sided_distinct"] >= 0.15
+    # tau'=24, Q=64: 0 observed vs 1.37 distinct pairs expected is ordinary
+    assert rows["24"]["64"]["observed_distinct"] == 0
+    assert abs(rows["24"]["64"]["expected_distinct"] - 1.3669) < 0.01
+    assert abs(rows["24"]["64"]["p_lower_distinct"] - 0.255) < 0.01
+    # 8-bit distinct-pair ratio tracks the law within 1%
+    for q in ("1", "4", "16", "64"):
+        assert 0.99 < rows["8"][q]["ratio_distinct"] < 1.01
 
 
 def test_fallback_z_is_miscalibrated_under_nominal_n0_1_and_corrected_stat_is_calibrated():
@@ -102,7 +125,8 @@ def test_paper_quotes_the_measured_end_to_end_numbers():
     assert f"${pol['single']['sentence_fpr'][0]:.4f}$" in tex
     assert f"${pol['all']['sentence_fpr'][0]:.4f}$" in tex
     assert "$3{,}835{,}200$" in tex and "$3{,}819{,}470$" in tex
-    assert "$7.8\\times10^{-7}$" in tex
+    assert "$358{,}322$" in tex and "$8.4\\times10^{-6}$" in tex
+    assert "$7{,}654{,}670$" in tex
     z = r["fallback_calibration"]["conditions"]["no_erasure"]["z_measured"]["mean"]
     assert f"${z:.2f}$" in tex
     assert "tab:threatmodel" in tex and "tab:e2efallback" in tex

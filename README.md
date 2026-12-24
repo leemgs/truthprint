@@ -236,9 +236,12 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   extractor. On **4,800 real NLLB translations across six languages** (the full
   run is committed in‑repo under `paper/results/realmt_b2/`, so every number
   below reproduces from the raw data with no GPU): the Stage‑2 extractor recovers
-  the invariant fields at **0.83–0.99** (closed categoricals — polarity, quantity,
-  time, attribution — at **≥ 0.97**; the open entity/relational fields at
-  **0.83–0.92**), core6 document‑level attribution is **1.000 for German/Hindi**
+  the invariant fields at **0.407–1.000** over the 54 field×condition cells
+  (Table 14: the four closed categorical fields — polarity, quantity, time,
+  attribution — at **0.851–1.000**; modality and causation at **0.700–0.999**;
+  the open entity/relational fields agent/patient/predicate at
+  **0.407–1.000**, with patient 0.407 Arabic and 0.825 Hindi; field means over
+  conditions 0.827–0.995), core6 document‑level attribution is **1.000 for German/Hindi**
   and **0.90–0.98** for the rest (Arabic weakest). Re‑translating **edited
   source text** (one field changed per sentence) through the same NLLB system,
   core6 falsely accepts **0.002** of in‑contract edits (n = 3,000) and accepts

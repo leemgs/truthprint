@@ -46,28 +46,49 @@ Candidate-record set size per translated sentence:
 
 ## B. Tag-guess scaling with Q tested key--nonce pairs (real HMAC-SHA256, core6)
 
-Non-collision null trials: 3819470 (semantic-collision trials 15730 excluded). Ledger registered under (K0, n0); 4 keys x 16 nonces = 64 pairs; nested Q levels. The same HMAC outputs are truncated to tau' bits so the 2^-tau law is measurable.
+Translation-weighted non-collision null trials: 3819470 (semantic-collision weighted trials 15730 excluded). The 4,800 translations collapse to 449 distinct extracted digests, so the independent unit is one Bernoulli comparison per distinct (digest, gold entry) pair: 358322 active non-collision pairs (793 distinct semantic-collision pairs excluded; multiplicity mean 10.66, max 50). Ledger registered under (K0, n0); 4 keys x 16 nonces = 64 pairs; nested Q levels. The same HMAC outputs are truncated to tau' bits so the 2^-tau law is measurable.
 
-| tau' | Q | observed | expected | obs/exp | z | measured FPR | predicted FPR |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 1 | 14847 | 14919.8 | 0.995 | -0.13 | 3.887e-03 | 3.906e-03 |
-| 8 | 4 | 60428 | 59330.4 | 1.018 | 1.00 | 1.582e-02 | 1.553e-02 |
-| 8 | 16 | 236220 | 231849.1 | 1.019 | 2.06 | 6.185e-02 | 6.070e-02 |
-| 8 | 64 | 854690 | 846319.7 | 1.010 | 2.27 | 2.238e-01 | 2.216e-01 |
-| 16 | 1 | 9 | 58.3 | 0.154 | -1.42 | 2.356e-06 | 1.526e-05 |
-| 16 | 4 | 185 | 233.1 | 0.794 | -0.69 | 4.844e-05 | 6.103e-05 |
-| 16 | 16 | 901 | 932.4 | 0.966 | -0.23 | 2.359e-04 | 2.441e-04 |
-| 16 | 64 | 3993 | 3728.2 | 1.071 | 0.96 | 1.045e-03 | 9.761e-04 |
-| 24 | 1 | 0 | 0.2 | 0.000 | -0.11 | 0.000e+00 | 5.960e-08 |
-| 24 | 4 | 0 | 0.9 | 0.000 | -0.21 | 0.000e+00 | 2.384e-07 |
-| 24 | 16 | 0 | 3.6 | 0.000 | -0.42 | 0.000e+00 | 9.537e-07 |
-| 24 | 64 | 0 | 14.6 | 0.000 | -0.84 | 0.000e+00 | 3.815e-06 |
-| 32 | 1 | 0 | 0.0 | 0.000 | -0.01 | 0.000e+00 | 2.328e-10 |
-| 32 | 4 | 0 | 0.0 | 0.000 | -0.01 | 0.000e+00 | 9.313e-10 |
-| 32 | 16 | 0 | 0.0 | 0.000 | -0.03 | 0.000e+00 | 3.725e-09 |
-| 32 | 64 | 0 | 0.1 | 0.000 | -0.05 | 0.000e+00 | 1.490e-08 |
+| tau' | Q | obs distinct | exp distinct | obs/exp | z | p_lower | p_upper | p_two | FPR (distinct) | predicted FPR |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 1 | 1402 | 1399.7 | 1.002 | 0.06 | 0.532 | 0.479 | 0.947 | 3.913e-03 | 3.906e-03 |
+| 8 | 4 | 5584 | 5566.1 | 1.003 | 0.24 | 0.599 | 0.406 | 0.808 | 1.558e-02 | 1.553e-02 |
+| 8 | 16 | 21810 | 21750.8 | 1.003 | 0.41 | 0.662 | 0.34 | 0.677 | 6.087e-02 | 6.070e-02 |
+| 8 | 64 | 79826 | 79397.1 | 1.005 | 1.73 | 0.958 | 0.0425 | 0.0848 | 2.228e-01 | 2.216e-01 |
+| 16 | 1 | 2 | 5.5 | 0.366 | -1.48 | 0.0904 | 0.973 | 0.193 | 5.582e-06 | 1.526e-05 |
+| 16 | 4 | 15 | 21.9 | 0.686 | -1.47 | 0.0808 | 0.95 | 0.163 | 4.186e-05 | 6.103e-05 |
+| 16 | 16 | 86 | 87.5 | 0.983 | -0.16 | 0.466 | 0.577 | 0.957 | 2.400e-04 | 2.441e-04 |
+| 16 | 64 | 363 | 349.8 | 1.038 | 0.71 | 0.77 | 0.246 | 0.47 | 1.013e-03 | 9.761e-04 |
+| 24 | 1 | 0 | 0.0 | 0.000 | -0.15 | 0.979 | 1 | 1 | 0.000e+00 | 5.960e-08 |
+| 24 | 4 | 0 | 0.1 | 0.000 | -0.29 | 0.918 | 1 | 1 | 0.000e+00 | 2.384e-07 |
+| 24 | 16 | 0 | 0.3 | 0.000 | -0.58 | 0.711 | 1 | 1 | 0.000e+00 | 9.537e-07 |
+| 24 | 64 | 0 | 1.4 | 0.000 | -1.17 | 0.255 | 1 | 0.652 | 0.000e+00 | 3.815e-06 |
+| 32 | 1 | 0 | 0.0 | 0.000 | -0.01 | 1 | 1 | 1 | 0.000e+00 | 2.328e-10 |
+| 32 | 4 | 0 | 0.0 | 0.000 | -0.02 | 1 | 1 | 1 | 0.000e+00 | 9.313e-10 |
+| 32 | 16 | 0 | 0.0 | 0.000 | -0.04 | 0.999 | 1 | 1 | 0.000e+00 | 3.725e-09 |
+| 32 | 64 | 0 | 0.0 | 0.000 | -0.07 | 0.995 | 1 | 1 | 0.000e+00 | 1.490e-08 |
 
-At tau = 32 no accidental tag match occurred in 3819470 null trials for Q up to 64 (predicted 1.49e-08); the exact one-sided 95% upper bound for 0 events is 7.84e-07 per sentence.
+Translation-weighted counts (not independent; variance sum w^2 q(1-q)):
+
+| tau' | Q | observed | expected | obs/exp | z (cluster-robust) |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 1 | 14847 | 14919.8 | 0.995 | -0.13 |
+| 8 | 4 | 60428 | 59330.4 | 1.018 | 1.00 |
+| 8 | 16 | 236220 | 231849.1 | 1.019 | 2.06 |
+| 8 | 64 | 854690 | 846319.7 | 1.010 | 2.27 |
+| 16 | 1 | 9 | 58.3 | 0.154 | -1.42 |
+| 16 | 4 | 185 | 233.1 | 0.794 | -0.69 |
+| 16 | 16 | 901 | 932.4 | 0.966 | -0.23 |
+| 16 | 64 | 3993 | 3728.2 | 1.071 | 0.96 |
+| 24 | 1 | 0 | 0.2 | 0.000 | -0.11 |
+| 24 | 4 | 0 | 0.9 | 0.000 | -0.21 |
+| 24 | 16 | 0 | 3.6 | 0.000 | -0.42 |
+| 24 | 64 | 0 | 14.6 | 0.000 | -0.84 |
+| 32 | 1 | 0 | 0.0 | 0.000 | -0.01 |
+| 32 | 4 | 0 | 0.0 | 0.000 | -0.01 |
+| 32 | 16 | 0 | 0.0 | 0.000 | -0.03 |
+| 32 | 64 | 0 | 0.1 | 0.000 | -0.05 |
+
+At tau = 32 no accidental tag match occurred in 358322 distinct non-collision comparisons (3819470 translation-weighted trials) for Q up to 64 (predicted 1.49e-08 per comparison); the exact one-sided 95% upper bound for 0 events is 8.36e-06 per comparison (the translation-weighted bound 7.84e-07 would assume independent repeats that do not hold).
 
 ## C. Fallback score calibration (in-text carrier path, real parsed carrier observations)
 
