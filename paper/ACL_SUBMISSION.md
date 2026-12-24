@@ -187,7 +187,7 @@ human-response count (0). The same audit is printed in the paper's Appendix Z
 ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
 paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
 official-baseline and `z_corr` claims are scoped to what was measured
-(`acl_main.pdf`: 63 pages, abstract 199 words, body ends p.8; 4,272 line
+(`acl_main.pdf`: 65 pages, abstract 199 words, body ends p.8; line
 numbers all in the outer margins, 0 inside a text column). Regenerate or verify with
 `python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
 blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,

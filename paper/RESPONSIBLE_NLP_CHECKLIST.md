@@ -198,7 +198,7 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
    `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
    && sha256sum -c checksums.sha256` (9/9 OK); `python3
    human_eval_packet/build_blind_packet.py --check` (3 CSV byte-identical);
-   `cd code && pytest -q` (233 passed, 3 skipped). The six Table 53 digests are
+   `cd code && pytest -q` (239 passed, 3 skipped). The six Table 53 digests are
    unchanged.
 6. The portal checklist is a separate form field, not part of the PDF; copy from
    this draft.
@@ -255,6 +255,6 @@ the same sources **All Clear** (review build reports only the expected
 line-number margin category); `audit_datasets.py --check` OK (43 files,
 independent human responses 0, blind-packet filled cells 0);
 `sha256sum -c human_eval_packet/checksums.sha256` 9/9 OK;
-`build_blind_packet.py --check` OK; `pytest -q` 233 passed, 3 skipped. The six
+`build_blind_packet.py --check` OK; `pytest -q` 239 passed, 3 skipped. The six
 archival Table 53 digests and the packet files are unchanged (Table 54 is the
 new audit table appended after Table 53).
