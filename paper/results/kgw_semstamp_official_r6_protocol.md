@@ -1,6 +1,6 @@
 # R6 experiment 2A — official KGW (and, if feasible, official SemStamp) same-text arm: pre-registered protocol
 
-- **Registered**: 2026-12-25 (Asia/Seoul). Committed to `leemgs/truthprint` `main`
+- **Registered**: 2026-12-25 (Asia/Seoul). Committed to the repository `main` branch
   **before** any measurement of this arm was collected; the commit history (this
   protocol + runner + tests, then the results commit) is the registration
   record. Frozen files and their SHA-256 are listed in §7.
