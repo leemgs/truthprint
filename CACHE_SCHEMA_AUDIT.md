@@ -1,7 +1,7 @@
-# Cache schema audit — 37 committed JSONL response caches (W9)
+# Cache schema audit — 43 committed JSONL response caches (W9)
 
-- Files audited: **37** `*.jsonl` under `paper/results/` (94,576 rows total)
-- Files with a per-row `model` field: **6 of 37** (the same six the paper reports). Files with any identifier field (model/system/impl/extractor/translator/writer_model/writer): **15 of 37** (NLLB `system` on the translation caches, `impl` on baseline outputs, writer/extractor labels on the open-domain caches)
+- Files audited: **43** `*.jsonl` under `paper/results/` (114,976 rows total)
+- Files with a per-row `model` field: **6 of 43** (the same six the paper reports). Files with any identifier field (model/system/impl/extractor/translator/writer_model/writer): **15 of 43** (NLLB `system` on the translation caches, `impl` on baseline outputs, writer/extractor labels on the open-domain caches)
 - No file carries a response id, timestamp, revision or snapshot (0/0/0 files)
 - Files whose rows do not share one key set: `same_text/generations.jsonl`, `same_text_mistral7b/generations.jsonl`, `same_text_qwen3b/generations.jsonl`, `same_text_qwen7b/generations.jsonl` (each is a generation cache whose `variant = none` rows add `valid`, `tries`, `first_text`; the token-watermark variant rows carry only the four common columns — documented structure, not a defect)
 - Parse errors: none; NaN/Infinity lines: 0
@@ -36,6 +36,12 @@
 | `same_text/translations_extra.jsonl` | 1600 | 318036 | `27a0b29282c6` | 3 | yes | — | — |
 | `same_text_mistral7b/generations.jsonl` | 3200 | 669829 | `5950de411aa1` | 7 | NO | — | — |
 | `same_text_mistral7b/translations.jsonl` | 16000 | 3583637 | `8f5a7d0c7dd5` | 5 | yes | — | — |
+| `same_text_official_kgw/doc_scores.jsonl` | 600 | 133926 | `9eee87f9fee5` | 10 | yes | — | — |
+| `same_text_official_kgw/generations.jsonl` | 1600 | 277074 | `63733c3f7fa2` | 4 | yes | — | — |
+| `same_text_official_kgw/translations.jsonl` | 8000 | 1771974 | `458086b308cb` | 5 | yes | — | — |
+| `same_text_official_kgw_delta4/doc_scores.jsonl` | 600 | 133977 | `734b441211e0` | 10 | yes | — | — |
+| `same_text_official_kgw_delta4/generations.jsonl` | 1600 | 276863 | `b79c5e9db290` | 4 | yes | — | — |
+| `same_text_official_kgw_delta4/translations.jsonl` | 8000 | 1770615 | `62496fc6f460` | 5 | yes | — | — |
 | `same_text_qwen3b/first_translations.jsonl` | 5 | 1034 | `9be6ac6b63a7` | 3 | yes | — | — |
 | `same_text_qwen3b/generations.jsonl` | 2400 | 527867 | `936d51342673` | 7 | NO | — | — |
 | `same_text_qwen3b/translations.jsonl` | 12000 | 2649502 | `469f4811845b` | 5 | yes | — | — |
@@ -91,6 +97,12 @@
 - `same_text/translations_extra.jsonl`: `condition`, `sent_id`, `text`
 - `same_text_mistral7b/generations.jsonl`: `sent_id`, `doc_id`, `variant`, `text`, `valid`, `tries`, `first_text`
 - `same_text_mistral7b/translations.jsonl`: `sent_id`, `doc_id`, `variant`, `condition`, `text`
+- `same_text_official_kgw/doc_scores.jsonl`: `condition`, `variant`, `doc_id`, `n_chars`, `z_score`, `num_tokens_scored`, `num_green_tokens`, `green_fraction`, `p_value`, `prediction_z4`
+- `same_text_official_kgw/generations.jsonl`: `sent_id`, `doc_id`, `variant`, `text`
+- `same_text_official_kgw/translations.jsonl`: `sent_id`, `doc_id`, `variant`, `condition`, `text`
+- `same_text_official_kgw_delta4/doc_scores.jsonl`: `condition`, `variant`, `doc_id`, `n_chars`, `z_score`, `num_tokens_scored`, `num_green_tokens`, `green_fraction`, `p_value`, `prediction_z4`
+- `same_text_official_kgw_delta4/generations.jsonl`: `sent_id`, `doc_id`, `variant`, `text`
+- `same_text_official_kgw_delta4/translations.jsonl`: `sent_id`, `doc_id`, `variant`, `condition`, `text`
 - `same_text_qwen3b/first_translations.jsonl`: `sent_id`, `condition`, `text`
 - `same_text_qwen3b/generations.jsonl`: `sent_id`, `doc_id`, `variant`, `text`, `valid`, `tries`, `first_text`
 - `same_text_qwen3b/translations.jsonl`: `sent_id`, `doc_id`, `variant`, `condition`, `text`

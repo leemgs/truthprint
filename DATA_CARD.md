@@ -1,7 +1,7 @@
 # Truthprint — Data Card
 
 **Dataset name:** Truthprint semantic-provenance benchmark and result corpora
-**Version:** 1.1 (editorial revision of 2026-12-23: English instruction companion, component license scope, deployment preconditions checklist; dataset files unchanged from 1.0; repository commit and per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
+**Version:** 1.2 (2026-12-25: added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` (pre-registered delta=2.0) and `same_text_official_kgw_delta4` (exploratory delta=4.0), six files; repository commit and per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
 **Paper:** *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* (anonymous ACL 2027 submission; source in `paper/`)
 **Language of documentation:** English.
 
@@ -16,16 +16,16 @@ responses); nothing here is imputed, simulated or invented.
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Dataset files (JSONL/CSV) | **43** | `data/MANIFEST_SHA256.csv` |
-| Total rows across files | **94,876** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | 24,228,963 (≈24.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Dataset files (JSONL/CSV) | **49** | `data/MANIFEST_SHA256.csv` |
+| Total rows across files | **115,276** | `data/dataset_audit.json` → `summary.total_rows` |
+| Total bytes | 28,593,392 (≈28.6 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / NaN / Infinity tokens / ragged CSV rows | **0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Independent human responses collected | **0** | `data/dataset_audit.json` → `human_responses.summary` |
 | Blind packet archival files committed (TPH-001 … TPH-050) | 6 (+ English instruction companion, builder, README, checksums) | `human_eval_packet/` |
 | Closed-domain synthetic template facts | 800 sentences (50 docs × 16) | `paper/results/realmt_b2/01_source_items.jsonl` |
 | Real NLLB translations of the closed domain | 4,800 = 800 × 6 conditions | `paper/results/realmt_b2/02_transformations.jsonl` |
 | Open-domain sentences | 120 (12 docs × 10) by 2 LLM writers | `paper/results/open_domain/01_documents.jsonl` |
-| Same-text generator runs | 4 generators, 800 sentences each | `paper/results/same_text*` |
+| Same-text generator runs | 6 runs (4 own-stack generators + 2 official-KGW arms), 800 sentences each | `paper/results/same_text*` |
 | Non-human reference labels (one LLM assistant, id A1) | 50 rows | `paper/results/open_domain/human_verification_50_annotations.csv` |
 
 All counts regenerate with:
@@ -53,12 +53,14 @@ Corpus totals from `data/dataset_audit.json` (`summary.corpora`):
 | `same_text_qwen3b` | 3 | 14,405 | Qwen2.5-3B-Instruct same-text run: 2,400 generations, 12,000 translations, 5 first-sample translations |
 | `same_text_qwen7b` | 2 | 19,200 | Qwen2.5-7B-Instruct same-text run: 3,200 generations (none/kgw/unigram/synthid), 16,000 translations |
 | `same_text_mistral7b` | 2 | 19,200 | Mistral-7B-Instruct-v0.3 same-text run: 3,200 generations, 16,000 translations |
+| `same_text_official_kgw` | 3 | 10,200 | Official KGW (jwkirchenbauer/lm-watermarking @8292251, gamma 0.25, delta 2.0, selfhash) on the 7B same-text protocol: 1,600 generations (none, kgw_official), 8,000 translations, 600 official detector document scores |
+| `same_text_official_kgw_delta4` | 3 | 10,200 | Exploratory post-hoc official KGW arm (delta 4.0; protocol Addendum A): 1,600 generations, 8,000 translations, 600 official detector document scores |
 | `open_domain` | 9 | 1,890 | 12 specs, 120 sentences, 120 paraphrases, 480 translations (ko, zh, de, ar), 120 edits, 888 cached LLM extractions, ODH-050 sheet (blank) + key + A1 reference annotations |
 | `neural_defense` | 2 | 900 | Cached neural-frontend extractions: GPT-4o-mini (240), Llama-3.3-70B (60), local Qwen2.5-1.5B (600) |
 | `neural_parser` | 1 | 96 | LLM-assisted parser outputs: 60 template + 36 open-domain rows over 6 conditions |
 | `human_eval_packet` | 3 | 150 | Blind TPH-050 sheet + annotator A/B copies (50 rows × 27 columns, response cells empty) |
 
-`data/MANIFEST_SHA256.csv` lists every one of these 43 files with path,
+`data/MANIFEST_SHA256.csv` lists every one of these 49 files with path,
 dataset, split, tier, format, row count, byte size, SHA-256, column list,
 generator and a note. Rows are file rows (for nested JSONL, e.g. a document
 object holding 16 facts, one row = one document).
@@ -236,6 +238,8 @@ model revision).
 | `same_text_qwen3b` | generator | `Qwen/Qwen2.5-3B-Instruct` | `run_meta.json` (git_sha `c8e012c`, transformers 5.20.2, torch 2.11.0+cu130, T4, seed 20261023) | No (repo commit + env recorded) |
 | `same_text_qwen7b` | generator | `Qwen/Qwen2.5-7B-Instruct` | `run_meta.json` (git_sha `e78134b`, transformers 5.20.2, 2×T4) | No |
 | `same_text_mistral7b` | generator | `mistralai/Mistral-7B-Instruct-v0.3` | `run_meta.json` (git_sha `22b7142`, transformers 5.20.2, 2×T4) | No |
+| `same_text_official_kgw` | generator + official watermark | `Qwen/Qwen2.5-7B-Instruct` + `jwkirchenbauer/lm-watermarking` @ `8292251` (delta 2.0) | `run_meta.json` (git_sha `bb78368`, official commit + file hashes, torch 2.11.0+cu130, transformers 5.20.2, 2×T4) | No (official repo commit + file SHA-256 recorded) |
+| `same_text_official_kgw_delta4` | generator + official watermark | `Qwen/Qwen2.5-7B-Instruct` + `jwkirchenbauer/lm-watermarking` @ `8292251` (delta 4.0) | `run_meta.json` (git_sha `ee9159c`, official commit + file hashes, torch 2.11.0+cu130, transformers 5.20.2, 2×T4) | No (official repo commit + file SHA-256 recorded) |
 | `kgw_gpt2`, `w4_kaggle_gpu` | token-watermark generator | `gpt2` (124M) + self-contained KGW; `transformers` SynthID-Text | `scripts/eval_kgw_gpt2.py`; `impl` field of score rows | No |
 | `open_domain` specs, paraphrase, translation, edit | drafter / attacker | `gemini-3.5-flash-lite` (hosted API) | `model` field of rows | No (hosted; may drift) |
 | `open_domain` documents | writers | `openai/gpt-oss-120b` (60), `meta-llama/llama-3.3-70b-instruct` (60) | `writer_model` field | No (hosted/router) |

@@ -127,6 +127,18 @@ REGISTRY = [
      "3,200 = 800 sentences x 4 variants (none, kgw, unigram, synthid)"),
     ("paper/results/same_text_mistral7b/translations.jsonl", "same_text_mistral7b", "same_text_translation", "primary", NLLB,
      "16,000 = 3,200 x 5 conditions (ko, ar, de, zh, hi)"),
+    ("paper/results/same_text_official_kgw/generations.jsonl", "same_text_official_kgw", "same_text_generation", "primary", "Qwen/Qwen2.5-7B-Instruct + official jwkirchenbauer/lm-watermarking@8292251",
+     "1,600 = 800 sentences x 2 variants (none, kgw_official; gamma 0.25, delta 2.0, selfhash, ignore_repeated_ngrams)"),
+    ("paper/results/same_text_official_kgw/translations.jsonl", "same_text_official_kgw", "same_text_translation", "primary", NLLB,
+     "8,000 = 1,600 x 5 conditions (ko, ar, de, zh, hi)"),
+    ("paper/results/same_text_official_kgw/doc_scores.jsonl", "same_text_official_kgw", "same_text_official_kgw_scores", "primary", "official KGW WatermarkDetector @8292251",
+     "600 = 6 conditions x 2 variants (kgw_official, none) x 50 documents; official detector z-score fields"),
+    ("paper/results/same_text_official_kgw_delta4/generations.jsonl", "same_text_official_kgw_delta4", "same_text_generation", "exploratory", "Qwen/Qwen2.5-7B-Instruct + official jwkirchenbauer/lm-watermarking@8292251",
+     "1,600 = 800 sentences x 2 variants (none, kgw_official; gamma 0.25, delta 4.0, selfhash, ignore_repeated_ngrams); post-hoc Addendum A arm"),
+    ("paper/results/same_text_official_kgw_delta4/translations.jsonl", "same_text_official_kgw_delta4", "same_text_translation", "exploratory", NLLB,
+     "8,000 = 1,600 x 5 conditions (ko, ar, de, zh, hi)"),
+    ("paper/results/same_text_official_kgw_delta4/doc_scores.jsonl", "same_text_official_kgw_delta4", "same_text_official_kgw_scores", "exploratory", "official KGW WatermarkDetector @8292251",
+     "600 = 6 conditions x 2 variants (kgw_official, none) x 50 documents; official detector z-score fields"),
     ("paper/results/open_domain/00_specs.jsonl", "open_domain", "open_domain_specs", "primary", "gemini-3.5-flash-lite (hosted API)",
      "12 briefing documents x 10 open-vocabulary nine-field specs (declared gold specs)"),
     ("paper/results/open_domain/01_documents.jsonl", "open_domain", "open_domain_documents", "primary", "openai/gpt-oss-120b (60), meta-llama/llama-3.3-70b-instruct (60)",
@@ -478,13 +490,13 @@ def model_inventory() -> list[dict]:
 
     add("realmt_b2, edited_tamper, w4_kaggle_gpu, kgw_gpt2, same_text*", "translator", NLLB,
         "paper/results/realmt_b2/02_transformations.jsonl (system field)", "no (public HF weights; no revision hash stored)")
-    add("same_text_qwen3b, same_text_qwen7b, same_text_mistral7b", "translator", "facebook/nllb-200-distilled-600M",
+    add("same_text_qwen3b, same_text_qwen7b, same_text_mistral7b, same_text_official_kgw, same_text_official_kgw_delta4", "translator", "facebook/nllb-200-distilled-600M",
         "*/run_meta.json (translator field)", "no")
     add("closed_template sources", "generator", "deterministic renderer (no model)",
         "paper/results/realmt_b2/01_source_items.jsonl", "n/a (deterministic code)")
     add("llm_edited_tamper", "reworder", "Qwen/Qwen2.5-0.5B-Instruct (eval_llm_edited_tamper.GEN_MODEL)",
         "code/scripts/eval_llm_edited_tamper.py", "no (HF id only)")
-    for meta_name in ("same_text_qwen3b", "same_text_qwen7b", "same_text_mistral7b"):
+    for meta_name in ("same_text_qwen3b", "same_text_qwen7b", "same_text_mistral7b", "same_text_official_kgw", "same_text_official_kgw_delta4"):
         meta = json.loads((RESULTS / meta_name / "run_meta.json").read_text(encoding="utf-8"))
         add(meta_name, "same-text generator", meta["model"],
             f"paper/results/{meta_name}/run_meta.json (git_sha {meta['git_sha'][:7]}, transformers {meta['transformers']}, torch {meta['torch']})",

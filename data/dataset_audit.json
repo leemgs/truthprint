@@ -47,9 +47,9 @@
   "hygiene": {
     "csv_width_errors": 0,
     "jsonl_parse_errors": 0,
-    "n_files": 43,
+    "n_files": 49,
     "nan_or_infinity_tokens": 0,
-    "rows_total": 94876
+    "rows_total": 115276
   },
   "lexical_overlap": {
     "definition": "A field-family hit means the sentence contains at least one surface marker of the frozen Stage-2 lexicon (truthprint.multilingual) for that family in that language, matched exactly as the extractor matches (lower-cased for en/de, space-padded negation markers). Hit rate is lexical overlap, not extraction accuracy. Unseen-template wording is regenerated deterministically from the same 800 gold facts with scripts/eval_unseen_template_stress.realize_unseen.",
@@ -458,7 +458,7 @@
       "role": "translator"
     },
     {
-      "corpus": "same_text_qwen3b, same_text_qwen7b, same_text_mistral7b",
+      "corpus": "same_text_qwen3b, same_text_qwen7b, same_text_mistral7b, same_text_official_kgw, same_text_official_kgw_delta4",
       "evidence_file": "*/run_meta.json (translator field)",
       "immutable_snapshot_recorded": "no",
       "model_identifier": "facebook/nllb-200-distilled-600M",
@@ -497,6 +497,20 @@
       "evidence_file": "paper/results/same_text_mistral7b/run_meta.json (git_sha 22b7142, transformers 5.20.2, torch 2.11.0+cu130)",
       "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
       "model_identifier": "mistralai/Mistral-7B-Instruct-v0.3",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "same_text_official_kgw",
+      "evidence_file": "paper/results/same_text_official_kgw/run_meta.json (git_sha bb78368, transformers 5.20.2, torch 2.11.0+cu130)",
+      "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
+      "model_identifier": "Qwen/Qwen2.5-7B-Instruct",
+      "role": "same-text generator"
+    },
+    {
+      "corpus": "same_text_official_kgw_delta4",
+      "evidence_file": "paper/results/same_text_official_kgw_delta4/run_meta.json (git_sha ee9159c, transformers 5.20.2, torch 2.11.0+cu130)",
+      "immutable_snapshot_recorded": "no (git_sha is the repo commit at run time; HF revision not stored)",
+      "model_identifier": "Qwen/Qwen2.5-7B-Instruct",
       "role": "same-text generator"
     },
     {
@@ -686,6 +700,26 @@
           "same_text_translation"
         ]
       },
+      "same_text_official_kgw": {
+        "bytes": 2182974,
+        "files": 3,
+        "rows": 10200,
+        "splits": [
+          "same_text_official_kgw_scores",
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
+      "same_text_official_kgw_delta4": {
+        "bytes": 2181455,
+        "files": 3,
+        "rows": 10200,
+        "splits": [
+          "same_text_official_kgw_scores",
+          "same_text_generation",
+          "same_text_translation"
+        ]
+      },
       "same_text_qwen3b": {
         "bytes": 3178403,
         "files": 3,
@@ -716,8 +750,8 @@
         ]
       }
     },
-    "n_data_files": 43,
-    "total_bytes": 24228963,
-    "total_rows": 94876
+    "n_data_files": 49,
+    "total_bytes": 28593392,
+    "total_rows": 115276
   }
 }

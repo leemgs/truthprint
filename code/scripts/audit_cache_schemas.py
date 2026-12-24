@@ -142,7 +142,7 @@ def main() -> int:
 
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    L = ["# Cache schema audit — 37 committed JSONL response caches (W9)", "",
+    L = [f"# Cache schema audit — {len(rows)} committed JSONL response caches (W9)", "",
          f"- Files audited: **{len(rows)}** `*.jsonl` under `paper/results/` "
          f"({total_rows:,} rows total)",
          f"- Files with a per-row `model` field: **{with_model_field} of {len(rows)}** "

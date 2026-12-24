@@ -55,7 +55,7 @@ def sha256(path: Path) -> str:
 def test_manifest_matches_committed_files_and_audit():
     files = audit.discover_data_files()
     manifest = audit.build_manifest()
-    assert len(files) == len(manifest) == 43
+    assert len(files) == len(manifest) == 49
     assert (REPO / "data" / "MANIFEST_SHA256.csv").read_text(encoding="utf-8") == audit.render_manifest(manifest)
     audit_doc = audit.build_audit(files, manifest)
     assert (REPO / "data" / "dataset_audit.json").read_text(encoding="utf-8") == audit.render_json(audit_doc)
@@ -73,7 +73,7 @@ def test_hygiene_zero_nan_or_broken_json():
     assert h["jsonl_parse_errors"] == 0
     assert h["nan_or_infinity_tokens"] == 0
     assert h["csv_width_errors"] == 0
-    assert h["rows_total"] == 94876
+    assert h["rows_total"] == 115276
 
 
 def test_audit_cli_check_passes():

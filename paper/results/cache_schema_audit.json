@@ -1,6 +1,6 @@
 {
  "config": {
-  "n_jsonl_files": 37,
+  "n_jsonl_files": 43,
   "root": "paper/results",
   "model_fields": [
    "model",
@@ -24,11 +24,11 @@
   ]
  },
  "summary": {
-  "files": 37,
-  "rows_total": 94576,
+  "files": 43,
+  "rows_total": 114976,
   "files_with_model_field": 6,
   "files_with_any_identifier_field": 15,
-  "files_without_model_id": 22,
+  "files_without_model_id": 28,
   "files_with_provenance_field": 0,
   "files_with_response_id": 0,
   "files_with_timestamp": 0,
@@ -93,6 +93,18 @@
    "same_text_mistral7b": {
     "files": 2,
     "rows": 19200,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "same_text_official_kgw": {
+    "files": 3,
+    "rows": 10200,
+    "with_model_field": 0,
+    "with_any_identifier_field": 0
+   },
+   "same_text_official_kgw_delta4": {
+    "files": 3,
+    "rows": 10200,
     "with_model_field": 0,
     "with_any_identifier_field": 0
    },
@@ -916,6 +928,152 @@
    "rows": 16000,
    "bytes": 3583637,
    "sha256": "8f5a7d0c7dd5f29bb515b4bde1ddbb1a0b3f04353b30cbe92303208da57ae90f",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw/doc_scores.jsonl",
+   "rows": 600,
+   "bytes": 133926,
+   "sha256": "9eee87f9fee5ad0c884faaffc0f1ece2d85d1ee0a019a1bce08c9acf4eb99605",
+   "columns": [
+    "condition",
+    "variant",
+    "doc_id",
+    "n_chars",
+    "z_score",
+    "num_tokens_scored",
+    "num_green_tokens",
+    "green_fraction",
+    "p_value",
+    "prediction_z4"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw/generations.jsonl",
+   "rows": 1600,
+   "bytes": 277074,
+   "sha256": "63733c3f7fa2e7c7c099c4ab425c1ce5c89b65ea24df668f10dba75fdd5303b0",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw/translations.jsonl",
+   "rows": 8000,
+   "bytes": 1771974,
+   "sha256": "458086b308cbdf75ad9b8a0beabf755b23ee5747aa1e87ea7da97ada345a3c98",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "condition",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw_delta4/doc_scores.jsonl",
+   "rows": 600,
+   "bytes": 133977,
+   "sha256": "734b441211e07cd637134a861fcb269a8943b603b35d6d5377da1c626959721b",
+   "columns": [
+    "condition",
+    "variant",
+    "doc_id",
+    "n_chars",
+    "z_score",
+    "num_tokens_scored",
+    "num_green_tokens",
+    "green_fraction",
+    "p_value",
+    "prediction_z4"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw_delta4/generations.jsonl",
+   "rows": 1600,
+   "bytes": 276863,
+   "sha256": "b79c5e9db290da67b88a0f7fa3fb04b134e5fe6193fe77cc180d1f4f5c00ee75",
+   "columns": [
+    "sent_id",
+    "doc_id",
+    "variant",
+    "text"
+   ],
+   "schema_consistent": true,
+   "key_set_groups": [],
+   "distinct_key_orders": 1,
+   "parse_errors": [],
+   "nan_inf_lines": 0,
+   "model_id_fields": [],
+   "model_id_values": {},
+   "carries_model_field": false,
+   "carries_model_id": false,
+   "provenance_fields_present": []
+  },
+  {
+   "path": "same_text_official_kgw_delta4/translations.jsonl",
+   "rows": 8000,
+   "bytes": 1770615,
+   "sha256": "62496fc6f46071104290c6f9750110049f3281024ff7734aa479b16e23cb3f6c",
    "columns": [
     "sent_id",
     "doc_id",
