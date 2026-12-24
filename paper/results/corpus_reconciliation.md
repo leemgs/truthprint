@@ -1,4 +1,4 @@
-# R3 corpus reconciliation: primary realmt_b2 vs W4 run (identical evaluator)
+# Corpus reconciliation: primary realmt_b2 vs W4 run (identical evaluator)
 
 Primary: realmt_b2 = main paper corpus (Secs. 8.1-8.4; seed 20260924, plural-fixed; doc ids D0001-D0050)
 Secondary: w4_kaggle_gpu = W4 Kaggle GPU run same-run provenance for Table 6 (notebook generator random.Random(20); doc ids D0000-D0049; independent draw)

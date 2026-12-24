@@ -1,27 +1,21 @@
-# R6 experiment 2A — official KGW (and, if feasible, official SemStamp) same-text arm: pre-registered protocol
+# Official KGW (and, if feasible, official SemStamp) same-text arm: pre-registered protocol
 
 - **Registered**: 2026-12-25 (Asia/Seoul). Committed to the repository `main` branch
   **before** any measurement of this arm was collected; the commit history (this
   protocol + runner + tests, then the results commit) is the registration
   record. Frozen files and their SHA-256 are listed in §7.
-- **Reviewer requirement addressed**: R4 W5/Q4 — "Baselines are all own
-  re-implementations; no official head-to-head … Fix: run at least one official
-  implementation on the same text" and "Did you attempt one official KGW
-  (tokenizer-matched null) or official SemStamp (encoder/region threshold)
-  head-to-head?". The paper currently states (App. `app:baselinefidelity`) that
-  official KGW/SemStamp implementations on the same text are untested because
-  official KGW needs the official keyed hash and green-list fraction, the
-  official sampling settings and a per-model tokenizer-matched null calibration
-  of the detector threshold.
+- **Motivation**: the comparison baselines are own re-implementations, with
+  no official head-to-head on the same text. The paper states
+  (App. `app:baselinefidelity`) that official KGW/SemStamp implementations on
+  the same text are untested because official KGW needs the official keyed
+  hash and green-list fraction, the official sampling settings and a
+  per-model tokenizer-matched null calibration of the detector threshold.
 - **Ethics / honesty rules**: no fabricated value; every number comes from the
   official implementation's own output on the committed 50-document corpus;
   negative or partial results are reported as measured; the own-implementation
   tables of the paper (`tab:sametext7b` etc.) are not altered or replaced by
-  this run. No paid API, no OpenReview access. Kaggle free quota only (2× Tesla
-  T4, remaining weekly quota was 9.13 h at registration). Temporary Kaggle token
-  `pickle-truthprint-r6-2a-20261224` is captured into vault `KAGGLE_API_TOKEN`,
-  used only for this run, expired and deleted at the end;
-  `pickle-vigil-2nd-family-20261221` and `KAGGLE_AUTH_CODE` are never touched.
+  this run. No paid API. Kaggle free quota only (2× Tesla T4, remaining
+  weekly quota was 9.13 h at registration).
 
 ## 1. Official implementation (frozen)
 
@@ -122,9 +116,8 @@ to Tables `tab:sametext7b` / `tab:sametext_mistral`.
 - If it cannot be completed cleanly inside the session, it is **not** run and
   the paper reports the exact environment barrier with numbers (e.g. pinned
   dependency versions, missing submodule, GPU/seed coupling, rejection-sampling
-  runtime in the official `sampling.py`), as R4 explicitly allows ("if blocked,
-  what environment barrier"). Custom code is never substituted and called
-  official.
+  runtime in the official `sampling.py`), and the environment barrier is
+  reported. Custom code is never substituted and called official.
 
 ## 5. Analysis and reporting plan (fixed)
 
@@ -162,6 +155,11 @@ budget cap for the KGW kernel **≤ 3.5 GPU-hours** of the 9.13 h remaining.
 | official `alternative_prf_schemes.py` @ `8292251` | `f330a63b6994821e5dd2ae454d5dc5a473cb6fa912b2a2ffbe92253ad7355554` |
 | official `normalizers.py` @ `8292251` | `ce1c25759f777fdb32a34f8feeba40266762bbe805dbdbbdbc0cb12fc68ae6ff` |
 
+*Anonymity hygiene (after registration, before submission): the protocol file
+name and script/test path strings were neutralised, and the runner readme was
+shortened; no measurement code, data or threshold changed. The SHA-256 pins
+above record the files at registration.*
+
 ---
 
 ## Addendum A — exploratory delta=4.0 arm (registered 2026-12-25, after the pre-registered arm)
@@ -179,8 +177,8 @@ commit `8292251`, gamma=0.25, seeding_scheme=selfhash, h=4, select_green_tokens
 True, ignore_repeated_ngrams=True, normalizers=[], z_threshold=4.0; same 50×16
 sources, prompt, sampling, seed and per-batch seeding).
 
-- Runner: `code/scripts/eval_same_text_official_kgw.py` v2 adds `--delta`
-  (default 2.0, the pre-registered value, unchanged; SHA-256
+- Runner: `code/scripts/eval_same_text_official_kgw.py` adds `--delta`
+  (default 2.0, the pre-registered value, unchanged; SHA-256 at registration
   `4be1bde58a80c5d24426425d036a9cf256b5510d225e06bd7d7ba66d7c076e3d`).
 - Data: 800 `kgw_official` generations at delta=4.0 and a fresh 800 `none`
   null arm generated in the same session with the same seeding (the null does

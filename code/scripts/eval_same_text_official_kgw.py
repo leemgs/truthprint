@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Official KGW same-text arm (reviewer W5/Q4, R6 experiment 2A).
+"""Official KGW same-text arm on the same-text protocol.
 
-The reviewer asked for at least one *official* watermark implementation on the
-same text, after noting that every baseline in the paper is an own
-re-implementation.  This script runs the authors' reference implementation of
+This run adds an *official* watermark implementation on the same text, since
+the other comparison baselines are own re-implementations.  This script runs the authors' reference implementation of
 KGW (``jwkirchenbauer/lm-watermarking``, Apache-2.0, file
 ``extended_watermark_processor.py``) on the identical same-text protocol used
 by ``eval_same_text_7b.py``:
@@ -30,7 +29,7 @@ by ``eval_same_text_7b.py``:
   Wilson 95% CIs, ROC-AUC and the joint bootstrap CI.
 
 Pre-registered primary endpoint (H2A-a, see
-``paper/results/kgw_semstamp_official_r6_protocol.md``): the official KGW arm
+``paper/results/kgw_semstamp_official_protocol.md``): the official KGW arm
 reproduces the translation collapse iff cleaned-text document TPR@1%FPR >=
 0.80 (watermark sanity) and the mean across the five translation conditions is
 <= 0.20; a mean > 0.50 is a non-reproduction that would weaken the claim.

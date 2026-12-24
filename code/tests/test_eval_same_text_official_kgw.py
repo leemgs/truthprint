@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "paper" / "results"
-PROTOCOL = RESULTS / "kgw_semstamp_official_r6_protocol.md"
+PROTOCOL = RESULTS / "kgw_semstamp_official_protocol.md"
 
 
 def _load():

@@ -1,6 +1,6 @@
-# Official KGW arm on the same-text protocol: Qwen2.5-7B-Instruct (GPU T4 x2, R6 experiment 2A)
+# Official KGW arm on the same-text protocol: Qwen2.5-7B-Instruct (GPU T4 x2)
 
-Pre-registered protocol: `paper/results/kgw_semstamp_official_r6_protocol.md`
+Pre-registered protocol: `paper/results/kgw_semstamp_official_protocol.md`
 (committed before measurement; Addendum A registers the exploratory delta=4.0
 arm in `paper/results/same_text_official_kgw_delta4/`).
 
@@ -25,7 +25,7 @@ tokenized by the generating tokenizer; the official detector z-score is the
 statistic; the threshold is the `eval_same_text_7b.threshold_at_fpr` order
 statistic on the 50 unwatermarked null documents of the same condition.
 
-Run: Kaggle notebook `truthprint-r6-kgw` (`handoff/Truthprint_R6_OfficialKGW_Kaggle.ipynb`),
+Run: Kaggle notebook (`handoff/Truthprint_OfficialKGW_Kaggle.ipynb`),
 GPU T4 x2 with Internet On; torch 2.11.0+cu130, transformers 5.20.2,
 git bb78368 (see `run_meta.json`). Wall-clock: generation 4,656 s (1,600
 generations; the official self-salted processor dominates), translation 399 s

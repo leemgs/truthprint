@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""R3: document-level failure taxonomy of the 120 open-domain sentences.
+"""Document-level failure taxonomy of the 120 open-domain sentences.
 
-The v2 blind review (W1) asks for an exact failure taxonomy of the 120
-open-domain sentences (core6 paraphrase TPR 0.042, full9 document attribution
-0.062) and a diagnostic of when an invariant contract survives vs. collapses.
+This script gives an exact failure taxonomy of the 120 open-domain sentences
+(core6 paraphrase TPR 0.042, full9 document attribution 0.062) and a
+diagnostic of when an invariant contract survives vs. collapses.
 
 This script re-scores the committed open-domain extractions (X1, gemini-3.1-
 flash-lite; 05_extractions.jsonl) offline, with no new model call:
@@ -20,7 +20,7 @@ flash-lite; 05_extractions.jsonl) offline, with no new model call:
   * full9's 3/48 attributed units named explicitly (which documents/languages).
 
 Usage:
-    python3 scripts/eval_r3_open_taxonomy.py --out ../paper/results/r3_open_taxonomy
+    python3 scripts/eval_open_taxonomy.py --out ../paper/results/open_taxonomy
 """
 from __future__ import annotations
 
@@ -211,7 +211,7 @@ def run(out: Path | None = None) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 open-domain document-level failure taxonomy (X1, 120 sentences, 12 docs x 10)", ""]
+    L = ["# Open-domain document-level failure taxonomy (X1, 120 sentences, 12 docs x 10)", ""]
     L += ["| Contract | clean sent/doc | para sent/doc | transl. sent | transl. doc | full9-like units |",
           "|---|---|---|---|---|---|"]
     for c in ORDER:

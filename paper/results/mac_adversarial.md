@@ -1,4 +1,4 @@
-# R3 MAC-ledger adversarial simulation (realmt_b2, core6, tau=32)
+# MAC-ledger adversarial simulation (realmt_b2, core6, tau=32)
 
 ## 1. Replay / swap (id-addressed)
 

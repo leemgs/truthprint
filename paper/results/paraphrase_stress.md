@@ -1,4 +1,4 @@
-# R3 out-of-lexicon paraphrase stress curve (deterministic English wording)
+# Out-of-lexicon paraphrase stress curve (deterministic English wording)
 
 ## Family A_open_lexemes
 

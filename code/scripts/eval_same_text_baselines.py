@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""R3: same-text deterministic robust-hash baselines on the primary real-MT corpus.
+"""Same-text deterministic robust-hash baselines on the primary real-MT corpus.
 
-The v2 blind review (W3) objects that the comparison baselines are own
-re-implementations and that W4's KGW row is measured on GPT-2 free-form text
-while Truthprint is measured on template facts.  The paper already has a
-same-text, same-generator control on LLM-written text (Qwen2.5-7B and
-Mistral-7B) and a deterministic robust-hash run on those same-text caches
-(``eval_same_text_deterministic_baselines.py``).  This script closes the
-remaining substrate gap on the *primary* 4,800-translation corpus itself:
+The comparison baselines are own re-implementations and the W4 KGW row is
+measured on GPT-2 free-form text while Truthprint is measured on template
+facts.  The paper already has a same-text, same-generator control on
+LLM-written text (Qwen2.5-7B and Mistral-7B) and a deterministic robust-hash
+run on those same-text caches (``eval_same_text_deterministic_baselines.py``).
+This script closes the remaining substrate gap on the *primary*
+4,800-translation corpus itself:
 
   * register = the clean English template sentence of realmt_b2 (800 sentences
     in 50 documents of 16);
@@ -30,7 +30,7 @@ protocol of the committed same-text baseline script.  These are deterministic
 stand-ins, not official systems.
 
 Usage:
-    python3 scripts/eval_r3_same_text_baselines.py --out ../paper/results/r3_same_text_baselines
+    python3 scripts/eval_same_text_baselines.py --out ../paper/results/same_text_baselines
 """
 from __future__ import annotations
 
@@ -279,7 +279,7 @@ def run(out: Path | None = None) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 same-text deterministic baselines on the primary real-MT corpus (realmt_b2)", "",
+    L = ["# Same-text deterministic baselines on the primary real-MT corpus (realmt_b2)", "",
          "Register = clean English template sentence (800 sentences, 50 documents x 16); observe = its own NLLB translation in the six Sec. 8.3 conditions. "
          "Matched 1% per-sentence FPR on null sentence scores (300 x 16 draws per condition); document rule >= 8/16 id-free sentences; Wilson 95% CI. "
          f"Source extraction reproduces the gold core6 record on {r['source_extraction_reproduces_gold']:.3f} of the 800 sources.", "",

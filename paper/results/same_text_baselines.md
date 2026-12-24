@@ -1,4 +1,4 @@
-# R3 same-text deterministic baselines on the primary real-MT corpus (realmt_b2)
+# Same-text deterministic baselines on the primary real-MT corpus (realmt_b2)
 
 Register = clean English template sentence (800 sentences, 50 documents x 16); observe = its own NLLB translation in the six Sec. 8.3 conditions. Matched 1% per-sentence FPR on null sentence scores (300 x 16 draws per condition); document rule >= 8/16 id-free sentences; Wilson 95% CI. Source extraction reproduces the gold core6 record on 1.000 of the 800 sources.
 

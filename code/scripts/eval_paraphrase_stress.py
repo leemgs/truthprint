@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""R3: deterministic out-of-lexicon paraphrase stress curve (coverage-entropy boundary).
+"""Deterministic out-of-lexicon paraphrase stress curve (coverage-entropy boundary).
 
-The v2 blind review (W1) asks for stress tests / ablations quantifying
-parser/lexicon sensitivity and synonym/paraphrase perturbation.  The paper has
-the unseen-template stress check and the vocabulary-held-out curve; this script
-adds a rate sweep on the primary 800 English template sentences (realmt_b2)
+This script quantifies parser/lexicon sensitivity and synonym/paraphrase
+perturbation.  The paper has the unseen-template stress check and the
+vocabulary-held-out curve; this script adds a rate sweep on the primary 800
+English template sentences (realmt_b2)
 with deterministic meaning-preserving paraphrases that replace open-class
 wording with out-of-lexicon synonyms at rate p in {0, .25, .5, .75, 1}:
 
@@ -23,7 +23,7 @@ these predictions.  Deterministic English wording, not NLLB translation and
 not human paraphrase.
 
 Usage:
-    python3 scripts/eval_r3_paraphrase_stress.py --out ../paper/results/r3_paraphrase_stress
+    python3 scripts/eval_paraphrase_stress.py --out ../paper/results/paraphrase_stress
 """
 from __future__ import annotations
 
@@ -201,7 +201,7 @@ def run(out: Path | None = None, seed: int = 20261224) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 out-of-lexicon paraphrase stress curve (deterministic English wording)", ""]
+    L = ["# Out-of-lexicon paraphrase stress curve (deterministic English wording)", ""]
     for fam, curve in r["families"].items():
         L += [f"## Family {fam}", "",
               "| p | cat4 sent / doc | core6 sent (nominal / field-product pred) / doc | full9 sent (nominal / field-product pred) / doc | agent | patient | predicate | time | attrib. | caus. |",

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""R3: MAC-ledger adversarial simulation (replay, swap, nonce, key, repetition).
+"""MAC-ledger adversarial simulation (replay, swap, nonce, key, repetition).
 
-The v2 blind review (W4/Q5) asks for a formal threat model and exact bounds for
-nonce resolution, replay registries, key compromise, and cross-document
-collisions, plus verification of the repeated-contract (s=16) false-attribution
-rate (Table 53) and its sensitivity to the document rule.
+This script gives the formal threat model and exact bounds for nonce
+resolution, replay registries, key compromise, and cross-document collisions,
+plus verification of the repeated-contract (s=16) false-attribution rate and
+its sensitivity to the document rule.
 
 This script runs local, fully offline adversarial simulations on the primary
 real-MT corpus (realmt_b2) with the real HMAC-SHA256 tag of
@@ -35,7 +35,7 @@ real-MT corpus (realmt_b2) with the real HMAC-SHA256 tag of
      (measurement), whereas 9/7 attributes only to the 9-sentence source.
 
 Usage:
-    python3 scripts/eval_r3_mac_adversarial.py --out ../paper/results/r3_mac_adversarial
+    python3 scripts/eval_mac_adversarial.py --out ../paper/results/mac_adversarial
 """
 from __future__ import annotations
 
@@ -381,7 +381,7 @@ def run(out: Path | None = None) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 MAC-ledger adversarial simulation (realmt_b2, core6, tau=32)", ""]
+    L = ["# MAC-ledger adversarial simulation (realmt_b2, core6, tau=32)", ""]
     L += ["## 1. Replay / swap (id-addressed)", "",
           "| Condition | sentence swap accept [95% CI] | nonce-mismatch accept | genuine own replay |",
           "|---|---|---|---|"]

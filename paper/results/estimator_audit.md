@@ -1,4 +1,4 @@
-# R3 estimator audit: plug-in Rényi-2 vs bias-corrected collision floor
+# Estimator audit: plug-in Rényi-2 vs bias-corrected collision floor
 
 800-fact generator sample (seed 7); offline re-score.
 

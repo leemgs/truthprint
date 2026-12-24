@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""R3 reconciliation of the primary real-MT run (realmt_b2) and the W4 run.
+"""Reconciliation of the primary real-MT run (realmt_b2) and the W4 run.
 
-The v2 blind review (W6/Q1) notes that Sec. 8.3 reports core6 document
-attribution 0.90--1.00 and sentence TPR 0.619--0.901 (realmt_b2) whereas
-Table 6 (the W4 Kaggle run) reports Truthprint core6 0.660--1.000 and
-0.541--0.955 for the "same-run provenance" row, and asks whether the two use
-different source corpora and which is canonical.
+Sec. 8.3 reports core6 document attribution 0.90--1.00 and sentence TPR
+0.619--0.901 (realmt_b2) whereas Table 6 (the W4 Kaggle run) reports
+Truthprint core6 0.660--1.000 and 0.541--0.955 for the "same-run provenance"
+row; this script determines whether the two use different source corpora and
+which is canonical.
 
 This script re-scores BOTH committed corpora with the identical evaluator
 (frozen Stage-2 six-language lexicon, same contract field lists, same
@@ -26,7 +26,7 @@ This script re-scores BOTH committed corpora with the identical evaluator
     sampling variability of a single 50-document draw.
 
 Usage:
-    python3 scripts/eval_r3_corpus_reconciliation.py --out ../paper/results/r3_corpus_reconciliation
+    python3 scripts/eval_corpus_reconciliation.py --out ../paper/results/corpus_reconciliation
 """
 from __future__ import annotations
 
@@ -232,7 +232,7 @@ def run(out: Path | None = None) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 corpus reconciliation: primary realmt_b2 vs W4 run (identical evaluator)", ""]
+    L = ["# Corpus reconciliation: primary realmt_b2 vs W4 run (identical evaluator)", ""]
     L += [f"Primary: {r['notes']['primary']}",
           f"Secondary: {r['notes']['secondary']}",
           f"Evaluator: {r['notes']['evaluator']}", ""]

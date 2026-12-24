@@ -1,4 +1,4 @@
-# R3 open-domain document-level failure taxonomy (X1, 120 sentences, 12 docs x 10)
+# Open-domain document-level failure taxonomy (X1, 120 sentences, 12 docs x 10)
 
 | Contract | clean sent/doc | para sent/doc | transl. sent | transl. doc | full9-like units |
 |---|---|---|---|---|---|

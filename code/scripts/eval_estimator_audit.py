@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""R3 audit: separate the plug-in Rényi-2 entropy from the bias-corrected floor.
+"""Audit: separate the plug-in Rényi-2 entropy from the bias-corrected floor.
 
-The v2 blind review (W6/Q4) objects that the abstract and Sec. 7.2 pair a
-"7.29-bit contract" with a "$5.15\\times10^{-3}$ floor", although
+The abstract and Sec. 7.2 pair a "7.29-bit contract" with a
+"$5.15\\times10^{-3}$ floor", although
 2^{-7.29} = 6.39e-3, while Table 21 lists a crossover of 7.60 bits for the same
 floor.  The two numbers are two estimators of the same collision probability:
 
@@ -27,7 +27,7 @@ This script (fully offline, no model, no network):
      (when it is stable, when it can go non-positive, and the residual bias).
 
 Usage:
-    python3 scripts/eval_r3_estimator_audit.py --out ../paper/results/r3_estimator_audit
+    python3 scripts/eval_estimator_audit.py --out ../paper/results/estimator_audit
 """
 from __future__ import annotations
 
@@ -239,7 +239,7 @@ def run(out: Path | None = None) -> dict:
 
 
 def render_md(r: dict) -> str:
-    L = ["# R3 estimator audit: plug-in Rényi-2 vs bias-corrected collision floor", "",
+    L = ["# Estimator audit: plug-in Rényi-2 vs bias-corrected collision floor", "",
          f"800-fact generator sample (seed {r['seed']}); offline re-score.", "",
          "| Contract | distinct | c_hat (plug-in) | H2_hat bits | f_C (unbiased) | H2_deg bits | crossover tau* | c_hat - f_C | (1-f_C)/n |",
          "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]

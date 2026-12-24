@@ -1,8 +1,9 @@
-"""R3 review-response results (v2 blind review W1-W6/Q1-Q5).
+"""Strengthening results (estimator audit, corpus reconciliation, same-text
+baselines, MAC adversarial, open taxonomy, paraphrase stress).
 
-Pins the committed JSONs of the 2026-12-24 R3 strengthening work
-(r3_estimator_audit, r3_corpus_reconciliation, r3_same_text_baselines,
-r3_mac_adversarial, r3_open_taxonomy, r3_paraphrase_stress) and the paper
+Pins the committed JSONs of the strengthening work
+(estimator_audit, corpus_reconciliation, same_text_baselines,
+mac_adversarial, open_taxonomy, paraphrase_stress) and the paper
 strings that quote them.
 """
 import importlib.util
@@ -33,7 +34,7 @@ def _mod(name):
 
 
 def test_estimator_audit_separates_plugin_and_bias_corrected():
-    d = _load("r3_estimator_audit.json")
+    d = _load("estimator_audit.json")
     c = d["contracts"]["core6"]
     # plug-in Rényi-2 (7.29 bits) vs bias-corrected floor (5.15e-3 -> 7.60 bits)
     assert abs(c["H2_hat"] - 7.289) < 1e-2
@@ -56,7 +57,7 @@ def test_estimator_audit_separates_plugin_and_bias_corrected():
 
 
 def test_corpus_reconciliation_table6_vs_sec83():
-    d = _load("r3_corpus_reconciliation.json")
+    d = _load("corpus_reconciliation.json")
     assert d["primary"]["committed_check"]["matches"] is True
     assert d["secondary_w4"]["committed_check"]["matches"] is True
     assert d["overlap"]["shared_doc_fact_sets"] == 0
@@ -79,7 +80,7 @@ def test_corpus_reconciliation_table6_vs_sec83():
 
 
 def test_same_text_deterministic_baselines_on_realmt_b2():
-    d = _load("r3_same_text_baselines.json")
+    d = _load("same_text_baselines.json")
     assert d["source_extraction_reproduces_gold"] == 1.0
     md = d["conditions"]
     for cond in ("rt", "ko", "hi", "zh", "ar", "de"):
@@ -95,7 +96,7 @@ def test_same_text_deterministic_baselines_on_realmt_b2():
 
 
 def test_mac_adversarial_simulation_numbers():
-    d = _load("r3_mac_adversarial.json")
+    d = _load("mac_adversarial.json")
     for cond, row in d["replay_swap"].items():
         assert row["nonce_mismatch_accept"][0] == 0.0
         assert row["sent_swap_accept"][0] < 0.02
@@ -113,7 +114,7 @@ def test_mac_adversarial_simulation_numbers():
     assert rc["splice_document_rule_ideal"]["9"]["share_a"] == 1.0
     assert rc["splice_document_rule_ideal"]["9"]["share_b"] == 0.0
     # module-level exact model reproduces the committed dependence_budget values
-    mod = _mod("eval_r3_mac_adversarial")
+    mod = _mod("eval_mac_adversarial")
     exact = mod.occupancy_enumeration()
     for s in ("1", "2", "4", "8", "16"):
         assert abs(exact[s]["pair_false_attribution"]
@@ -121,7 +122,7 @@ def test_mac_adversarial_simulation_numbers():
 
 
 def test_open_domain_document_taxonomy_matches_table_3():
-    d = _load("r3_open_taxonomy.json")
+    d = _load("open_taxonomy.json")
     sl = d["sentence_level"]
     assert abs(sl["core6"]["para"]["rate"][0] - 0.042) < 1e-3
     assert abs(sl["core6"]["clean"]["rate"][0] - 0.767) < 1e-3
@@ -138,7 +139,7 @@ def test_open_domain_document_taxonomy_matches_table_3():
 
 
 def test_paraphrase_stress_curve_follows_field_product_boundary():
-    d = _load("r3_paraphrase_stress.json")
+    d = _load("paraphrase_stress.json")
     a = d["families"]["A_open_lexemes"]
     b = d["families"]["B_wider_wording"]
     # open-lexeme perturbation: cat4 stays perfect, core6/full9 collapse
@@ -159,15 +160,15 @@ def test_paraphrase_stress_curve_follows_field_product_boundary():
                 assert abs(meas - pred) <= 0.02 + 0.02 * pred, (p, contract, meas, pred)
 
 
-def test_paper_quotes_r3_numbers_and_estimator_separation():
+def test_paper_quotes_strengthening_numbers_and_estimator_separation():
     tex = _paper_tex()
-    # v2 review Q4 / W6 estimator separation picked up in the body
+    # estimator separation picked up in the body
     assert "bias-corrected" in tex
     assert "plug-in" in tex.lower()
     for s in ("f_{\\mathcal C}{=}5.15\\times10^{-3}", "7.60"):
         assert s in tex, s
     # Table 6 footnote / results map and new appendix results are referenced
-    for s in ("tab:r3map", "tab:r3fprsummary", "app:r3estimator",
-              "app:r3recon", "app:r3stb", "app:r3mac", "app:r3taxonomy",
-              "app:r3stress", "app:r3artifact"):
+    for s in ("tab:resultsmap", "tab:fprsummary", "app:estimator",
+              "app:recon", "app:stb", "app:mac", "app:opentaxonomy",
+              "app:stress", "app:artifact"):
         assert s in tex, s

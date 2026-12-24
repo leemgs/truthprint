@@ -1,6 +1,6 @@
 # Exploratory post-hoc official KGW arm at delta=4.0 (Addendum A)
 
-Protocol: `paper/results/kgw_semstamp_official_r6_protocol.md` **Addendum A**
+Protocol: `paper/results/kgw_semstamp_official_protocol.md` **Addendum A**
 (committed as `ee9159c` before this run). Identical to the pre-registered
 delta=2.0 arm (`paper/results/same_text_official_kgw/`) in everything except
 **delta 2.0 -> 4.0**:
@@ -16,8 +16,8 @@ delta=2.0 arm (`paper/results/same_text_official_kgw/`) in everything except
   translations into ko, ar, de, zh, hi; same document z-score, order-statistic
   thresholds on the 50 null documents and statistics.
 
-Run: Kaggle notebook `truthprint-r6-kgw-delta4`
-(`handoff/Truthprint_R6_OfficialKGW_Delta4_Kaggle.ipynb`), GPU T4 x2 with
+Run: Kaggle notebook
+(`handoff/Truthprint_OfficialKGW_Delta4_Kaggle.ipynb`), GPU T4 x2 with
 Internet On; torch 2.11.0+cu130, transformers 5.20.2, git ee9159c (same runner
 as the primary arm plus the `--delta` option; `run_meta.json`). Wall-clock:
 generation 4,474 s, translation 363 s, scoring 16 s; about 1.4 h (2.9 GPU-h of
