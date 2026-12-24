@@ -33,7 +33,7 @@ INCLUDE = [
     "paper/results/*",
     "data/*",
     "human_eval_packet/*",
-    "DATA_CARD.md",
+    "DATA_CARD.md", "CACHE_SCHEMA_AUDIT.md",
     "paper/acl_main.tex", "paper/references.bib", "paper/acl.sty", "paper/acl_natbib.bst",
     "paper/tools/ink_audit.py", "paper/tools/check_refs.py",
     "handoff/*.ipynb", "handoff/schemas/*", "handoff/samples/*", "handoff/validate_handoff.py",
