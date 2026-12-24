@@ -161,3 +161,38 @@ budget cap for the KGW kernel **≤ 3.5 GPU-hours** of the 9.13 h remaining.
 | official `extended_watermark_processor.py` @ `8292251` | `a07b845b5f483c4e12123f6b51dcb2f327b5c01e6a30899febd4fc71fd6b30bc` |
 | official `alternative_prf_schemes.py` @ `8292251` | `f330a63b6994821e5dd2ae454d5dc5a473cb6fa912b2a2ffbe92253ad7355554` |
 | official `normalizers.py` @ `8292251` | `ce1c25759f777fdb32a34f8feeba40266762bbe805dbdbbdbc0cb12fc68ae6ff` |
+
+---
+
+## Addendum A — exploratory delta=4.0 arm (registered 2026-12-25, after the pre-registered arm)
+
+The pre-registered arm above (delta=2.0) was executed and scored once:
+clean document TPR@1%FPR = 0.060 (AUC 0.707), mean translation TPR@1% = 0.016
+(AUC 0.469–0.542), verdict `SANITY_FAIL_CLEAN_BELOW_0.80`. The official README
+(`jwkirchenbauer/lm-watermarking`) notes that "models that are overconfident,
+such as instruction-tuned models, may benefit from choosing a larger delta
+value" and that a moderate delta in [0.5, 2.0] is the general default.
+
+Before running it, we register one **exploratory, post-hoc** arm that changes
+**only delta 2.0 → 4.0** (all other settings identical to §1–§2: official
+commit `8292251`, gamma=0.25, seeding_scheme=selfhash, h=4, select_green_tokens
+True, ignore_repeated_ngrams=True, normalizers=[], z_threshold=4.0; same 50×16
+sources, prompt, sampling, seed and per-batch seeding).
+
+- Runner: `code/scripts/eval_same_text_official_kgw.py` v2 adds `--delta`
+  (default 2.0, the pre-registered value, unchanged; SHA-256
+  `4be1bde58a80c5d24426425d036a9cf256b5510d225e06bd7d7ba66d7c076e3d`).
+- Data: 800 `kgw_official` generations at delta=4.0 and a fresh 800 `none`
+  null arm generated in the same session with the same seeding (the null does
+  not depend on delta); NLLB-200-distilled-600M translations into ko, ar, de,
+  zh, hi (4,000 new translations); results in a separate directory
+  `paper/results/same_text_official_kgw_delta4/`.
+- Analysis: identical to §3 (official detector document z, order-statistic
+  threshold on the 50 null documents, TPR@1%/5% with Wilson 95% CI, joint
+  bootstrap CI, ROC-AUC, z>4). Reported **only as exploratory**; it does not
+  change the pre-registered verdict of §3.
+- Exploratory reading: whether the same two-part criterion (clean TPR@1% ≥ 0.80
+  and mean translation TPR@1% ≤ 0.20; > 0.50 non-reproduction) holds when the
+  official delta is raised for the overconfident instruction-tuned generator.
+  Also recorded: text-change rate relative to the `none` arm (identical sentence
+  pairs) and the mean unique scored 4-grams per document.

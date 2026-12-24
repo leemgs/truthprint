@@ -45,6 +45,15 @@ def test_protocol_document_records_the_same_frozen_values():
         assert needle in text, needle
 
 
+def test_protocol_addendum_registers_the_exploratory_delta4_arm():
+    text = PROTOCOL.read_text(encoding="utf-8")
+    assert "Addendum A" in text
+    assert "exploratory" in text.lower()
+    assert "4.0" in text and "--delta" in text
+    assert "4be1bde58a80c5d24426425d036a9cf256b5510d225e06bd7d7ba66d7c076e3d" in text
+    assert "same_text_official_kgw_delta4" in text
+
+
 def _res(clean_tpr: float, tprs: list[float]):
     conds = ["ko", "ar", "de", "zh", "hi"]
     conditions = {"clean": {"Official KGW": {"tpr_at_1pct_fpr": [clean_tpr, 0.0, 1.0]}}}

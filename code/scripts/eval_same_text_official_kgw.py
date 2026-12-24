@@ -136,7 +136,7 @@ def repo_sha(repo_dir: str | None) -> str | None:
         return None
 
 
-def official_protocol_block(ewp, official_repo: str) -> dict:
+def official_protocol_block(ewp, official_repo: str, delta: float = DELTA) -> dict:
     """The exact official-implementation settings, read from the instance."""
     return {
         "repo": OFFICIAL_REPO,
@@ -151,7 +151,7 @@ def official_protocol_block(ewp, official_repo: str) -> dict:
         "context_width": 4,
         "hash_key": 15485863,
         "gamma": GAMMA,
-        "delta": DELTA,
+        "delta": delta,
         "select_green_tokens": SELECT_GREEN_TOKENS,
         "detector_normalizers": list(DETECTOR_NORMALIZERS),
         "ignore_repeated_ngrams": DETECTOR_IGNORE_REPEATED_NGRAMS,
@@ -161,17 +161,17 @@ def official_protocol_block(ewp, official_repo: str) -> dict:
     }
 
 
-def make_processor(ewp, tok):
+def make_processor(ewp, tok, delta: float = DELTA):
     vocab = list(tok.get_vocab().values())
     return ewp.WatermarkLogitsProcessor(
-        vocab=vocab, gamma=GAMMA, delta=DELTA,
+        vocab=vocab, gamma=GAMMA, delta=delta,
         seeding_scheme=SEEDING_SCHEME, select_green_tokens=SELECT_GREEN_TOKENS)
 
 
-def make_detector(ewp, tok, device):
+def make_detector(ewp, tok, device, delta: float = DELTA):
     vocab = list(tok.get_vocab().values())
     return ewp.WatermarkDetector(
-        vocab=vocab, gamma=GAMMA, delta=DELTA,
+        vocab=vocab, gamma=GAMMA, delta=delta,
         seeding_scheme=SEEDING_SCHEME, select_green_tokens=SELECT_GREEN_TOKENS,
         device=device, tokenizer=tok, z_threshold=DETECTOR_Z_THRESHOLD,
         normalizers=list(DETECTOR_NORMALIZERS),
@@ -182,7 +182,7 @@ def make_detector(ewp, tok, device):
 def generate(sources: list[dict], work: Path, seed: int,
              gen_model: str = DEFAULT_GEN_MODEL, quant: str = "auto",
              batch_size: int = 8, official_repo: str = "",
-             max_new_tokens: int = 60) -> dict:
+             max_new_tokens: int = 60, delta: float = DELTA) -> dict:
     """Generate the unwatermarked null and the official-KGW arm per sentence."""
     import torch
     from transformers import LogitsProcessorList
@@ -195,7 +195,7 @@ def generate(sources: list[dict], work: Path, seed: int,
         return _gen_meta(existing, gen_model, quant)
 
     tok, model, device, quant_eff = st7.load_generator(gen_model, quant=quant)
-    wm = make_processor(ewp, tok)
+    wm = make_processor(ewp, tok, delta=delta)
     input_device = torch.device(device)
     eos = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
 
@@ -293,14 +293,14 @@ def summarize_primary(res: dict, conds: list[str]) -> dict:
 def score(sources: list[dict], work: Path, conds: list[str],
           gen_model: str = DEFAULT_GEN_MODEL, official_repo: str = "",
           resamples: int = DEFAULT_RESAMPLES, bootstrap_seed: int = 13,
-          out_prefix: Path | None = None) -> dict:
+          out_prefix: Path | None = None, delta: float = DELTA) -> dict:
     import torch
     from transformers import AutoTokenizer
 
     ewp = import_official(official_repo)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(gen_model)
-    det = make_detector(ewp, tok, device)
+    det = make_detector(ewp, tok, device, delta=delta)
 
     gens = base.read_jsonl(work / "generations.jsonl")
     trans = base.read_jsonl(work / "translations.jsonl")
@@ -323,7 +323,7 @@ def score(sources: list[dict], work: Path, conds: list[str],
         "benchmark": "same-text protocol of eval_same_text_7b.py (50 realmt_b2 documents x 16 sentences)",
         "protocol": {
             "variants": list(VARIANTS),
-            "official": official_protocol_block(ewp, official_repo),
+            "official": official_protocol_block(ewp, official_repo, delta=delta),
             "fpr_levels": FPR_LEVELS,
             "threshold_rule": "threshold_at_fpr: smallest t with P(null > t) <= fpr "
                               "(order statistic of the 50 unwatermarked null documents)",
@@ -454,6 +454,8 @@ def main() -> int:
     ap.add_argument("--resamples", type=int, default=DEFAULT_RESAMPLES)
     ap.add_argument("--model", default=DEFAULT_GEN_MODEL)
     ap.add_argument("--quant", choices=["auto", "none", "8bit", "4bit"], default="auto")
+    ap.add_argument("--delta", type=float, default=DELTA,
+                    help="official logit bias delta (default 2.0; 4.0 is the post-hoc exploratory arm)")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--translate-batch-size", type=int, default=16)
     ap.add_argument("--work", required=True)
@@ -468,7 +470,7 @@ def main() -> int:
     if args.stage in ("all", "generate"):
         gen_meta = generate(sources, work, args.seed, gen_model=args.model,
                             quant=args.quant, batch_size=args.batch_size,
-                            official_repo=args.official_repo)
+                            official_repo=args.official_repo, delta=args.delta)
         print("[generate] meta:", json.dumps(gen_meta), flush=True)
     if args.stage in ("all", "translate"):
         st7.translate(work, args.conds, batch_size=args.translate_batch_size)
@@ -476,7 +478,8 @@ def main() -> int:
         res = score(sources, work, args.conds, gen_model=args.model,
                     official_repo=args.official_repo, resamples=args.resamples,
                     bootstrap_seed=args.bootstrap_seed,
-                    out_prefix=Path(args.out) if args.out else None)
+                    out_prefix=Path(args.out) if args.out else None,
+                    delta=args.delta)
         if gen_meta is not None:
             res["generation"] = gen_meta
             if args.out:
