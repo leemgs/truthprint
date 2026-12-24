@@ -1,0 +1,429 @@
+{
+  "n_facts": 800,
+  "seed": 7,
+  "definitions": {
+    "c_hat": "plug-in collision mass sum_v p_hat(v)^2 (biased upward)",
+    "H2_hat": "-log2(c_hat): plug-in Renyi-2 entropy in bits (7.29 for core6)",
+    "f_C": "unbiased pairwise collision probability (n c_hat - 1)/(n - 1) = sum c(c-1)/(n(n-1)); the floor used in Proposition 4",
+    "H2_deg": "-log2(f_C): bias-corrected collision entropy in bits = entropy crossover for a tag",
+    "crossover_tau_star": "log2(1/f_C): tag length below which the 2^-tau term exceeds f_C",
+    "identity": "c_hat - f_C = (1 - f_C)/n (so at n=800 the gap is about 1/800 = 1.25e-3)"
+  },
+  "core6_identity_check": {
+    "H2_hat_bits": 7.28912195,
+    "c_hat": 0.00639375,
+    "2^-H2_hat": 0.00639375,
+    "f_C": 0.00515019,
+    "H2_deg_bits": 7.60115926,
+    "2^-H2_deg": 0.00515019,
+    "crossover_tau_star_bits": 7.60115926,
+    "H2_deg_equals_crossover": true
+  },
+  "contracts": {
+    "cat4": {
+      "n": 800,
+      "distinct": 48,
+      "c_hat": 0.02238438,
+      "f_C": 0.02116083,
+      "H2_hat": 5.48136415,
+      "H2_deg": 5.56246024,
+      "crossover_tau_star": 5.56246024,
+      "identity_gap": 0.00122355,
+      "identity_expected": 0.00122355,
+      "two_pow_minus_H2_hat": 0.02238437,
+      "two_pow_minus_H2_deg": 0.02116083,
+      "ci": {
+        "f_C_se": 0.0004653,
+        "f_C_lo": 0.02024884,
+        "f_C_hi": 0.02207282,
+        "H2_deg_lo": 5.50158543,
+        "H2_deg_hi": 5.62601727,
+        "crossover_lo": 5.50158543,
+        "crossover_hi": 5.62601727,
+        "note": "95% normal interval from the order-2 U-statistic SE; delta-method transform for -log2(f_C)."
+      }
+    },
+    "cat6": {
+      "n": 800,
+      "distinct": 360,
+      "c_hat": 0.00354688,
+      "f_C": 0.00229975,
+      "H2_hat": 8.1392358,
+      "H2_deg": 8.76430744,
+      "crossover_tau_star": 8.76430744,
+      "identity_gap": 0.00124713,
+      "identity_expected": 0.00124713,
+      "two_pow_minus_H2_hat": 0.00354687,
+      "two_pow_minus_H2_deg": 0.00229975,
+      "ci": {
+        "f_C_se": 0.0001426,
+        "f_C_lo": 0.00202025,
+        "f_C_hi": 0.00257925,
+        "H2_deg_lo": 8.59883306,
+        "H2_deg_hi": 8.9512504,
+        "crossover_lo": 8.59883306,
+        "crossover_hi": 8.9512504,
+        "note": "95% normal interval from the order-2 U-statistic SE; delta-method transform for -log2(f_C)."
+      }
+    },
+    "core6": {
+      "n": 800,
+      "distinct": 191,
+      "c_hat": 0.00639375,
+      "f_C": 0.00515019,
+      "H2_hat": 7.28912195,
+      "H2_deg": 7.60115926,
+      "crossover_tau_star": 7.60115926,
+      "identity_gap": 0.00124356,
+      "identity_expected": 0.00124356,
+      "two_pow_minus_H2_hat": 0.00639375,
+      "two_pow_minus_H2_deg": 0.00515019,
+      "ci": {
+        "f_C_se": 0.00022536,
+        "f_C_lo": 0.00470848,
+        "f_C_hi": 0.00559189,
+        "H2_deg_lo": 7.48244764,
+        "H2_deg_hi": 7.730522,
+        "crossover_lo": 7.48244764,
+        "crossover_hi": 7.730522,
+        "note": "95% normal interval from the order-2 U-statistic SE; delta-method transform for -log2(f_C)."
+      }
+    },
+    "robust7": {
+      "n": 800,
+      "distinct": 436,
+      "c_hat": 0.002975,
+      "f_C": 0.00172716,
+      "H2_hat": 8.39289462,
+      "H2_deg": 9.17738343,
+      "crossover_tau_star": 9.17738343,
+      "identity_gap": 0.00124784,
+      "identity_expected": 0.00124784,
+      "two_pow_minus_H2_hat": 0.002975,
+      "two_pow_minus_H2_deg": 0.00172716,
+      "ci": {
+        "f_C_se": 0.00012738,
+        "f_C_lo": 0.00147749,
+        "f_C_hi": 0.00197682,
+        "H2_deg_lo": 8.98259955,
+        "H2_deg_hi": 9.40263252,
+        "crossover_lo": 8.98259955,
+        "crossover_hi": 9.40263252,
+        "note": "95% normal interval from the order-2 U-statistic SE; delta-method transform for -log2(f_C)."
+      }
+    },
+    "full9": {
+      "n": 800,
+      "distinct": 748,
+      "c_hat": 0.001425,
+      "f_C": 0.00017522,
+      "H2_hat": 9.45482237,
+      "H2_deg": 12.47855296,
+      "crossover_tau_star": 12.47855296,
+      "identity_gap": 0.00124978,
+      "identity_expected": 0.00124978,
+      "two_pow_minus_H2_hat": 0.001425,
+      "two_pow_minus_H2_deg": 0.00017522,
+      "ci": {
+        "f_C_se": 4.149e-05,
+        "f_C_lo": 9.389e-05,
+        "f_C_hi": 0.00025655,
+        "H2_deg_lo": 11.92849756,
+        "H2_deg_hi": 13.37863009,
+        "crossover_lo": 11.92849756,
+        "crossover_hi": 13.37863009,
+        "note": "95% normal interval from the order-2 U-statistic SE; delta-method transform for -log2(f_C)."
+      }
+    }
+  },
+  "generator_replicates": {
+    "reps": 200,
+    "n": 800,
+    "seed0": 1000,
+    "contracts": {
+      "cat4": {
+        "c_hat": {
+          "mean": 0.02205522,
+          "lo": 0.02162813,
+          "hi": 0.02257281
+        },
+        "f_C": {
+          "mean": 0.02083126,
+          "lo": 0.02040363,
+          "hi": 0.0213495
+        },
+        "H2_hat": {
+          "mean": 5.50282453,
+          "lo": 5.46927005,
+          "hi": 5.53094759
+        },
+        "H2_deg": {
+          "mean": 5.58520557,
+          "lo": 5.549654,
+          "hi": 5.61503038
+        }
+      },
+      "cat6": {
+        "c_hat": {
+          "mean": 0.00356356,
+          "lo": 0.00340609,
+          "hi": 0.00376891
+        },
+        "f_C": {
+          "mean": 0.00231646,
+          "lo": 0.00215879,
+          "hi": 0.00252206
+        },
+        "H2_hat": {
+          "mean": 8.13289893,
+          "lo": 8.05163842,
+          "hi": 8.1976662
+        },
+        "H2_deg": {
+          "mean": 8.75489174,
+          "lo": 8.63118247,
+          "hi": 8.85556003
+        }
+      },
+      "core6": {
+        "c_hat": {
+          "mean": 0.00645353,
+          "lo": 0.00622484,
+          "hi": 0.00669703
+        },
+        "f_C": {
+          "mean": 0.00521004,
+          "lo": 0.00498107,
+          "hi": 0.00545385
+        },
+        "H2_hat": {
+          "mean": 7.27596643,
+          "lo": 7.2222626,
+          "hi": 7.32774668
+        },
+        "H2_deg": {
+          "mean": 7.58490544,
+          "lo": 7.51850967,
+          "hi": 7.6493286
+        }
+      },
+      "robust7": {
+        "c_hat": {
+          "mean": 0.00298447,
+          "lo": 0.00284688,
+          "hi": 0.00311594
+        },
+        "f_C": {
+          "mean": 0.00173664,
+          "lo": 0.00159887,
+          "hi": 0.00186827
+        },
+        "H2_hat": {
+          "mean": 8.3887381,
+          "lo": 8.32611827,
+          "hi": 8.45640514
+        },
+        "H2_deg": {
+          "mean": 9.1707549,
+          "lo": 9.06407991,
+          "hi": 9.2887284
+        }
+      },
+      "full9": {
+        "c_hat": {
+          "mean": 0.00139606,
+          "lo": 0.00135,
+          "hi": 0.00144383
+        },
+        "f_C": {
+          "mean": 0.00014625,
+          "lo": 0.00010013,
+          "hi": 0.00019407
+        },
+        "H2_hat": {
+          "mean": 9.4846159,
+          "lo": 9.43588535,
+          "hi": 9.53282488
+        },
+        "H2_deg": {
+          "mean": 12.75777614,
+          "lo": 12.33113448,
+          "hi": 13.28590788
+        }
+      }
+    }
+  },
+  "nonuniform_probe": {
+    "rows": [
+      {
+        "K": 48,
+        "alpha": 1.0,
+        "n": 120,
+        "reps": 300,
+        "true_c_mean": 0.04094617,
+        "true_H2_mean": 4.62329313,
+        "plugin_mean": 0.04933704,
+        "plugin_rel_bias": 0.2049,
+        "corrected_mean": 0.04134827,
+        "corrected_rel_bias": 0.0098,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 48,
+        "alpha": 1.0,
+        "n": 800,
+        "reps": 300,
+        "true_c_mean": 0.04050945,
+        "true_H2_mean": 4.63500621,
+        "plugin_mean": 0.04166256,
+        "plugin_rel_bias": 0.0285,
+        "corrected_mean": 0.04046314,
+        "corrected_rel_bias": -0.0011,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      },
+      {
+        "K": 48,
+        "alpha": 0.3,
+        "n": 120,
+        "reps": 300,
+        "true_c_mean": 0.08472296,
+        "true_H2_mean": 3.60474449,
+        "plugin_mean": 0.0937875,
+        "plugin_rel_bias": 0.107,
+        "corrected_mean": 0.08617227,
+        "corrected_rel_bias": 0.0171,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 48,
+        "alpha": 0.3,
+        "n": 800,
+        "reps": 300,
+        "true_c_mean": 0.08612076,
+        "true_H2_mean": 3.58903209,
+        "plugin_mean": 0.08741316,
+        "plugin_rel_bias": 0.015,
+        "corrected_mean": 0.08627099,
+        "corrected_rel_bias": 0.0017,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      },
+      {
+        "K": 48,
+        "alpha": 0.1,
+        "n": 120,
+        "reps": 300,
+        "true_c_mean": 0.19154203,
+        "true_H2_mean": 2.47799612,
+        "plugin_mean": 0.19976065,
+        "plugin_rel_bias": 0.0429,
+        "corrected_mean": 0.19303595,
+        "corrected_rel_bias": 0.0078,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 48,
+        "alpha": 0.1,
+        "n": 800,
+        "reps": 300,
+        "true_c_mean": 0.19089226,
+        "true_H2_mean": 2.47098277,
+        "plugin_mean": 0.19234318,
+        "plugin_rel_bias": 0.0076,
+        "corrected_mean": 0.19133234,
+        "corrected_rel_bias": 0.0023,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      },
+      {
+        "K": 192,
+        "alpha": 1.0,
+        "n": 120,
+        "reps": 75,
+        "true_c_mean": 0.01034023,
+        "true_H2_mean": 6.60018615,
+        "plugin_mean": 0.01883519,
+        "plugin_rel_bias": 0.8215,
+        "corrected_mean": 0.0105901,
+        "corrected_rel_bias": 0.0242,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 192,
+        "alpha": 1.0,
+        "n": 800,
+        "reps": 75,
+        "true_c_mean": 0.01036315,
+        "true_H2_mean": 6.59527687,
+        "plugin_mean": 0.01154567,
+        "plugin_rel_bias": 0.1141,
+        "corrected_mean": 0.01030855,
+        "corrected_rel_bias": -0.0053,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      },
+      {
+        "K": 192,
+        "alpha": 0.3,
+        "n": 120,
+        "reps": 75,
+        "true_c_mean": 0.0226559,
+        "true_H2_mean": 5.47793548,
+        "plugin_mean": 0.03125926,
+        "plugin_rel_bias": 0.3797,
+        "corrected_mean": 0.02311858,
+        "corrected_rel_bias": 0.0204,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 192,
+        "alpha": 0.3,
+        "n": 800,
+        "reps": 75,
+        "true_c_mean": 0.02218937,
+        "true_H2_mean": 5.5154088,
+        "plugin_mean": 0.02353092,
+        "plugin_rel_bias": 0.0605,
+        "corrected_mean": 0.0223088,
+        "corrected_rel_bias": 0.0054,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      },
+      {
+        "K": 192,
+        "alpha": 0.1,
+        "n": 120,
+        "reps": 75,
+        "true_c_mean": 0.05500934,
+        "true_H2_mean": 4.23916736,
+        "plugin_mean": 0.06267593,
+        "plugin_rel_bias": 0.1394,
+        "corrected_mean": 0.05479925,
+        "corrected_rel_bias": -0.0038,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00833333
+      },
+      {
+        "K": 192,
+        "alpha": 0.1,
+        "n": 800,
+        "reps": 75,
+        "true_c_mean": 0.05477392,
+        "true_H2_mean": 4.24031318,
+        "plugin_mean": 0.05605333,
+        "plugin_rel_bias": 0.0234,
+        "corrected_mean": 0.05487192,
+        "corrected_rel_bias": 0.0018,
+        "corrected_nonpositive_share": 0.0,
+        "typical_bias_1_over_n": 0.00125
+      }
+    ],
+    "note": "Dirichlet(alpha,...,alpha) weights over K contract values; gamma draws are normalized. The correction is unbiased in expectation but can be non-positive when f_C <= 1/n (share reported), which is the applicability boundary of Lemma bias."
+  }
+}

@@ -1,0 +1,1867 @@
+{
+  "n_sentences": 120,
+  "n_docs": 12,
+  "doc_len": 10,
+  "sentence_level": {
+    "cat4": {
+      "clean": {
+        "pass": 92,
+        "n": 120,
+        "rate": [
+          0.7667,
+          0.6834,
+          0.8333
+        ]
+      },
+      "para": {
+        "pass": 81,
+        "n": 120,
+        "rate": [
+          0.675,
+          0.5869,
+          0.7522
+        ]
+      },
+      "ko": {
+        "pass": 87,
+        "n": 120,
+        "rate": [
+          0.725,
+          0.6391,
+          0.797
+        ]
+      },
+      "zh": {
+        "pass": 94,
+        "n": 120,
+        "rate": [
+          0.7833,
+          0.7015,
+          0.8476
+        ]
+      },
+      "de": {
+        "pass": 91,
+        "n": 120,
+        "rate": [
+          0.7583,
+          0.6745,
+          0.8261
+        ]
+      },
+      "ar": {
+        "pass": 92,
+        "n": 120,
+        "rate": [
+          0.7667,
+          0.6834,
+          0.8333
+        ]
+      }
+    },
+    "cat6": {
+      "clean": {
+        "pass": 79,
+        "n": 120,
+        "rate": [
+          0.6583,
+          0.5697,
+          0.7371
+        ]
+      },
+      "para": {
+        "pass": 60,
+        "n": 120,
+        "rate": [
+          0.5,
+          0.4119,
+          0.5881
+        ]
+      },
+      "ko": {
+        "pass": 76,
+        "n": 120,
+        "rate": [
+          0.6333,
+          0.5442,
+          0.7142
+        ]
+      },
+      "zh": {
+        "pass": 81,
+        "n": 120,
+        "rate": [
+          0.675,
+          0.5869,
+          0.7522
+        ]
+      },
+      "de": {
+        "pass": 73,
+        "n": 120,
+        "rate": [
+          0.6083,
+          0.5189,
+          0.691
+        ]
+      },
+      "ar": {
+        "pass": 78,
+        "n": 120,
+        "rate": [
+          0.65,
+          0.5612,
+          0.7295
+        ]
+      }
+    },
+    "core6": {
+      "clean": {
+        "pass": 92,
+        "n": 120,
+        "rate": [
+          0.7667,
+          0.6834,
+          0.8333
+        ]
+      },
+      "para": {
+        "pass": 5,
+        "n": 120,
+        "rate": [
+          0.0417,
+          0.0179,
+          0.0938
+        ]
+      },
+      "ko": {
+        "pass": 41,
+        "n": 120,
+        "rate": [
+          0.3417,
+          0.2629,
+          0.4303
+        ]
+      },
+      "zh": {
+        "pass": 41,
+        "n": 120,
+        "rate": [
+          0.3417,
+          0.2629,
+          0.4303
+        ]
+      },
+      "de": {
+        "pass": 41,
+        "n": 120,
+        "rate": [
+          0.3417,
+          0.2629,
+          0.4303
+        ]
+      },
+      "ar": {
+        "pass": 50,
+        "n": 120,
+        "rate": [
+          0.4167,
+          0.3324,
+          0.5061
+        ]
+      }
+    },
+    "robust7": {
+      "clean": {
+        "pass": 91,
+        "n": 120,
+        "rate": [
+          0.7583,
+          0.6745,
+          0.8261
+        ]
+      },
+      "para": {
+        "pass": 4,
+        "n": 120,
+        "rate": [
+          0.0333,
+          0.013,
+          0.0826
+        ]
+      },
+      "ko": {
+        "pass": 41,
+        "n": 120,
+        "rate": [
+          0.3417,
+          0.2629,
+          0.4303
+        ]
+      },
+      "zh": {
+        "pass": 41,
+        "n": 120,
+        "rate": [
+          0.3417,
+          0.2629,
+          0.4303
+        ]
+      },
+      "de": {
+        "pass": 36,
+        "n": 120,
+        "rate": [
+          0.3,
+          0.2253,
+          0.3872
+        ]
+      },
+      "ar": {
+        "pass": 49,
+        "n": 120,
+        "rate": [
+          0.4083,
+          0.3246,
+          0.4978
+        ]
+      }
+    },
+    "full9": {
+      "clean": {
+        "pass": 73,
+        "n": 120,
+        "rate": [
+          0.6083,
+          0.5189,
+          0.691
+        ]
+      },
+      "para": {
+        "pass": 2,
+        "n": 120,
+        "rate": [
+          0.0167,
+          0.0046,
+          0.0587
+        ]
+      },
+      "ko": {
+        "pass": 26,
+        "n": 120,
+        "rate": [
+          0.2167,
+          0.1524,
+          0.2985
+        ]
+      },
+      "zh": {
+        "pass": 19,
+        "n": 120,
+        "rate": [
+          0.1583,
+          0.1038,
+          0.2341
+        ]
+      },
+      "de": {
+        "pass": 20,
+        "n": 120,
+        "rate": [
+          0.1667,
+          0.1106,
+          0.2435
+        ]
+      },
+      "ar": {
+        "pass": 32,
+        "n": 120,
+        "rate": [
+          0.2667,
+          0.1957,
+          0.3521
+        ]
+      }
+    }
+  },
+  "document_level": {
+    "cat4": {
+      "clean": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "para": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "ko": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "zh": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "de": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "ar": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "trans_pooled": {
+        "attributed": 48,
+        "units": 48,
+        "rate": [
+          1.0,
+          0.9259,
+          1.0
+        ]
+      }
+    },
+    "cat6": {
+      "clean": {
+        "attributed": 11,
+        "units": 12,
+        "rate": [
+          0.9167,
+          0.6461,
+          0.9851
+        ]
+      },
+      "para": {
+        "attributed": 7,
+        "units": 12,
+        "rate": [
+          0.5833,
+          0.3195,
+          0.8067
+        ]
+      },
+      "ko": {
+        "attributed": 10,
+        "units": 12,
+        "rate": [
+          0.8333,
+          0.552,
+          0.953
+        ]
+      },
+      "zh": {
+        "attributed": 11,
+        "units": 12,
+        "rate": [
+          0.9167,
+          0.6461,
+          0.9851
+        ]
+      },
+      "de": {
+        "attributed": 11,
+        "units": 12,
+        "rate": [
+          0.9167,
+          0.6461,
+          0.9851
+        ]
+      },
+      "ar": {
+        "attributed": 11,
+        "units": 12,
+        "rate": [
+          0.9167,
+          0.6461,
+          0.9851
+        ]
+      },
+      "trans_pooled": {
+        "attributed": 43,
+        "units": 48,
+        "rate": [
+          0.8958,
+          0.7783,
+          0.9547
+        ]
+      }
+    },
+    "core6": {
+      "clean": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "para": {
+        "attributed": 0,
+        "units": 12,
+        "rate": [
+          0.0,
+          0.0,
+          0.2425
+        ]
+      },
+      "ko": {
+        "attributed": 3,
+        "units": 12,
+        "rate": [
+          0.25,
+          0.0889,
+          0.5323
+        ]
+      },
+      "zh": {
+        "attributed": 2,
+        "units": 12,
+        "rate": [
+          0.1667,
+          0.047,
+          0.448
+        ]
+      },
+      "de": {
+        "attributed": 3,
+        "units": 12,
+        "rate": [
+          0.25,
+          0.0889,
+          0.5323
+        ]
+      },
+      "ar": {
+        "attributed": 4,
+        "units": 12,
+        "rate": [
+          0.3333,
+          0.1381,
+          0.6094
+        ]
+      },
+      "trans_pooled": {
+        "attributed": 12,
+        "units": 48,
+        "rate": [
+          0.25,
+          0.1492,
+          0.3878
+        ]
+      }
+    },
+    "robust7": {
+      "clean": {
+        "attributed": 12,
+        "units": 12,
+        "rate": [
+          1.0,
+          0.7575,
+          1.0
+        ]
+      },
+      "para": {
+        "attributed": 0,
+        "units": 12,
+        "rate": [
+          0.0,
+          0.0,
+          0.2425
+        ]
+      },
+      "ko": {
+        "attributed": 3,
+        "units": 12,
+        "rate": [
+          0.25,
+          0.0889,
+          0.5323
+        ]
+      },
+      "zh": {
+        "attributed": 2,
+        "units": 12,
+        "rate": [
+          0.1667,
+          0.047,
+          0.448
+        ]
+      },
+      "de": {
+        "attributed": 2,
+        "units": 12,
+        "rate": [
+          0.1667,
+          0.047,
+          0.448
+        ]
+      },
+      "ar": {
+        "attributed": 4,
+        "units": 12,
+        "rate": [
+          0.3333,
+          0.1381,
+          0.6094
+        ]
+      },
+      "trans_pooled": {
+        "attributed": 11,
+        "units": 48,
+        "rate": [
+          0.2292,
+          0.1331,
+          0.3654
+        ]
+      }
+    },
+    "full9": {
+      "clean": {
+        "attributed": 10,
+        "units": 12,
+        "rate": [
+          0.8333,
+          0.552,
+          0.953
+        ]
+      },
+      "para": {
+        "attributed": 0,
+        "units": 12,
+        "rate": [
+          0.0,
+          0.0,
+          0.2425
+        ]
+      },
+      "ko": {
+        "attributed": 1,
+        "units": 12,
+        "rate": [
+          0.0833,
+          0.0149,
+          0.3539
+        ]
+      },
+      "zh": {
+        "attributed": 0,
+        "units": 12,
+        "rate": [
+          0.0,
+          0.0,
+          0.2425
+        ]
+      },
+      "de": {
+        "attributed": 0,
+        "units": 12,
+        "rate": [
+          0.0,
+          0.0,
+          0.2425
+        ]
+      },
+      "ar": {
+        "attributed": 2,
+        "units": 12,
+        "rate": [
+          0.1667,
+          0.047,
+          0.448
+        ]
+      },
+      "trans_pooled": {
+        "attributed": 3,
+        "units": 48,
+        "rate": [
+          0.0625,
+          0.0215,
+          0.1684
+        ]
+      }
+    }
+  },
+  "failure_taxonomy": {
+    "cat4": {
+      "clean": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "para": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "ko": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "zh": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "de": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "ar": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      }
+    },
+    "core6": {
+      "clean": {
+        "failed_units": 0,
+        "majority_cause_counts": {},
+        "field_mismatch_counts": {},
+        "units": []
+      },
+      "para": {
+        "failed_units": 12,
+        "majority_cause_counts": {
+          "open_only": 11,
+          "both": 1
+        },
+        "field_mismatch_counts": {
+          "predicate": 112,
+          "agent": 48,
+          "attribution": 3,
+          "time_dir": 17,
+          "quantity": 1,
+          "polarity": 22
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 2,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 6,
+              "both": 4
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 8,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 8,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD05",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 5,
+              "both": 5
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 6,
+              "both": 3,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 0,
+            "causes": {
+              "both": 4,
+              "open_only": 6
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 4,
+            "causes": {
+              "both": 4,
+              "open_only": 2
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          }
+        ]
+      },
+      "ko": {
+        "failed_units": 9,
+        "majority_cause_counts": {
+          "open_only": 8,
+          "both": 1
+        },
+        "field_mismatch_counts": {
+          "predicate": 25,
+          "agent": 44,
+          "time_dir": 17,
+          "quantity": 2,
+          "polarity": 9,
+          "attribution": 4
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 6,
+              "both": 1,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 1,
+            "causes": {
+              "abstention": 1,
+              "open_only": 5,
+              "closed_only": 2,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 3,
+              "both": 1,
+              "closed_only": 2
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "both": 2,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 2,
+            "causes": {
+              "closed_only": 1,
+              "open_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 4,
+            "causes": {
+              "closed_only": 1,
+              "both": 3,
+              "open_only": 2
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 3,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "both": 2,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 2,
+              "both": 2
+            }
+          }
+        ]
+      },
+      "zh": {
+        "failed_units": 10,
+        "majority_cause_counts": {
+          "open_only": 10
+        },
+        "field_mismatch_counts": {
+          "predicate": 22,
+          "agent": 45,
+          "time_dir": 15,
+          "polarity": 11,
+          "attribution": 1
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 5,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 2,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 6,
+              "both": 2,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 4,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 3,
+            "causes": {
+              "both": 1,
+              "open_only": 5,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 3,
+            "causes": {
+              "closed_only": 2,
+              "both": 2,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 3,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 7,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 4,
+              "both": 2,
+              "closed_only": 2
+            }
+          }
+        ]
+      },
+      "de": {
+        "failed_units": 9,
+        "majority_cause_counts": {
+          "open_only": 8,
+          "both": 1
+        },
+        "field_mismatch_counts": {
+          "predicate": 28,
+          "agent": 36,
+          "time_dir": 15,
+          "polarity": 10,
+          "quantity": 1,
+          "attribution": 2
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 1,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 3
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 1,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "both": 2,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 3,
+            "causes": {
+              "closed_only": 2,
+              "open_only": 4,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 2,
+            "causes": {
+              "both": 2,
+              "open_only": 6
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 4,
+            "causes": {
+              "both": 2,
+              "open_only": 2,
+              "closed_only": 2
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 1,
+              "both": 3
+            }
+          }
+        ]
+      },
+      "ar": {
+        "failed_units": 8,
+        "majority_cause_counts": {
+          "open_only": 7,
+          "both": 1
+        },
+        "field_mismatch_counts": {
+          "predicate": 20,
+          "agent": 30,
+          "polarity": 9,
+          "time_dir": 12,
+          "quantity": 1,
+          "attribution": 1
+        },
+        "units": [
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 3,
+              "closed_only": 2,
+              "both": 1,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 5,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 7
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 4,
+              "both": 2,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 4,
+            "causes": {
+              "closed_only": 1,
+              "open_only": 4,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 4,
+            "causes": {
+              "both": 2,
+              "closed_only": 2,
+              "open_only": 2
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 1,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 4
+            }
+          }
+        ]
+      }
+    },
+    "full9": {
+      "clean": {
+        "failed_units": 2,
+        "majority_cause_counts": {
+          "closed_only": 2
+        },
+        "field_mismatch_counts": {
+          "patient": 1,
+          "causation": 7,
+          "polarity": 2,
+          "time_dir": 2
+        },
+        "units": [
+          {
+            "doc": "OD03",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 1,
+              "closed_only": 5
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 4,
+            "causes": {
+              "closed_only": 6
+            }
+          }
+        ]
+      },
+      "para": {
+        "failed_units": 12,
+        "majority_cause_counts": {
+          "both": 7,
+          "open_only": 5
+        },
+        "field_mismatch_counts": {
+          "predicate": 112,
+          "modality": 8,
+          "patient": 74,
+          "agent": 48,
+          "causation": 17,
+          "attribution": 3,
+          "time_dir": 17,
+          "quantity": 1,
+          "polarity": 22
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 4,
+              "both": 5,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 0,
+            "causes": {
+              "both": 7,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 0,
+            "causes": {
+              "both": 7,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 5,
+              "both": 5
+            }
+          },
+          {
+            "doc": "OD05",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 4,
+              "both": 6
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 0,
+            "causes": {
+              "both": 6,
+              "open_only": 3,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 0,
+            "causes": {
+              "both": 5,
+              "open_only": 5
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 2,
+            "causes": {
+              "both": 5,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          }
+        ]
+      },
+      "ko": {
+        "failed_units": 11,
+        "majority_cause_counts": {
+          "open_only": 8,
+          "closed_only": 1,
+          "both": 2
+        },
+        "field_mismatch_counts": {
+          "agent": 48,
+          "predicate": 28,
+          "patient": 39,
+          "causation": 14,
+          "time_dir": 19,
+          "quantity": 2,
+          "polarity": 9,
+          "attribution": 4
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 1,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 1,
+            "causes": {
+              "abstention": 1,
+              "open_only": 5,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 3,
+              "closed_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 6,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD05",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 3,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 1,
+            "causes": {
+              "both": 5,
+              "open_only": 3,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 1,
+            "causes": {
+              "both": 3,
+              "open_only": 6
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 3,
+            "causes": {
+              "both": 4,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 3,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "both": 2,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 6,
+              "closed_only": 2,
+              "both": 2
+            }
+          }
+        ]
+      },
+      "zh": {
+        "failed_units": 12,
+        "majority_cause_counts": {
+          "open_only": 10,
+          "both": 2
+        },
+        "field_mismatch_counts": {
+          "predicate": 24,
+          "patient": 45,
+          "agent": 52,
+          "time_dir": 17,
+          "causation": 14,
+          "polarity": 11,
+          "attribution": 1
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "both": 3,
+              "open_only": 3,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 2,
+            "causes": {
+              "both": 2,
+              "open_only": 3,
+              "closed_only": 3
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 7,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD05",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 2,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 1,
+            "causes": {
+              "both": 6,
+              "open_only": 3
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 1,
+            "causes": {
+              "both": 1,
+              "open_only": 7,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 2,
+            "causes": {
+              "closed_only": 2,
+              "both": 2,
+              "open_only": 4
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 7,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 8,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 0,
+            "causes": {
+              "open_only": 6,
+              "both": 2,
+              "closed_only": 2
+            }
+          }
+        ]
+      },
+      "de": {
+        "failed_units": 12,
+        "majority_cause_counts": {
+          "open_only": 10,
+          "closed_only": 1,
+          "both": 1
+        },
+        "field_mismatch_counts": {
+          "predicate": 33,
+          "patient": 45,
+          "agent": 45,
+          "time_dir": 18,
+          "causation": 13,
+          "polarity": 11,
+          "quantity": 1,
+          "modality": 10,
+          "attribution": 2
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 1,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "both": 2,
+              "open_only": 3,
+              "closed_only": 2
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 3,
+              "both": 3,
+              "closed_only": 1,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 5,
+              "closed_only": 2,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD05",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 2,
+              "both": 2,
+              "closed_only": 3
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 1,
+            "causes": {
+              "both": 4,
+              "open_only": 3,
+              "closed_only": 2
+            }
+          },
+          {
+            "doc": "OD07",
+            "n_pass": 1,
+            "causes": {
+              "closed_only": 2,
+              "open_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 0,
+            "causes": {
+              "both": 2,
+              "open_only": 7,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 1,
+            "causes": {
+              "both": 3,
+              "open_only": 5,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 4,
+            "causes": {
+              "open_only": 4,
+              "both": 1,
+              "closed_only": 1
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 7,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 1,
+            "causes": {
+              "open_only": 4,
+              "closed_only": 1,
+              "both": 4
+            }
+          }
+        ]
+      },
+      "ar": {
+        "failed_units": 10,
+        "majority_cause_counts": {
+          "both": 3,
+          "open_only": 7
+        },
+        "field_mismatch_counts": {
+          "agent": 36,
+          "patient": 40,
+          "causation": 13,
+          "predicate": 23,
+          "time_dir": 15,
+          "polarity": 9,
+          "quantity": 2,
+          "modality": 1,
+          "attribution": 2
+        },
+        "units": [
+          {
+            "doc": "OD01",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 2,
+              "closed_only": 1,
+              "both": 4
+            }
+          },
+          {
+            "doc": "OD02",
+            "n_pass": 3,
+            "causes": {
+              "both": 3,
+              "open_only": 2,
+              "closed_only": 1,
+              "abstention": 1
+            }
+          },
+          {
+            "doc": "OD03",
+            "n_pass": 1,
+            "causes": {
+              "closed_only": 2,
+              "open_only": 4,
+              "both": 3
+            }
+          },
+          {
+            "doc": "OD04",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 7,
+              "both": 1
+            }
+          },
+          {
+            "doc": "OD06",
+            "n_pass": 1,
+            "causes": {
+              "both": 4,
+              "closed_only": 3,
+              "open_only": 2
+            }
+          },
+          {
+            "doc": "OD08",
+            "n_pass": 3,
+            "causes": {
+              "both": 2,
+              "open_only": 5
+            }
+          },
+          {
+            "doc": "OD09",
+            "n_pass": 1,
+            "causes": {
+              "both": 2,
+              "closed_only": 2,
+              "open_only": 5
+            }
+          },
+          {
+            "doc": "OD10",
+            "n_pass": 3,
+            "causes": {
+              "open_only": 5,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD11",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 6,
+              "both": 2
+            }
+          },
+          {
+            "doc": "OD12",
+            "n_pass": 2,
+            "causes": {
+              "open_only": 4,
+              "both": 1,
+              "closed_only": 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "full9_attributed_units": [
+    "ko:OD07",
+    "ar:OD05",
+    "ar:OD07"
+  ],
+  "binomial_prediction": {
+    "cat4": {
+      "clean": {
+        "sentence_tpr": 0.7667,
+        "predicted_doc_attr": 0.986,
+        "measured_doc_attr": 1.0
+      },
+      "para": {
+        "sentence_tpr": 0.675,
+        "predicted_doc_attr": 0.9317,
+        "measured_doc_attr": 1.0
+      },
+      "trans_pooled": {
+        "sentence_tpr": 0.7583,
+        "predicted_doc_attr": 0.9833,
+        "measured_doc_attr": 1.0
+      }
+    },
+    "cat6": {
+      "clean": {
+        "sentence_tpr": 0.6583,
+        "predicted_doc_attr": 0.9146,
+        "measured_doc_attr": 0.9167
+      },
+      "para": {
+        "sentence_tpr": 0.5,
+        "predicted_doc_attr": 0.623,
+        "measured_doc_attr": 0.5833
+      },
+      "trans_pooled": {
+        "sentence_tpr": 0.6417,
+        "predicted_doc_attr": 0.8949,
+        "measured_doc_attr": 0.8958
+      }
+    },
+    "core6": {
+      "clean": {
+        "sentence_tpr": 0.7667,
+        "predicted_doc_attr": 0.986,
+        "measured_doc_attr": 1.0
+      },
+      "para": {
+        "sentence_tpr": 0.0417,
+        "predicted_doc_attr": 0.0,
+        "measured_doc_attr": 0.0
+      },
+      "trans_pooled": {
+        "sentence_tpr": 0.3604,
+        "predicted_doc_attr": 0.2718,
+        "measured_doc_attr": 0.25
+      }
+    },
+    "robust7": {
+      "clean": {
+        "sentence_tpr": 0.7583,
+        "predicted_doc_attr": 0.9833,
+        "measured_doc_attr": 1.0
+      },
+      "para": {
+        "sentence_tpr": 0.0333,
+        "predicted_doc_attr": 0.0,
+        "measured_doc_attr": 0.0
+      },
+      "trans_pooled": {
+        "sentence_tpr": 0.3479,
+        "predicted_doc_attr": 0.244,
+        "measured_doc_attr": 0.2292
+      }
+    },
+    "full9": {
+      "clean": {
+        "sentence_tpr": 0.6083,
+        "predicted_doc_attr": 0.8474,
+        "measured_doc_attr": 0.8333
+      },
+      "para": {
+        "sentence_tpr": 0.0167,
+        "predicted_doc_attr": 0.0,
+        "measured_doc_attr": 0.0
+      },
+      "trans_pooled": {
+        "sentence_tpr": 0.2021,
+        "predicted_doc_attr": 0.0342,
+        "measured_doc_attr": 0.0625
+      }
+    }
+  }
+}

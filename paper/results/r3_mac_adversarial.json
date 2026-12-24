@@ -1,0 +1,402 @@
+{
+  "key_bits": 32,
+  "nonce": {
+    "reuse_same_k_n_same_local_id_tag_collision_share": [
+      0.00576531,
+      0.00479792,
+      0.00692639
+    ],
+    "fresh_nonce_per_doc_duplicate_tags": 0,
+    "fresh_nonce_pairs": 6000,
+    "birthday_upper_bound": {
+      "16": {
+        "1000": 0.999510323279,
+        "100000": 1.0,
+        "1000000": 1.0
+      },
+      "32": {
+        "1000": 0.000116292144,
+        "100000": 0.687809461339,
+        "1000000": 1.0
+      },
+      "64": {
+        "1000": 0.0,
+        "100000": 2.71e-10,
+        "1000000": 2.7105e-08
+      },
+      "128": {
+        "1000": 0.0,
+        "100000": 0.0,
+        "1000000": 0.0
+      }
+    }
+  },
+  "contract": "core6",
+  "n_docs": 50,
+  "n_sent": 800,
+  "replay_swap": {
+    "rt": {
+      "sent_swap_accept": [
+        0.00375,
+        0.00127614,
+        0.01096689
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.72,
+        0.68789182,
+        0.75000548
+      ]
+    },
+    "ko": {
+      "sent_swap_accept": [
+        0.00375,
+        0.00127614,
+        0.01096689
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.68375,
+        0.6507139,
+        0.71502986
+      ]
+    },
+    "hi": {
+      "sent_swap_accept": [
+        0.00375,
+        0.00127614,
+        0.01096689
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.90125,
+        0.87862042,
+        0.92004454
+      ]
+    },
+    "zh": {
+      "sent_swap_accept": [
+        0.0025,
+        0.00068586,
+        0.00906912
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.66625,
+        0.63284774,
+        0.69806328
+      ]
+    },
+    "ar": {
+      "sent_swap_accept": [
+        0.00375,
+        0.00127614,
+        0.01096689
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.61875,
+        0.58460199,
+        0.65176303
+      ]
+    },
+    "de": {
+      "sent_swap_accept": [
+        0.01,
+        0.00507569,
+        0.01960761
+      ],
+      "nonce_mismatch_accept": [
+        0.0,
+        0.0,
+        0.00477888
+      ],
+      "genuine_own_accept": [
+        0.85,
+        0.82358665,
+        0.87306814
+      ]
+    }
+  },
+  "idfree_cross_document": {
+    "conditions": {
+      "rt": {
+        "sent_any_entry_match": [
+          0.74625,
+          0.7149681,
+          0.77517831
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      },
+      "ko": {
+        "sent_any_entry_match": [
+          0.70375,
+          0.67119662,
+          0.73435599
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      },
+      "hi": {
+        "sent_any_entry_match": [
+          0.90125,
+          0.87862042,
+          0.92004454
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      },
+      "zh": {
+        "sent_any_entry_match": [
+          0.66625,
+          0.63284774,
+          0.69806328
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      },
+      "ar": {
+        "sent_any_entry_match": [
+          0.7825,
+          0.75259901,
+          0.80970093
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      },
+      "de": {
+        "sent_any_entry_match": [
+          0.85375,
+          0.8275737,
+          0.87654524
+        ],
+        "doc_false_pairs": 0,
+        "doc_pairs": 2450
+      }
+    },
+    "pooled_false_pairs": 0,
+    "pooled_pairs": 14700
+  },
+  "key_compromise": {
+    "entries_under_one_key": 800,
+    "forged_accept_with_key": [
+      1.0,
+      0.98115467,
+      1.0
+    ],
+    "random_tag_accept_without_key": [
+      0.0,
+      0.0,
+      1.921e-05
+    ],
+    "tag_space_bound_2^-tau": 2.3283064365386963e-10
+  },
+  "repeated_contract": {
+    "exact_uniform": {
+      "1": {
+        "blocks": 16,
+        "blocks_needed": 8,
+        "pair_false_attribution": 1.278e-05
+      },
+      "2": {
+        "blocks": 8,
+        "blocks_needed": 4,
+        "pair_false_attribution": 0.00224418
+      },
+      "4": {
+        "blocks": 4,
+        "blocks_needed": 2,
+        "pair_false_attribution": 0.03461671
+      },
+      "8": {
+        "blocks": 2,
+        "blocks_needed": 1,
+        "pair_false_attribution": 0.15387194
+      },
+      "16": {
+        "blocks": 1,
+        "blocks_needed": 1,
+        "pair_false_attribution": 0.08015592
+      }
+    },
+    "mc_uniform_200k": {
+      "1": {
+        "trials": 1000000,
+        "hits": 15,
+        "rate": 1.5e-05,
+        "ci": [
+          1.5e-05,
+          9.09e-06,
+          2.475e-05
+        ]
+      },
+      "2": {
+        "trials": 200000,
+        "hits": 468,
+        "rate": 0.00234,
+        "ci": [
+          0.00234,
+          0.00213759,
+          0.00256153
+        ]
+      },
+      "4": {
+        "trials": 200000,
+        "hits": 6903,
+        "rate": 0.034515,
+        "ci": [
+          0.034515,
+          0.03372386,
+          0.03532402
+        ]
+      },
+      "8": {
+        "trials": 200000,
+        "hits": 30903,
+        "rate": 0.154515,
+        "ci": [
+          0.154515,
+          0.15293758,
+          0.15610569
+        ]
+      },
+      "16": {
+        "trials": 200000,
+        "hits": 15998,
+        "rate": 0.07999,
+        "ci": [
+          0.07999,
+          0.07880915,
+          0.08118699
+        ]
+      }
+    },
+    "empirical_real_ledger_100k": {
+      "1": {
+        "trials": 100000,
+        "hits": 8,
+        "rate": 8e-05,
+        "ci": [
+          8e-05,
+          4.054e-05,
+          0.00015787
+        ]
+      },
+      "2": {
+        "trials": 100000,
+        "hits": 512,
+        "rate": 0.00512,
+        "ci": [
+          0.00512,
+          0.00469626,
+          0.00558176
+        ]
+      },
+      "4": {
+        "trials": 100000,
+        "hits": 5309,
+        "rate": 0.05309,
+        "ci": [
+          0.05309,
+          0.05171743,
+          0.05449691
+        ]
+      },
+      "8": {
+        "trials": 100000,
+        "hits": 18980,
+        "rate": 0.1898,
+        "ci": [
+          0.1898,
+          0.18738145,
+          0.19224238
+        ]
+      },
+      "16": {
+        "trials": 100000,
+        "hits": 10024,
+        "rate": 0.10024,
+        "ci": [
+          0.10024,
+          0.09839396,
+          0.10211675
+        ]
+      }
+    },
+    "splice_document_rule_ideal": {
+      "8": {
+        "pairs": 2450,
+        "both": 2450,
+        "only_a": 0,
+        "only_b": 0,
+        "neither": 0,
+        "share_both": 1.0,
+        "share_a": 1.0,
+        "share_b": 1.0
+      },
+      "9": {
+        "pairs": 2450,
+        "both": 0,
+        "only_a": 2450,
+        "only_b": 0,
+        "neither": 0,
+        "share_both": 0.0,
+        "share_a": 1.0,
+        "share_b": 0.0
+      }
+    },
+    "splice_document_rule_ko": {
+      "8": {
+        "pairs": 2450,
+        "both": 2,
+        "only_a": 96,
+        "only_b": 96,
+        "neither": 2256,
+        "share_both": 0.0008,
+        "share_a": 0.04,
+        "share_b": 0.04
+      },
+      "9": {
+        "pairs": 2450,
+        "both": 0,
+        "only_a": 588,
+        "only_b": 0,
+        "neither": 1862,
+        "share_both": 0.0,
+        "share_a": 0.24,
+        "share_b": 0.0
+      }
+    }
+  },
+  "union_bound_over_N_documents": {
+    "formula": "N * B_C(16); B_C(16) = pair false attribution at s=1 (1.28e-5)",
+    "N_values": {
+      "50": 0.0006388,
+      "1050": 0.01332945,
+      "10050": 0.12053351,
+      "100050": 0.72158631
+    },
+    "note": "union bound; matches Table 63 any-of-50 6.4e-4 at N=50"
+  }
+}
