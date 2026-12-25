@@ -550,7 +550,7 @@
  },
  "nested_doc_cv": {
   "n_folds": 10,
-  "rule": "admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-free document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}",
+  "rule": "admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4, entry supplied); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}; the id-free majority tail (q=1-(1-f)^16) is reported separately in eval_contract_roles.py",
   "folds": [
    {
     "fold": 0,

@@ -233,12 +233,16 @@ def loss_from_tpr(tpr):
 
 
 def doc_null_bound(f: float, threshold: float, n: int = 16, tau: int = 32) -> float:
-    """Analytic id-free document-null bound for a contract with floor f (Prop. 4).
+    """Analytic id-addressed document-null bound for a contract with floor f.
 
-    One unrelated sentence passes an unrelated registered entry with probability
-    a = f + (1 - f) 2^-tau (Proposition 4); a document is attributed when at
-    least ceil(threshold * n) of its n sentences do, so the per-document-pair
-    bound is the binomial upper tail P[Bin(n, a) >= ceil(threshold n)].
+    In id-addressed verification the ledger entry is supplied out of band, so
+    one unrelated sentence reproduces its tag with probability
+    a = f + (1 - f) 2^-tau (Lemma 3 / Proposition 4); a document is attributed
+    when at least ceil(threshold * n) of its n sentences do, so the
+    per-document-pair bound is the binomial upper tail
+    P[Bin(n, a) >= ceil(threshold n)].  (Under id-free search the applicable
+    pair null is the Proposition 4 majority tail with q = 1-(1-f)^n, which is
+    much larger; see ``eval_contract_roles.py``.)
     """
     p = f + (1.0 - f) * (2.0 ** -tau)
     k = int(math.ceil(threshold * n - 1e-9))
@@ -263,8 +267,9 @@ def select_rule(dev_stats, contract_names=CONTRACT_ORDER, thresholds=THRESHOLDS)
     """Pre-registered selection rule on a development split.
 
     Admissible iff (i) L_max(C) <= 1 bit on dev (Corollary 1 one-bit budget)
-    and (ii) the analytic id-free document-null bound P[Bin(16, f_C) >=
-    ceil(16 t)] <= 1e-9 per document pair (Proposition 4 floor f_C = 2^-H2(C)).
+    and (ii) the analytic id-addressed document-null bound P[Bin(16, a) >=
+    ceil(16 t)] <= 1e-9 per document pair with a = f_C + (1-f_C)2^-32
+    (Lemma 3 / Proposition 4 with the ledger entry supplied out of band).
     Objective: maximize mean dev document attribution; tie-break higher
     H2(C), then the stricter threshold.
     """
@@ -398,10 +403,11 @@ def nested_doc_cv(facts, docs, flags_by_contract, fact_h2, n_folds=10):
         }
     return {
         "n_folds": n_folds,
-        "rule": ("admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-free document-null "
-                 "bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4); "
+        "rule": ("admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addressed document-null "
+                 "bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4, entry supplied); "
                  "objective: maximize mean dev document attribution; tie-break higher H2(C), then "
-                 "stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}"),
+                 "stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}; "
+                 "the id-free majority tail (q=1-(1-f)^16) is reported separately in eval_contract_roles.py"),
         "folds": fold_rows,
         "selection_counts": dict(sel_contracts),
         "heldout_doc_attribution": {"pooled": pooled, "cluster_boot_ci": ci,

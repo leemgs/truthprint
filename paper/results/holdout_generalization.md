@@ -24,7 +24,7 @@ Offline re-extraction from `paper/results/realmt_b2` (800 facts, 4,800 NLLB tran
 
 ## Nested selection (pre-registered rule)
 
-Rule: admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-free document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}
+Rule: admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4, ledger entry supplied); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}; the id-free majority tail (q=1-(1-f)^16) is reported separately in contract_roles.md
 
 - selections over 10 document folds: {'cat4': 9, 'core6': 1}
 - held-out document attribution: **0.993333** (298/300), cluster-bootstrap 95% CI [0.993333, 0.983333, 1.0]
