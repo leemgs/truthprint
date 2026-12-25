@@ -37,10 +37,10 @@ def test_operating_point_table_separates_id_addressed_and_id_free():
     table = tex[tex.rindex("\\begin{table}", 0, i):tex.index("\\end{table}", i)]
     for s in ("id-addressed: verification, entry supplied",
               "id-free: detection, search over the ledger",
-              "Sentence FPR ($\\tau{=}32$) & $2.12{\\times}10^{-2}$ (pred.) & 0.0041 [0.00404,0.00417]",
+              "Sentence FPR ($\\tau{=}32$) & 0.0201 [0.0200,0.0203] & 0.0041 [0.00404,0.00417]",
               "Doc attribution $8/16$ & --- & 0.90--1.00",
               "False pairs; sent.\\ match & --- & 0/2,450 per cond.; 0.66--0.89",
-              "Null/pair id-free $8/16$ & $6.2{\\times}10^{-2}$ & $1.1{\\times}10^{-5}$"):
+              "Null/pair id-free $8/16$ & $0.0505^{\\dagger}$ & $1.1{\\times}10^{-5}$"):
         assert s in table, s
     assert "no id-free operating point" in tex
 

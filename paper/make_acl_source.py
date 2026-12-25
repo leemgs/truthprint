@@ -57,7 +57,8 @@ def render() -> str:
     source = SOURCE.read_text(encoding="utf-8")
     body = source[source.index(r"\begin{document}") :]
     body = body.replace(IEEE_KEYWORDS, ACL_KEYWORDS)
-    body = body.replace("\n\\balance\n", "\n")
+    # The balance command sits at the very end of main.tex (after the last
+    # appendix text); keep it there so the final text page is balanced.
     # ACL uses the official author-year style (acl.sty + acl_natbib.bst) via
     # BibTeX; the IEEE build keeps its manual numeric bibliography.
     start = body.index(r"\begin{thebibliography}")

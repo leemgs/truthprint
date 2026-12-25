@@ -105,6 +105,7 @@ python3 scripts/eval_multilingual.py ../paper/results/realmt_b2          # Stage
 python3 scripts/eval_provenance.py   ../paper/results/realmt_b2          # authentication by contract
 python3 scripts/eval_ledger_search.py ../paper/results/realmt_b2         # verification without an identifier
 python3 scripts/eval_ledger_scale.py ../paper/results/realmt_b2 --validate   # ledgers up to 100,050 documents
+python3 scripts/eval_cat4_measured_fpr.py --folder ../paper/results/realmt_b2 --out ../paper/results/cat4_measured_fpr   # measured cat4 FPR and id-free ledger-size envelope (App. W part D)
 python3 scripts/eval_handoff.py      ../paper/results/realmt_b2 --objective   # surface-carrier parse coverage
 pip install model2vec   # optional embedding backend for the baselines below
 python3 scripts/eval_semantic_baselines.py --b2 ../paper/results/realmt_b2   # matched-FPR comparison (Table 1)

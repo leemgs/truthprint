@@ -58,10 +58,10 @@ def test_paper_states_the_open_domain_document_null_and_prop4_fix():
     tex = _tex()
     assert "tab:odpdocnull" in tex
     assert "Open-domain (LLM-written) document-level null." in tex
-    assert "$0/792$ pairs for all five contracts" in tex
+    assert "open-domain: $0/792$ pairs" in tex
     # Proposition 4: id-addressed mode keeps a(tau), not only 2^-tau
     assert "In id-addressed mode only $2^{-\\tau}$ remains" not in tex
     assert "In id-addressed mode the ledger search and union terms" in tex
     assert "the measured id-addressed sentence FPR at $\\tau{=}32$ is $0.0041$" in tex
     # notation moved to Sec. 1
-    assert "\\paragraph{Notation.} A contract is a field subset of the nine typed fields" in tex
+    assert "\\paragraph{Notation.} A \\emph{contract} is a subset of the nine typed fields" in tex
