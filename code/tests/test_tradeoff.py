@@ -40,6 +40,15 @@ def test_tradeoff_committed_result_regenerates():
                                    committed["open"]["points"],
                                    committed["frontiers"]["closed"],
                                    committed["frontiers"]["open"])
+    body = (RESULTS / "tradeoff_frontier_body.tex").read_text(encoding="utf-8")
+    assert body.strip(), "body Figure 2 must not be empty"
+    assert body == mod.frontier_body_tex(committed["closed"]["points"],
+                                         committed["open"]["points"],
+                                         committed["frontiers"]["closed"],
+                                         committed["frontiers"]["open"])
+    # both figures are drawn from the same measured coordinates
+    for p in committed["frontiers"]["closed"] + committed["frontiers"]["open"]:
+        assert f"({p['loss']:.4f},{p['bits']:.4f})" in body
 
 
 def test_independence_model_validated_on_both_domains():
