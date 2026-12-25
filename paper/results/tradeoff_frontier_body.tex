@@ -5,7 +5,7 @@
   width=0.95\linewidth, height=3.0cm,
   xlabel={reliability loss $L=-\log_2 s$ (bits)},
   ylabel={specificity $B=H_2(\mathcal{C})$ (bits)},
-  xmin=0, xmax=2.5, ymin=0, ymax=36,
+  xmin=0, xmax=2.5, ymin=0, ymax=40, ytick={0,10,20,32},
   tick label style={font=\scriptsize}, label style={font=\scriptsize},
   grid=major, grid style={gray!22},
   clip=false,
@@ -14,15 +14,16 @@
 \addplot[only marks, mark=square*, mark size=1.5pt, color=red!65!black] coordinates {(0.3991,6.8607) (0.6401,9.6711) (1.4723,17.7128) (1.5232,19.1087) (2.3070,27.4062)};
 \addplot[color=blue!65!black, thick, mark=*, mark size=1.4pt] coordinates {(0.2455,7.2891) (0.6533,8.3929) (0.6690,8.4051) (0.6694,8.5995) (1.1347,9.4548)};
 \addplot[color=red!75!black, thick, mark=square*, mark size=1.7pt] coordinates {(0.3991,6.8607) (0.6401,9.6711) (1.4723,17.7128) (1.5232,19.1087) (2.3070,27.4062)};
-\node[font=\tiny, anchor=north west, inner sep=0pt, text=black] at (axis cs:0.05,41.6) {\textcolor{blue!65!black}{$\bullet$} closed\;\; \textcolor{red!75!black}{$\blacksquare$} open\;\; line $=$ Pareto front};
-\draw[dashed, thick, color=black!75] (axis cs:1,0) -- (axis cs:1,36);
+\node[font=\tiny, anchor=south west, inner sep=0pt, text=black] at (axis cs:0.05,40.8) {\textcolor{blue!65!black}{$\bullet$} closed\;\; \textcolor{red!75!black}{$\blacksquare$} open\;\; line $=$ Pareto front};
+\draw[dashed, thick, color=black!75] (axis cs:1,0) -- (axis cs:1,40);
 \node[font=\tiny, anchor=south west] at (axis cs:1.03,-2.0) {budget $L=1$};
 \draw[dashed, color=orange!85!black] (axis cs:0,32) -- (axis cs:2.5,32);
 \node[font=\tiny, anchor=north east, text=orange!70!black] at (axis cs:0.92,31.4) {MAC tag $\tau=32$};
-\node[font=\tiny, anchor=south west, xshift=3pt, yshift=0pt] at (axis cs:0.4344,7.2891) {core6};
 \node[font=\tiny, anchor=west, xshift=4pt, yshift=0pt] at (axis cs:1.1347,9.4548) {full9};
-\node[font=\tiny, anchor=south, xshift=0pt, yshift=2pt] at (axis cs:0.6401,9.6711) {cat6};
+\node[font=\tiny, anchor=south, xshift=0pt, yshift=3pt] at (axis cs:0.6401,9.6711) {cat6};
 \node[font=\tiny, anchor=west, xshift=4pt, yshift=0pt] at (axis cs:1.4723,17.7128) {open core6};
 \node[font=\tiny, anchor=east, xshift=-4pt, yshift=3pt] at (axis cs:2.3070,27.4062) {open full9};
+\draw[thin, black!55] (axis cs:0.71,5.9) -- (axis cs:0.50,7.12);
+\node[font=\tiny, anchor=west] at (axis cs:0.72,5.9) {core6};
 \end{axis}
 \end{tikzpicture}

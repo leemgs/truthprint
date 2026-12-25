@@ -93,3 +93,15 @@ def test_open_frontier_tradeoff_points():
     # channel mutual information: closed core6 keeps 96.5% of H(C)
     mi = res["translation_channel_mi"]["closed_translated_pooled"]["core6"]
     assert 0.94 < mi["I_over_H"] < 0.99
+
+def test_frontier_figures_show_tag_line_inside_axis():
+    # The MAC tag line (tau=32) must sit strictly inside the plotted y range,
+    # with an explicit tick at 32, in both the appendix and the body figure.
+    for name in ("tradeoff_frontier.tex", "tradeoff_frontier_body.tex"):
+        tex = (RESULTS / name).read_text(encoding="utf-8")
+        assert "ymin=0, ymax=40, ytick={0,10,20,32}" in tex, name
+        assert "(axis cs:0,32) -- (axis cs:2.5,32)" in tex, name
+    body = (RESULTS / "tradeoff_frontier_body.tex").read_text(encoding="utf-8")
+    # The body figure labels core6 away from the open cat6 marker (leader line).
+    assert "anchor=south west, inner sep=0pt" in body
+    assert "{core6}" in body and "anchor=west] at (axis cs:0.72,5.9) {core6}" in body
