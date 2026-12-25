@@ -77,8 +77,8 @@ README = """# Truthprint — anonymized supplementary artifact
 
 Code, committed data and result files for the anonymous ACL 2027 submission
 *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic
-Provenance Under Translation*. Every number of the paper's Truthprint results recomputes
-on a CPU from the files here.
+Provenance Under Translation---A Closed-Domain Template Feasibility Study*.
+Every number of the paper's Truthprint results recomputes on a CPU from the files here.
 
 ## Contents
 

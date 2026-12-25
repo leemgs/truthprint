@@ -40,7 +40,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \newtheorem{definition}{Definition}
 \newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
-\title{Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation}
+\title{Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation---A Closed-Domain Template Feasibility Study}
 \author{Anonymous ACL Submission}
 
 """
