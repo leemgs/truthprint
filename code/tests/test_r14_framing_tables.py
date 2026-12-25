@@ -25,7 +25,7 @@ def test_title_and_abstract_state_scope_and_id_addressed():
     i = tex.index("\\begin{abstract}")
     j = tex.index("\\end{abstract}")
     ab = tex[i:j]
-    for s in ("(id-addressed)", "keyless, outside our threat model",
+    for s in ("the primary result is id-addressed", "keyless, outside our threat model",
               "complete-record false-positive floor", "6.2\\times10^{-2}",
               "$0/14{,}700$ pairs", "feasibility only"):
         assert s in ab, s
@@ -42,7 +42,7 @@ def test_operating_point_table_separates_id_addressed_and_id_free():
               "False pairs; sent.\\ match & --- & 0/2,450 per cond.; 0.66--0.89",
               "Null/pair id-free $8/16$ & $6.2{\\times}10^{-2}$ & $1.1{\\times}10^{-5}$"):
         assert s in table, s
-    assert "no pre-registered id-free" in tex
+    assert "no id-free operating point" in tex
 
 
 def test_floor_is_defined_conditional_on_a_complete_record():
@@ -65,7 +65,7 @@ def test_appendix_framing_tables_exist():
 
 def test_pre_r14_contract_role_strings_kept():
     tex = _paper_tex()
-    for s in ("\\label{tab:holdout}", "cat4 (pre-reg.) & core6 (post hoc)",
+    for s in ("\\label{tab:holdout}", "cat4 (nested) & core6 (post hoc)",
               "In-sample $8/16$ (doc) & 1.000 [1.000,1.000] & 0.960 [0.937,0.980]",
               "Sentence TPR & 0.918 [0.910,0.925] & 0.740 [0.727,0.752]",
               "Null/pair id-addr. $8/16$ & $4.4{\\times}10^{-10}$ & $6.1{\\times}10^{-15}$"):

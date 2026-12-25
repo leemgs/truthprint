@@ -1,4 +1,4 @@
-"""Contract roles (W1): pre-registered headline cat4 vs post-hoc exploratory core6.
+"""Contract roles (W1): nested-holdout headline cat4 vs post-hoc exploratory core6.
 
 Pins ``paper/results/contract_roles.json`` -- recomputed offline from the
 committed closed-domain run by ``scripts/eval_contract_roles.py`` -- and the
@@ -85,14 +85,32 @@ def test_contract_roles_table_and_abstract_quote_the_roles():
     tex = _paper_tex()
     for s in (
         "\\label{tab:holdout}",
-        "cat4 (pre-reg.) & core6 (post hoc)",
+        "cat4 (nested) & core6 (post hoc)",
         "Nested held-out (doc) & \\multicolumn{2}{c}{0.993 [0.983,1.000]}",
+        "core6 a priori $6/16$ (doc) & --- & 0.997 [0.990,1.000]",
         "In-sample $8/16$ (doc) & 1.000 [1.000,1.000] & 0.960 [0.937,0.980]",
         "Sentence TPR & 0.918 [0.910,0.925] & 0.740 [0.727,0.752]",
         "Null/pair id-addr. $8/16$ & $4.4{\\times}10^{-10}$ & $6.1{\\times}10^{-15}$",
         "Null/pair id-free $8/16$ & $6.2{\\times}10^{-2}$ & $1.1{\\times}10^{-5}$",
-        "Pre-registered headline: cat4, held out.",
+        "Nested-holdout headline: cat4.",
         "Post-hoc exploratory: core6",
-        "Nested rule selects cat4 in $9/10$ folds; core6 is post-hoc exploratory",
+        "Nested rule selects cat4 in $9/10$ folds and core6 in $1/10$ ($29/30$ at $6/16$; cat4 folds $269/270$); the core6 a priori row fixes $6/16$ without selection; core6 is post-hoc exploratory",
     ):
+        assert s in tex, s
+
+
+def test_contract_roles_single_core6_fold_and_cat4_fold_counts():
+    # O3 (R15): the one fold that selects core6 and the pooled cat4-fold count
+    d = _load()
+    hg = json.loads((RESULTS / "holdout_generalization.json").read_text(encoding="utf-8"))
+    folds = hg["nested_doc_cv"]["folds"]
+    c4 = [f for f in folds if f["chosen"]["contract"] == "cat4"]
+    c6 = [f for f in folds if f["chosen"]["contract"] == "core6"]
+    assert len(c4) == 9 and len(c6) == 1
+    assert sum(f["heldout_doc_hits"] for f in c4) == 269
+    assert sum(f["heldout_docs"] for f in c4) == 270
+    assert c6[0]["chosen"]["threshold"] == 0.375
+    assert (c6[0]["heldout_doc_hits"], c6[0]["heldout_docs"]) == (29, 30)
+    tex = _paper_tex()
+    for s in ("$269/270$", "$29/30$ at $6/16$", "core6 a priori $6/16$ (doc) & --- & 0.997 [0.990,1.000]"):
         assert s in tex, s
