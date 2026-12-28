@@ -9,7 +9,10 @@ it abstracts the neural frontend (LM sampling, sentence encoder, AMR parser)
 exactly as the Truthprint Stage-1 numbers do.
 
     KGW proxy  -- token-level green-list   (signal in token identity)
-    DEW                 -- distortion-free, edit-aligned token watermark
+    DEW row    -- edit-aligned token watermark proxy (simulator stand-in;
+                  the published DEW is Dual-Embedding Watermarking,
+                  Schaefer et al., Findings of EMNLP 2026, a context- and
+                  token-embedding semantic method, not implemented here)
     SemStamp            -- sentence-embedding LSH region (signal in embedding)
     SWAN                -- AMR / semantic-structure slots (signal in meaning)
 
@@ -29,7 +32,7 @@ signal dependence, so the relative ordering is forced by signal placement,
 not chosen per method:
 
     KGW      green bit keyed by the (prev, tok) bigram   -> survival ~ (1-tau)^2
-    DEW      bit keyed by the token alone, edit-aligned   -> survival ~ (1-tau),
+    DEW row  bit keyed by the token alone, edit-aligned   -> survival ~ (1-tau),
              with a hard alignment cliff past an edit budget B
     SemStamp region bit = sign(w_m*meaning + w_s*surface) -> flips w.p.
              ~0.5*w_s*tau near the LSH boundary (meaning-dominant => robust)
@@ -179,11 +182,14 @@ class KGWGreenList:
 
 
 # --------------------------------------------------------------------------- #
-# 2. DEW  -- distortion-free, edit-robust token watermark
+# 2. DEW-row proxy -- edit-aligned token watermark proxy (not the published DEW)
 # --------------------------------------------------------------------------- #
 class DEWEditRobust:
-    """Distortion-free token watermark with edit-tolerant alignment
-    (Kuditipudi et al. lineage). Each token carries a key bit keyed by the token
+    """Simulator proxy only: a token-level edit-aligned watermark in the
+    distortion-free lineage (Kuditipudi et al.). This is the stand-in behind
+    the paper's ``DEW'' row, not the published Dual-Embedding Watermarking
+    (DEW; Schaefer et al., Findings of EMNLP 2026), which uses contextual and
+    token embeddings. Each token carries a key bit keyed by the token
     alone (not the bigram), so it is more edit-robust than KGW -- survival
     ``~ (1 - tau_tok)`` rather than ``(1 - tau_tok)^2`` -- but the alignment
     fails once the edit fraction exceeds a budget ``B`` (e.g. cross-lingual

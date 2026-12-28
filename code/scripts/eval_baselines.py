@@ -11,7 +11,9 @@ Every method faces the identical meaning-preserving channel characterised by
 
 Truthprint is run through its real linguistic codec (actual sentences); the
 baselines through the faithful ``truthprint.baselines`` reductions. The simulated ordering is *derived* from where each method places its signal --
-token identity (KGW/SynthID, DEW), sentence embedding (SemStamp), or meaning
+token identity (KGW/SynthID) and its token-level edit-aligned proxy (the
+``DEW'' row; the published DEW is Dual-Embedding Watermarking and is not
+implemented here), sentence embedding (SemStamp), or meaning
 structure (SWAN, Truthprint) -- not chosen per method.
 
 Run:  python3 scripts/eval_baselines.py

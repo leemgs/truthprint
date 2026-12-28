@@ -80,7 +80,7 @@ while the invention survives and additionally authenticates:
 
 | Method (signal layer) | Translation TPR |
 |---|---|
-| SynthID-Text/KGW, DEW (token) | 0.00 – 0.02 (collapses) |
+| SynthID-Text/KGW, DEW-row token proxy | 0.00 – 0.02 (collapses) |
 | SemStamp (embedding), SWAN (AMR) | 0.99 – 1.00 (survives, no authentication) |
 | **Truthprint (invariant + MAC)** | **1.00 + authenticated / unforgeable** |
 

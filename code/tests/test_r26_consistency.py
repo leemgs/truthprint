@@ -51,7 +51,7 @@ def test_no_stale_zero_human_collected_statements():
         assert stale not in tex, stale
     # the actual state reported in App. Y / Sec. 8.5: two returned sheets
     assert "two independent non-author volunteers returned the frozen TPH-001--050 packet" in tex
-    assert "two independent non-author volunteers returned it (preservation $50/50$, field accuracy $449/450$)" in tex
+    assert "two independent non-author volunteers returned it (preservation $50/50$, field-cell inter-annotator agreement $449/450$)" in tex
     assert "reports $100$ independent human response rows from the two returned TPH-001--050 sheets" in tex
 
 

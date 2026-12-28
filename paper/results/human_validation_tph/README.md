@@ -43,10 +43,15 @@ Key results (see `scoring-20261228.json`; also Table 91 of the paper):
   triggered (`adjudication_required = false`).
 - `semantic_preservation`: 50/50 for both (raw 1.000, Cohen's κ 1.000,
   Krippendorff α 1.000) — a ceiling/prevalence effect.
-- Pooled `acc_*` (450 paired cells): 449/450 raw agreement (99.78%), κ 0.908,
-  but **Krippendorff α 0.0428** because 444/450 (A) and 445/450 (B) cells are 1
-  (extreme class imbalance). Per field: `acc_attribution` κ 0.0 (single 0 vs 1
-  cell); the other eight fields agree 50/50 (κ 1.0).
+- Pooled `acc_*` field-cell inter-annotator agreement (450 field-cells × 2
+  raters): 449/450 raw agreement (99.78%), κ 0.908; cell-level Krippendorff
+  α 0.9081 (= κ). The sentence-pooled multi-rater **Krippendorff α 0.0428**
+  (`acc_pooled_krippendorff_alpha_nominal`) is not a rater-reliability estimate:
+  it pools all nine fields of a sentence into one of 50 units (up to 18
+  ratings per unit), so between-field heterogeneity enters the disagreement
+  term; 444/450 (A) and 445/450 (B) cells are 1 (ceiling/base-rate skew).
+  Per field: `acc_attribution` κ 0.0 (single 0 vs 1 cell); the other eight
+  fields agree 50/50 (κ 1.0).
 - `field_accuracy` (0–9): QWK 0.898, Pearson 0.9027, Spearman 0.9027,
   MAD 0.02; means A 8.88, B 8.90 (A: 9×44, 8×6; B: 9×45, 8×5).
 - `fluency` (1–5): QWK 0.9634, Spearman 0.9591, raw 0.98; means A 4.62,

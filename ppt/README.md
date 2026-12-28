@@ -27,7 +27,7 @@ audiences.
 | 5 | Why it is robust | Translation/paraphrase recovered by ECC; meaning damage blocked by MAC failure |
 | 6 | Formal guarantees | Thm. 1 unforgeability, Thm. 2 false-positive bound 2⁻ᵗᵃᵘ, Prop. 2 erasure cliff |
 | 7 | Implementation and verification | P1–P4 + L1–L3 properties, 18/18 tests pass, fine-grained erasure cliff (42%→100%, 50%→29%) + comparison with 4 baselines |
-| 8 | Difference from existing methods | Measured translation robustness: token methods (SynthID/KGW·DEW) collapse at TPR 0.00–0.02 vs. meaning-layer methods (SemStamp·SWAN·Truthprint) survive; only Truthprint authenticates (MAC) |
+| 8 | Difference from existing methods | Measured translation robustness: token-level marks (SynthID/KGW, DEW-row token proxy) collapse at TPR 0.00–0.02 vs. meaning-layer methods (SemStamp·SWAN·Truthprint) survive; only Truthprint authenticates (MAC; the DEW row is a simulator proxy, not the published Dual-Embedding Watermarking) |
 | 9 | Practicality | No LLM retraining needed, inline/asynchronous deployment, per-paragraph localization |
 | 10 | Limitations and roadmap | Stage-1-limited parser / higher-arity carriers / multilingual interlingua extension |
 | 11 | References | List of key references |
@@ -67,7 +67,7 @@ while semantic-layer marks survive — reproduced from `code/scripts/eval_baseli
 | Method | Signal layer | TPR |
 |---|---|---|
 | SynthID-Text/KGW | token identity | 0.02 |
-| DEW | edit-aligned token | 0.00 |
+| DEW-row proxy | edit-aligned token | 0.00 |
 | SemStamp | sentence embedding | 0.99 |
 | SWAN | AMR / meaning | 1.00 |
 | **Truthprint** | **invariant + MAC** | **1.00** (only one that authenticates) |

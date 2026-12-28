@@ -184,7 +184,8 @@
      "n_items_with_ge2": 50
     }
    },
-   "acc_pooled_krippendorff_alpha_nominal": 0.0428
+   "acc_pooled_krippendorff_alpha_nominal": 0.0428,
+   "acc_pooled_cell_level_krippendorff_alpha_nominal": 0.9081
   },
   "consensus_unanimous_only": {
    "semantic_preservation": {

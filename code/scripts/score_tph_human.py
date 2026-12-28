@@ -440,10 +440,22 @@ def pairwise_agreement(annotators: dict[str, dict], ids: list[str]) -> dict:
             out["multi_rater"].setdefault("acc_fields", {})[c] = {
                 "krippendorff_alpha_nominal": _r(krippendorff_alpha_nominal(mat)),
                 "n_items_with_ge2": sum(1 for r in mat if len(r) >= 2)}
+        # Sentence-level pooling (key kept unchanged since the 2026-12-28
+        # scoring): one unit per sentence holding every annotator's ratings on
+        # all nine fields (up to 2 x 9 ratings), so between-field heterogeneity
+        # enters the disagreement term.  This is not a per-cell rater
+        # reliability estimate.
         pooled_mat = [[v for v in [get_value(a, t, c) for a in names for c in ACC_COLS] if v is not None]
                       for t in ids]
         out["multi_rater"]["acc_pooled_krippendorff_alpha_nominal"] = _r(
             krippendorff_alpha_nominal(pooled_mat))
+        # Field-cell level: one unit per (item, field) cell rated by every
+        # annotator (450 units x 2 raters on the returned packet).  This is the
+        # unit that matches pooled Cohen's kappa (acc_fields.pooled.kappa).
+        cell_mat = [[v for v in [get_value(a, t, c) for a in names] if v is not None]
+                    for c in ACC_COLS for t in ids]
+        out["multi_rater"]["acc_pooled_cell_level_krippendorff_alpha_nominal"] = _r(
+            krippendorff_alpha_nominal(cell_mat))
 
     # consensus (only unanimous binary items; ties unresolved)
     consensus = {}
@@ -649,7 +661,10 @@ def render_md(res: dict) -> str:
         lines += ["## Multi-rater", "",
                   f"- semantic_preservation: Krippendorff alpha={mr.get('semantic_preservation', {}).get('krippendorff_alpha_nominal')}, "
                   f"Fleiss kappa={mr.get('semantic_preservation', {}).get('fleiss_kappa')}",
-                  f"- pooled acc: Krippendorff alpha={mr.get('acc_pooled_krippendorff_alpha_nominal')}", ""]
+                  f"- pooled acc (sentence-level pooling of all nine fields, 50 units of up to 18 ratings): "
+                  f"Krippendorff alpha={mr.get('acc_pooled_krippendorff_alpha_nominal')}",
+                  f"- pooled acc (field-cell level, 450 units x 2 annotators): "
+                  f"Krippendorff alpha={mr.get('acc_pooled_cell_level_krippendorff_alpha_nominal')}", ""]
         adj = res.get("adjudication", {})
         lines += [f"## Adjudication: required={adj.get('adjudication_required')}", ""]
         for f in adj.get("flags", []):

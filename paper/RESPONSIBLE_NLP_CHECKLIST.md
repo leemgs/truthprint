@@ -180,9 +180,11 @@ recorded for the committed outputs. Licence scope: `LICENSE.md` opens with a
   the pre-registered blind packet TPH-001–TPH-050 (Annotators A and B; voluntary
   in-kind contributions; never given the sealed key). Both returned 50/50 rows
   (1,100 scoring cells; 550 each): semantic preservation 50/50 (raw 1.000,
-  κ 1.000, α 1.000; ceiling), pooled field accuracy 449/450 (99.78%, κ 0.908,
-  Krippendorff α 0.0428 under extreme class imbalance), field accuracy QWK
-  0.898 (means 8.88/8.90), fluency QWK 0.9634; two disagreeing cells (TPH-002
+  κ 1.000, α 1.000; ceiling), field-cell inter-annotator agreement 449/450
+  (99.78%, κ 0.908; cell-level Krippendorff α 0.908, while the reported
+  sentence-pooled α 0.0428 puts all nine fields into one of 50 units and
+  reflects between-field heterogeneity, not low rater reliability), field-score
+  QWK 0.898 (means 8.88/8.90), fluency QWK 0.9634; two disagreeing cells (TPH-002
   fluency, TPH-042 attribution) and notes on the same 7 rows. Original returns,
   key, A1 labels and the scoring script are released verbatim under
   `paper/results/human_validation_tph/`; the archival packet in
@@ -240,8 +242,9 @@ figures from `data/dataset_audit.json`, now printed in Table 54).
    are declared specs (not human annotations); A1 is one blinded LLM assistant
    (not human; κ ≤ 0.10 vs. automatic match); two independent non-author human
    volunteers returned the frozen TPH-001–050 packet after submission
-   (preservation 50/50, pooled field accuracy 449/450; κ 0.908, Krippendorff
-   α 0.043 under imbalance; two cell disagreements; notes on 7 rows; Appendix Y,
+   (preservation 50/50, field-cell inter-annotator agreement 449/450; κ 0.908,
+   cell-level Krippendorff α 0.908, sentence-pooled α 0.043; two cell
+   disagreements; notes on 7 rows; Appendix Y,
    Table 91); the archival pre-registered packet stays blank (0 filled cells,
    `audit_datasets.py --check`) and a third independent annotator remains future
    work.

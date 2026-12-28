@@ -366,8 +366,9 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   sentence–language pairs (`TPH-001`–`TPH-050`, row-shuffle seed 20261222) was
   returned after submission by two independent non-author volunteers
   (`paper/results/human_validation_tph/`): semantic preservation 50/50
-  (ceiling; kappa 1.000), pooled field accuracy 449/450 (99.78%, kappa 0.908;
-  Krippendorff alpha 0.043 under class imbalance), field accuracy QWK 0.898,
+  (ceiling; kappa 1.000), field-cell inter-annotator agreement 449/450 (99.78%,
+  kappa 0.908; cell-level Krippendorff alpha 0.908, while the sentence-pooled
+  alpha 0.043 mixes nine fields), field-score QWK 0.898,
   fluency QWK 0.9634, two disagreeing cells and notes on the same 7 rows; a
   third independent annotator remains future work. The archival blank packet
   is **committed in [`human_eval_packet/`](human_eval_packet/)**: the six blind
@@ -421,12 +422,12 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
 ## Diagnostic Stage-1 simulation (appendix — superseded by the real-MT results above)
 
 In a shared closed-domain diagnostic simulation (`code/scripts/eval_baselines.py`,
-paper Appendix A), method-inspired proxies respond to stipulated channel parameters. The outputs validate simulator behavior; they are not real translation results or method rankings:
+paper Appendix A), method-inspired proxies respond to stipulated channel parameters. The outputs validate simulator behavior; they are not real translation results or method rankings. The `DEW` row is a token-level edit-alignment proxy, not the published DEW (Schäfer et al., Findings of EMNLP 2026), which is Dual-Embedding Watermarking, a context- and token-embedding method:
 
 | Method | Signal layer | Clean-text TPR | Translation TPR (EN→KO) |
 |---|---|---|---|
 | KGW proxy | token identity | 1.00 | **0.02** |
-| DEW | edit-aligned token | 1.00 | **0.00** |
+| DEW-row proxy | edit-aligned token | 1.00 | **0.00** |
 | SemStamp | sentence embedding | 1.00 | 0.99 |
 | SWAN | AMR / meaning | 1.00 | 1.00 |
 | **Truthprint** | **invariant + MAC** | **1.00** | **1.00** (simulated channel; authenticates) |

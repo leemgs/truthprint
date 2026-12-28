@@ -328,8 +328,9 @@ disciplinary decisions (see Ethical Considerations of the paper).
   automatic contract match is weak (κ ≤ 0.10).
 * **Human validation is collected but small and at ceiling.** Two independent
   non-author volunteers returned TPH-001…TPH-050 after submission (preservation
-  50/50, pooled field accuracy 449/450, κ=0.908 but Krippendorff α=0.043 under
-  extreme class imbalance; two cell disagreements; notes overlap on 7 rows).
+  50/50, field-cell inter-annotator agreement 449/450, κ=0.908; cell-level
+  Krippendorff α=0.908, while the reported sentence-pooled α=0.043 mixes the
+  nine fields into one unit; two cell disagreements; notes overlap on 7 rows).
   The pre-registered design precision (Wilson half-width 0.134 at n=50, p=0.5;
   McNemar minimum detectable imbalance 17.6 points at 20% discordance) makes
   this a protocol check, not a powered study; a third independent annotator and
@@ -409,5 +410,5 @@ the committed experiments (paper App. W, "Remaining assumptions"; App. Y).
 | 2 | **Replay registry** | Record issued `(key, nonce, contract)` entries and reject replayed tags; a ledger record must not be accepted twice. | Not implemented in this reference; deployment assumption (App. W). |
 | 3 | **Corpus-specific `f_C`** | Re-estimate the contract-collision floor `f_C` for the deployment contract and text; `5.15×10^−3` (core6, collision entropy 7.29 bits) is this closed-domain 192-value contract's measured floor, not an open-domain accuracy. The end-to-end sentence bound is `q·f_C + Q·2^−τ`, with `q` from parser search. | Measured only for this benchmark (App. W; §5 lexical-overlap audit). |
 | 4 | **Hosted model snapshot pinning** | Future runs must pin hosted models to immutable snapshot / revision IDs (or Hugging Face commit hashes) and log them with every output row. | **No hosted provider snapshot ID or HF revision hash was recorded** for the committed outputs (§6); identifiers are model-id strings only and may drift on re-query. |
-| 5 | **Human adjudication** | Any human accuracy, agreement or inter-annotator κ claim requires returned sheets from independent annotators under the pre-registered protocol (App. Y, TPH-001–TPH-050); the A1 sheet is one LLM assistant, not a human rater. | **Two independent non-author volunteers returned TPH-001–TPH-050** (100 rows; preservation 50/50, field accuracy 449/450; κ=0.908, α=0.043; §3.4; App. Y); the archival packet stays blank; n=50 at ceiling. |
+| 5 | **Human adjudication** | Any human accuracy, agreement or inter-annotator κ claim requires returned sheets from independent annotators under the pre-registered protocol (App. Y, TPH-001–TPH-050); the A1 sheet is one LLM assistant, not a human rater. | **Two independent non-author volunteers returned TPH-001–TPH-050** (100 rows; preservation 50/50, field-cell inter-annotator agreement 449/450; κ=0.908, cell-level α=0.908, sentence-pooled α=0.043; §3.4; App. Y); the archival packet stays blank; n=50 at ceiling. |
 | 6 | **In-text fallback statistic** | Calibrate the `k`-adjusted residual `z_corr` (or its empirical null) on the deployment's own carrier observations before using the fallback path. | Calibrated only on parsed template carrier observations (App. W-C); real carrier-bearing text not evaluated. |

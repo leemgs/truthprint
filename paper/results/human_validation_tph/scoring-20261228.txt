@@ -15,7 +15,8 @@
 ## Multi-rater
 
 - semantic_preservation: Krippendorff alpha=1.0, Fleiss kappa=None
-- pooled acc: Krippendorff alpha=0.0428
+- pooled acc (sentence-level pooling of all nine fields, 50 units of up to 18 ratings): Krippendorff alpha=0.0428
+- pooled acc (field-cell level, 450 units x 2 annotators): Krippendorff alpha=0.9081
 
 ## Adjudication: required=False
 
