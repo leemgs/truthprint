@@ -1,0 +1,53 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "git_sha": "ee9159c805f5a36b9260029bb75b3d7c575f3ae8",
+  "conds": [
+    "ko",
+    "ar",
+    "de",
+    "zh",
+    "hi"
+  ],
+  "docs": 50,
+  "sents": 16,
+  "tries": 4,
+  "seed": 20261023,
+  "quant": "auto",
+  "batch_size": 8,
+  "delta": 4.0,
+  "translator": "facebook/nllb-200-distilled-600M",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "gpu_mem_gb": [
+    15.6,
+    15.6
+  ],
+  "official_kgw": {
+    "repo": "https://github.com/jwkirchenbauer/lm-watermarking",
+    "commit": "82922516930c02f8aa322765defdb5863d07a00e",
+    "files_sha256": {
+      "extended_watermark_processor.py": "a07b845b5f483c4e12123f6b51dcb2f327b5c01e6a30899febd4fc71fd6b30bc",
+      "alternative_prf_schemes.py": "f330a63b6994821e5dd2ae454d5dc5a473cb6fa912b2a2ffbe92253ad7355554",
+      "normalizers.py": "ce1c25759f777fdb32a34f8feeba40266762bbe805dbdbbdbc0cb12fc68ae6ff"
+    },
+    "license": "Apache-2.0",
+    "seeding_scheme": "selfhash",
+    "prf_type": "anchored_minhash_prf",
+    "context_width": 4,
+    "hash_key": 15485863,
+    "gamma": 0.25,
+    "delta": 4.0,
+    "select_green_tokens": true,
+    "ignore_repeated_ngrams": true,
+    "detector_normalizers": [],
+    "detector_z_threshold": 4.0
+  },
+  "fpr_levels": [
+    0.01,
+    0.05
+  ]
+}

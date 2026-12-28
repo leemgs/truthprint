@@ -1,0 +1,47 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "git_sha": "22b7142e1bf65c2f54373e6aad5dc96fceb14e1c",
+  "conds": [
+    "ko",
+    "ar",
+    "de",
+    "zh",
+    "hi"
+  ],
+  "docs": 50,
+  "sents": 16,
+  "tries": 4,
+  "seed": 20261023,
+  "quant": "auto",
+  "batch_size": 8,
+  "translator": "facebook/nllb-200-distilled-600M",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "gpu_mem_gb": [
+    15.6,
+    15.6
+  ],
+  "kgw": {
+    "gamma": 0.25,
+    "delta": 2.0,
+    "key": 15485863
+  },
+  "unigram": {
+    "gamma": 0.25,
+    "delta": 2.0,
+    "key": 32452843
+  },
+  "synthid": {
+    "ngram_len": 5,
+    "keys": "eval_same_text.SYNTHID_KEYS",
+    "detector": "mean g-value"
+  },
+  "fpr_levels": [
+    0.01,
+    0.05
+  ]
+}

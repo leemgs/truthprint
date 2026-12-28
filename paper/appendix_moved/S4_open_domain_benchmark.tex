@@ -1,0 +1,230 @@
+\section{Open-Domain Benchmark: Construction, Models, and Full Results}
+\label{app:opendomain}
+\paragraph{Corpus.} The benchmark has $12$ briefing documents $\times10$ sentences over twelve topics: energy policy, central banking, semiconductors, public health, space, urban transit, the electricity grid, AI regulation, agriculture, ocean and fisheries, climate adaptation, and telecommunications. For each document \texttt{gemini-3.5-\allowbreak flash-\allowbreak lite} drafted ten single-event specs in which the agent, patient, and predicate are open-vocabulary phrases (no shared lexicon; $110$ distinct agents, $119$ patients and $41$ predicates across the benchmark) and the six categorical fields use the template label space (polarity $61$/$59$, quantity $1$--$9$ spread over $11$--$18$ sentences each, time direction $36$ previous/$36$ following/$48$ none, modality $60$/$36$/$24$, attribution $72$/$24$/$24$, causation $59$/$36$/$25$). Two large generators then wrote the natural sentences from the specs, one document per call: \texttt{openai/\allowbreak gpt-oss-\allowbreak 120b} ($117$B, OD01--OD06) and \texttt{meta-llama/\allowbreak llama-3.3-\allowbreak 70b-\allowbreak instruct} ($70$B, OD07--OD12). No realization-validation loop was applied, so the gold record is the declared spec rather than what every sentence says: on clean English the extractor reproduces all six core6 fields on $0.767$ of sentences and all nine fields on $0.608$ (Table~\ref{tab:openfield}), with $28/120$ sentences failing core6 and $47/120$ failing at least one field (time direction $19$, causation $13$, polarity $11$, patient $8$, attribution $1$, modality $1$) --- the kind of realization drift a participating generator's validate-and-resample step is meant to catch. Both writers produced natural, grammatical sentences; the drift is in categorical realization (missing negation, missing or added time phrases, added causal clauses), not fluency.
+
+\paragraph{Attacks and extractors.} A separate model, \texttt{gemini-3.5-\allowbreak flash-\allowbreak lite}, produced all three attack families: a free meaning-preserving paraphrase of each English sentence; free translations of each sentence into Korean, Chinese, German, and Arabic (one call per document and language); and free single-field edits covering all nine fields with $13$--$14$ edits per field (a deterministic round-robin over fields; new values are alternatives for categoricals or phrases drawn from the benchmark's own pools for agent, patient, and predicate; one call per document, temperature $0.5$). The main extractor, \texttt{gemini-3.1-\allowbreak flash-\allowbreak lite}, read all $840$ condition texts (clean, paraphrase, four translations, edit) in batches of six; its prompt (\texttt{code/scripts/\allowbreak eval\_open\_domain.py}) names the nine fields and their label spaces without any corpus vocabulary, asks for English canonical values in any source language, and returned parseable JSON on $840/840$ batches. Two further models repeated a six-sentence subset (OD01-s1--s3 from the $117$B writer and OD07-s1--s3 from the $70$B writer; clean, paraphrase, Korean, edit): \texttt{gemini-3.6-\allowbreak flash} (a thinking model) and \texttt{nvidia/nemotron-3-ultra-550b-a55b} ($550$B MoE, reasoning effort low), both with $24/24$ batches parsed. Entity phrases are compared after lower-casing, dropping articles/number words, singularising tokens, and sorting tokens (so ``Ministry of Energy'', ``energy ministry'' and ``three energy ministries'' agree); predicates are compared as uppercase inflection-normalised lemmas; categorical labels are mapped to their canonical values. The ledger protocol is identical to Section~\ref{sec:provenance} (HMAC-SHA256 truncated to $32$ bits, per-sentence $\mathit{id}$ and fixed nonce, $\ge50\%$ document rule, id-free cross-sentence tests against all other sentences). Two extra contracts are scored: cat4 = polarity, quantity, time direction, attribution; cat6 = cat4 plus modality and causation.
+
+\begin{table}[t]
+\centering
+\caption{Open-domain authentication by condition (extractor \texttt{gemini-3.1-\allowbreak flash-\allowbreak lite}, $n{=}120$ sentences, $12$ documents; Wilson $95\%$ CI). Parentheses: document attribution ($\ge50\%$ of sentences). The edit row gives the in-contract false-accept rate (core6 $n{=}80$, full9 $n{=}120$), not a TPR. \texttt{paper/results/open\_domain.md}.}
+\label{tab:openmain}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cc@{}}
+\toprule
+Condition & core6 TPR [CI] (doc) & full9 TPR [CI] (doc) \\
+\midrule
+Clean & 0.767 [0.683,0.833] (1.000) & 0.608 [0.519,0.691] (0.833) \\
+Paraphrase & 0.042 [0.018,0.094] (0.000) & 0.017 [0.005,0.059] (0.000) \\
+EN$\to$KO & 0.342 [0.263,0.430] (0.250) & 0.217 [0.152,0.299] (0.083) \\
+EN$\to$ZH & 0.342 [0.263,0.430] (0.167) & 0.158 [0.104,0.234] (0.000) \\
+EN$\to$DE & 0.342 [0.263,0.430] (0.250) & 0.167 [0.111,0.243] (0.000) \\
+EN$\to$AR & 0.417 [0.332,0.506] (0.333) & 0.267 [0.196,0.352] (0.167) \\
+\midrule
+Edit (false accept) & 0.062 [0.027,0.138] & 0.050 [0.023,0.105] \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Open-domain field recovery (prediction equals gold after canonicalisation; non-edit conditions pooled). X1 is the full run ($n{=}840$ texts); X2 and X3 are the six-sentence subset ($n{=}72$ texts each). Last row: all nine fields exactly on clean English ($n{=}120$ for X1, $n{=}6$ for the subset).}
+\label{tab:openfield}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+\toprule
+Field & X1 (3.1 FL) & X2 (3.6 Flash) & X3 (550B) \\
+\midrule
+agent & 0.674 & 0.722 & 0.778 \\
+patient & 0.642 & 0.722 & 0.667 \\
+predicate & 0.689 & 0.556 & 0.611 \\
+polarity & 0.893 & 0.944 & 0.944 \\
+quantity & 0.992 & 1.000 & 1.000 \\
+time\_dir & 0.851 & 0.944 & 0.889 \\
+modality & 0.972 & 0.944 & 0.944 \\
+attribution & 0.982 & 1.000 & 1.000 \\
+causation & 0.881 & 1.000 & 1.000 \\
+\midrule
+all 9 exact (clean) & 0.608 & 0.833 & 0.833 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Free LLM single-field edits by edited field (extractor X1). Values are the false-accept rate on that field's edits and, in parentheses, the rate at which the extractor reads the edited value back. Fields outside a contract are accepted by design (under core6: patient $0.929$, modality $0.615$, causation $0.692$). $n{=}13$--$14$ per field.}
+\label{tab:openedit}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cc@{}}
+\toprule
+Edited field & core6 acc (reads) & full9 acc (reads) \\
+\midrule
+agent & 0.000 (0.714) & 0.000 (0.571) \\
+attribution & 0.000 (0.462) & 0.000 (0.154) \\
+polarity & 0.000 (1.000) & 0.000 (0.769) \\
+predicate & 0.000 (0.857) & 0.000 (0.714) \\
+quantity & 0.000 (0.538) & 0.000 (0.538) \\
+time\_dir & 0.385 (0.462) & 0.308 (0.308) \\
+modality & outside & 0.154 (0.385) \\
+patient & outside & 0.000 (0.714) \\
+causation & outside & 0.000 (0.615) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Cross-model subset (six sentences, three from each writer; conditions clean, paraphrase, Korean, edit). Sentence TPR core6 / full9 and in-contract edit rejection ($3/3$ core6, $6/6$ full9 for every extractor); all three extractors agree. X1 is scored on the same six sentences for comparison.}
+\label{tab:opensubset}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Extractor & Clean & Para & KO & Edit rej. \\
+\midrule
+X1 (3.1 FL) & 0.833/0.833 & 0.000/0.000 & 0.500/0.500 & 3/3, 6/6 \\
+X2 (3.6 Flash) & 0.833/0.833 & 0.000/0.000 & 0.333/0.167 & 3/3, 6/6 \\
+X3 (550B) & 0.833/0.833 & 0.000/0.000 & 0.500/0.333 & 3/3, 6/6 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Contract entropy and measured id-free false matches on the open-domain benchmark. $f$ = plug-in collision floor $\prod_f\sum_v p_f(v)^2$ from the $120$ gold specs (conservative: a finite sample over-counts collisions of open fields); $H_2=-\log_2 f$; id-free matches = observed contract equalities of extracted records against other sentences' tags over all non-edit conditions ($n{=}85{,}680$ per contract). $V^{\ast}$ = effective vocabulary per open field at which $f=2^{-32}$ given the measured closed-field collision product (two open fields for core6, agent and predicate; three for full9, which adds patient).}
+\label{tab:openentropy}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Contract & $f$ & $H_2$ (bits) & id-free matches & rate & $V^{\ast}$ \\
+\midrule
+cat4 & $8.60\times10^{-3}$ & 6.86 & 817/85{,}680 & $9.54\times10^{-3}$ & --- \\
+cat6 & $1.23\times10^{-3}$ & 9.67 & 202/85{,}680 & $2.36\times10^{-3}$ & --- \\
+core6 & $4.66\times10^{-6}$ & 17.71 & 0/85{,}680 & $<4.5\times10^{-5}$ & 6{,}079 \\
+full9 & $5.62\times10^{-9}$ & 27.41 & 0/85{,}680 & $<4.5\times10^{-5}$ & 174 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Per-field entropy.} On the $120$ gold specs the open fields carry most of the collision entropy: agent ($110$ distinct, $H{=}6.72$, $H_2{=}6.60$, collision probability $0.0103$), patient ($119$, $6.89$, $6.88$, $0.0085$), predicate ($41$, $4.70$, $4.25$, $0.0526$); the categoricals are polarity ($2$, $1.00$, $1.00$, $0.500$), quantity ($9$, $3.15$, $3.12$, $0.115$), time direction ($3$, $1.57$, $1.56$, $0.340$), modality ($3$, $1.49$, $1.40$, $0.380$), attribution ($3$, $1.37$, $1.18$, $0.440$), causation ($3$, $1.50$, $1.41$, $0.375$). Because the plug-in $f$ over-counts unseen open values, these floors are upper bounds; the measured id-free match rates (Table~\ref{tab:openentropy}) agree with them on cat4 ($9.54\times10^{-3}$ vs.\ $8.60\times10^{-3}$) and cat6 ($2.36\times10^{-3}$ vs.\ $1.23\times10^{-3}$), and the expected number of open-core6 collisions over $85{,}680$ trials ($0.4$) is consistent with the $0$ observed. The subset extractors show the same hierarchy (cat4 $16/2{,}142$ and $16/2{,}142$, cat6 $4/2{,}142$ and $3/2{,}142$, core6/full9 $0/2{,}142$ for X2 and X3). For comparison, the closed template core6 contract has $f{=}5.15\times10^{-3}$ and plug-in $\hat H_2{=}7.29$ bits (crossover $7.60$; App.~\ref{app:floor}); the open-domain cat4 floor ($6.86$ bits) is close to it, and adding the open fields moves $H_2$ to $17.7$ (core6: agent, predicate) and $27.4$ bits (full9: adding patient), the latter within one order of magnitude of the $32$-bit tag.
+
+\paragraph{Conditional on realization.} Among the $92/120$ sentences whose clean English core6 record authenticates, cat4 translations authenticate at $0.924$ (KO), $0.989$ (ZH), $0.967$ (DE) and $0.967$ (AR) and paraphrases at $0.859$ ($79/92$ clean-realized sentences; $0.675$ [$81/120$] over all $120$; Table~\ref{tab:opendomain}); core6 translations authenticate at $0.435$/$0.435$/$0.446$/$0.522$ and paraphrases at $0.054$; full9 translations at $0.272$/$0.196$/$0.217$/$0.326$ and paraphrases at $0.022$. The residual translation errors are concentrated in the open fields (Table~\ref{tab:opendissect}): among the same $92$ sentences, Korean extraction mismatches agent on $39$ and predicate on $20$ while cat4 still holds on $85/92$; every paraphrase failure breaks an open lexeme (predicate $85$, patient $56$, agent $41$; e.g., ``reduce'' $\to$ ``cut'', ``grid operator'' $\to$ ``electricity grid manager'') and $33$ of the $87$ also flip a categorical (causation $17$, polarity $10$, modality $6$). Thus the closed categorical fields are the translation-robust part of the contract, while exact open lexemes need cross-lingual canonicalisation (a glossary, bilingual entity index, or embedding-level equivalence) before a contract wider than cat4 is practical on open text. We therefore read the evaluated mechanism as \emph{structured factual provenance}: the typed fact record is authenticated under controlled realization and translation, whereas unconstrained free-form paraphrase of open entity lexemes lies outside the measured scope. A tiered deployment therefore authenticates closed categoricals (cat4; $H_2{=}6.86$ bits, $f{=}8.6\times10^{-3}$) as category-provenance, and opens fields only where canonicalization succeeds (doc $1.000$ vs.\ $0.250$; App.~\ref{app:paired}); public verification (App.~\ref{app:pvsa}) keeps document attribution $1.000$ when only cat4 is disclosed.
+
+\paragraph{Document-cluster interval and sample-size answer.} Over the four translated languages (ko, zh, de, ar) cat4 attributes $48/48$ document--language units $=1.000$ (each language $12/12$); over the $12$ document clusters it is $12/12{=}1.000$ with a Wilson $95\%$ interval $[0.758,1.000]$, and the $48$-unit Wilson interval is $[0.926,1.000]$. A document-cluster bootstrap ($2{,}000$ resamples of the $12$ documents, each contributing its $4$ language units; seed $20261228$) is degenerate at $[1.000,1.000]$ because every unit passes; cat6 ($43/48{=}0.896$; cluster bootstrap $[0.708,1.000]$) and core6 ($12/48{=}0.250$; $[0.083,0.458]$) show the widening the small cluster count implies. The same $12$-document benchmark cannot test $3$--$5\times$ more documents or human-written corpora; those remain unevaluated (\texttt{paper/results/\allowbreak natural\_text\_operating\_points.md}).
+
+\paragraph{Pricing each open-domain field.} Re-scoring the same cached extractions with a leave-one-field-out family (Table~\ref{tab:openablation}; \texttt{scripts/\allowbreak eval\_open\_domain\_sensitivity.py}; \texttt{paper/results/\allowbreak open\_domain\_sensitivity.md}, no new API call) prices each field of the open-domain contracts. Closed categoricals buy about one bit each and cost little recall: within cat4, dropping quantity raises the floor $8.7\times$ ($f{=}7.5\times10^{-2}$, $H_2{=}3.74$) and leaves the clean, paraphrase and translated rates unchanged ($0.767$/$0.675$/$0.767$), and dropping time direction raises it $2.9\times$ while raising clean and translated TPR by $+0.133$/$+0.123$ ($H_2$ falls only $6.86\to5.30$); polarity ($2.0\times$) and attribution ($2.3\times$) are similarly small. The open lexemes are where both specificity and fragility sit. Within core6, dropping the agent raises the floor $97\times$ ($4.66\times10^{-6}$ to $4.53\times10^{-4}$, $H_2$ $17.7\to11.1$) and lifts translated TPR $0.360\to0.613$ and translated document attribution $0.250\to0.854$; dropping the predicate raises it $19\times$ and lifts paraphrase TPR $0.042\to0.383$ (the first measured id-free false matches appear: $15/85{,}680$, $28/85{,}680$ without predicate/agent); dropping any one closed field of core6 raises the floor only $2.0$--$8.7\times$ and moves translated TPR by at most $0.059$. In full9 the same order holds: dropping agent, patient or predicate raises the floor $19$--$118\times$ and returns $+0.05$--$0.12$ translated TPR and $+0.08$--$0.11$ document attribution, whereas dropping any closed field divides $f$ by at most $8.7\times$ ($H_2$ stays $24.3$--$26.4$) for at most $+0.03$ TPR. The open-domain contract therefore obeys the closed-domain law: closed fields are cheap one-bit steps, and the entity vocabulary is the only lever that reaches the cryptographic regime---at the recall price measured in Sec.~\ref{sec:opendomain}.
+
+\paragraph{Abstention versus misread on open text.} The closed-domain taxonomy (App.~\ref{app:taxonomy}) found $79.5\%$ of failures to be abstentions, which calls for lexicon coverage. The open-domain LLM extractor behaves in the opposite way: it almost never abstains. On clean English all nine fields abstain on $0$ of $120$ sentences; the $28$ core6-miss sentences carry $31$ core6 field mismatches, all misreads (time direction $19$, polarity $11$, attribution $1$; three sentences mismatch both time and polarity), plus causation $13$, patient $8$ and modality $1$ outside core6. On the $480$ translated texts, core6 fails on $306$ sentences and $305$ of them contain a misread (one is abstention-only); per field the misreads are agent $187$, patient $176$, predicate $112$, time direction $71$, causation $56$, polarity $44$, modality $11$, attribution $9$ and quantity $1$ (abstentions $4$, all quantity). Paraphrase fails core6 on $115/120$, every one a misread (predicate $112$, patient $74$, agent $48$, polarity $22$). The closed lexicon matches open-class wording on only $0.063$ of $840$ texts, so the independent LLM extractor reads the text; it rarely abstains ($5$ of $1{,}026$ mismatches) but breaks on substituted open lexemes: $115/120$ paraphrases fail core6 and $87$ of the $92$ clean-realized sentences fail (unseen template $0.000$, exact $0/800$; App.~\ref{app:sametextdet}). The open-domain fix is therefore not wider coverage but cross-lingual canonicalisation of the open lexemes, consistent with the realization-drift reading above.
+
+\paragraph{Subset representativeness and extractor agreement.} The two cross-check models (a thinking model and a $550$B reasoning MoE) are slower and were run on a stratified six-sentence subset (OD01-s1--s3 from the $117$B writer, OD07-s1--s3 from the $70$B writer; clean, paraphrase, Korean, edit: $24$ batches each) within the run's API budget. Restricting the main extractor to the same six sentences gives cat4 $0.833$ clean / $0.833$ paraphrase / $1.000$ KO / $0.667$ edit against $0.767$/$0.675$/$0.725$/$0.475$ on all $120$; core6 $0.833$/$0.000$/$0.500$/$0.333$ against $0.767$/$0.042$/$0.342$/$0.292$; full9 $0.833$/$0.000$/$0.500$/$0.000$ against $0.608$/$0.017$/$0.217$/$0.050$. The subset is slightly easier for the main extractor (within its wide CI), so the cross-check models are not compared against an artificially low baseline, and the ordering cat4 $>$ core6 $>$ full9 holds on both. On the shared $24$ texts the three extractors agree on individual fields at mean rates ($9$ fields) $0.963$ (X1--X2), $0.972$ (X1--X3) and $0.972$ (X2--X3), and on the core6 sentence verdict on $20/24$ ($0.833$), $22/24$ ($0.917$) and $22/24$ ($0.917$). The subset can support coarse agreement, not precise rates: $5/6$ has Wilson CI $[0.436,0.970]$ against $[0.757,0.889]$ for $100/120$.
+
+\paragraph{Blinded 50-sentence verification.} A deterministic stratified subsample of $50$ translations (seed $20261220$; $13$~zh, $12$~ko, $12$~de, $13$~ar; writers W1 $25$ / W2 $25$; every topic $4$--$5$; $40$ with the clean core6 record realized) was released as the blinded sheet \texttt{human\_verification\_50.csv}: the source and translation, the nine fields extracted from the translation, and empty annotation columns, with no key, gold record, topic, writer, or automatic flag. One blinded annotator (an independent LLM assistant whose identifier is normalized to~A1 in the released file) labeled all $50$ rows (Table~\ref{tab:openhuman}); after submission two independent non-author volunteers (Annotators A/B; unpaid in-kind, sealed key withheld) returned the frozen TPH-001--050 packet: semantic preservation $50/50{=}1.000$ for both (raw $1.000$, $\kappa{=}1.000$, $\alpha{=}1.000$; ceiling), pooled field accuracy $449/450$ ($99.78\%$, $\kappa{=}0.908$, Krippendorff $\alpha{=}0.0428$ under imbalance), two cell disagreements (TPH-002 fluency, TPH-042 attribution), notes on the same $7$ rows (App.~\ref{app:humanprotocol}; Table~\ref{tab:r24human}). A1 labeled all $50$ rows: semantic preservation $0.880$ [Wilson $0.762,0.944$] ($44/50$; ar $13/13$, zh $12/13$, ko $10/12$, de $9/12$; W1 $0.840$, W2 $0.920$), fluency $4.62$ [bootstrap $4.46,4.76$; $33/15/2$ at $5/4/3$], field accuracy $8.84/9$ ($0.982$), all nine fields correct on $43/50$ ($0.860$ [$0.738,0.930$]). Per-field accuracy is $1.000$ for patient, polarity, quantity, time direction and modality, $0.98$ for causation, $0.96$ for agent and predicate, and $0.94$ for attribution. All six preservation misses are lexical or tense shifts in the translation: de $3$ (an added \emph{federal}; \emph{Sanit\"atsger\"ate} read as sanitation rather than medical equipment; \emph{vendor pressure} rendered as vendor demand), ko $2$ (\emph{biosecurity} rendered as biosafety; a past-tense possibility for \emph{could restrict}), zh $1$ (a perfective aspect marker for the present \emph{expands}), ar $0$.
+
+The annotator's preservation label and the automatic contract match answer different questions: the automatic match asks whether the nine fields re-extracted from the translation equal the declared gold spec, so it also counts realization drift and extraction error, whereas preservation asks whether the translation retains the source meaning. Agreement is $0.72$ (cat4; $\kappa{=}0.07$, auto-positive $0.76$), $0.42$ (core6; $0.07$, $0.34$) and $0.40$ (full9; $0.10$, $0.28$), and all-nine-correct against automatic full9 agrees $0.42$ ($\kappa{=}0.12$). Every automatic full9 match is judged nine-of-nine correct ($14/14$); conversely $30$ translations judged preserved fail automatic full9, but the annotator calls $25$ of those nine-of-nine accurate, so the gap is mainly the declared spec not being realized by the sentence, and $4$ of the six misses pass cat4 because the shift lies outside its four fields or is not read. Per-field agreement between annotator accuracy and automatic gold match is $1.000$ for quantity and modality ($\kappa{=}1.0$), $0.98$ for attribution ($0.85$), $0.94$ for causation ($0.38$), $0.92$ for time direction ($0.0$), $0.88$ for polarity ($0.0$), $0.78$ for predicate ($0.21$), $0.68$ for patient ($0.0$) and $0.66$ for agent ($0.13$). The $10$ sentences whose clean core6 record is not realized are all judged nine-of-nine correct (mean field accuracy $1.000$); only one annotator is available, so no inter-annotator $\kappa$ is measurable, and the annotator is an LLM assistant, not a human rater. The frozen two-annotator blind human packet for the same $50$ sentences (TPH-001--050) is specified in App.~\ref{app:humanprotocol}; two independent non-author volunteers returned it (preservation $50/50$, field accuracy $449/450$). The sheet, key, annotations, scorer and scores are released under \texttt{paper/results/\allowbreak open\_domain/}.
+
+\begin{table*}[t]
+\centering
+\caption{Blinded $50$-sentence verification of translations (one blinded LLM-assistant annotator, not a human rater; id~A1; human returns in Table~\ref{tab:r24human}; stratified subsample: $13$~zh, $12$~ko, $12$~de, $13$~ar; writers W1/W2 $25/25$; all $12$ topics). Preservation $=$ translation keeps every fact of the English source (Wilson $95\%$ CI); fluency $1$--$5$ (bootstrap CI); all-9 $=$ fraction with all nine extracted fields correct; field acc.\ $=$ fraction of the $9n$ fields correct. \texttt{paper/results/\allowbreak open\_domain/\allowbreak human\_verification\_50\_scores.md}.}
+\label{tab:openhuman}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Subsample & $n$ & Preserv. & Fluency & All-9 & Field acc. \\
+\midrule
+All & 50 & 0.880 [0.762,0.944] & 4.62 [4.46,4.76] & 0.860 [0.738,0.930] & 0.982 \\
+\midrule
+ar & 13 & 1.000 [0.772,1.000] & 4.85 & 1.000 [0.772,1.000] & 1.000 \\
+zh & 13 & 0.923 [0.667,0.986] & 4.62 & 0.846 [0.578,0.957] & 0.974 \\
+ko & 12 & 0.833 [0.552,0.953] & 4.25 & 0.667 [0.391,0.862] & 0.963 \\
+de & 12 & 0.750 [0.468,0.911] & 4.75 & 0.917 [0.646,0.985] & 0.991 \\
+\midrule
+W1 & 25 & 0.840 [0.653,0.936] & 4.68 & 0.800 [0.609,0.911] & 0.973 \\
+W2 & 25 & 0.920 [0.750,0.978] & 4.56 & 0.920 [0.750,0.978] & 0.991 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Two different targets on the open-domain benchmark: \emph{spec fidelity} (re-extracted fields equal the declared gold spec, extractor X1; realization drift counts as failure) vs.\ \emph{meaning preservation} (the translation keeps the source meaning; one blinded LLM assistant A1; two independent non-author human volunteers returned the frozen sheet after submission, Table~\ref{tab:r24human}). The two agree only weakly ($\kappa\le0.10$), so neither substitutes for the other.}
+\label{tab:fidelitytargets}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Target & Comparator & Result & Human label \\
+\midrule
+Spec fidelity, clean & X1 vs.\ declared spec & core6 $0.767$ ($92/120$ fully realized), full9 $0.608$; $28/120$ fail core6 ($47/120$ any field: time direction $19$, causation $13$, polarity $11$, patient $8$, attribution $1$, modality $1$) & not a meaning judgment (realization drift) \\
+Spec fidelity, translation & X1 vs.\ declared spec (ko/zh/de/ar) & cat4 $0.758$ (doc $1.000$), core6 $0.360$ (doc $0.250$), full9 $0.202$ (doc $0.062$) & not a meaning judgment \\
+Meaning preservation & translation vs.\ source meaning (A1, LLM) & $0.880$ $[0.762,0.944]$ ($44/50$); fluency $4.62/5$; field accuracy $8.84/9$ & A1 is not human; two human volunteers returned TPH-001--050: preservation $50/50$, field accuracy $449/450$ (Table~\ref{tab:r24human}) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Leave-one-field-out contract ablation on the open-domain benchmark (main extractor X1, committed extractions, no new measurements). $f$ and $H_2$ are the plug-in contract-collision floor and collision entropy on the $120$ gold specs; Clean/Para/Trans.\ are sentence TPR (Trans.\ pools ko/zh/de/ar, $n{=}480$); Doc is translated document attribution (mean over the four languages); id-free FP counts cross-sentence false matches over $85{,}680$ trials; Edit rej.\ is tamper rejection on the edits whose field lies inside the variant ($n$ in parentheses). All $25$ variants are in \texttt{paper/results/\allowbreak open\_domain\_sensitivity.md}.}
+\label{tab:openablation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+Variant & Fields & $f$ & $H_2$ & Clean & Para & Trans. & Doc & id-free FP & Edit rej. \\
+\midrule
+cat4 & 4 & 8.60e-3 & 6.86 & 0.767 & 0.675 & 0.758 & 1.000 & 817 & 0.904 (52) \\
+\quad$-$quantity & 3 & 7.48e-2 & 3.74 & 0.767 & 0.675 & 0.767 & 1.000 & 6923 & 0.872 (39) \\
+\quad$-$time\_dir & 3 & 2.53e-2 & 5.30 & 0.900 & 0.792 & 0.881 & 1.000 & 2311 & 1.000 (39) \\
+\quad$-$polarity & 3 & 1.72e-2 & 5.86 & 0.833 & 0.833 & 0.825 & 1.000 & 1697 & 0.846 (39) \\
+\quad$-$attribution & 3 & 1.96e-2 & 5.68 & 0.775 & 0.692 & 0.775 & 1.000 & 1639 & 0.872 (39) \\
+cat6 & 6 & 1.23e-3 & 9.67 & 0.658 & 0.500 & 0.642 & 0.896 & 202 & 0.923 (78) \\
+core6 & 6 & 4.66e-6 & 17.71 & 0.767 & 0.042 & 0.360 & 0.250 & 0 & 0.938 (80) \\
+\quad$-$agent & 5 & 4.53e-4 & 11.11 & 0.767 & 0.058 & 0.613 & 0.854 & 28 & 0.924 (66) \\
+\quad$-$predicate & 5 & 8.84e-5 & 13.47 & 0.767 & 0.383 & 0.450 & 0.479 & 15 & 0.924 (66) \\
+\quad$-$time\_dir & 5 & 1.37e-5 & 16.16 & 0.900 & 0.050 & 0.419 & 0.354 & 0 & 1.000 (67) \\
+\quad$-$quantity & 5 & 4.05e-5 & 14.59 & 0.767 & 0.042 & 0.362 & 0.250 & 0 & 0.925 (67) \\
+full9 & 9 & 5.62e-9 & 27.41 & 0.608 & 0.017 & 0.202 & 0.062 & 0 & 0.950 (120) \\
+\quad$-$agent & 8 & 5.47e-7 & 20.80 & 0.608 & 0.017 & 0.319 & 0.167 & 0 & 0.943 (106) \\
+\quad$-$patient & 8 & 6.64e-7 & 20.52 & 0.658 & 0.033 & 0.300 & 0.167 & 0 & 0.943 (106) \\
+\quad$-$predicate & 8 & 1.07e-7 & 23.16 & 0.608 & 0.133 & 0.254 & 0.146 & 0 & 0.943 (106) \\
+\quad$-$time\_dir & 8 & 1.65e-8 & 25.85 & 0.733 & 0.025 & 0.231 & 0.062 & 0 & 0.981 (107) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Reproducibility.} The corpus, attacks, and cached extractions ship under \texttt{paper/results/open\_domain/} (\texttt{00\_specs.jsonl}, \texttt{01\_documents.jsonl}, \texttt{02\_paraphrases.jsonl}, \texttt{03\_translations.jsonl}, \texttt{04\_edits.jsonl}, \texttt{05\_extractions.jsonl}); \texttt{python3 scripts/\allowbreak eval\_open\_domain.py --stage score --work ../paper/results/open\_domain} reproduces every number in this section offline (no key, no network), and the stage names \texttt{specs}, \texttt{write}, \texttt{attack}, \texttt{extract} rebuild the data through the hosted APIs. All API outputs are cached and no key is stored in the repository.
+
+
+\subsection{Independent Open-Weight Extractor X5 (W4-B)}
+\label{app:w4b}
+To test whether the open-domain result depends on the hosted extractor X1, a pre-registered open-weight arm read all $840$ texts (clean, paraphrase, ko, zh, de, ar, edit) with \texttt{Qwen/Qwen2.5-7B-Instruct} (X5) using the frozen X1 prompt, batch $6$, greedy decoding and at most $700$ new tokens ($140$ calls; raw coverage $120/120$ in every condition; Kaggle T4$\times2$, \$0; \texttt{paper/results/w4b\_openweight/}, \texttt{eval\_open\_domain\_openweight.py}). Gold is the declared spec (not human labels) and the scoring code is the same as for X1 (Table~\ref{tab:x5open}). X5 reads the open fields less accurately than the hosted X1: clean all-nine exact $0.525$ vs.\ $0.608$; core6 clean $0.675$ vs.\ $0.767$, paraphrase $0.025$ vs.\ $0.042$, translated $0.081$ vs.\ $0.360$, translated document attribution $0.000$ vs.\ $0.250$; cat4 clean $0.683$, paraphrase $0.575$, translated $0.542$, translated document attribution $0.750$ (X1 $0.767/0.675/0.758/1.000$). The ordering of the contracts is the same: closed categoricals (cat4) survive translation far better than open lexemes (core6). Record-level agreement with X1 on core6 is $90/120$ clean ($0.750$), $63/120$ paraphrase ($0.525$), $17/19/9/17$ of $120$ in ko/zh/de/ar ($0.142/0.158/0.075/0.142$) and $75/120$ on edits ($0.625$). The arm is descriptive: it adds one independent extractor family and does not replace the hosted X1 numbers. The same \$0 Kaggle tier carried the pre-registered $120$-document Wikipedia stress test (\texttt{paper/results/\allowbreak realdoc\_2b/}); its v2 run completed all $7{,}070$ extraction records, and its document-level null, repeated-contract block stress and contract ladder are reported in App.~\ref{app:realdoc2b}.
+
+\paragraph{Per-condition detail and edit rejection.}
+X5's core6 sentence rate is $0.675$ (clean), $0.025$ (paraphrase) and $0.092/0.092/0.025/0.117$ in ko/zh/de/ar (mean $0.081$), against X1's $0.767$, $0.042$ and $0.342/0.342/0.342/0.417$ (mean $0.360$); translated document attribution is $0.000$ in every language against $0.250$ for X1. Closed categoricals hold up much better: cat4 sentence rate $0.683$ clean, $0.575$ paraphrase and $0.508/0.533/0.525/0.600$ translated (mean $0.542$; X1 $0.767/0.675/0.725/0.783/0.758/0.767$, mean $0.758$), cat4 translated document attribution $0.667/0.750/0.667/0.917$ (mean $0.750$, X1 $1.000$), and cat6 translated document attribution $0.083$--$0.250$ (mean $0.167$, X1 $0.896$). On in-contract edits X5 has fewer false accepts than X1 (core6 $0.025$ vs.\ $0.0625$; full9 $0.017$ vs.\ $0.050$; cat4 $0.038$ vs.\ $0.096$), consistent with its lower open-field recall. All $140$ calls returned parseable JSON for all six sentences (raw coverage $120/120$ in every condition);
+
+\begin{table*}[t]
+\centering
+\caption{Open-domain authentication by the independent open-weight extractor X5 (\texttt{Qwen2.5-7B-Instruct}, $n{=}120$ sentences, $12$ documents; raw coverage $120/120$ in every condition) against the hosted X1. Columns: clean, paraphrase and translation sentence TPR (translation pooled over ko/zh/de/ar), translated document attribution (mean over the four languages), and clean all-nine exact (per extractor, not per contract: X5 $0.525$, X1 $0.608$). Gold is the declared spec; the scoring code is the same as X1. Descriptive arm: it does not replace X1.}
+\label{tab:x5open}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{}llcccccc@{}}
+\toprule
+Contract & Extractor & Clean & Para & Transl. & Transl.\ doc & All-9 exact \\
+\midrule
+cat4 & X5 & 0.683 & 0.575 & 0.542 & 0.750 & 0.525 \\
+     & X1 & 0.767 & 0.675 & 0.758 & 1.000 & 0.608 \\
+cat6 & X5 & 0.567 & 0.350 & 0.308 & 0.167 & 0.525 \\
+     & X1 & 0.658 & 0.500 & 0.642 & 0.896 & 0.608 \\
+core6 & X5 & 0.675 & 0.025 & 0.081 & 0.000 & 0.525 \\
+      & X1 & 0.767 & 0.042 & 0.360 & 0.250 & 0.608 \\
+robust7 & X5 & 0.650 & 0.017 & 0.067 & 0.000 & 0.525 \\
+        & X1 & 0.758 & 0.033 & 0.348 & 0.229 & 0.608 \\
+full9 & X5 & 0.525 & 0.017 & 0.015 & 0.000 & 0.525 \\
+      & X1 & 0.608 & 0.017 & 0.202 & 0.062 & 0.608 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

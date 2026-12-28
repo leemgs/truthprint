@@ -1,0 +1,447 @@
+{
+  "seed": 20261224,
+  "n_sent": 800,
+  "n_docs": 50,
+  "families": {
+    "A_open_lexemes": {
+      "0.0": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        }
+      },
+      "0.25": {
+        "field_recovery": {
+          "agent": 0.7488,
+          "patient": 0.7388,
+          "predicate": 0.735,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.54,
+          "robust7": 0.54,
+          "full9": 0.3987
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.78,
+          "robust7": 0.78,
+          "full9": 0.26
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.5625,
+          "robust7": 0.5625,
+          "full9": 0.4219
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.5503,
+          "robust7": 0.5503,
+          "full9": 0.4066
+        }
+      },
+      "0.5": {
+        "field_recovery": {
+          "agent": 0.4738,
+          "patient": 0.48,
+          "predicate": 0.485,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.22,
+          "robust7": 0.22,
+          "full9": 0.1125
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.02,
+          "robust7": 0.02,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.25,
+          "robust7": 0.25,
+          "full9": 0.125
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.2298,
+          "robust7": 0.2298,
+          "full9": 0.1103
+        }
+      },
+      "0.75": {
+        "field_recovery": {
+          "agent": 0.2362,
+          "patient": 0.2712,
+          "predicate": 0.255,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0563,
+          "robust7": 0.0563,
+          "full9": 0.0112
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0625,
+          "robust7": 0.0625,
+          "full9": 0.0156
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0602,
+          "robust7": 0.0602,
+          "full9": 0.0163
+        }
+      },
+      "1.0": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        }
+      }
+    },
+    "B_wider_wording": {
+      "0.0": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "sentence_tpr": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "doc_attribution": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 1.0,
+          "cat6": 1.0,
+          "core6": 1.0,
+          "robust7": 1.0,
+          "full9": 1.0
+        }
+      },
+      "0.25": {
+        "field_recovery": {
+          "agent": 0.7488,
+          "patient": 0.7388,
+          "predicate": 0.735,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 0.76,
+          "modality": 1.0,
+          "attribution": 0.855,
+          "causation": 0.8187
+        },
+        "sentence_tpr": {
+          "cat4": 0.6512,
+          "cat6": 0.52,
+          "core6": 0.3475,
+          "robust7": 0.3475,
+          "full9": 0.2087
+        },
+        "doc_attribution": {
+          "cat4": 0.86,
+          "cat6": 0.62,
+          "core6": 0.2,
+          "robust7": 0.2,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 0.6255,
+          "cat6": 0.5196,
+          "core6": 0.3518,
+          "robust7": 0.3518,
+          "full9": 0.2192
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 0.6498,
+          "cat6": 0.532,
+          "core6": 0.3576,
+          "robust7": 0.3576,
+          "full9": 0.2163
+        }
+      },
+      "0.5": {
+        "field_recovery": {
+          "agent": 0.4738,
+          "patient": 0.48,
+          "predicate": 0.485,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 0.5225,
+          "modality": 1.0,
+          "attribution": 0.6763,
+          "causation": 0.6675
+        },
+        "sentence_tpr": {
+          "cat4": 0.3575,
+          "cat6": 0.2412,
+          "core6": 0.07,
+          "robust7": 0.07,
+          "full9": 0.0288
+        },
+        "doc_attribution": {
+          "cat4": 0.2,
+          "cat6": 0.08,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 0.334,
+          "cat6": 0.2209,
+          "core6": 0.0835,
+          "robust7": 0.0835,
+          "full9": 0.0276
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 0.3533,
+          "cat6": 0.2359,
+          "core6": 0.0812,
+          "robust7": 0.0812,
+          "full9": 0.026
+        }
+      },
+      "0.75": {
+        "field_recovery": {
+          "agent": 0.2362,
+          "patient": 0.2712,
+          "predicate": 0.255,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 0.275,
+          "modality": 1.0,
+          "attribution": 0.5062,
+          "causation": 0.5075
+        },
+        "sentence_tpr": {
+          "cat4": 0.1487,
+          "cat6": 0.0737,
+          "core6": 0.0037,
+          "robust7": 0.0037,
+          "full9": 0.0
+        },
+        "doc_attribution": {
+          "cat4": 0.0,
+          "cat6": 0.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 0.1255,
+          "cat6": 0.0617,
+          "core6": 0.0078,
+          "robust7": 0.0078,
+          "full9": 0.001
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 0.1392,
+          "cat6": 0.0707,
+          "core6": 0.0084,
+          "robust7": 0.0084,
+          "full9": 0.0012
+        }
+      },
+      "1.0": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 0.0,
+          "modality": 1.0,
+          "attribution": 0.3362,
+          "causation": 0.3225
+        },
+        "sentence_tpr": {
+          "cat4": 0.0,
+          "cat6": 0.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "doc_attribution": {
+          "cat4": 0.0,
+          "cat6": 0.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_boundary": {
+          "cat4": 0.0,
+          "cat6": 0.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        },
+        "predicted_tpr_field_product": {
+          "cat4": 0.0,
+          "cat6": 0.0,
+          "core6": 0.0,
+          "robust7": 0.0,
+          "full9": 0.0
+        }
+      }
+    }
+  },
+  "oov_check": {
+    "agent": {
+      "from": "the analyst",
+      "to": "the specialist"
+    },
+    "patient": {
+      "from": "cache miss",
+      "to": "caching glitch"
+    },
+    "predicate": {
+      "from": "fix",
+      "to": "overhaul"
+    },
+    "time_dir": {
+      "from": "on the following day",
+      "to": "on the later date"
+    },
+    "attribution": {
+      "from": "According to the vendor",
+      "to": "As stated by a merchant"
+    },
+    "causation": {
+      "from": "to prevent the outage",
+      "to": "to avert the outage"
+    }
+  }
+}

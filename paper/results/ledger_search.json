@@ -1,0 +1,535 @@
+{
+  "tag_bits": 32,
+  "ledger_docs": 50,
+  "ledger_sentences": 800,
+  "contracts": {
+    "core6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "predicate",
+        "agent"
+      ],
+      "conditions": {
+        "ar": {
+          "lang": "ar",
+          "sentence_matches_wrong_entry": [
+            0.77125,
+            0.7408885258151564,
+            0.7990189338420534
+          ],
+          "doc_true_attribution_id_free": [
+            0.9,
+            0.7863976855921404,
+            0.956524235076295
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "de": {
+          "lang": "de",
+          "sentence_matches_wrong_entry": [
+            0.84375,
+            0.8169532116198146,
+            0.8672613109872485
+          ],
+          "doc_true_attribution_id_free": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "hi": {
+          "lang": "hi",
+          "sentence_matches_wrong_entry": [
+            0.88625,
+            0.862377581494085,
+            0.9064307366353059
+          ],
+          "doc_true_attribution_id_free": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "ko": {
+          "lang": "ko",
+          "sentence_matches_wrong_entry": [
+            0.69125,
+            0.6583867126913662,
+            0.7222853671591091
+          ],
+          "doc_true_attribution_id_free": [
+            0.96,
+            0.8653990930933617,
+            0.9889611156753388
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "rt": {
+          "lang": "en",
+          "sentence_matches_wrong_entry": [
+            0.73375,
+            0.7020575625556551,
+            0.7632083128171478
+          ],
+          "doc_true_attribution_id_free": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "zh": {
+          "lang": "zh",
+          "sentence_matches_wrong_entry": [
+            0.65625,
+            0.6226611808442009,
+            0.6883454203408279
+          ],
+          "doc_true_attribution_id_free": [
+            0.94,
+            0.8378290830794766,
+            0.9793850296558022
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        }
+      }
+    },
+    "robust7": {
+      "fields": [
+        "agent",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution"
+      ],
+      "conditions": {
+        "ar": {
+          "lang": "ar",
+          "sentence_matches_wrong_entry": [
+            0.595,
+            0.5606078894868579,
+            0.6284841240336395
+          ],
+          "doc_true_attribution_id_free": [
+            0.9,
+            0.7863976855921404,
+            0.956524235076295
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "de": {
+          "lang": "de",
+          "sentence_matches_wrong_entry": [
+            0.62625,
+            0.5921965210453678,
+            0.6590968127121354
+          ],
+          "doc_true_attribution_id_free": [
+            0.94,
+            0.8378290830794766,
+            0.9793850296558022
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "hi": {
+          "lang": "hi",
+          "sentence_matches_wrong_entry": [
+            0.665,
+            0.6315735335529038,
+            0.6968494372984866
+          ],
+          "doc_true_attribution_id_free": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "ko": {
+          "lang": "ko",
+          "sentence_matches_wrong_entry": [
+            0.5225,
+            0.4878626141871208,
+            0.5569223363835233
+          ],
+          "doc_true_attribution_id_free": [
+            0.7,
+            0.5624964953220304,
+            0.8089644650121872
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "rt": {
+          "lang": "en",
+          "sentence_matches_wrong_entry": [
+            0.5475,
+            0.5128638731964303,
+            0.5816821335638183
+          ],
+          "doc_true_attribution_id_free": [
+            0.82,
+            0.6920394632230499,
+            0.9022980733116982
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "zh": {
+          "lang": "zh",
+          "sentence_matches_wrong_entry": [
+            0.485,
+            0.45052245821254616,
+            0.519620908073691
+          ],
+          "doc_true_attribution_id_free": [
+            0.76,
+            0.6258731623866494,
+            0.8570260860478336
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        }
+      }
+    },
+    "full9": {
+      "fields": [
+        "agent",
+        "patient",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution",
+        "causation"
+      ],
+      "conditions": {
+        "ar": {
+          "lang": "ar",
+          "sentence_matches_wrong_entry": [
+            0.04625,
+            0.03373840371409824,
+            0.06309842644457848
+          ],
+          "doc_true_attribution_id_free": [
+            0.02,
+            0.003539259270481737,
+            0.10495443592739594
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "de": {
+          "lang": "de",
+          "sentence_matches_wrong_entry": [
+            0.09625,
+            0.07769977677612841,
+            0.11865916576175753
+          ],
+          "doc_true_attribution_id_free": [
+            0.94,
+            0.8378290830794766,
+            0.9793850296558022
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "hi": {
+          "lang": "hi",
+          "sentence_matches_wrong_entry": [
+            0.07625,
+            0.059816840632098564,
+            0.09673325695410369
+          ],
+          "doc_true_attribution_id_free": [
+            0.94,
+            0.8378290830794766,
+            0.9793850296558022
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "ko": {
+          "lang": "ko",
+          "sentence_matches_wrong_entry": [
+            0.0875,
+            0.06983842196220677,
+            0.10910415090931752
+          ],
+          "doc_true_attribution_id_free": [
+            0.34,
+            0.22436949220206606,
+            0.4784617395305599
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "rt": {
+          "lang": "en",
+          "sentence_matches_wrong_entry": [
+            0.07375,
+            0.05760461806993907,
+            0.0939693738973027
+          ],
+          "doc_true_attribution_id_free": [
+            0.3,
+            0.19103553498781273,
+            0.43750350467796956
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        },
+        "zh": {
+          "lang": "zh",
+          "sentence_matches_wrong_entry": [
+            0.055,
+            0.04122362792317211,
+            0.07302957190186622
+          ],
+          "doc_true_attribution_id_free": [
+            0.08,
+            0.03154951408206917,
+            0.18838246921607382
+          ],
+          "doc_false_attribution_per_pair": [
+            0.0,
+            0.0,
+            0.0015654877818962463
+          ],
+          "docs_with_any_false_attribution": [
+            0.0,
+            0.0,
+            0.0713475991644559
+          ],
+          "n_docs": 50,
+          "n_pairs": 2450,
+          "n_sent": 800
+        }
+      }
+    }
+  },
+  "independence_model": {
+    "core6": {
+      "collision_floor": 0.005150187734668335,
+      "sentence_hits_doc": 0.07929530619143177,
+      "false_attribution_per_pair": 1.1233257641733752e-05,
+      "ledger_docs_per_expected_false_attribution": 89021.3713504446
+    },
+    "robust7": {
+      "collision_floor": 0.0017271589486858574,
+      "sentence_hits_doc": 0.02727944294603446,
+      "false_attribution_per_pair": 3.243929010591644e-09,
+      "ledger_docs_per_expected_false_attribution": 308268151.594851
+    },
+    "full9": {
+      "collision_floor": 0.00017521902377972467,
+      "sentence_hits_doc": 0.002799823186538042,
+      "false_attribution_per_pair": 4.763945922266346e-17,
+      "ledger_docs_per_expected_false_attribution": 2.0991002339595644e+16
+    }
+  }
+}

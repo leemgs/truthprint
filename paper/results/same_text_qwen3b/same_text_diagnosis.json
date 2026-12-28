@@ -1,0 +1,587 @@
+{
+  "realization": {
+    "sentences": 800,
+    "accepted_draw1": 799,
+    "redrawn_draw2_4": 1,
+    "no_valid_within_tries": 0,
+    "accepted_draw1_rate": 0.99875,
+    "mean_draws": 1.00125,
+    "first_sample_fail_fields_on_redrawn": {
+      "agent": {},
+      "patient": {},
+      "predicate": {},
+      "polarity": {},
+      "quantity": {
+        "misread": 1
+      },
+      "time_dir": {},
+      "modality": {},
+      "attribution": {},
+      "causation": {
+        "misread": 1
+      }
+    },
+    "first_sample_fail_any_time_dir": 0
+  },
+  "conditions": {
+    "ko": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.6325,
+        "en_valid_n": 799,
+        "en_valid_retained": 505,
+        "en_valid_retained_rate": 0.6320400500625782,
+        "en_invalid_n": 1,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 17
+          },
+          "quantity": {
+            "misread": 35
+          },
+          "time_dir": {
+            "abstain": 1
+          },
+          "attribution": {},
+          "predicate": {
+            "abstain": 126
+          },
+          "agent": {
+            "abstain": 152
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.6320400500625782,
+          "k": 505,
+          "field_errors": {
+            "polarity": {
+              "misread": 17
+            },
+            "quantity": {
+              "misread": 35
+            },
+            "time_dir": {
+              "abstain": 1
+            },
+            "attribution": {},
+            "predicate": {
+              "abstain": 126
+            },
+            "agent": {
+              "abstain": 152
+            }
+          },
+          "sentence_auth_validated": 0.63125
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.6633291614518148,
+          "k": 530,
+          "field_errors": {
+            "polarity": {
+              "misread": 17
+            },
+            "quantity": {},
+            "time_dir": {
+              "abstain": 1
+            },
+            "attribution": {},
+            "predicate": {
+              "abstain": 126
+            },
+            "agent": {
+              "abstain": 152
+            }
+          },
+          "sentence_auth_validated": 0.6625
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.9286608260325406,
+          "k": 742,
+          "field_errors": {
+            "polarity": {
+              "misread": 17
+            },
+            "quantity": {},
+            "time_dir": {
+              "abstain": 1
+            },
+            "attribution": {},
+            "predicate": {
+              "abstain": 40
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.9275
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.6325,
+        "predicted_doc_rate_if_independent": 0.9108878387835778
+      }
+    },
+    "ar": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.5875,
+        "en_valid_n": 799,
+        "en_valid_retained": 470,
+        "en_valid_retained_rate": 0.5882352941176471,
+        "en_invalid_n": 1,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 56
+          },
+          "quantity": {
+            "misread": 101
+          },
+          "time_dir": {},
+          "attribution": {
+            "misread": 119
+          },
+          "predicate": {
+            "abstain": 124
+          },
+          "agent": {
+            "abstain": 1
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.5882352941176471,
+          "k": 470,
+          "field_errors": {
+            "polarity": {
+              "misread": 56
+            },
+            "quantity": {
+              "misread": 101
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 119
+            },
+            "predicate": {
+              "abstain": 124
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.5875
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.6257822277847309,
+          "k": 500,
+          "field_errors": {
+            "polarity": {
+              "misread": 56
+            },
+            "quantity": {
+              "misread": 56
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 119
+            },
+            "predicate": {
+              "abstain": 120
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.625
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.685857321652065,
+          "k": 548,
+          "field_errors": {
+            "polarity": {
+              "misread": 3
+            },
+            "quantity": {
+              "misread": 56
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 119
+            },
+            "predicate": {
+              "abstain": 120
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.685
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.5875,
+        "predicted_doc_rate_if_independent": 0.8328912731732113
+      }
+    },
+    "de": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.84875,
+        "en_valid_n": 799,
+        "en_valid_retained": 678,
+        "en_valid_retained_rate": 0.8485607008760951,
+        "en_invalid_n": 1,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 3
+          },
+          "quantity": {
+            "misread": 41
+          },
+          "time_dir": {},
+          "attribution": {
+            "misread": 1
+          },
+          "predicate": {
+            "abstain": 76
+          },
+          "agent": {
+            "abstain": 1
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.8485607008760951,
+          "k": 678,
+          "field_errors": {
+            "polarity": {
+              "misread": 3
+            },
+            "quantity": {
+              "misread": 41
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 76
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.84875
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.8948685857321652,
+          "k": 715,
+          "field_errors": {
+            "polarity": {
+              "misread": 3
+            },
+            "quantity": {
+              "misread": 4
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 76
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.895
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.983729662077597,
+          "k": 786,
+          "field_errors": {
+            "polarity": {
+              "misread": 3
+            },
+            "quantity": {
+              "misread": 4
+            },
+            "time_dir": {},
+            "attribution": {
+              "misread": 1
+            },
+            "predicate": {
+              "abstain": 4
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.98375
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.84875,
+        "predicted_doc_rate_if_independent": 0.9998289133260226
+      }
+    },
+    "zh": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.65375,
+        "en_valid_n": 799,
+        "en_valid_retained": 522,
+        "en_valid_retained_rate": 0.6533166458072591,
+        "en_invalid_n": 1,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 7
+          },
+          "quantity": {
+            "misread": 7
+          },
+          "time_dir": {
+            "abstain": 102
+          },
+          "attribution": {
+            "misread": 3
+          },
+          "predicate": {
+            "abstain": 92
+          },
+          "agent": {
+            "abstain": 91
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.6533166458072591,
+          "k": 522,
+          "field_errors": {
+            "polarity": {
+              "misread": 7
+            },
+            "quantity": {
+              "misread": 7
+            },
+            "time_dir": {
+              "abstain": 102
+            },
+            "attribution": {
+              "misread": 3
+            },
+            "predicate": {
+              "abstain": 92
+            },
+            "agent": {
+              "abstain": 91
+            }
+          },
+          "sentence_auth_validated": 0.6525
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.6533166458072591,
+          "k": 522,
+          "field_errors": {
+            "polarity": {
+              "misread": 7
+            },
+            "quantity": {
+              "misread": 7
+            },
+            "time_dir": {
+              "abstain": 102
+            },
+            "attribution": {
+              "misread": 3
+            },
+            "predicate": {
+              "abstain": 92
+            },
+            "agent": {
+              "abstain": 91
+            }
+          },
+          "sentence_auth_validated": 0.6525
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.6533166458072591,
+          "k": 522,
+          "field_errors": {
+            "polarity": {
+              "misread": 7
+            },
+            "quantity": {
+              "misread": 7
+            },
+            "time_dir": {
+              "abstain": 102
+            },
+            "attribution": {
+              "misread": 3
+            },
+            "predicate": {
+              "abstain": 92
+            },
+            "agent": {
+              "abstain": 91
+            }
+          },
+          "sentence_auth_validated": 0.6525
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.65375,
+        "predicted_doc_rate_if_independent": 0.9371093941138106
+      }
+    },
+    "hi": {
+      "first_sample_frozen": {
+        "sentence_auth_all": 0.875,
+        "en_valid_n": 799,
+        "en_valid_retained": 699,
+        "en_valid_retained_rate": 0.8748435544430538,
+        "en_invalid_n": 1,
+        "field_errors_on_en_valid": {
+          "polarity": {
+            "misread": 57
+          },
+          "quantity": {
+            "misread": 16
+          },
+          "time_dir": {
+            "abstain": 5,
+            "misread": 1
+          },
+          "attribution": {
+            "misread": 4
+          },
+          "predicate": {
+            "abstain": 19
+          },
+          "agent": {
+            "abstain": 1
+          }
+        }
+      },
+      "levels": {
+        "frozen": {
+          "sentence_auth_en_valid": 0.8748435544430538,
+          "k": 699,
+          "field_errors": {
+            "polarity": {
+              "misread": 57
+            },
+            "quantity": {
+              "misread": 16
+            },
+            "time_dir": {
+              "abstain": 5,
+              "misread": 1
+            },
+            "attribution": {
+              "misread": 4
+            },
+            "predicate": {
+              "abstain": 19
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.875
+        },
+        "canonical": {
+          "sentence_auth_en_valid": 0.8748435544430538,
+          "k": 699,
+          "field_errors": {
+            "polarity": {
+              "misread": 57
+            },
+            "quantity": {
+              "misread": 16
+            },
+            "time_dir": {
+              "abstain": 5,
+              "misread": 1
+            },
+            "attribution": {
+              "misread": 4
+            },
+            "predicate": {
+              "abstain": 19
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.875
+        },
+        "extended": {
+          "sentence_auth_en_valid": 0.8748435544430538,
+          "k": 699,
+          "field_errors": {
+            "polarity": {
+              "misread": 57
+            },
+            "quantity": {
+              "misread": 16
+            },
+            "time_dir": {
+              "abstain": 5,
+              "misread": 1
+            },
+            "attribution": {
+              "misread": 4
+            },
+            "predicate": {
+              "abstain": 19
+            },
+            "agent": {
+              "abstain": 1
+            }
+          },
+          "sentence_auth_validated": 0.875
+        }
+      },
+      "majority_rule_prediction": {
+        "sentences_per_doc": 16,
+        "p_sentence": 0.875,
+        "predicted_doc_rate_if_independent": 0.9999629045320368
+      }
+    }
+  },
+  "documents": 50,
+  "template_control": {
+    "ko": {
+      "frozen": 0.68375,
+      "canonical": 0.70125,
+      "extended": 0.9675
+    },
+    "ar": {
+      "frozen": 0.61875,
+      "canonical": 0.66375,
+      "extended": 0.66375
+    },
+    "de": {
+      "frozen": 0.85,
+      "canonical": 0.855,
+      "extended": 0.99375
+    },
+    "zh": {
+      "frozen": 0.66625,
+      "canonical": 0.66625,
+      "extended": 0.66625
+    },
+    "hi": {
+      "frozen": 0.90125,
+      "canonical": 0.90125,
+      "extended": 0.90125
+    }
+  }
+}

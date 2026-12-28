@@ -1,0 +1,229 @@
+{
+ "config": {
+  "script": "code/scripts/eval_r24_cost_benchmark.py",
+  "python": "3.12.16",
+  "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+  "cpu_count": 4,
+  "seed": 20261228,
+  "contract": "core6",
+  "fields": [
+   "polarity",
+   "quantity",
+   "time_dir",
+   "attribution",
+   "predicate",
+   "agent"
+  ],
+  "doc_len_sentences": 10,
+  "doc_threshold": 5,
+  "tag_bits": 32,
+  "samples_per_size": 1000,
+  "ledger_source": "paper/results/realdoc_2b/runs/05_extractions.jsonl (1,200 X1' clean raw extraction records)",
+  "uniqueness_construction": "raw agent field gets deterministic suffix 'q<base26(i)>x' (ends in x so the light plural stemmer never alters it) before normalization so each of 100,000 ledger records has a unique core6 digest; all other fields are committed values",
+  "key_sha256_prefix": "e64a3b7ced7508c5",
+  "note": "Wall-clock timings are machine-dependent; deterministic counts/sizes are exact."
+ },
+ "by_ledger_size": {
+  "1000": {
+   "records": 1000,
+   "documents": 100,
+   "index_build_ms": 14.43,
+   "index_unique_digests": 1000,
+   "index_max_bucket": 1,
+   "index_mean_bucket": 1.0,
+   "normalize_digest": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0821,
+    "p95_ms_per_doc": 0.095,
+    "p99_ms_per_doc": 0.1254,
+    "mean_ms_per_doc": 0.0832,
+    "max_ms_per_doc": 0.1673
+   },
+   "typed_predicate_verify_mac_id_addressed": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0974,
+    "p95_ms_per_doc": 0.1083,
+    "p99_ms_per_doc": 0.1152,
+    "mean_ms_per_doc": 0.0976,
+    "max_ms_per_doc": 0.1446
+   },
+   "digest_index_lookup_id_free": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0841,
+    "p95_ms_per_doc": 0.0953,
+    "p99_ms_per_doc": 0.1017,
+    "mean_ms_per_doc": 0.0844,
+    "max_ms_per_doc": 0.1116
+   },
+   "storage": {
+    "n_records": 1000,
+    "full_record_json_bytes_per_record": 151.0,
+    "full_ledger_json_total_bytes": 151999,
+    "full_record_zlib9_ledger_bytes_per_record": 50.51,
+    "full_record_zlib9_ledger_total_bytes": 50511,
+    "full_record_zlib9_per_record_bytes": 120.24,
+    "tag_only_json_bytes_per_record": 75.0,
+    "tag_only_ledger_json_total_bytes": 75999,
+    "tag_only_zlib9_ledger_bytes_per_record": 9.48,
+    "tag_only_zlib9_ledger_total_bytes": 9476,
+    "tag_only_zlib9_per_record_bytes": 65.53
+   },
+   "correctness": {
+    "checked_docs": 100,
+    "mac_doc_attribution_rate": 1.0,
+    "idfree_own_doc_attributed_rate": 1.0,
+    "single_sentence_tamper_rejected_rate": 1.0,
+    "one_of_ten_sentence_tampered_doc_still_attributed_rate": 1.0
+   }
+  },
+  "10000": {
+   "records": 10000,
+   "documents": 1000,
+   "index_build_ms": 166.54,
+   "index_unique_digests": 10000,
+   "index_max_bucket": 1,
+   "index_mean_bucket": 1.0,
+   "normalize_digest": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0901,
+    "p95_ms_per_doc": 0.1146,
+    "p99_ms_per_doc": 0.1628,
+    "mean_ms_per_doc": 0.0926,
+    "max_ms_per_doc": 0.2081
+   },
+   "typed_predicate_verify_mac_id_addressed": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.1031,
+    "p95_ms_per_doc": 0.1193,
+    "p99_ms_per_doc": 0.1459,
+    "mean_ms_per_doc": 0.1043,
+    "max_ms_per_doc": 0.1823
+   },
+   "digest_index_lookup_id_free": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0925,
+    "p95_ms_per_doc": 0.108,
+    "p99_ms_per_doc": 0.1492,
+    "mean_ms_per_doc": 0.0941,
+    "max_ms_per_doc": 0.246
+   },
+   "storage": {
+    "n_records": 10000,
+    "full_record_json_bytes_per_record": 151.0,
+    "full_ledger_json_total_bytes": 1519999,
+    "full_record_zlib9_ledger_bytes_per_record": 50.33,
+    "full_record_zlib9_ledger_total_bytes": 503313,
+    "full_record_zlib9_per_record_bytes": 120.73,
+    "tag_only_json_bytes_per_record": 75.0,
+    "tag_only_ledger_json_total_bytes": 759999,
+    "tag_only_zlib9_ledger_bytes_per_record": 9.44,
+    "tag_only_zlib9_ledger_total_bytes": 94398,
+    "tag_only_zlib9_per_record_bytes": 66.51
+   },
+   "correctness": {
+    "checked_docs": 200,
+    "mac_doc_attribution_rate": 1.0,
+    "idfree_own_doc_attributed_rate": 1.0,
+    "single_sentence_tamper_rejected_rate": 1.0,
+    "one_of_ten_sentence_tampered_doc_still_attributed_rate": 1.0
+   }
+  },
+  "100000": {
+   "records": 100000,
+   "documents": 10000,
+   "index_build_ms": 1893.19,
+   "index_unique_digests": 100000,
+   "index_max_bucket": 1,
+   "index_mean_bucket": 1.0,
+   "normalize_digest": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0895,
+    "p95_ms_per_doc": 0.1002,
+    "p99_ms_per_doc": 0.1077,
+    "mean_ms_per_doc": 0.0896,
+    "max_ms_per_doc": 0.12
+   },
+   "typed_predicate_verify_mac_id_addressed": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.1042,
+    "p95_ms_per_doc": 0.1147,
+    "p99_ms_per_doc": 0.1223,
+    "mean_ms_per_doc": 0.1044,
+    "max_ms_per_doc": 0.1497
+   },
+   "digest_index_lookup_id_free": {
+    "n_samples": 1000,
+    "p50_ms_per_doc": 0.0941,
+    "p95_ms_per_doc": 0.1064,
+    "p99_ms_per_doc": 0.1129,
+    "mean_ms_per_doc": 0.0944,
+    "max_ms_per_doc": 0.1249
+   },
+   "storage": {
+    "n_records": 100000,
+    "full_record_json_bytes_per_record": 151.0,
+    "full_ledger_json_total_bytes": 15199999,
+    "full_record_zlib9_ledger_bytes_per_record": 50.32,
+    "full_record_zlib9_ledger_total_bytes": 5032207,
+    "full_record_zlib9_per_record_bytes": 120.76,
+    "tag_only_json_bytes_per_record": 75.0,
+    "tag_only_ledger_json_total_bytes": 7599999,
+    "tag_only_zlib9_ledger_bytes_per_record": 9.43,
+    "tag_only_zlib9_ledger_total_bytes": 943393,
+    "tag_only_zlib9_per_record_bytes": 67.51
+   },
+   "correctness": {
+    "checked_docs": 200,
+    "mac_doc_attribution_rate": 1.0,
+    "idfree_own_doc_attributed_rate": 1.0,
+    "single_sentence_tamper_rejected_rate": 1.0,
+    "one_of_ten_sentence_tampered_doc_still_attributed_rate": 1.0
+   }
+  }
+ },
+ "gpu_extraction_throughput": {
+  "source": "paper/results/realdoc_2b/RUN_RECORD.md + realdoc_2b.md",
+  "measured_phase": "resumed extraction, 2026-12-27 18:43:54 KST start",
+  "duration_s": 25680,
+  "duration_h": 7.1333,
+  "sentences": 4166,
+  "batches": 696,
+  "sentences_per_batch": 5.986,
+  "gpus": 2,
+  "gpu_type": "NVIDIA T4",
+  "documents_at_10_sentences": 416.6,
+  "rows_per_s": 0.1622,
+  "rows_per_h": 584.02,
+  "docs_per_h": 58.4,
+  "sec_per_doc": 61.64,
+  "gpu_sec_per_doc": 123.28,
+  "docs_per_gpu_h": 29.2,
+  "note": "The 7,070-row extraction file (6,160 X1' + 910 X2') aggregates three phases; 7,070 rows over 7 h 08 min alone would be 99.1 docs/h, which is NOT used because only the 4,166 resumed rows were produced in that phase.",
+  "single_gpu_continuation": {
+   "source": "RUN_RECORD.md section 2 item 2 (09:57 -> 10:11 KST, 33 batches, +198 rows)",
+   "duration_s": 840,
+   "rows": 198,
+   "batches": 33,
+   "gpus": 1,
+   "rows_per_s": 0.2357,
+   "docs_per_h": 84.86,
+   "sec_per_doc": 42.42
+  },
+  "file_total_extraction_rows": 7070
+ },
+ "cloud_cost_reference": {
+  "label": "ASSUMPTION — reference illustration only, NOT a measured bill",
+  "assumed_usd_per_t4_gpu_hour": 0.5,
+  "measured_gpu_hours_per_doc": 0.03424,
+  "illustrative_usd_per_doc": 0.0171,
+  "illustrative_usd_per_100k_docs": 1712.2,
+  "note": "Measured input is the 123.2 GPU-sec/doc T4x2 extraction phase from the committed run record; the $0.50/T4-GPU-hour price is an assumption for illustration (provider on-demand prices vary)."
+ },
+ "summary": {
+  "verify_p50_ms_per_doc_at_largest_ledger": 0.1042,
+  "verify_p95_ms_per_doc_at_largest_ledger": 0.1147,
+  "extraction_sec_per_doc_measured": 61.64,
+  "extraction_over_verify_ratio_at_p50": 591554.7,
+  "bottleneck": "post-hoc LLM IR extraction (61.6 sec/doc on 2x T4); the MAC/typed-predicate verification path is sub-millisecond per document"
+ }
+}

@@ -1,0 +1,108 @@
+{
+  "compression": {
+    "n_sentences": 16,
+    "contract": "core6",
+    "record_json_bytes": 400,
+    "full_json_bytes": 57945,
+    "full_binary_bytes": 22806,
+    "full_binary_zlib_bytes": 8548,
+    "cat4_json_bytes": 38009,
+    "cat4_binary_bytes": 14950,
+    "cat4_binary_zlib_bytes": 6241,
+    "minimal_json_bytes": 4875,
+    "minimal_binary_bytes": 1811,
+    "reduction_full_binary": 2.54,
+    "reduction_full_binary_zlib": 6.78,
+    "reduction_minimal_binary": 32.0,
+    "reduction_cat4_binary_zlib": 6.09,
+    "verify_ok": {
+      "json": true,
+      "binary": true,
+      "binary_zlib": true,
+      "minimal": true
+    },
+    "verify_ms": {
+      "json": 3.265,
+      "binary": 3.298,
+      "minimal": 2.929
+    }
+  },
+  "batch": {
+    "n_docs": 100,
+    "batch_valid": true,
+    "reorder_rejected": true,
+    "root_tamper_rejected": true,
+    "single_signature_bytes": 64,
+    "individual_signature_bytes_100_docs": 6400,
+    "batch_record_bytes": 8278,
+    "batch_signature_bytes_per_doc": 82.8,
+    "records_bytes_without_signatures": 25800,
+    "records_bytes_with_signatures": 40100,
+    "records_plus_batch_bytes": 34078,
+    "saved_bytes": 6022,
+    "saved_share": 0.1502
+  },
+  "splicing": {
+    "probes": [
+      {
+        "name": "cross_document_evidence",
+        "rejected": true,
+        "rejected_count": 1,
+        "total": 1
+      },
+      {
+        "name": "cross_document_relabelled",
+        "rejected": true,
+        "rejected_count": 1,
+        "total": 1
+      },
+      {
+        "name": "sentence_substitution",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "path_side_flip",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "merkle_path_swap",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "value_swap",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "minimal_salt_substitution",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "minimal_sentence_swap",
+        "rejected": true,
+        "rejected_count": 16,
+        "total": 16
+      },
+      {
+        "name": "ledger_reorder_replay",
+        "rejected": true,
+        "rejected_count": 2,
+        "total": 2
+      }
+    ],
+    "total": 100,
+    "rejected": 100,
+    "all_rejected": true,
+    "ledger_chain_valid": true,
+    "leaf_index_field_is_informational": true
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "config": {
+    "docs": 300,
+    "doc_len": 16,
+    "fpr": 0.01,
+    "semstamp_bits": 4,
+    "simhash_bits": 64,
+    "simhash_tol": 19,
+    "minhash_thr": 0.5,
+    "seed": 20270101,
+    "model": "st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "n_items": 800,
+    "tamper_n": 200,
+    "source": "../paper/results/realmt_b2",
+    "mt": "NLLB-200"
+  },
+  "conditions": {
+    "rt": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.7169,
+        "mean_null": 0.0033
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.2133,
+        "ci": [
+          0.1708,
+          0.2632
+        ],
+        "threshold": 0.8438,
+        "achieved_fpr": 0.0033,
+        "mean_pos": 0.8137,
+        "mean_null": 0.7266
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 0.9967,
+        "ci": [
+          0.9814,
+          0.9994
+        ],
+        "threshold": 0.5,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.8471,
+        "mean_null": 0.2221
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.7367,
+        "ci": [
+          0.6841,
+          0.7833
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.1515,
+        "mean_null": 0.0044
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.02,
+        "ci": [
+          0.0092,
+          0.0429
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0015,
+        "mean_null": 0.0
+      }
+    },
+    "ko": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0033,
+        "mean_pos": 0.6985,
+        "mean_null": 0.0031
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.11,
+        "ci": [
+          0.0794,
+          0.1505
+        ],
+        "threshold": 0.8359,
+        "achieved_fpr": 0.01,
+        "mean_pos": 0.7638,
+        "mean_null": 0.7153
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 0.99,
+        "ci": [
+          0.971,
+          0.9966
+        ],
+        "threshold": 0.375,
+        "achieved_fpr": 0.0067,
+        "mean_pos": 0.6998,
+        "mean_null": 0.1452
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      }
+    },
+    "hi": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0067,
+        "mean_pos": 0.9023,
+        "mean_null": 0.0056
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.09,
+        "ci": [
+          0.0626,
+          0.1278
+        ],
+        "threshold": 0.8047,
+        "achieved_fpr": 0.01,
+        "mean_pos": 0.744,
+        "mean_null": 0.6754
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.4688,
+        "achieved_fpr": 0.01,
+        "mean_pos": 0.8679,
+        "mean_null": 0.2215
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      }
+    },
+    "zh": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.671,
+        "mean_null": 0.004
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.06,
+        "ci": [
+          0.0383,
+          0.0928
+        ],
+        "threshold": 0.8438,
+        "achieved_fpr": 0.0067,
+        "mean_pos": 0.7778,
+        "mean_null": 0.7229
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.5,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.8929,
+        "mean_null": 0.2202
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      }
+    },
+    "ar": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0938,
+        "achieved_fpr": 0.01,
+        "mean_pos": 0.6125,
+        "mean_null": 0.005
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.03,
+        "ci": [
+          0.0159,
+          0.056
+        ],
+        "threshold": 0.8594,
+        "achieved_fpr": 0.0067,
+        "mean_pos": 0.7723,
+        "mean_null": 0.7378
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.5,
+        "achieved_fpr": 0.0067,
+        "mean_pos": 0.8383,
+        "mean_null": 0.2442
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      }
+    },
+    "de": {
+      "meaning-digest": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.0625,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.8427,
+        "mean_null": 0.004
+      },
+      "SemStamp": {
+        "tpr_at_fpr": 0.0533,
+        "ci": [
+          0.0331,
+          0.0849
+        ],
+        "threshold": 0.8281,
+        "achieved_fpr": 0.0033,
+        "mean_pos": 0.755,
+        "mean_null": 0.6906
+      },
+      "SimHash-hash": {
+        "tpr_at_fpr": 1.0,
+        "ci": [
+          0.9874,
+          1.0
+        ],
+        "threshold": 0.4688,
+        "achieved_fpr": 0.01,
+        "mean_pos": 0.8329,
+        "mean_null": 0.1708
+      },
+      "MinHash-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      },
+      "exact-hash": {
+        "tpr_at_fpr": 0.0,
+        "ci": [
+          0.0,
+          0.0126
+        ],
+        "threshold": 0.0,
+        "achieved_fpr": 0.0,
+        "mean_pos": 0.0,
+        "mean_null": 0.0
+      }
+    }
+  },
+  "tamper_rejection": {
+    "meaning-digest": [
+      1.0,
+      0.9812,
+      1.0
+    ],
+    "SimHash-hash": [
+      0.005,
+      0.0009,
+      0.0278
+    ],
+    "MinHash-hash": [
+      0.0,
+      0.0,
+      0.0188
+    ],
+    "exact-hash": [
+      1.0,
+      0.9812,
+      1.0
+    ]
+  },
+  "tamper_n": 200
+}

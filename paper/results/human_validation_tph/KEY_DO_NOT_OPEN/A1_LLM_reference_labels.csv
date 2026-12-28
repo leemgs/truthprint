@@ -1,0 +1,51 @@
+﻿tph_id,source_of_labels,old_ODH_id,semantic_preservation,fluency,field_accuracy,acc_agent,acc_patient,acc_predicate,acc_polarity,acc_quantity,acc_time_dir,acc_modality,acc_attribution,acc_causation,annotator_id,notes
+TPH-011,LLM assistant A1 (NOT a human annotator),ODH-001,1,4,8,1,1,1,1,1,1,1,0,1,A1,"ext_attribution: 'the company said' is a company statement -> vendor, not report."
+TPH-041,LLM assistant A1 (NOT a human annotator),ODH-002,0,5,8,0,1,1,1,1,1,1,1,1,A1,Bundes- adds 'federal' that is absent from 'highway administration'; ext_agent also carries 'federal'.
+TPH-031,LLM assistant A1 (NOT a human annotator),ODH-003,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-029,LLM assistant A1 (NOT a human annotator),ODH-004,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-032,LLM assistant A1 (NOT a human annotator),ODH-005,1,4,9,1,1,1,1,1,1,1,1,1,A1,'خططات' is a malformed plural (should be خطط).
+TPH-016,LLM assistant A1 (NOT a human annotator),ODH-006,1,4,7,1,1,0,1,1,1,1,1,0,A1,"ext_predicate EXTEND != DELAY (延期 read as extend); 'ensuring ...' is a result clause, causation should be none."
+TPH-044,LLM assistant A1 (NOT a human annotator),ODH-007,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-026,LLM assistant A1 (NOT a human annotator),ODH-008,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-003,LLM assistant A1 (NOT a human annotator),ODH-009,0,4,9,1,1,1,1,1,1,1,1,1,A1,Korean '-ㄹ 수도 있었다' turns 'could restrict' into a past-tense possibility (time shift).
+TPH-019,LLM assistant A1 (NOT a human annotator),ODH-010,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-042,LLM assistant A1 (NOT a human annotator),ODH-011,1,3,8,1,1,1,1,1,1,1,0,1,A1,"Subject repeated redundantly; 'its own statement' is a company statement -> vendor, ext says report."
+TPH-001,LLM assistant A1 (NOT a human annotator),ODH-012,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-013,LLM assistant A1 (NOT a human annotator),ODH-013,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-043,LLM assistant A1 (NOT a human annotator),ODH-014,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-035,LLM assistant A1 (NOT a human annotator),ODH-015,0,4,9,1,1,1,1,1,1,1,1,1,A1,"Sanitätsgeräte means medical/first-aid equipment, not sanitation equipment (minor term drift)."
+TPH-030,LLM assistant A1 (NOT a human annotator),ODH-016,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-021,LLM assistant A1 (NOT a human annotator),ODH-017,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-018,LLM assistant A1 (NOT a human annotator),ODH-018,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-037,LLM assistant A1 (NOT a human annotator),ODH-019,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-045,LLM assistant A1 (NOT a human annotator),ODH-020,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-009,LLM assistant A1 (NOT a human annotator),ODH-021,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-022,LLM assistant A1 (NOT a human annotator),ODH-022,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-008,LLM assistant A1 (NOT a human annotator),ODH-023,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-007,LLM assistant A1 (NOT a human annotator),ODH-024,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-012,LLM assistant A1 (NOT a human annotator),ODH-025,1,4,8,1,1,1,1,1,1,1,0,1,A1,"Appositive 'A vendor, ...' is the vendor cue; ext_attribution none misses it."
+TPH-040,LLM assistant A1 (NOT a human annotator),ODH-026,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-050,LLM assistant A1 (NOT a human annotator),ODH-027,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-006,LLM assistant A1 (NOT a human annotator),ODH-028,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-046,LLM assistant A1 (NOT a human annotator),ODH-029,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-010,LLM assistant A1 (NOT a human annotator),ODH-030,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-004,LLM assistant A1 (NOT a human annotator),ODH-031,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-005,LLM assistant A1 (NOT a human annotator),ODH-032,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-017,LLM assistant A1 (NOT a human annotator),ODH-033,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-002,LLM assistant A1 (NOT a human annotator),ODH-034,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-024,LLM assistant A1 (NOT a human annotator),ODH-035,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-027,LLM assistant A1 (NOT a human annotator),ODH-036,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-033,LLM assistant A1 (NOT a human annotator),ODH-037,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-023,LLM assistant A1 (NOT a human annotator),ODH-038,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-036,LLM assistant A1 (NOT a human annotator),ODH-039,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-015,LLM assistant A1 (NOT a human annotator),ODH-040,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-039,LLM assistant A1 (NOT a human annotator),ODH-041,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-014,LLM assistant A1 (NOT a human annotator),ODH-042,0,4,9,1,1,1,1,1,1,1,1,1,A1,'vendor pressure' rendered as Anbieternachfrage (vendor demand): pressure -> demand.
+TPH-025,LLM assistant A1 (NOT a human annotator),ODH-043,1,4,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-047,LLM assistant A1 (NOT a human annotator),ODH-044,1,3,8,1,1,0,1,1,1,1,1,1,A1,Main verb is 'requires' but ext_predicate is REGISTER; word order of translation is awkward.
+TPH-049,LLM assistant A1 (NOT a human annotator),ODH-045,0,5,8,0,1,1,1,1,1,1,1,1,A1,biosecurity rendered as 생물안전 (biosafety); ext_agent reads 'biosafety'.
+TPH-028,LLM assistant A1 (NOT a human annotator),ODH-046,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-020,LLM assistant A1 (NOT a human annotator),ODH-047,1,4,9,1,1,1,1,1,1,1,1,1,A1,تعاون = cooperation; cooperative would be تعاونية (minor).
+TPH-038,LLM assistant A1 (NOT a human annotator),ODH-048,0,5,9,1,1,1,1,1,1,1,1,1,A1,Source is present 'expands'; zh 了 marks a completed action (time shift).
+TPH-034,LLM assistant A1 (NOT a human annotator),ODH-049,1,5,9,1,1,1,1,1,1,1,1,1,A1,
+TPH-048,LLM assistant A1 (NOT a human annotator),ODH-050,1,5,9,1,1,1,1,1,1,1,1,1,A1,

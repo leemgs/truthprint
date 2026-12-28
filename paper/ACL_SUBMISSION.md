@@ -1,0 +1,206 @@
+# ACL/ARR submission source
+
+> **Venue decision (2026-10-19, final): ACL 2027.** This anonymous ACL build is the
+> submission. `paper/nature/` holds a Nature-format version kept only as an archive;
+> do not submit it anywhere while the ACL submission is under review (ARR forbids
+> concurrent submission).
+
+`acl_main.tex` is the **anonymous ACL/ARR long-paper submission** (anonymous,
+line- and page-numbered `[review]` mode). The manuscript body has a single
+source of truth in `main.tex`; the ACL source is generated from it.
+
+## Build
+
+```bash
+make acl        # make_acl_source.py + pdflatex + bibtex + pdflatex until acl_main.aux stops changing -> acl_main.pdf
+```
+
+`make acl` repeats `pdflatex` until `acl_main.aux` stops changing (at most
+`ACL_MAXPASS=8` passes after `bibtex`; the reference build uses the TeX Live
+2026 pdfTeX 1.40.29 toolchain, where `lineno`'s LaTeX column hook writes the
+column switch before the column's lines; an older TeX Live 2025 format leaves
+the switch one column late and draws right-column numbers inside the text). `acl.sty` loads `lineno` with
+`[switch,mathlines]`, so which margin a line number goes to (column 1 left,
+column 2 right) is looked up in the lineno table that the previous pass wrote
+to `acl_main.aux`. A fixed 3-pass build stops one pass early: lineno warns
+"Line number reference failed, re-run to get it right" and draws the
+truthprint right-column numbers inside the text column. `make check` fails on
+that warning.
+
+After editing `main.tex`, regenerate and verify synchronization:
+
+```bash
+python3 make_acl_source.py          # regenerate acl_main.tex
+python3 make_acl_source.py --check  # fail if acl_main.tex is stale
+```
+
+Pre-submission audits (run after `make acl`):
+
+```bash
+make check      # sync, anonymity, LaTeX warnings, and format gates (tools/check_submission.py:
+                #   A4, fonts embedded, empty PDF metadata, abstract <= 200 words, body <= 8 pages, no "??")
+make audit      # make check + page-by-page ink audit (tools/ink_audit.py)
+make refs       # every references.bib entry vs arXiv / Crossref / ACL Anthology (network)
+```
+
+`make refs` checks 42 of the 48 entries automatically (arXiv, Crossref, ACL
+Anthology); the six without an arXiv id, DOI or Anthology record --- the EU AI
+Act on EUR-Lex, the SynthID-Text GitHub repository, the Google SynthID page,
+Pratihar & Mukhopadhyay (ICML, PMLR page), and the two IETF RFCs (8032 Ed25519,
+6962 Certificate Transparency) --- are checked by opening their URLs.
+
+## Anonymized supplementary artifact
+
+```bash
+cd paper && make artifact   # -> dist/truthprint-anonymous-artifact.zip
+```
+
+`tools/make_anonymous_artifact.py` never touches the repository. It copies an
+allow-list of tracked files (code, `paper/results/`, `data/`,
+`human_eval_packet/`, `DATA_CARD.md`, the ACL source and style
+files, the three GPU notebooks behind paper results, schemas and samples) into
+a fresh tree, drops `code/CITATION.cff`, Korean working notes and the generic
+hand-off notebooks, replaces repository URLs with `<ANONYMIZED-REPOSITORY-URL>`,
+renders the B2 notebook's instructions in English, and writes an anonymous
+README and paper Makefile. It refuses to write the zip if any identifying string
+(owner handle, name, e-mail, affiliation, local paths, assistant names) or
+Korean prose survives, and `--self-test` builds the paper and runs the test
+suite inside the artifact. Upload the zip as OpenReview supplementary material.
+`paper/nature/`, the IEEE source, `docs/`, `patent/`, `ppt/` and the review notes
+are never included.
+
+## Submission compliance (desk-reject checklist)
+
+- **Format:** official `acl.sty`, `\documentclass[11pt]{article}`, `[review]`
+  mode (anonymous + line numbers + page numbers for reviewers).
+- **Fonts:** the generated preamble loads the standard ACL font set (`times`-compatible
+  `mathptmx` for text *and* math, `fontenc` T1, `latexsym`, Latin Modern Typewriter
+  for monospace). Without it the paper is typeset in Computer Modern and the
+  official checker (`pip install aclpubcheck`) reports "Wrong font ... main font
+  is CMR10". `make check` now fails on a non-Times body font or any Type 3 font,
+  and the official checker's page-size, page-count and font checks pass.
+- **Page limit:** the main body (Introduction through Conclusion) fits in
+  **8 pages**; References, the unnumbered *Limitations* and *Ethical
+  Considerations* sections, and all appendices follow and do not count toward
+  the limit. Verify after any edit with the body-length probe
+  (last body section must end on page 8 or earlier).
+- **Citation style:** official ACL author-year citations via `acl.sty` +
+  `acl_natbib.bst` from `references.bib` (the IEEE build keeps its numeric
+  manual bibliography).
+- **Widths:** every table, figure, equation and listing fits its column or the
+  text block — 0 overfull boxes, no "Float too large" warnings (`make check`
+  fails on either), and a page-by-page ink audit finds nothing outside the
+  160 mm text block, below the 272 mm text bottom, or crossing the column
+  gutter. The appendix claim–evidence map is split into Tables 12–13 so that
+  no float is taller than a page.
+- **Abstract:** a single paragraph within the template's 200-word guidance
+  (currently 190 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
+- **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
+  Considerations* (unnumbered) are present, after the Conclusion.
+- **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
+  (`make acl` includes a grep guard); the compiled PDF carries no author
+  metadata. The only GitHub URL is a cited third-party reference (SynthID).
+- **Responsible NLP checklist:** draft answers in
+  [`RESPONSIBLE_NLP_CHECKLIST.md`](RESPONSIBLE_NLP_CHECKLIST.md); transcribe
+  into the portal at submission time.
+
+## What moved to the appendix to meet the 8-page limit
+
+Content was relocated (not deleted; recoverable in git): the reference
+implementation and closed-domain round-trip/ablation, the experimental
+methodology and research questions, falsifiable hypotheses, deployment
+considerations, formal-analysis supporting detail, the carrier-capacity /
+minimum-length analysis of the in-text channel, the encoding/detection
+pseudocode and the IR JSON example, the worked example, and the
+claim–evidence / positioning / extended result tables. The matched-FPR table moved
+to the appendix (Table 22) and the body reports its numbers in prose, keeping
+the open-domain table (Table 1). Appendix I, *Floor Refinements*, carries
+Lemmas 1–3 and Corollary 1 with their checks. The 8-page body keeps
+the core method (typed invariant contract and the ledger-based provenance it
+authenticates), a one-paragraph summary of the in-text carrier path (its full
+construction is in the appendix), the formal statements, and the headline
+real-MT evidence (Stage-2 recovery, provenance authentication with edited-text
+tampering, matched-FPR and same-text baselines, paraphrase/adaptive defense).
+
+## Reproducibility
+
+All Truthprint real-MT numbers reproduce in-repo with no GPU from the committed
+raw run under `paper/results/realmt_b2/` via `scripts/eval_multilingual.py`,
+`scripts/eval_provenance.py`, `scripts/eval_ledger_search.py` and
+`scripts/eval_ledger_scale.py`; `scripts/eval_doc_rule.py` re-derives the
+field-rate and majority-rule predictions of `paper/results/doc_rule_prediction.*`
+from two committed result files without running a model; and
+`scripts/eval_field_errors.py` re-derives the abstention/misread taxonomy of
+`paper/results/field_error_taxonomy.*` from the committed raw run with the lexicon
+only (no model, no new translation); `scripts/eval_semantic_fp.py` measures the
+per-sentence contract-collision floor and the entropy crossover of
+`paper/results/semantic_fp.*`, and `scripts/eval_scale_model.py` turns that floor
+into the document-level predictions of `paper/results/scale_model.*` (false
+attribution per pair at 4/8/16/32 sentences, the ledger size at which an expected
+false attribution appears, and own attribution by length);
+`scripts/eval_contract_ablation.py` re-scores the same raw run over the
+leave-one-out and add-one contracts around core6 and reports the contract-width
+ablation, field-error dependence and majority-boundary fragility of
+`paper/results/contract_ablation.*`; `scripts/eval_floor_refine.py` derives, from
+`semantic_fp.json`, `contract_ablation.json`, `provenance_realmt.json` and the
+committed open-domain specs, the field-specificity bits, plug-in bias,
+exact tag-length acceptance and majority-rule predictions of
+`paper/results/floor_refine.*` (Lemmas 1–3 and Corollary 1 of Appendix I); `scripts/eval_frontier_analysis.py` derives, from the matched-FPR baselines, the committed open-domain extractions and `contract_ablation.json`, the survival/tamper plane, Wilson CI widths, open-domain failure dissection and contract frontier of `paper/results/frontier_analysis.*` (Appendix Q, Tables 13–15); `scripts/eval_paired_stats.py` recomputes, from the same committed run and open-domain cache, the paired exact McNemar tests, document-cluster bootstrap CIs, discordant odds ratios and Holm-adjusted p-values of `paper/results/paired_stats.*` (Appendix T, Table 31); the open-domain benchmark
+(`paper/results/open_domain/`: 120 LLM-written sentences, attacks, and cached
+extractions) is re-scored offline by
+`scripts/eval_open_domain.py --stage score --work ../paper/results/open_domain`
+to reproduce the body open-domain table (`tab:opendomain`) and Appendix `app:opendomain`; the
+edited-text tamper runs
+(`paper/results/edited_tamper/`, `llm_edited_tamper/`) and the same-text run
+(`paper/results/same_text/` for Qwen2.5-0.5B, `paper/results/same_text_qwen3b/` for the
+Qwen2.5-3B GPU scale-up) are committed with their scoring scripts;
+`scripts/eval_same_text_diagnosis.py` deterministically decomposes the same-text
+gap (realization drift vs translation loss vs lexicon normalisation) and
+`scripts/eval_open_domain_sensitivity.py` re-scores the committed open-domain
+extractions (leave-one-field-out ablation, abstention/misread taxonomy, subset
+vs. full-$120$ comparison, extractor agreement). The NLLB
+corpus itself can be rebuilt on CPU (`scripts/make_realmt.py`, about 30 min).
+Other evaluations ship seeded, cached scripts (see the artifact README). The KGW baseline
+row is the W4 notebook run on a Kaggle GPU T4
+(`handoff/Truthprint_W4_Baselines_Kaggle.ipynb`); its translations, provenance and 700 raw
+detector scores are committed under `paper/results/w4_kaggle_gpu/` and re-score to
+Table `tab:w4real` with `scripts/eval_baselines_real.py` (which also regenerates
+`robustness.json`: threshold-free ROC-AUC/PR-AUC, TPR at 5% FPR, bootstrap of the
+empirical threshold, joint bootstrap CI and exact paired McNemar tests). The W4 run
+preceded seed pinning; the revised notebook fixes per-document seeds, saves the
+generations and logs the git SHA and config hash. A seeded CPU re-run
+(`scripts/eval_kgw_gpt2.py`, `paper/results/kgw_gpt2/`) reproduces the row. A
+`transformers` SynthID-Text arm on the same GPT-2 protocol shows no mean g-value signal
+above chance; MarkLLM SynthID/SIR were not run.
+
+## Data card and dataset audit
+
+`DATA_CARD.md` documents every committed dataset (provenance, schemas, counts,
+licences, recorded model identifiers, lexical-overlap audit, intended and
+prohibited uses, and a deployment preconditions checklist: nonce resolution,
+replay registry, corpus-specific `f_C`, hosted snapshot pinning, human
+adjudication); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
+bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
+hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
+human-response count (0). The same audit is printed in the paper's Appendix Z
+/ Table 59; section 8.4 separates the dictionary-scope unseen
+ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
+paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
+official-baseline and `z_corr` claims are scoped to what was measured
+(`acl_main.pdf`: 65 pages, abstract 199 words, body ends p.8; line
+numbers all in the outer margins, 0 inside a text column). Regenerate or verify with
+`python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
+blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
+`build_blind_packet.py`, and an English convenience rendering of the Korean
+one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that is not one of the six
+archival files) rebuilds its three CSV sheets byte-for-byte with
+`python3 human_eval_packet/build_blind_packet.py --check`; its six SHA-256
+digests are those of Table 57 of the ACL build. The repository-root `LICENSE.md`
+opens with a Component License Scope notice (code MIT; original docs/manuscript/
+data Apache-2.0; NLLB-derived text CC-BY-NC-4.0; hosted-LLM outputs under
+provider terms).
+
+## Camera-ready
+
+Restore author metadata and acknowledgments only in the camera-ready
+(`[final]` mode); do not add them to the anonymous submission.

@@ -1,0 +1,189 @@
+{
+  "generator": "Qwen/Qwen2.5-0.5B-Instruct",
+  "translator": "facebook/nllb-200-distilled-600M",
+  "docs": 50,
+  "sentences": 800,
+  "truthprint_valid_realization": [
+    0.8675,
+    0.8422408627354252,
+    0.8892466632517624
+  ],
+  "conditions": {
+    "clean": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.92,
+          0.8116175307839263,
+          0.9684504859179309
+        ],
+        "roc_auc": 0.9976,
+        "mean_pos": 6.9883,
+        "mean_null": 3.6394,
+        "tpr_z_ge_4": [
+          1.0,
+          0.9286524008355442,
+          1.0
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.2,
+          0.11243750014242715,
+          0.3303710593562464
+        ],
+        "roc_auc": 0.87,
+        "mean_pos": 0.5095,
+        "mean_null": 0.5002
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9286524008355442,
+          1.0
+        ],
+        "sentence_authentication": [
+          0.8675,
+          0.8422408627354252,
+          0.8892466632517624
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "ko": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.04,
+          0.0110388843246612,
+          0.13460090690663823
+        ],
+        "roc_auc": 0.6068,
+        "mean_pos": -0.7538,
+        "mean_null": -1.1876,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.6972,
+        "mean_pos": 0.5037,
+        "mean_null": 0.5008
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.58,
+          0.44233441765448356,
+          0.7062499664792034
+        ],
+        "sentence_authentication": [
+          0.48125,
+          0.4467990913795123,
+          0.5158801164782842
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "ar": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.04,
+          0.0110388843246612,
+          0.13460090690663823
+        ],
+        "roc_auc": 0.5446,
+        "mean_pos": 1.2691,
+        "mean_null": 1.0331,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.14,
+          0.06950833425890346,
+          0.2618619371395048
+        ],
+        "roc_auc": 0.5328,
+        "mean_pos": 0.4989,
+        "mean_null": 0.4985
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.58,
+          0.44233441765448356,
+          0.7062499664792034
+        ],
+        "sentence_authentication": [
+          0.47,
+          0.43564063281072873,
+          0.5046460997617457
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    },
+    "de": {
+      "KGW": {
+        "tpr_above_max_null": [
+          0.08,
+          0.03154951408206917,
+          0.18838246921607382
+        ],
+        "roc_auc": 0.6312,
+        "mean_pos": 0.6901,
+        "mean_null": 0.2286,
+        "tpr_z_ge_4": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      },
+      "SynthID-Text": {
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ],
+        "roc_auc": 0.5,
+        "mean_pos": 0.4946,
+        "mean_null": 0.4949
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.96,
+          0.8653990930933617,
+          0.9889611156753388
+        ],
+        "sentence_authentication": [
+          0.71625,
+          0.6840347244573529,
+          0.7463984115827268
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713475991644559
+        ]
+      }
+    }
+  }
+}

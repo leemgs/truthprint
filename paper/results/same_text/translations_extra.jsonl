@@ -1,0 +1,1600 @@
+{"condition": "zh", "sent_id": "D0001-s1", "text": "根据供应商的说法,开发人员不应该因停电而在第二天修复内存泄漏."}
+{"condition": "zh", "sent_id": "D0001-s2", "text": "由于前一天的停机,运营商不得不修复五次配置转移."}
+{"condition": "zh", "sent_id": "D0001-s3", "text": "由于停机,开发人员无法解决三个服务器错误."}
+{"condition": "zh", "sent_id": "D0001-s4", "text": "根据报告,工程师必须在第二天没有修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0001-s5", "text": "据报道,第二天,工程师修复了五个缓存错误,"}
+{"condition": "zh", "sent_id": "D0001-s6", "text": "根据供应商的说法,第二天,分析师修复了由于停电的内存泄漏."}
+{"condition": "zh", "sent_id": "D0001-s7", "text": "分析师因停机而未修复前一天的2个服务器错误."}
+{"condition": "zh", "sent_id": "D0001-s8", "text": "报告显示,第二天,分析师未能解决五个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0001-s9", "text": "供应商表示,前一天,运营商未能修复三个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0001-s10", "text": "工程师第二天没有修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0001-s11", "text": "根据供应商的说法,前一天,运营商可能没有修复服务器错误."}
+{"condition": "zh", "sent_id": "D0001-s12", "text": "根据供应商的说法,工程师第二天没有修复服务器错误."}
+{"condition": "zh", "sent_id": "D0001-s13", "text": "据供应商说,开发人员修复了三个内存泄漏,"}
+{"condition": "zh", "sent_id": "D0001-s14", "text": "开发商不应该因第二天停机而设置配置漂移."}
+{"condition": "zh", "sent_id": "D0001-s15", "text": "根据供应商的说法,分析师没有修复五个缓存错误,"}
+{"condition": "zh", "sent_id": "D0001-s16", "text": "开发人员必须修复3个缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0002-s1", "text": "根据供应商的说法,第二天,分析师可能已经修复了记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0002-s2", "text": "根据报告,开发人员在第二天内不应修复超过五个配置波动."}
+{"condition": "zh", "sent_id": "D0002-s3", "text": "根据供应商的说法,开发人员解决了由于前一天停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0002-s4", "text": "分析师未能在前一天修复三个缓存错误."}
+{"condition": "zh", "sent_id": "D0002-s5", "text": "据报道,前一天,运营商没有修复5次内存泄漏."}
+{"condition": "zh", "sent_id": "D0002-s6", "text": "根据报告,在前一天,开发商可能因停机而修复了3个配置波动."}
+{"condition": "zh", "sent_id": "D0002-s7", "text": "供应商表示,前一天,分析师进行了五次配置漂移修复."}
+{"condition": "zh", "sent_id": "D0002-s8", "text": "由于停机,开发人员第二天没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0002-s9", "text": "经销商表示,前一天,分析师没有修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0002-s10", "text": "根据报告,前一天,开发人员可能已经修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0002-s11", "text": "供应商表示,第二天,工程师没有修复5个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0002-s12", "text": "开发人员必须在第二天没有修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0002-s13", "text": "根据报告,第二天,工程师可能没有修复了记忆漏洞."}
+{"condition": "zh", "sent_id": "D0002-s14", "text": "由于停机,开发商修复了三个配置波动."}
+{"condition": "zh", "sent_id": "D0002-s15", "text": "根据供应商的说法,运营商在前一天没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0002-s16", "text": "由于前一天的停机,操作员不得不修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0003-s1", "text": "分析师不应该在前一天固定三个配置波动."}
+{"condition": "zh", "sent_id": "D0003-s2", "text": "运营商不应该在前一天修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0003-s3", "text": "根据供应商的说法,分析师在前一天没有修复两个配置波动."}
+{"condition": "zh", "sent_id": "D0003-s4", "text": "工程师可能在第二天修复了三个配置漂移."}
+{"condition": "zh", "sent_id": "D0003-s5", "text": "根据报告,工程师必须因停机造成至少五个配置波动."}
+{"condition": "zh", "sent_id": "D0003-s6", "text": "据报道,前一天,分析师修复了两个存储漏洞,"}
+{"condition": "zh", "sent_id": "D0003-s7", "text": "根据供应商的说法,第二天,工程师可能没有修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0003-s8", "text": "由于第二天停机,开发人员不得不解决两个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0003-s9", "text": "运营商不应该在第二天设置配置漂移."}
+{"condition": "zh", "sent_id": "D0003-s10", "text": "根据供应商的说法,开发人员不得在第二天修复五个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0003-s11", "text": "根据报告,开发人员第二天修复了2个服务器错误."}
+{"condition": "zh", "sent_id": "D0003-s12", "text": "分析师没有修复3个缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0003-s13", "text": "根据供应商的说法,运营商没有在前一天修复内存泄漏,这使得无法停电."}
+{"condition": "zh", "sent_id": "D0003-s14", "text": "工程师必须在第二天修复两个存储漏洞,以防止停电."}
+{"condition": "zh", "sent_id": "D0003-s15", "text": "报告指出,在前一天,开发人员被要求修复至少两次服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0003-s16", "text": "根据报告,运营商不得在第二天固定三次配置漂移."}
+{"condition": "zh", "sent_id": "D0004-s1", "text": "分析师必须修复了两个服务器错误,以防止第二天发生停机."}
+{"condition": "zh", "sent_id": "D0004-s2", "text": "据供应商说,工程师可能没有修复3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0004-s3", "text": "根据报告,第二天,工程师必须固定五个配置杆,以防止停机."}
+{"condition": "zh", "sent_id": "D0004-s4", "text": "工程师第二天没有修复两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0004-s5", "text": "根据报告,前一天,由于停机,开发商没有修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0004-s6", "text": "分析师负责修复3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0004-s7", "text": "工程师不得修复5个缓存错误,以避免前一天的停机."}
+{"condition": "zh", "sent_id": "D0004-s8", "text": "开发人员可能在第二天修复了3个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0004-s9", "text": "根据供应商的说法,开发商第二天没有修复两个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0004-s10", "text": "运营商必须在随后的几天发生任何停电之前识别和修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0004-s11", "text": "根据供应商的说法,第二天,工程师可能没有解决服务器错误,"}
+{"condition": "zh", "sent_id": "D0004-s12", "text": "工程师可能在第二天修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0004-s13", "text": "根据供应商的说法,由于停机,运营商没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0004-s14", "text": "经销商表示,工程师在前一天解决了3个服务器问题."}
+{"condition": "zh", "sent_id": "D0004-s15", "text": "开发人员可能在前一天修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0004-s16", "text": "根据供应商的说法,由于停电,运营商可能没有固定三个配置波动."}
+{"condition": "zh", "sent_id": "D0005-s1", "text": "工程师在第二天修复了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0005-s2", "text": "根据报告,前一天,运营商不得已修复了三次内存泄漏."}
+{"condition": "zh", "sent_id": "D0005-s3", "text": "报告指出,工程师在前一天必须修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0005-s4", "text": "报告指出,为了防止停机,运营商不应该固定五个配置波动."}
+{"condition": "zh", "sent_id": "D0005-s5", "text": "报告显示,前一天,分析师设定了两个配置波动,"}
+{"condition": "zh", "sent_id": "D0005-s6", "text": "根据报告,前一天,工程师可能因停机而固定了五个配置道."}
+{"condition": "zh", "sent_id": "D0005-s7", "text": "供应商表示,前一天,运营商未能解决三个配置漂移问题,导致停机."}
+{"condition": "zh", "sent_id": "D0005-s8", "text": "分析师不得不修复由于第二天停机的缓存错误."}
+{"condition": "zh", "sent_id": "D0005-s9", "text": "根据报告,分析师可能在前一天固定了五个配置波动."}
+{"condition": "zh", "sent_id": "D0005-s10", "text": "运营商不得因停机而固定三次配置漂移."}
+{"condition": "zh", "sent_id": "D0005-s11", "text": "据报道,前一天,工程师未修复3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0005-s12", "text": "经销商声称分析师必须在前一天修复两个记忆泄漏."}
+{"condition": "zh", "sent_id": "D0005-s13", "text": "根据报告,工程师在前一天修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0005-s14", "text": "根据供应商的说法,前一天,分析师必须固定了五个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0005-s15", "text": "工程师第二天不得不修复两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0005-s16", "text": "根据报告,第二天,运营商可能因停机而修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0006-s1", "text": "根据报告,由于停机,开发人员未修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0006-s2", "text": "根据供应商的说法,第二天,开发商可能没有解决5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0006-s3", "text": "报告指出,第二天,运营商可能无法解决两个存储漏洞,这可能导致停电."}
+{"condition": "zh", "sent_id": "D0006-s4", "text": "开发人员可能在前一天已经修复了5个配置波动."}
+{"condition": "zh", "sent_id": "D0006-s5", "text": "分析师必须在第二天发生停机后,固定了三个配置波动."}
+{"condition": "zh", "sent_id": "D0006-s6", "text": "供应商表示,开发商不得在前一天修复了三次内存泄漏."}
+{"condition": "zh", "sent_id": "D0006-s7", "text": "根据供应商的说法,第二天,运营商可能会因为停机而修复缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s8", "text": "据报道,第二天,工程师修复了由于停机故障的缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s9", "text": "根据供应商的说法,第二天,分析师可能会修复记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0006-s10", "text": "根据报告,第二天,分析师不得不因为停机而修复缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s11", "text": "根据报告,第二天,工程师可能已经修复了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0006-s12", "text": "工程师在前一天修复了两次缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s13", "text": "经销商声称,第二天,工程师解决了由于停机的两个缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s14", "text": "据报道,前一天,工程师没有修复五个配置道,"}
+{"condition": "zh", "sent_id": "D0006-s15", "text": "报告指出,前一天,工程师负责修复五个由于停机故障的缓存错误."}
+{"condition": "zh", "sent_id": "D0006-s16", "text": "由于前一天的停机,开发商可能已经修复了五个配置波动."}
+{"condition": "zh", "sent_id": "D0007-s1", "text": "据报告,在前一天,运营商被要求避免由于停机导致2次缓存错失."}
+{"condition": "zh", "sent_id": "D0007-s2", "text": "据报道,操作员必须修复前一天的2个缓存错误."}
+{"condition": "zh", "sent_id": "D0007-s3", "text": "经销商表示,前一天,工程师未能解决缓存错误问题."}
+{"condition": "zh", "sent_id": "D0007-s4", "text": "根据供应商的说法,开发商没有修复两个配置波动,从而防止第二天发生停电."}
+{"condition": "zh", "sent_id": "D0007-s5", "text": "根据供应商的说法,前一天,运营商可能已经修复了存储漏洞,以防止停电."}
+{"condition": "zh", "sent_id": "D0007-s6", "text": "根据报告,前一天,工程师可能已经修复了5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0007-s7", "text": "供应商表示,第二天,运营商未能解决两个服务器问题,以避免停机."}
+{"condition": "zh", "sent_id": "D0007-s8", "text": "分析师应确保在第二天没有设置配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0007-s9", "text": "根据报告,前一天,分析师未解决服务器错误,"}
+{"condition": "zh", "sent_id": "D0007-s10", "text": "据报道,第二天,开发人员修复了3个由于停机而失误的缓存."}
+{"condition": "zh", "sent_id": "D0007-s11", "text": "报告指出,根据前一天的数据,运营商已经修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0007-s12", "text": "根据报告,第二天,运营商没有固定五个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0007-s13", "text": "根据报告,工程师由于停机,不得不修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0007-s14", "text": "据报告,前一天,工程师可能没有修复两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0007-s15", "text": "根据报告,开发人员必须在第二天修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0007-s16", "text": "工程师下一天就有五次记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0008-s1", "text": "在前一天,工程师修复了两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0008-s2", "text": "根据供应商的说法,在前一天,运营商可能已经解决了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0008-s3", "text": "开发人员第二天未能解决五个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0008-s4", "text": "供应商表示,由于停机,运营商不应该修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0008-s5", "text": "根据供应商的说法,开发商可能已经修复了2次内存泄漏,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0008-s6", "text": "供应商声称,前一天,运营商解决了服务器问题,防止停机发生."}
+{"condition": "zh", "sent_id": "D0008-s7", "text": "供应商声称,在前一天,开发商不得不修复配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0008-s8", "text": "报告显示,前一天,分析师不得因故障修复了三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0008-s9", "text": "在前一天,操作员修复了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0008-s10", "text": "供应商声称,前一天,由于停机,运营商没有修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0008-s11", "text": "分析师可能因停机而未修复了第二天的缓存错误."}
+{"condition": "zh", "sent_id": "D0008-s12", "text": "分析师必须根据报告修复了两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0008-s13", "text": "根据报告,分析师修正了5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0008-s14", "text": "供应商表示,在前一天,工程师没有修复两个服务器错误,这将防止停机发生."}
+{"condition": "zh", "sent_id": "D0008-s15", "text": "供应商声称,在前一天,开发人员可能没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0008-s16", "text": "在前一天,工程师可能已经修复了缓存错误."}
+{"condition": "zh", "sent_id": "D0009-s1", "text": "根据供应商的说法,分析师可能已经修复了3个服务器错误,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0009-s2", "text": "由于停机,运营商第二天没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0009-s3", "text": "开发人员可能没有修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0009-s4", "text": "供应商表示,在下一天工作,分析师不应该因为停机而修复服务器错误."}
+{"condition": "zh", "sent_id": "D0009-s5", "text": "供应商表示,工程师需要因停机而修复配置漂移."}
+{"condition": "zh", "sent_id": "D0009-s6", "text": "报告指出,如果运营商在第二天没有修复两个服务器错误,则必须确保不超过两个这样的错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0009-s7", "text": "供应商表示,工程师已经修复了五个配置道,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0009-s8", "text": "开发人员不得在第二天修复5次内存泄漏,以防止停机."}
+{"condition": "zh", "sent_id": "D0009-s9", "text": "根据报告,分析师没有在前一天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0009-s10", "text": "报告显示,第二天,分析师必须修复了5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0009-s11", "text": "工程师因第二天停机故障,未能解决两个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0009-s12", "text": "运营商不应该在前一天修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0009-s13", "text": "据报道,分析师不得不修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0009-s14", "text": "运营商不应该在前一天修复两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0009-s15", "text": "经销商表示,工程师解决了由于停电导致的内存泄漏问题."}
+{"condition": "zh", "sent_id": "D0009-s16", "text": "工程师不得修复2次缓存错误,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0010-s1", "text": "分析师没有在前一天修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0010-s2", "text": "供应商表示,运营商不应该在前一天修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0010-s3", "text": "供应商表示,第二天,运营商可能因停机而修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0010-s4", "text": "供应商表示,运营商已经修复了五次缓存错误,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0010-s5", "text": "运营商修正了前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0010-s6", "text": "根据报告,运营商不得因停电而修复了存储漏洞."}
+{"condition": "zh", "sent_id": "D0010-s7", "text": "报告显示,第二天,运营商未能修复两个配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0010-s8", "text": "供应商声称,前一天,开发商由于停机无法修复服务器错误."}
+{"condition": "zh", "sent_id": "D0010-s9", "text": "开发人员在前一天修复了三次配置波动."}
+{"condition": "zh", "sent_id": "D0010-s10", "text": "据报道,操作员未能在前一天修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0010-s11", "text": "运营商第二天没有修复3个服务器错误."}
+{"condition": "zh", "sent_id": "D0010-s12", "text": "开发商不应该因第二天停机而解决两个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0010-s13", "text": "供应商表示,在前一天,开发人员可能由于停机而解决了服务器问题."}
+{"condition": "zh", "sent_id": "D0010-s14", "text": "供应商表示,前一天,运营商不得不修复缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0010-s15", "text": "分析师没有确定前一天的五个配置波动."}
+{"condition": "zh", "sent_id": "D0010-s16", "text": "根据报告,第二天,工程师不得固定2个配置道,以防止停机."}
+{"condition": "zh", "sent_id": "D0011-s1", "text": "根据报告,第二天,工程师必须修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0011-s2", "text": "根据报告,工程师被要求修复前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0011-s3", "text": "根据供应商的说法,工程师可能在前一天修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0011-s4", "text": "在前一天,开发人员可能因停机而没有修复3次内存泄漏."}
+{"condition": "zh", "sent_id": "D0011-s5", "text": "运营商必须修复了三个服务器错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0011-s6", "text": "工程师修复了第二天由于停电导致的两个内存泄漏."}
+{"condition": "zh", "sent_id": "D0011-s7", "text": "供应商声称,在前一天,开发商由于停机,被要求修复三个配置波动."}
+{"condition": "zh", "sent_id": "D0011-s8", "text": "经销商表示,前一天,开发商未能解决两个存储漏洞,因此防止停机."}
+{"condition": "zh", "sent_id": "D0011-s9", "text": "根据报告,运营商可能会由于停机故障纠正服务器错误."}
+{"condition": "zh", "sent_id": "D0011-s10", "text": "根据供应商的说法,第二天,开发人员修复了两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0011-s11", "text": "分析师不应该因第二天停机导致的三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0011-s12", "text": "根据报告,分析师未能解决前一天的记忆泄漏."}
+{"condition": "zh", "sent_id": "D0011-s13", "text": "报告指出,工程师不应该第二天修复两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0011-s14", "text": "根据供应商的说法,在前一天,开发商可能没有解决3个服务器错误,"}
+{"condition": "zh", "sent_id": "D0011-s15", "text": "报告显示,第二天,分析师未修复由于停机的五个服务器错误."}
+{"condition": "zh", "sent_id": "D0011-s16", "text": "工程师第二天必须修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0012-s1", "text": "由于停机,开发人员未解决前一天的2个缓存错误."}
+{"condition": "zh", "sent_id": "D0012-s2", "text": "之后的第二天,开发人员能够修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0012-s3", "text": "根据报告,分析师必须因第二天停机而修复了五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0012-s4", "text": "据报道,前一天,工程师可能已经修复了缓存错误."}
+{"condition": "zh", "sent_id": "D0012-s5", "text": "根据报告,前一天,分析师确定了配置漂移."}
+{"condition": "zh", "sent_id": "D0012-s6", "text": "经销商表示,第二天,运营商解决了存储器泄漏问题."}
+{"condition": "zh", "sent_id": "D0012-s7", "text": "据供应商说,分析师在第二天修复了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0012-s8", "text": "根据报告,第二天,分析师可能没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0012-s9", "text": "根据供应商的说法,运营商可能在前一天修复了两个服务器错误."}
+{"condition": "zh", "sent_id": "D0012-s10", "text": "根据报告,第二天,由于停机,运营商可能没有解决三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0012-s11", "text": "经销商声称,前一天,工程师可能因故障,修复了3次内存泄漏."}
+{"condition": "zh", "sent_id": "D0012-s12", "text": "运营商在第二天修复了五次记忆泄漏."}
+{"condition": "zh", "sent_id": "D0012-s13", "text": "根据报告,开发商在前一天没有修复两个配置波动."}
+{"condition": "zh", "sent_id": "D0012-s14", "text": "开发人员在前一天不得不修复两个配置漂移."}
+{"condition": "zh", "sent_id": "D0012-s15", "text": "根据供应商的说法,开发人员必须在第二天修复3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0012-s16", "text": "据报道,工程师修复了第二天由于停机而出现的2个缓存错误."}
+{"condition": "zh", "sent_id": "D0013-s1", "text": "随后发现工程师已经修复了记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0013-s2", "text": "供应商表示,分析师必须固定了两个配置波动,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0013-s3", "text": "分析师可能因停机而修复了五次配置偏移."}
+{"condition": "zh", "sent_id": "D0013-s4", "text": "分析师在前一天修复了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0013-s5", "text": "根据供应商的说法,工程师修复了前一天错过的三个缓存."}
+{"condition": "zh", "sent_id": "D0013-s6", "text": "据报告,前一天,分析师可能没有解决2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0013-s7", "text": "经销商表示,前一天,分析师未能解决两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0013-s8", "text": "经销商表示,由于第二天发生故障,开发商解决了内存泄漏问题."}
+{"condition": "zh", "sent_id": "D0013-s9", "text": "供应商表示,如果运营商在第二天没有修复五次内存泄漏,则将防止停电发生."}
+{"condition": "zh", "sent_id": "D0013-s10", "text": "根据报告,第二天,运营商必须由于停机,固定了三个配置漂移."}
+{"condition": "zh", "sent_id": "D0013-s11", "text": "根据供应商的说法,分析师必须固定了两个配置波动,以防止第二天发生停电."}
+{"condition": "zh", "sent_id": "D0013-s12", "text": "据供应商说,工程师必须修复了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0013-s13", "text": "运营商因停机而设置了三次配置漂移."}
+{"condition": "zh", "sent_id": "D0013-s14", "text": "供应商声称,第二天,分析师可能已经修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0013-s15", "text": "分析师修复了三个服务器错误,"}
+{"condition": "zh", "sent_id": "D0013-s16", "text": "根据报告,开发人员可能在前一天修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0014-s1", "text": "根据供应商的说法,第二天,运营商不得修复2个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0014-s2", "text": "根据报告,在前一天,工程师可能没有因停机而修复两个配置道."}
+{"condition": "zh", "sent_id": "D0014-s3", "text": "分析师修复了前一天的停电导致的两个记忆泄漏."}
+{"condition": "zh", "sent_id": "D0014-s4", "text": "分析师不应该因第二天停机而修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0014-s5", "text": "经销商表示,工程师在前一天解决了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0014-s6", "text": "报告指出,前一天,分析师不得已修复了三个存储漏洞,"}
+{"condition": "zh", "sent_id": "D0014-s7", "text": "根据报告,第二天,运营商可能没有修复两个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0014-s8", "text": "由于停机,运营商第二天没有修复存储漏洞."}
+{"condition": "zh", "sent_id": "D0014-s9", "text": "根据报告,第二天,工程师不得已修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0014-s10", "text": "供应商声称,第二天,工程师可能已经修复了5个内存泄漏,以防止停电."}
+{"condition": "zh", "sent_id": "D0014-s11", "text": "根据供应商的说法,工程师不得修复3次内存泄漏,以防止第二天发生故障."}
+{"condition": "zh", "sent_id": "D0014-s12", "text": "根据报告,在前一天,工程师不得已修复服务器错误,"}
+{"condition": "zh", "sent_id": "D0014-s13", "text": "供应商表示,在第二天,工程师解决了服务器问题,以防止停机."}
+{"condition": "zh", "sent_id": "D0014-s14", "text": "据报道,前一天,工程师未能解决两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0014-s15", "text": "据报道,第二天,工程师可能已经修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0014-s16", "text": "据报道,前一天,开发人员因故障修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0015-s1", "text": "根据供应商的说法,工程师修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0015-s2", "text": "工程师必须在第二天发生的两个配置漂移."}
+{"condition": "zh", "sent_id": "D0015-s3", "text": "根据报告,第二天,开发商可能没有固定五个配置波动."}
+{"condition": "zh", "sent_id": "D0015-s4", "text": "分析师可能已经修复了5次记忆漏洞."}
+{"condition": "zh", "sent_id": "D0015-s5", "text": "根据供应商的说法,分析师可能在第二天之前已经解决了三个服务器错误."}
+{"condition": "zh", "sent_id": "D0015-s6", "text": "据供应商说,工程师可能已经修复了5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0015-s7", "text": "经销商声称工程师由于停电,"}
+{"condition": "zh", "sent_id": "D0015-s8", "text": "供应商表示,运营商在前一天未能解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0015-s9", "text": "根据报告,第二天,分析师一定没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0015-s10", "text": "随后的天,运营商不应修复2次缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0015-s11", "text": "工程师没有修复前一天的配置漂移."}
+{"condition": "zh", "sent_id": "D0015-s12", "text": "工程师必须修复服务器错误,以防止第二天发生停机."}
+{"condition": "zh", "sent_id": "D0015-s13", "text": "由于前一天停机,运营商未修复5个服务器错误."}
+{"condition": "zh", "sent_id": "D0015-s14", "text": "运营商第二天修复了缓存错误."}
+{"condition": "zh", "sent_id": "D0015-s15", "text": "经销商表示,工程师未能解决前一天的三次记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0015-s16", "text": "根据报告,开发商必须在第二天修复配置漂移."}
+{"condition": "zh", "sent_id": "D0016-s1", "text": "根据供应商的说法,运营商没有修复缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0016-s2", "text": "据报道,前一天,运营商可能没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0016-s3", "text": "根据报告,由于停机,开发人员被要求修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0016-s4", "text": "供应商声称,在前一天,工程师不得修复两个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0016-s5", "text": "根据供应商的说法,工程师不得因停机而固定两次配置波动."}
+{"condition": "zh", "sent_id": "D0016-s6", "text": "供应商声称,在前一天,开发商不得因故障修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0016-s7", "text": "根据供应商的说法,第二天,开发商必须固定了两个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0016-s8", "text": "报告指出,前一天,由于停机,运营商未能解决配置漂移."}
+{"condition": "zh", "sent_id": "D0016-s9", "text": "开发人员未解决服务器错误,因为前一天的停机."}
+{"condition": "zh", "sent_id": "D0016-s10", "text": "根据报告,分析师第二天修复了记忆泄漏."}
+{"condition": "zh", "sent_id": "D0016-s11", "text": "开发人员必须在前一天没有修复服务器错误."}
+{"condition": "zh", "sent_id": "D0016-s12", "text": "根据供应商的说法,第二天,分析师不得已修复缓存错误以防止停机."}
+{"condition": "zh", "sent_id": "D0016-s13", "text": "经销商表示,前一天,由于停机,开发商未能解决五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0016-s14", "text": "根据报告,开发人员第二天没有修复服务器错误."}
+{"condition": "zh", "sent_id": "D0016-s15", "text": "据报道,运营商在前一天修复了2次缓存错误."}
+{"condition": "zh", "sent_id": "D0016-s16", "text": "根据报告,第二天,运营商可能已经修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0017-s1", "text": "供应商声称,前一天,分析师由于停机,没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0017-s2", "text": "根据供应商的说法,运营商未能纠正服务器错误,因此防止停机发生."}
+{"condition": "zh", "sent_id": "D0017-s3", "text": "供应商表示,第二天,分析师必须因停机而固定了两个配置波动."}
+{"condition": "zh", "sent_id": "D0017-s4", "text": "工程师负责修复由于停机的三个服务器错误."}
+{"condition": "zh", "sent_id": "D0017-s5", "text": "根据供应商的说法,前一天,开发商由于停机,没有修复3个配置波动."}
+{"condition": "zh", "sent_id": "D0017-s6", "text": "工程师可能没有修复3次记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0017-s7", "text": "根据供应商的说法,工程师可能没有修复由于停电的内存泄漏."}
+{"condition": "zh", "sent_id": "D0017-s8", "text": "供应商表示,由于停机,工程师不应该固定五个配置波动."}
+{"condition": "zh", "sent_id": "D0017-s9", "text": "根据报告,在前一天,运营商可能因停机导致了两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0017-s10", "text": "由于前一天的停机,运营商不得不修复三个配置波动."}
+{"condition": "zh", "sent_id": "D0017-s11", "text": "开发人员必须在前一天发生故障的5个缓存错误."}
+{"condition": "zh", "sent_id": "D0017-s12", "text": "供应商声称,在下一工作日内,运营商不应出现5次缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0017-s13", "text": "开发人员可能在第二天修复了2个缓存错误."}
+{"condition": "zh", "sent_id": "D0017-s14", "text": "开发人员第二天修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0017-s15", "text": "据报道,工程师在前一天未能解决五个配置波动."}
+{"condition": "zh", "sent_id": "D0017-s16", "text": "运营商因前一天停机而设置了两个配置漂移."}
+{"condition": "zh", "sent_id": "D0018-s1", "text": "分析师在第二天修复了5个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0018-s2", "text": "报告显示,第二天,工程师可能已经修复了两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0018-s3", "text": "据报道,前一天,工程师因故障而不得不修复存储器泄漏."}
+{"condition": "zh", "sent_id": "D0018-s4", "text": "在前一天,开发人员可能已经修复了2个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0018-s5", "text": "据报道,前一天,由于停机,运营商未能解决三个服务器问题."}
+{"condition": "zh", "sent_id": "D0018-s6", "text": "分析师可能错过了五个可能导致停机的配置波动的解决方案."}
+{"condition": "zh", "sent_id": "D0018-s7", "text": "据供应商说,前一天,分析师可能已经修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0018-s8", "text": "据报告,第二天,运营商修复了两个存储漏洞,以防止停电."}
+{"condition": "zh", "sent_id": "D0018-s9", "text": "根据供应商的说法,分析师必须因停电而修复了五次配置波动."}
+{"condition": "zh", "sent_id": "D0018-s10", "text": "分析师一定在第二天修复了缓存错误."}
+{"condition": "zh", "sent_id": "D0018-s11", "text": "经销商表示,由于停电,运营商不得解决五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0018-s12", "text": "据报道,由于停电,开发人员被要求修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0018-s13", "text": "根据供应商的说法,开发人员可能没有在第二天修复缓存错误."}
+{"condition": "zh", "sent_id": "D0018-s14", "text": "根据供应商的说法,在前一天,运营商可能由于停机故障,已经修复了3个服务器错误."}
+{"condition": "zh", "sent_id": "D0018-s15", "text": "根据报告,开发商必须在第二天修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0018-s16", "text": "经销商表示,运营商必须在前一天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0019-s1", "text": "开发人员在前一天修复了缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0019-s2", "text": "开发人员必须在第二天修复两个存储漏洞,以防止停机."}
+{"condition": "zh", "sent_id": "D0019-s3", "text": "分析师可能因停机而第二天没有修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0019-s4", "text": "供应商表示,在前一天,运营商不应该因停机故障修复缓存错误."}
+{"condition": "zh", "sent_id": "D0019-s5", "text": "根据报告,前一天,分析师因停机而未修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s6", "text": "根据供应商的说法,开发人员必须解决由于停电而导致的内存泄漏."}
+{"condition": "zh", "sent_id": "D0019-s7", "text": "分析师第二天没有修复两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0019-s8", "text": "接下来,运营商没有修复三个配置漂移."}
+{"condition": "zh", "sent_id": "D0019-s9", "text": "供应商表示,工程师不应该因停机而修复服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s10", "text": "根据供应商的说法,开发人员在第二天解决了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s11", "text": "根据报告,分析师未能在第二天解决3个缓存错误."}
+{"condition": "zh", "sent_id": "D0019-s12", "text": "根据报告,第二天,运营商没有修复5个服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s13", "text": "供应商声称工程师将在第二天内修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s14", "text": "根据报告,第二天,开发商可能已经解决了5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0019-s15", "text": "分析师可能已经修复了前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0019-s16", "text": "根据供应商的说法,工程师可能在前一天没有修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0020-s1", "text": "经销商表示,由于停电,开发人员必须修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0020-s2", "text": "据报告,前一天,运营商因停机故障修复了三个服务器错误."}
+{"condition": "zh", "sent_id": "D0020-s3", "text": "据报道,一名工程师在前一天修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0020-s4", "text": "由于前一天的停机,运营商不得不修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0020-s5", "text": "分析师必须修复五次记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0020-s6", "text": "根据报告,在前一天,开发商可能因停机而没有修复5个配置波动."}
+{"condition": "zh", "sent_id": "D0020-s7", "text": "供应商表示,开发人员可能没有在第二天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0020-s8", "text": "供应商表示,第二天,由于停机,运营商未能解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0020-s9", "text": "工程师没有修复服务器错误,"}
+{"condition": "zh", "sent_id": "D0020-s10", "text": "供应商表示,第二天,开发商可能因停机而修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0020-s11", "text": "报告显示,第二天,分析师可能因停机而固定了5个配置波动."}
+{"condition": "zh", "sent_id": "D0020-s12", "text": "根据前一天的报道,开发人员未能修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0020-s13", "text": "根据供应商的说法,前一天,开发商可能没有修复五次内存泄漏,以防止停电."}
+{"condition": "zh", "sent_id": "D0020-s14", "text": "根据报告,第二天,开发商可能没有解决服务器错误,"}
+{"condition": "zh", "sent_id": "D0020-s15", "text": "供应商表示,工程师没有解决由于停机故障的缓存错误."}
+{"condition": "zh", "sent_id": "D0020-s16", "text": "由于停机,开发人员修复了两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0021-s1", "text": "根据报告,在前一天,开发商可能没有因为停机而修复3个服务器错误."}
+{"condition": "zh", "sent_id": "D0021-s2", "text": "分析师可能没有修复2个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0021-s3", "text": "供应商表示,在前一天,运营商不得修复两个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0021-s4", "text": "由于停机,开发人员可能已经修复了5个缓存错误."}
+{"condition": "zh", "sent_id": "D0021-s5", "text": "根据供应商的说法,分析师不应该在第二天修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0021-s6", "text": "根据供应商的说法,第二天,运营商可能没有解决由于停电而导致的内存泄漏."}
+{"condition": "zh", "sent_id": "D0021-s7", "text": "据报道,第二天,开发人员可能会修复2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0021-s8", "text": "供应商表示,运营商不应在第二天内修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0021-s9", "text": "根据供应商的说法,分析师在第二天没有确定三个配置波动."}
+{"condition": "zh", "sent_id": "D0021-s10", "text": "据报道,前一天,工程师没有修复两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0021-s11", "text": "根据供应商的说法,运营商在前一天修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0021-s12", "text": "开发人员因停机而未修复前一天的内存泄漏."}
+{"condition": "zh", "sent_id": "D0021-s13", "text": "工程师不得设置五个配置转移,以防止第二天发生停机."}
+{"condition": "zh", "sent_id": "D0021-s14", "text": "根据报告,第二天,工程师修复了3个服务器错误,"}
+{"condition": "zh", "sent_id": "D0021-s15", "text": "根据报告,由于停电,工程师没有修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0021-s16", "text": "根据报告,预计第二天,运营商将固定五个配置波动,以避免任何停机."}
+{"condition": "zh", "sent_id": "D0022-s1", "text": "根据供应商的说法,第二天,运营商必须修复了5个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0022-s2", "text": "供应商声称,在前一天,运营商必须已经修复了两个存储漏洞,以避免停机."}
+{"condition": "zh", "sent_id": "D0022-s3", "text": "据报道,第二天,工程师必须修复了2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0022-s4", "text": "工程师必须在前一天修复三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0022-s5", "text": "据报道,工程师修复了两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0022-s6", "text": "根据报告,开发人员可能不会在第二天修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0022-s7", "text": "据报道,开发人员第二天修复了两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0022-s8", "text": "根据报告,运营商在第二天修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0022-s9", "text": "工程师修复了3个缓存错误,因为前一天的停机."}
+{"condition": "zh", "sent_id": "D0022-s10", "text": "根据报告,前一天,分析师可能因停机而固定了5个配置波动."}
+{"condition": "zh", "sent_id": "D0022-s11", "text": "由于第二天停机,开发人员无法解决3个缓存错误."}
+{"condition": "zh", "sent_id": "D0022-s12", "text": "根据报告,第二天,工程师可能已经修复了由于停机的两个服务器错误."}
+{"condition": "zh", "sent_id": "D0022-s13", "text": "根据报告,开发商在前一天没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0022-s14", "text": "开发人员没有在前一天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0022-s15", "text": "由于停机,运营商第二天没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0022-s16", "text": "根据供应商的说法,在前一天,运营商可能已经修复了三个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0023-s1", "text": "根据供应商的说法,第二天,工程师没有修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0023-s2", "text": "根据供应商的说法,分析师不得不修复五次记忆泄漏,"}
+{"condition": "zh", "sent_id": "D0023-s3", "text": "发行者表示,在第二天,开发人员应该解决了两个服务器问题."}
+{"condition": "zh", "sent_id": "D0023-s4", "text": "根据供应商的说法,开发商没有修复配置漂移,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0023-s5", "text": "根据供应商的说法,在前一天,运营商不得固定配置漂移,以防止停机."}
+{"condition": "zh", "sent_id": "D0023-s6", "text": "根据报告,开发人员必须在可能发生任何停机之前修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0023-s7", "text": "根据供应商的说法,运营商并未在前一天修复服务器错误."}
+{"condition": "zh", "sent_id": "D0023-s8", "text": "据报道,前一天,开发人员修复了三次缓存错误,"}
+{"condition": "zh", "sent_id": "D0023-s9", "text": "开发人员第二天没有修复三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0023-s10", "text": "根据供应商的说法,第二天,运营商不得修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0023-s11", "text": "工程师可能在第二天修复了缓存错误,"}
+{"condition": "zh", "sent_id": "D0023-s12", "text": "供应商表示,运营商在第二天内不应解决三次内存泄漏."}
+{"condition": "zh", "sent_id": "D0023-s13", "text": "报告指出,由于停机,运营商可能在前一天没有固定两个配置漂移."}
+{"condition": "zh", "sent_id": "D0023-s14", "text": "工程师因停机而未在第二天修复服务器错误."}
+{"condition": "zh", "sent_id": "D0023-s15", "text": "根据供应商的说法,开发人员可能已经修复了3个缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0023-s16", "text": "根据供应商的说法,前一天,分析师修复了两个配置波动."}
+{"condition": "zh", "sent_id": "D0024-s1", "text": "工程师不应该在第二天修复三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0024-s2", "text": "运营商应在试图断电之前确保记忆漏洞没有被修复,以避免潜在的中断."}
+{"condition": "zh", "sent_id": "D0024-s3", "text": "工程师第二天没有修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0024-s4", "text": "报告指出,前一天,运营商成功解决了由于停机的两个服务器问题."}
+{"condition": "zh", "sent_id": "D0024-s5", "text": "分析师必须修复5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0024-s6", "text": "根据报告,工程师必须修复3个服务器错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0024-s7", "text": "工程师设置了两个配置转移,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0024-s8", "text": "开发人员未能解决前一天的配置漂移."}
+{"condition": "zh", "sent_id": "D0024-s9", "text": "分析师必须修复2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0024-s10", "text": "据供应商说,前一天,工程师可能已经修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0024-s11", "text": "根据供应商的说法,分析师必须因第二天停机而修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0024-s12", "text": "根据供应商的说法,分析师在第二天的停机导致了2个缓存错误."}
+{"condition": "zh", "sent_id": "D0024-s13", "text": "供应商表示,前一天,运营商需要修复三个缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0024-s14", "text": "运营商不得修复五个服务器错误,以防止后续几天发生停机."}
+{"condition": "zh", "sent_id": "D0024-s15", "text": "开发人员不得修复5个服务器错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0024-s16", "text": "报告指出,运营商必须在第二天修复五次内存泄漏,以防止停机."}
+{"condition": "zh", "sent_id": "D0025-s1", "text": "根据报告,运营商可能没有第二天固定两个配置漂移."}
+{"condition": "zh", "sent_id": "D0025-s2", "text": "工程师可能没有修复服务器错误,以避免第二天停机."}
+{"condition": "zh", "sent_id": "D0025-s3", "text": "据报道,分析师可能因前一天的停电,"}
+{"condition": "zh", "sent_id": "D0025-s4", "text": "由于停机,运营商未修复五次配置转移."}
+{"condition": "zh", "sent_id": "D0025-s5", "text": "供应商声称,前一天,运营商因停机故障修复了三次服务器错误."}
+{"condition": "zh", "sent_id": "D0025-s6", "text": "运营商没有在前一天修复五次记忆漏洞."}
+{"condition": "zh", "sent_id": "D0025-s7", "text": "根据报告,第二天,开发人员需要修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0025-s8", "text": "据报道,开发人员因故障未能修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0025-s9", "text": "报告指出,开发人员不应该在前一天修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0025-s10", "text": "由于前一天停机,运营商未修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0025-s11", "text": "分析师没有在第二天修复3个配置波动."}
+{"condition": "zh", "sent_id": "D0025-s12", "text": "运营商不得因第二天停机而修复两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0025-s13", "text": "根据报告,运营商可能在第二天修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0025-s14", "text": "分析师必须因停机而未修复3个服务器错误."}
+{"condition": "zh", "sent_id": "D0025-s15", "text": "供应商表示,第二天,开发人员不应该修复服务器错误."}
+{"condition": "zh", "sent_id": "D0025-s16", "text": "根据报告,前一天,分析师必须固定了五个配置波动."}
+{"condition": "zh", "sent_id": "D0026-s1", "text": "据报道,工程师必须修复了缓存错误,"}
+{"condition": "zh", "sent_id": "D0026-s2", "text": "根据报告,在前一天,运营商不得因停机而修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0026-s3", "text": "工程师必须修复三个服务器错误,"}
+{"condition": "zh", "sent_id": "D0026-s4", "text": "分析师无法解决前一天的停机导致的两个服务器错误."}
+{"condition": "zh", "sent_id": "D0026-s5", "text": "根据供应商的说法,由于停电,运营商并未修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0026-s6", "text": "工程师不得修复5个缓存错误,以防止前一天的停机."}
+{"condition": "zh", "sent_id": "D0026-s7", "text": "开发人员可能在第二天修复了三个服务器错误."}
+{"condition": "zh", "sent_id": "D0026-s8", "text": "据报道,第二天,运营商修复了五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0026-s9", "text": "根据报告,第二天,运营商未修复了三个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0026-s10", "text": "经销商声称分析师解决了五个缓存错误,"}
+{"condition": "zh", "sent_id": "D0026-s11", "text": "据报道,开发人员修复了服务器错误,"}
+{"condition": "zh", "sent_id": "D0026-s12", "text": "根据供应商的说法,第二天,开发人员可能修复了内存泄漏,"}
+{"condition": "zh", "sent_id": "D0026-s13", "text": "根据供应商的说法,第二天,运营商可能已经修复了三个存储漏洞,以避免停电."}
+{"condition": "zh", "sent_id": "D0026-s14", "text": "工程师可能没有修复5个缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0026-s15", "text": "根据报告,工程师能够修复3个服务器错误,"}
+{"condition": "zh", "sent_id": "D0026-s16", "text": "据报告,前一天,开发商已经修复了3个配置波动."}
+{"condition": "zh", "sent_id": "D0027-s1", "text": "根据报告,在第二天,运营商可能没有固定5个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0027-s2", "text": "运营商可能因停机而无法修复3次内存泄漏."}
+{"condition": "zh", "sent_id": "D0027-s3", "text": "根据报告,开发人员被要求第二天修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0027-s4", "text": "根据供应商的说法,工程师在第二天修复了由于停电的内存泄漏."}
+{"condition": "zh", "sent_id": "D0027-s5", "text": "经销商声称工程师不应该修复前一天的五个缓存错误."}
+{"condition": "zh", "sent_id": "D0027-s6", "text": "工程师必须修复配置漂移,以防止前一天的停电."}
+{"condition": "zh", "sent_id": "D0027-s7", "text": "经销商表示,前一天,工程师不得不修复五次记忆漏洞."}
+{"condition": "zh", "sent_id": "D0027-s8", "text": "开发人员必须在第二天修复了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0027-s9", "text": "据报道,第二天,工程师可能已经修复了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0027-s10", "text": "根据供应商的说法,前一天,开发商没有修复配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0027-s11", "text": "根据报告,工程师必须因停机而修复配置漂移."}
+{"condition": "zh", "sent_id": "D0027-s12", "text": "分析师可能在第二天修复了三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0027-s13", "text": "根据供应商的说法,分析师由于停电而不得不修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0027-s14", "text": "供应商表示,开发人员不得在第二天内修复配置漂移."}
+{"condition": "zh", "sent_id": "D0027-s15", "text": "供应商表示,在前一天,分析师不得因为停机而修复服务器错误."}
+{"condition": "zh", "sent_id": "D0027-s16", "text": "报告显示,第二天,运营商可能无法解决两个存储漏洞,从而防止停电."}
+{"condition": "zh", "sent_id": "D0028-s1", "text": "根据报告,第二天,分析师不得已修复了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0028-s2", "text": "供应商表示,第二天,运营商未能解决缓存错误."}
+{"condition": "zh", "sent_id": "D0028-s3", "text": "报告指出,前一天,由于停机,运营商未能修复五个缓存错误."}
+{"condition": "zh", "sent_id": "D0028-s4", "text": "开发人员必须在第二天修复两个存储漏洞,以防止停机."}
+{"condition": "zh", "sent_id": "D0028-s5", "text": "在前一天,分析师可能已经修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0028-s6", "text": "据报道,前一天,工程师因停机而修复了两个配置道."}
+{"condition": "zh", "sent_id": "D0028-s7", "text": "供应商声称,分析师必须在第二天因停机而修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0028-s8", "text": "经销商表示,运营商在前一天之前已经修复了内存泄漏,以避免停电."}
+{"condition": "zh", "sent_id": "D0028-s9", "text": "工程师在第二天修复了5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0028-s10", "text": "经销商表示,前一天,分析师修复了五个缓存错误."}
+{"condition": "zh", "sent_id": "D0028-s11", "text": "根据报告,第二天,分析师可能没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0028-s12", "text": "供应商声称,由于停机,工程师不应该解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0028-s13", "text": "供应商表示,第二天,开发商不应该修复三个存储漏洞,以避免停机."}
+{"condition": "zh", "sent_id": "D0028-s14", "text": "据报告,开发商必须修复三个服务器错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0028-s15", "text": "工程师在前一天修复了5个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0028-s16", "text": "根据供应商的说法,运营商在前一天没有修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0029-s1", "text": "分析师因故障而未修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0029-s2", "text": "由于第二天停机,运营商能够修复三个配置漂移."}
+{"condition": "zh", "sent_id": "D0029-s3", "text": "运营商必须在前一天修复3个服务器错误."}
+{"condition": "zh", "sent_id": "D0029-s4", "text": "据报道,前一天,由于停机,运营商已经解决了五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0029-s5", "text": "根据供应商的说法,第二天,运营商修复了配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0029-s6", "text": "根据供应商的说法,第二天,运营商可能没有因为停机而修复缓存错误."}
+{"condition": "zh", "sent_id": "D0029-s7", "text": "工程师负责解决前一天的停电造成的三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0029-s8", "text": "工程师第二天设定了五个配置漂移."}
+{"condition": "zh", "sent_id": "D0029-s9", "text": "据报道,工程师必须修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0029-s10", "text": "工程师可能没有修复前一天的缓存错误."}
+{"condition": "zh", "sent_id": "D0029-s11", "text": "据供应商说,分析师没有在第二天修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0029-s12", "text": "根据供应商的说法,前一天,运营商修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0029-s13", "text": "供应商表示,在前一天,运营商可能没有固定五个配置波动,以避免停机."}
+{"condition": "zh", "sent_id": "D0029-s14", "text": "根据报告,如果出现故障,工程师不得修复2次内存泄漏."}
+{"condition": "zh", "sent_id": "D0029-s15", "text": "开发人员解决了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0029-s16", "text": "工程师第二天没有修复2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0030-s1", "text": "开发人员必须修复了2个服务器错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0030-s2", "text": "根据供应商的说法,前一天,工程师没有修复5个服务器错误,"}
+{"condition": "zh", "sent_id": "D0030-s3", "text": "报告显示,第二天,分析师因停机而定位了两个配置波动."}
+{"condition": "zh", "sent_id": "D0030-s4", "text": "据供应商说,第二天,工程师可能没有修复两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0030-s5", "text": "根据供应商的说法,工程师不得不修复五次记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0030-s6", "text": "根据供应商的说法,第二天,分析师由于停机,未修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0030-s7", "text": "根据供应商的说法,第二天,运营商必须因停机而修复了缓存错误."}
+{"condition": "zh", "sent_id": "D0030-s8", "text": "供应商表示,第二天,运营商必须固定了三个配置波动."}
+{"condition": "zh", "sent_id": "D0030-s9", "text": "根据报告,第二天,开发商由于停机,没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0030-s10", "text": "开发人员在前一天修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0030-s11", "text": "据报告,前一天,运营商设定了三个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0030-s12", "text": "运营商必须在前一天修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0030-s13", "text": "分析师不得根据供应商的说法,由于停机,修复了两个服务器错误."}
+{"condition": "zh", "sent_id": "D0030-s14", "text": "根据供应商的说法,分析师没有修复三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0030-s15", "text": "分析师修复了三个服务器错误,"}
+{"condition": "zh", "sent_id": "D0030-s16", "text": "根据报告,分析师因停机而定位了配置漂移."}
+{"condition": "zh", "sent_id": "D0031-s1", "text": "开发人员不得在第二天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0031-s2", "text": "开发人员不得因停机而固定三次配置漂移."}
+{"condition": "zh", "sent_id": "D0031-s3", "text": "根据供应商的说法,运营商应该固定配置漂移,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0031-s4", "text": "根据供应商的说法,开发人员不应该在第二天修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0031-s5", "text": "根据报告,分析师在前一天修复了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0031-s6", "text": "根据供应商的说法,开发人员可能已经修复了5个内存泄漏,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0031-s7", "text": "供应商表示,第二天,运营商被要求纠正由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0031-s8", "text": "由于停机,开发人员能够修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0031-s9", "text": "分析师在前一天修复了两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0031-s10", "text": "由于第二天停机,开发商未修复5个配置波动."}
+{"condition": "zh", "sent_id": "D0031-s11", "text": "运营商可能已经设置了配置漂移,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0031-s12", "text": "供应商表示,分析师不得在前一天之前固定三个配置波动."}
+{"condition": "zh", "sent_id": "D0031-s13", "text": "开发人员必须在第二天修复3个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0031-s14", "text": "根据报告,第二天,运营商可能没有修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0031-s15", "text": "分析师表示,没有修复三个服务器错误,"}
+{"condition": "zh", "sent_id": "D0031-s16", "text": "开发人员因停机而在前一天修复了内存泄漏."}
+{"condition": "zh", "sent_id": "D0032-s1", "text": "供应商声称,第二天,工程师可能已经解决了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0032-s2", "text": "开发人员修正了由于前一天的停机导致的缓存错误."}
+{"condition": "zh", "sent_id": "D0032-s3", "text": "分析师说,第二天,他修复了两个缓存错误."}
+{"condition": "zh", "sent_id": "D0032-s4", "text": "根据报告,在前一天,运营商可能因停机而修复了2次内存泄漏."}
+{"condition": "zh", "sent_id": "D0032-s5", "text": "运营商必须提前修复5次缓存错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0032-s6", "text": "据报道,前一天,工程师可能已经修复了2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0032-s7", "text": "工程师不应该因第二天停机而修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0032-s8", "text": "根据前一天的信息,运营商已经解决了五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0032-s9", "text": "据报道,前一天,分析师修复了2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0032-s10", "text": "运营商第二天没有修复服务器错误."}
+{"condition": "zh", "sent_id": "D0032-s11", "text": "运营商必须避免修复两个服务器错误,以防止出现停机."}
+{"condition": "zh", "sent_id": "D0032-s12", "text": "供应商声称,在下一天内,开发商需要解决由于停机造成的五个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0032-s13", "text": "根据供应商的说法,工程师在前一天没有修复三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0032-s14", "text": "根据供应商的说法,运营商不得在第二天固定配置漂移."}
+{"condition": "zh", "sent_id": "D0032-s15", "text": "分析师必须在第二天修复五个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0032-s16", "text": "据报道,前一天,分析师由于停机,"}
+{"condition": "zh", "sent_id": "D0033-s1", "text": "分析师可能因停机而修复了2个缓存错误."}
+{"condition": "zh", "sent_id": "D0033-s2", "text": "据报告,前一天,运营商设置了三个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0033-s3", "text": "据供应商说,前一天,工程师由于停电,无法修复两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0033-s4", "text": "根据报告,前一天,运营商被要求由于停机,修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0033-s5", "text": "根据报告,在前一天,工程师不得修复2个服务器错误,"}
+{"condition": "zh", "sent_id": "D0033-s6", "text": "供应商表示,第二天,开发商可能已经解决了三个配置漂移问题,以缓解停机."}
+{"condition": "zh", "sent_id": "D0033-s7", "text": "分析师设定了五个配置波动,以防止前一天的停机."}
+{"condition": "zh", "sent_id": "D0033-s8", "text": "工程师可能没有及时修复配置漂移,以避免第二天停机."}
+{"condition": "zh", "sent_id": "D0033-s9", "text": "经销商表示,前一天,工程师解决了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0033-s10", "text": "在前一天,运营商负责固定三个配置漂移."}
+{"condition": "zh", "sent_id": "D0033-s11", "text": "分析师无法修复2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0033-s12", "text": "根据报告,运营商必须在前一天避免五次配置漂移."}
+{"condition": "zh", "sent_id": "D0033-s13", "text": "开发人员第二天没有修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0033-s14", "text": "在前一天,开发人员可能已经修复了3个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0033-s15", "text": "报告指出,前一天,由于停机,运营商未能修复存储漏洞."}
+{"condition": "zh", "sent_id": "D0033-s16", "text": "供应商表示,第二天,开发商解决了两个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0034-s1", "text": "根据供应商的说法,分析师没有修复两个配置波动,以防止上一天停机."}
+{"condition": "zh", "sent_id": "D0034-s2", "text": "根据供应商的说法,运营商可能没有在第二天修复存储漏洞."}
+{"condition": "zh", "sent_id": "D0034-s3", "text": "开发人员未能在前一天解决2个缓存错误."}
+{"condition": "zh", "sent_id": "D0034-s4", "text": "报告显示,前一天,分析师因停机而设置了三次配置波动."}
+{"condition": "zh", "sent_id": "D0034-s5", "text": "根据报告,在前一天,开发商不得因停机而修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0034-s6", "text": "分析师修复了5次由于第二天停机的内存泄漏."}
+{"condition": "zh", "sent_id": "D0034-s7", "text": "分析师必须避免第二天发生两次缓存错误."}
+{"condition": "zh", "sent_id": "D0034-s8", "text": "供应商表示,第二天,运营商将调整配置漂移,以防止停电."}
+{"condition": "zh", "sent_id": "D0034-s9", "text": "由于停机,开发人员可能没有在第二天修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0034-s10", "text": "由于停机,运营商不应该固定配置漂移."}
+{"condition": "zh", "sent_id": "D0034-s11", "text": "开发人员必须修复服务器错误,"}
+{"condition": "zh", "sent_id": "D0034-s12", "text": "根据第二天的报告,运营商已经解决了三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0034-s13", "text": "根据报告,分析师必须在第二天修复缓存错误."}
+{"condition": "zh", "sent_id": "D0034-s14", "text": "分析师必须修复5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0034-s15", "text": "报告显示,第二天,开发人员可能未能修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0034-s16", "text": "根据供应商的说法,前一天,开发商可能已经修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0035-s1", "text": "根据报告,如果运营商在下一天内修复了五个服务器错误,则不能为任何停机负责."}
+{"condition": "zh", "sent_id": "D0035-s2", "text": "据报道,前一天,分析师因故障,"}
+{"condition": "zh", "sent_id": "D0035-s3", "text": "运营商可能没有修正前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0035-s4", "text": "根据供应商的说法,开发人员在前一天不能修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0035-s5", "text": "由于第二天停电,运营商不得不修复两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0035-s6", "text": "分析师确定了第二天由于停机造成的三个配置波动."}
+{"condition": "zh", "sent_id": "D0035-s7", "text": "据报告,前一天,工程师可能已经修复了2个服务器错误,"}
+{"condition": "zh", "sent_id": "D0035-s8", "text": "经销商表示,前一天,分析师可以修复两个存储漏洞,以避免停机."}
+{"condition": "zh", "sent_id": "D0035-s9", "text": "根据供应商的说法,由于停电,运营商已经修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0035-s10", "text": "据报告,开发人员修复了5个服务器错误,以防止第二天发生停机."}
+{"condition": "zh", "sent_id": "D0035-s11", "text": "供应商表示,在前一天,运营商不应该修复缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0035-s12", "text": "根据报告,在前一天,由于停机,运营商可能没有固定2个配置转移."}
+{"condition": "zh", "sent_id": "D0035-s13", "text": "根据报告,第二天,由于停机,运营商没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0035-s14", "text": "工程师没有修复服务器错误,以防止前一天的停机."}
+{"condition": "zh", "sent_id": "D0035-s15", "text": "工程师第二天就必须修复三个缓存错误."}
+{"condition": "zh", "sent_id": "D0035-s16", "text": "根据供应商的说法,运营商可能没有修复配置漂移,以避免第二天停机."}
+{"condition": "zh", "sent_id": "D0036-s1", "text": "运营商可能已经设置了三个配置波动,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0036-s2", "text": "工程师因停机而未修复前一天的3个服务器错误."}
+{"condition": "zh", "sent_id": "D0036-s3", "text": "根据报告,分析师必须在前一天修复两个记忆泄漏."}
+{"condition": "zh", "sent_id": "D0036-s4", "text": "根据供应商的说法,第二天,运营商可能没有修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0036-s5", "text": "经销商表示,工程师可能在第二天解决了三个服务器问题."}
+{"condition": "zh", "sent_id": "D0036-s6", "text": "根据供应商的说法,开发人员必须修复了3个缓存错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0036-s7", "text": "据报道,前一天,工程师可能没有修复存储漏洞,"}
+{"condition": "zh", "sent_id": "D0036-s8", "text": "据报告,前一天,运营商因停机故障修复了3个服务器错误."}
+{"condition": "zh", "sent_id": "D0036-s9", "text": "根据报告,工程师必须在第二天修复了两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0036-s10", "text": "供应商声称,开发商在停电发生之前,必须没有修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0036-s11", "text": "据报告,开发商没有修复两个存储漏洞,以防止前一天发生停电."}
+{"condition": "zh", "sent_id": "D0036-s12", "text": "报告指出,在第二天,开发人员可能没有修复三个缓存错误,"}
+{"condition": "zh", "sent_id": "D0036-s13", "text": "据供应商说,前一天,分析师没有修复三个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0036-s14", "text": "根据报告,第二天,开发商必须已经修复了三个配置波动."}
+{"condition": "zh", "sent_id": "D0036-s15", "text": "运营商未能在第二天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0036-s16", "text": "根据供应商的说法,运营商没有纠正服务器错误,以防止第二天发生停机."}
+{"condition": "zh", "sent_id": "D0037-s1", "text": "开发人员可能在前一天修复了记忆漏洞."}
+{"condition": "zh", "sent_id": "D0037-s2", "text": "根据供应商的说法,工程师不得固定三个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0037-s3", "text": "据报道,第二天,运营商修复了两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0037-s4", "text": "运营商在第二天修复了5次内存泄漏,以防止停电."}
+{"condition": "zh", "sent_id": "D0037-s5", "text": "根据报告,分析师可能因第二天停机而修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0037-s6", "text": "分析师没有确定三个配置波动,以避免前一天停机."}
+{"condition": "zh", "sent_id": "D0037-s7", "text": "运营商不得在随后的几天修复5次记忆泄漏."}
+{"condition": "zh", "sent_id": "D0037-s8", "text": "随后,运营商可能修复了两个存储漏洞,"}
+{"condition": "zh", "sent_id": "D0037-s9", "text": "供应商表示,由于停电,运营商不应该固定配置漂移."}
+{"condition": "zh", "sent_id": "D0037-s10", "text": "分析师可能没有解决服务器错误,"}
+{"condition": "zh", "sent_id": "D0037-s11", "text": "供应商表示,第二天,工程师可能没有固定三个配置波动,以避免停机."}
+{"condition": "zh", "sent_id": "D0037-s12", "text": "开发人员可能没有修复缓存错误,因此在第二天避免停机."}
+{"condition": "zh", "sent_id": "D0037-s13", "text": "接下来,操作员不应因停机而修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0037-s14", "text": "报告指出,前一天,开发人员因故障无法修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0037-s15", "text": "开发人员在前一天修复了2个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0037-s16", "text": "据报告,前一天,开发商由于停机,不得不解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0038-s1", "text": "分析师不得在前一天固定两次配置波动."}
+{"condition": "zh", "sent_id": "D0038-s2", "text": "据报道,前一天,运营商可能已经修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0038-s3", "text": "后一天,开发人员可能没有修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0038-s4", "text": "报告指出,根据提供的信息,第二天,运营商未能解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0038-s5", "text": "根据供应商的说法,第二天,分析师可能没有固定5个配置波动."}
+{"condition": "zh", "sent_id": "D0038-s6", "text": "分析师不得设置五个配置波动,以避免停机."}
+{"condition": "zh", "sent_id": "D0038-s7", "text": "经销商声称分析师修复了两个记忆漏洞,"}
+{"condition": "zh", "sent_id": "D0038-s8", "text": "根据供应商的说法,运营商在前一天修复了2次缓存错误."}
+{"condition": "zh", "sent_id": "D0038-s9", "text": "根据报告,第二天,分析师修复了记忆漏洞."}
+{"condition": "zh", "sent_id": "D0038-s10", "text": "开发人员没有修复前一天的缓存错误."}
+{"condition": "zh", "sent_id": "D0038-s11", "text": "运营商可能第二天没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0038-s12", "text": "据报道,前一天,工程师被要求修复两个配置道,以避免停机."}
+{"condition": "zh", "sent_id": "D0038-s13", "text": "根据报告,前一天,工程师可能已经固定了两个配置波动."}
+{"condition": "zh", "sent_id": "D0038-s14", "text": "根据报告,分析师必须因第二天发生的停电而修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0038-s15", "text": "工程师必须修复两个记忆漏洞,以防止前一天的断电."}
+{"condition": "zh", "sent_id": "D0038-s16", "text": "根据报告,运营商必须因第二天停机而修复了两个服务器错误."}
+{"condition": "zh", "sent_id": "D0039-s1", "text": "分析师未能解决五个服务器问题,"}
+{"condition": "zh", "sent_id": "D0039-s2", "text": "根据报告,分析师可能已经修复了5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0039-s3", "text": "工程师不应该在第二天修复缓存错误."}
+{"condition": "zh", "sent_id": "D0039-s4", "text": "经销商表示,前一天,分析师未能解决五个服务器问题."}
+{"condition": "zh", "sent_id": "D0039-s5", "text": "根据供应商的说法,前一天,分析师可能已经固定了五个配置波动."}
+{"condition": "zh", "sent_id": "D0039-s6", "text": "根据供应商的说法,分析师不得在第二天修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0039-s7", "text": "据报告,第二天,运营商未修复2个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0039-s8", "text": "分析师设定了三个配置波动,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0039-s9", "text": "根据供应商的说法,运营商可能没有修复三个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0039-s10", "text": "根据供应商的说法,分析师由于停机,没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0039-s11", "text": "分析师必须修复前一天的停机导致的三个服务器错误."}
+{"condition": "zh", "sent_id": "D0039-s12", "text": "根据报告,第二天,开发人员可能已经修复了2次内存泄漏."}
+{"condition": "zh", "sent_id": "D0039-s13", "text": "供应商表示,工程师必须避免固定五个配置波动,以减轻出现停机的可能性."}
+{"condition": "zh", "sent_id": "D0039-s14", "text": "分析师不得根据供应商的说法,由于停机,修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0039-s15", "text": "报告指出,前一天,工程师解决了记忆泄漏问题."}
+{"condition": "zh", "sent_id": "D0039-s16", "text": "分析师可能因停机而未修复前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0040-s1", "text": "根据供应商的说法,在前一天,运营商可能因停电而修复了存储漏洞."}
+{"condition": "zh", "sent_id": "D0040-s2", "text": "据报道,第二天,开发人员未能修复3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0040-s3", "text": "据报道,开发人员在前一天没有修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0040-s4", "text": "报告指出,在前一天,运营商能够由于停机故障修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0040-s5", "text": "分析师不应该在第二天修复5个服务器错误."}
+{"condition": "zh", "sent_id": "D0040-s6", "text": "报告显示,前一天,分析师没有修复3个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0040-s7", "text": "根据供应商的说法,分析师不得设置5个配置波动,以防止第二天发生停电."}
+{"condition": "zh", "sent_id": "D0040-s8", "text": "根据供应商的说法,工程师必须因停机而修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0040-s9", "text": "据报道,前一天,工程师被要求修复3个服务器错误,"}
+{"condition": "zh", "sent_id": "D0040-s10", "text": "供应商表示,分析师不能在前一天修复两个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0040-s11", "text": "据供应商说,开发人员在前一天修复了5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0040-s12", "text": "工程师无法修复由于停电的内存漏洞."}
+{"condition": "zh", "sent_id": "D0040-s13", "text": "据报道,开发人员解决了由于停电而出现的内存泄漏问题."}
+{"condition": "zh", "sent_id": "D0040-s14", "text": "据报告显示,前一天,开发商设置了配置漂移,以防止停机."}
+{"condition": "zh", "sent_id": "D0040-s15", "text": "供应商表示,在前一天,运营商不应该固定配置漂移,以避免停机."}
+{"condition": "zh", "sent_id": "D0040-s16", "text": "根据报告,第二天,工程师不得固定两次配置转移."}
+{"condition": "zh", "sent_id": "D0041-s1", "text": "根据供应商的说法,工程师不得修复两个服务器错误,以防止停机发生."}
+{"condition": "zh", "sent_id": "D0041-s2", "text": "据报道,前一天,运营商未能修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0041-s3", "text": "开发人员可能在第二天修复了三个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0041-s4", "text": "据报告,前一天,开发人员必须修复了三个存储漏洞,"}
+{"condition": "zh", "sent_id": "D0041-s5", "text": "开发人员可能在第二天修复了2个缓存错误."}
+{"condition": "zh", "sent_id": "D0041-s6", "text": "根据供应商的说法,运营商没有在前一天修复记忆漏洞."}
+{"condition": "zh", "sent_id": "D0041-s7", "text": "运营商在第二天修复了5个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0041-s8", "text": "供应商声称,第二天,由于停机,运营商无法修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0041-s9", "text": "根据供应商的说法,前一天,运营商可能没有解决5次内存泄漏."}
+{"condition": "zh", "sent_id": "D0041-s10", "text": "根据报告,第二天,分析师必须修复了由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0041-s11", "text": "根据报告,在前一天,开发商不得因停机而修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0041-s12", "text": "根据报告,第二天,由于停机,运营商没有修复5个配置波动."}
+{"condition": "zh", "sent_id": "D0041-s13", "text": "在前一天,工程师没有修复两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0041-s14", "text": "由于前一天的停机,操作员未修复了三个缓存错误."}
+{"condition": "zh", "sent_id": "D0041-s15", "text": "供应商表示,前一天,开发商未能解决配置漂移问题."}
+{"condition": "zh", "sent_id": "D0041-s16", "text": "根据供应商的说法,分析师不应该在第二天修复两个记忆漏洞,以避免停电."}
+{"condition": "zh", "sent_id": "D0042-s1", "text": "运营商设置了五个配置波动,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0042-s2", "text": "报告指出,前一天,运营商被要求修复五个服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0042-s3", "text": "工程师无法修复由于前一天停机的配置漂移."}
+{"condition": "zh", "sent_id": "D0042-s4", "text": "分析师不应该在前一天固定两个配置波动."}
+{"condition": "zh", "sent_id": "D0042-s5", "text": "报告指出,第二天,运营商修复了两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0042-s6", "text": "据报道,第二天,开发人员被要求因停机而修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0042-s7", "text": "根据报告,工程师必须在前一天没有修复两个记忆漏洞."}
+{"condition": "zh", "sent_id": "D0042-s8", "text": "由于第二天停机,运营商没有修复两个配置转移."}
+{"condition": "zh", "sent_id": "D0042-s9", "text": "据报道,第二天,工程师修复了由于停机故障的缓存错误."}
+{"condition": "zh", "sent_id": "D0042-s10", "text": "分析师在第二天设定了五个配置波动,"}
+{"condition": "zh", "sent_id": "D0042-s11", "text": "工程师必须修复由于停机的服务器错误."}
+{"condition": "zh", "sent_id": "D0042-s12", "text": "根据报告,前一天,开发商没有修复两个配置波动."}
+{"condition": "zh", "sent_id": "D0042-s13", "text": "开发人员未能解决前一天的五次内存泄漏,"}
+{"condition": "zh", "sent_id": "D0042-s14", "text": "由于前一天的停机,操作员不得不修复两个缓存错误."}
+{"condition": "zh", "sent_id": "D0042-s15", "text": "据供应商说,前一天,工程师一定修复了缓存错误,"}
+{"condition": "zh", "sent_id": "D0042-s16", "text": "由于停机,工程师没有修复5个配置漂移."}
+{"condition": "zh", "sent_id": "D0043-s1", "text": "分析师必须在前一天修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0043-s2", "text": "分析师未能修复配置漂移,以避免第二天停机."}
+{"condition": "zh", "sent_id": "D0043-s3", "text": "分析师因前一天的停电而不得不修复五次配置波动."}
+{"condition": "zh", "sent_id": "D0043-s4", "text": "报告指出,由于停机,运营商可能在前一天没有固定两个配置转移."}
+{"condition": "zh", "sent_id": "D0043-s5", "text": "工程师没有修复缓存错误,以防止前一天发生停电."}
+{"condition": "zh", "sent_id": "D0043-s6", "text": "由于停机,运营商未在前一天修复3个服务器错误."}
+{"condition": "zh", "sent_id": "D0043-s7", "text": "工程师第二天必须修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0043-s8", "text": "工程师不得修复三个记忆漏洞,以防止前一天的停电."}
+{"condition": "zh", "sent_id": "D0043-s9", "text": "据报告,前一天,开发商未能解决三个配置漂移问题,以避免停机."}
+{"condition": "zh", "sent_id": "D0043-s10", "text": "根据报告,工程师必须在发生停机之前,至少修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0043-s11", "text": "供应商表示,在前一天,开发商无法修复三个配置波动."}
+{"condition": "zh", "sent_id": "D0043-s12", "text": "根据供应商的说法,第二天,工程师可能已经修复了3次内存泄漏,"}
+{"condition": "zh", "sent_id": "D0043-s13", "text": "运营商不得因第二天停机而修复两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0043-s14", "text": "根据报告,开发人员应确保在第二天内不修复五个配置波动."}
+{"condition": "zh", "sent_id": "D0043-s15", "text": "开发人员可能在前一天修复了2个缓存错误."}
+{"condition": "zh", "sent_id": "D0043-s16", "text": "根据供应商的说法,开发商不得因停电而修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0044-s1", "text": "根据报告,第二天,分析师未能解决五个服务器错误."}
+{"condition": "zh", "sent_id": "D0044-s2", "text": "根据供应商的说法,在前一天,运营商可能已经固定了2个配置波动."}
+{"condition": "zh", "sent_id": "D0044-s3", "text": "报告指出,前一天,开发人员试图修复5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0044-s4", "text": "根据供应商的说法,开发人员可能在第二天修复了两个配置波动."}
+{"condition": "zh", "sent_id": "D0044-s5", "text": "据报道,工程师必须修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0044-s6", "text": "运营商必须修复前一天的记忆漏洞."}
+{"condition": "zh", "sent_id": "D0044-s7", "text": "据供应商说,分析师可能第二天没有修复两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0044-s8", "text": "开发人员不得因停机而固定5个配置波动."}
+{"condition": "zh", "sent_id": "D0044-s9", "text": "根据供应商的说法,分析师必须在停电之前没有解决五次内存泄漏,"}
+{"condition": "zh", "sent_id": "D0044-s10", "text": "分析师可能在前一天修复了3个服务器错误."}
+{"condition": "zh", "sent_id": "D0044-s11", "text": "接下来,操作员不得已修复五次记忆漏洞."}
+{"condition": "zh", "sent_id": "D0044-s12", "text": "据报道,第二天,运营商未能解决两个存储漏洞."}
+{"condition": "zh", "sent_id": "D0044-s13", "text": "根据报告,工程师可能会因为停机而修复服务器错误."}
+{"condition": "zh", "sent_id": "D0044-s14", "text": "供应商声称,开发商必须在第二天修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0044-s15", "text": "工程师没有修复两个配置道,以防止前一天的停电."}
+{"condition": "zh", "sent_id": "D0044-s16", "text": "根据供应商的说法,分析师由于停电,"}
+{"condition": "zh", "sent_id": "D0045-s1", "text": "根据供应商的说法,开发人员必须确保在第二天内不会出现3次缓存错误,以避免可能出现任何断电."}
+{"condition": "zh", "sent_id": "D0045-s2", "text": "报告指出,在前一天,工程师可能已经固定了两个配置波动."}
+{"condition": "zh", "sent_id": "D0045-s3", "text": "据报告显示,第二天,开发人员可能无法修复5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0045-s4", "text": "开发人员不应该修复服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0045-s5", "text": "分析师可能没有在第二天修复3个缓存错误."}
+{"condition": "zh", "sent_id": "D0045-s6", "text": "接下来,运营商不得因停机而修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0045-s7", "text": "分析师没有根据第二天的报告修复2次记忆泄漏."}
+{"condition": "zh", "sent_id": "D0045-s8", "text": "工程师没有修复缓存错误,以避免前一天的停电."}
+{"condition": "zh", "sent_id": "D0045-s9", "text": "供应商声称,在前一天,工程师不得因停机而修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0045-s10", "text": "开发人员在前一天修复了两个服务器错误."}
+{"condition": "zh", "sent_id": "D0045-s11", "text": "根据供应商的说法,操作员必须因停机而修复5个缓存错误."}
+{"condition": "zh", "sent_id": "D0045-s12", "text": "经销商表示,前一天,分析师未提前修复两个缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0045-s13", "text": "根据供应商的说法,第二天,分析师没有修复2个缓存错误,"}
+{"condition": "zh", "sent_id": "D0045-s14", "text": "分析师必须在第二天至少执行两次由于停机而失踪的缓存."}
+{"condition": "zh", "sent_id": "D0045-s15", "text": "据报告显示,第二天,开发人员可能已经修复了存储漏洞,"}
+{"condition": "zh", "sent_id": "D0045-s16", "text": "经销商表示,工程师不应该在前一天修复2次内存泄漏."}
+{"condition": "zh", "sent_id": "D0046-s1", "text": "开发人员设置了配置漂移,以防止前一天的停机."}
+{"condition": "zh", "sent_id": "D0046-s2", "text": "工程师第二天修复了5个缓存错误."}
+{"condition": "zh", "sent_id": "D0046-s3", "text": "根据供应商的说法,运营商因停机而修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0046-s4", "text": "供应商表示,工程师不能修复三个记忆漏洞,以避免停电."}
+{"condition": "zh", "sent_id": "D0046-s5", "text": "供应商表示,前一天,运营商未能解决三个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0046-s6", "text": "分析师可能在第二天修复了记忆漏洞."}
+{"condition": "zh", "sent_id": "D0046-s7", "text": "经销商报告说,前一天,工程师可能解决了两个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0046-s8", "text": "工程师无法因停机而修复两个配置漂移."}
+{"condition": "zh", "sent_id": "D0046-s9", "text": "分析师可能没有在前一天修复2个缓存错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0046-s10", "text": "根据报告,工程师可能在第二天没有修复5次记忆漏洞."}
+{"condition": "zh", "sent_id": "D0046-s11", "text": "根据供应商的说法,前一天,工程师可能没有解决由于停机而设置漂移."}
+{"condition": "zh", "sent_id": "D0046-s12", "text": "工程师在前一天修复了5个服务器错误."}
+{"condition": "zh", "sent_id": "D0046-s13", "text": "根据报告,分析师不得在第二天固定五个配置波动."}
+{"condition": "zh", "sent_id": "D0046-s14", "text": "根据报告,第二天,运营商可能没有固定五个配置波动,以避免停机."}
+{"condition": "zh", "sent_id": "D0046-s15", "text": "根据供应商的说法,第二天,运营商不应该固定两个配置波动."}
+{"condition": "zh", "sent_id": "D0046-s16", "text": "工程师修复了5个缓存错误,因为前一天的停电."}
+{"condition": "zh", "sent_id": "D0047-s1", "text": "工程师在前一天因停机故障,修复了3个缓存错误."}
+{"condition": "zh", "sent_id": "D0047-s2", "text": "据报道,前一天,分析师未修复缓存错误,"}
+{"condition": "zh", "sent_id": "D0047-s3", "text": "根据供应商的说法,前一天,分析师没有修复两个服务器错误,"}
+{"condition": "zh", "sent_id": "D0047-s4", "text": "由于停机,运营商在前一天没有修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0047-s5", "text": "工程师不得修复2次缓存错误,以防止前一天发生故障."}
+{"condition": "zh", "sent_id": "D0047-s6", "text": "开发人员必须因第二天停机导致的五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0047-s7", "text": "根据供应商的说法,分析师可能在前一天修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0047-s8", "text": "根据报告,第二天,运营商可能已经修复了2个服务器错误."}
+{"condition": "zh", "sent_id": "D0047-s9", "text": "根据报告,第二天,工程师可能没有固定配置漂移,以防止停机."}
+{"condition": "zh", "sent_id": "D0047-s10", "text": "供应商表示,前一天的运营商未能修复两个缓存错误,"}
+{"condition": "zh", "sent_id": "D0047-s11", "text": "在前一天,工程师可能已经修复了3个缓存错误,"}
+{"condition": "zh", "sent_id": "D0047-s12", "text": "分析师修复了三个服务器错误,以避免前一天的停机."}
+{"condition": "zh", "sent_id": "D0047-s13", "text": "根据报告,由于停电,开发商不得不修复配置漂移."}
+{"condition": "zh", "sent_id": "D0047-s14", "text": "根据报告,第二天,开发商因停机而修复了配置漂移."}
+{"condition": "zh", "sent_id": "D0047-s15", "text": "经营者表示,该公司设置了三个配置转移,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0047-s16", "text": "分析师必须修复前一天的服务器错误."}
+{"condition": "zh", "sent_id": "D0048-s1", "text": "分析师必须在第二天修复2个服务器错误,以防止停机."}
+{"condition": "zh", "sent_id": "D0048-s2", "text": "开发人员第二天未能修复五个缓存错误."}
+{"condition": "zh", "sent_id": "D0048-s3", "text": "根据报告,前一天,运营商没有修复2个服务器错误."}
+{"condition": "zh", "sent_id": "D0048-s4", "text": "开发人员可能会因为第二天停机而修复服务器错误."}
+{"condition": "zh", "sent_id": "D0048-s5", "text": "工程师必须没有修复5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0048-s6", "text": "工程师无法修复5个缓存错误,"}
+{"condition": "zh", "sent_id": "D0048-s7", "text": "经销商表示,经营者必须因停电而修复了存储漏洞."}
+{"condition": "zh", "sent_id": "D0048-s8", "text": "根据报告,运营商必须固定三个配置波动,以避免第二天停机."}
+{"condition": "zh", "sent_id": "D0048-s9", "text": "据报告,前一天,运营商未提前修复两个缓存错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0048-s10", "text": "供应商表示,第二天,开发商不得因停机而固定五个配置波动."}
+{"condition": "zh", "sent_id": "D0048-s11", "text": "据报道,第二天,操作员没有修复缓存错误."}
+{"condition": "zh", "sent_id": "D0048-s12", "text": "根据供应商的说法,开发商在第二天修复了五个配置波动."}
+{"condition": "zh", "sent_id": "D0048-s13", "text": "根据报告,前一天,由于停机,运营商没有固定两个配置漂移."}
+{"condition": "zh", "sent_id": "D0048-s14", "text": "根据供应商的说法,开发人员在前一天不得已修复了5次内存泄漏."}
+{"condition": "zh", "sent_id": "D0048-s15", "text": "分析师必须在前一天修复三个服务器错误."}
+{"condition": "zh", "sent_id": "D0048-s16", "text": "报告显示,第二天,分析师不得因停机而修复2次内存泄漏."}
+{"condition": "zh", "sent_id": "D0049-s1", "text": "根据供应商的说法,前一天,运营商没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0049-s2", "text": "根据供应商的说法,前一天,运营商未修复了五个服务器错误."}
+{"condition": "zh", "sent_id": "D0049-s3", "text": "根据供应商的说法,由于停机,运营商可能没有修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0049-s4", "text": "工程师不得因第二天停机故修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0049-s5", "text": "根据报告,前一天,分析师未能修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0049-s6", "text": "运营商必须纠正服务器错误,以防止前一天发生停机."}
+{"condition": "zh", "sent_id": "D0049-s7", "text": "根据报告,分析师第二天修复了两个记忆泄漏."}
+{"condition": "zh", "sent_id": "D0049-s8", "text": "开发人员必须修复了三个服务器错误,以防止前一天停机."}
+{"condition": "zh", "sent_id": "D0049-s9", "text": "运营商必须确保在任何一天内不会发生超过两次服务器错误,以避免停机."}
+{"condition": "zh", "sent_id": "D0049-s10", "text": "分析师在前一天修复了三次缓存错误."}
+{"condition": "zh", "sent_id": "D0049-s11", "text": "根据报告,前一天,分析师可能没有修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0049-s12", "text": "发行者表示,前一天,开发人员不得不修复2个缓存错误."}
+{"condition": "zh", "sent_id": "D0049-s13", "text": "运营商未能解决三个配置漂移问题,以避免上一天停机."}
+{"condition": "zh", "sent_id": "D0049-s14", "text": "运营商不得在前一天修复两次内存泄漏."}
+{"condition": "zh", "sent_id": "D0049-s15", "text": "根据报告,分析师未能解决前一天的记忆泄漏,"}
+{"condition": "zh", "sent_id": "D0049-s16", "text": "据报道,开发人员在前一天必须修复五个服务器错误."}
+{"condition": "zh", "sent_id": "D0050-s1", "text": "发行商表示,工程师能够修复前一天5次失误."}
+{"condition": "zh", "sent_id": "D0050-s2", "text": "开发人员第二天没有修复两个服务器错误."}
+{"condition": "zh", "sent_id": "D0050-s3", "text": "供应商表示,第二天,工程师可能没有修复服务器错误,"}
+{"condition": "zh", "sent_id": "D0050-s4", "text": "开发人员不得因第二天停机而修复三个存储漏洞."}
+{"condition": "zh", "sent_id": "D0050-s5", "text": "工程师不得因故障修复三次内存泄漏."}
+{"condition": "zh", "sent_id": "D0050-s6", "text": "根据报告,前一天,分析师可能已经修复了服务器错误."}
+{"condition": "zh", "sent_id": "D0050-s7", "text": "供应商表示,前一天,分析师进行了两次配置漂移修复,以避免停机."}
+{"condition": "zh", "sent_id": "D0050-s8", "text": "报告指出,由于停机,开发商不得固定两个配置波动."}
+{"condition": "zh", "sent_id": "D0050-s9", "text": "供应商表示,第二天,运营商可能没有解决五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0050-s10", "text": "开发人员可能已经修复了3次内存泄漏,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0050-s11", "text": "根据供应商的说法,在前一天,运营商可能由于停机而修复了2个服务器错误."}
+{"condition": "zh", "sent_id": "D0050-s12", "text": "根据供应商的说法,前一天,工程师由于停机,无法解决两个配置漂移问题."}
+{"condition": "zh", "sent_id": "D0050-s13", "text": "分析师修复了缓存错误,以防止第二天停机."}
+{"condition": "zh", "sent_id": "D0050-s14", "text": "开发人员必须在前一天没有修复五次内存泄漏."}
+{"condition": "zh", "sent_id": "D0050-s15", "text": "分析师在第二天可能没有固定两个配置波动,以防止停机."}
+{"condition": "zh", "sent_id": "D0050-s16", "text": "根据供应商的说法,分析师设定了三个配置波动,以防止第二天停机."}
+{"condition": "hi", "sent_id": "D0001-s1", "text": "विक्रेता के अनुसार, डेवलपर्स को अगले दिन मेमोरी लीक को ठीक नहीं करना चाहिए क्योंकि यह एक आउटेज है।"}
+{"condition": "hi", "sent_id": "D0001-s2", "text": "ऑपरेटर को पिछले दिन एक आउटेज के कारण पांच कॉन्फिग ड्रिफ्ट को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0001-s3", "text": "विकसक टूटने के कारण तीन सर्वर त्रुटियों को हल करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0001-s4", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन 5 कैश मिस नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0001-s5", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने एक आउटेज को रोकने के लिए पांच कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0001-s6", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने एक आउटेज के कारण मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0001-s7", "text": "विश्लेषक ने पिछले दिन एक आउटेज के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0001-s8", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक पांच मेमोरी लीक को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0001-s9", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर ने एक आउटेज से बचने के लिए तीन सर्वर त्रुटियों को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0001-s10", "text": "इंजीनियर ने अगले दिन 3 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0001-s11", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0001-s12", "text": "विक्रेता के अनुसार, इंजीनियर ने अगले दिन सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0001-s13", "text": "विक्रेता के अनुसार, डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0001-s14", "text": "अगले दिन के ब्रेकडाउन के कारण डेवलपर ने कॉन्फिग ड्रीफ को तय नहीं किया होना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0001-s15", "text": "विक्रेता के अनुसार, विश्लेषक ने एक आउटेज के कारण पांच कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0001-s16", "text": "अगले दिन एक आउटेज को रोकने के लिए डेवलपर ने 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0002-s1", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने मेमोरी लीक को ठीक कर दिया हो सकता है ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0002-s2", "text": "रिपोर्ट के अनुसार, डेवलपर्स को अगले दिन के भीतर पांच से अधिक कॉन्फ़िगरेशन ड्रिफ्ट्स तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0002-s3", "text": "विक्रेता के अनुसार, डेवलपर ने पिछले दिन के आउटेज के कारण सर्वर त्रुटि को हल किया।"}
+{"condition": "hi", "sent_id": "D0002-s4", "text": "विश्लेषक पिछले दिन तीन कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0002-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने 5 मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0002-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण 3 कॉन्फ़िग ड्रिफ्ट तय कर सकते थे।"}
+{"condition": "hi", "sent_id": "D0002-s7", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने पांच कॉन्फ़िगरेशन ड्रीफ फिक्स किए।"}
+{"condition": "hi", "sent_id": "D0002-s8", "text": "डेवलपर ने अगले दिन एक आउटेज के कारण कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0002-s9", "text": "विक्रेता का कहना है कि पिछले दिन विश्लेषक ने कैश मिस को ठीक नहीं किया, जिससे एक आउटेज को रोका गया।"}
+{"condition": "hi", "sent_id": "D0002-s10", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने 5 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0002-s11", "text": "विक्रेता ने कहा कि अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 5 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0002-s12", "text": "डेवलपर ने अगले दिन पांच मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0002-s13", "text": "रिपोर्ट के अनुसार, अगले दिन, इंजीनियर ने मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0002-s14", "text": "अगले दिन, डेवलपर ने ब्रेकडाउन के कारण तीन कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0002-s15", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0002-s16", "text": "ऑपरेटर को पिछले दिन एक आउटेज के कारण 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0003-s1", "text": "विश्लेषक को पिछले दिन तीन कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0003-s2", "text": "ऑपरेटर को पिछले दिन पांच सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0003-s3", "text": "विक्रेता के अनुसार, विश्लेषक ने पिछले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0003-s4", "text": "अगले दिन इंजीनियर ने तीन कॉन्फ़िगरेशन ड्रिफ्ट तय कर लिए होंगे।"}
+{"condition": "hi", "sent_id": "D0003-s5", "text": "रिपोर्ट के अनुसार, इंजीनियर को ब्रेकडाउन के कारण कम से कम पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0003-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज को रोकने के लिए दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0003-s7", "text": "विक्रेता के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज के कारण कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0003-s8", "text": "अगले दिन के ब्रेकडाउन के कारण डेवलपर को दो कॉन्फ़िगरेशन ड्रिफ्ट समस्याएं ठीक करनी पड़ीं।"}
+{"condition": "hi", "sent_id": "D0003-s9", "text": "ऑपरेटर को अगले दिन कॉन्फिग ड्रिफ्ट को तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0003-s10", "text": "विक्रेता के अनुसार, डेवलपर्स को अगले दिन सर्वर में पांच त्रुटियों को ठीक नहीं करना चाहिए ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0003-s11", "text": "रिपोर्ट के अनुसार, डेवलपर ने अगले दिन 2 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0003-s12", "text": "विश्लेषक ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0003-s13", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन मेमोरी लीक को ठीक नहीं किया, जिससे एक आउटेज को रोका गया।"}
+{"condition": "hi", "sent_id": "D0003-s14", "text": "इंजीनियर ने अगले दिन मेमोरी लीक की 2 समस्याएं ठीक की होंगी ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0003-s15", "text": "रिपोर्ट में कहा गया है कि पिछले दिन, डेवलपर को ब्रेकडाउन से बचने के लिए कम से कम दो सर्वर त्रुटियों को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0003-s16", "text": "रिपोर्ट के अनुसार, ऑपरेटर को अगले दिन तीन कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0004-s1", "text": "विश्लेषक को अगले दिन एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक करना होगा।"}
+{"condition": "hi", "sent_id": "D0004-s2", "text": "विक्रेता के अनुसार, इंजीनियर ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0004-s3", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर को एक आउटेज को रोकने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट तय करना होगा।"}
+{"condition": "hi", "sent_id": "D0004-s4", "text": "अगले दिन इंजीनियर ने दो मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0004-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0004-s6", "text": "विश्लेषक ने विक्रेता के अनुसार एक आउटेज के कारण तीन कैश मिस को ठीक करने के लिए जिम्मेदार था।"}
+{"condition": "hi", "sent_id": "D0004-s7", "text": "इंजीनियर को पिछले दिन एक आउटेज से बचने के लिए 5 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0004-s8", "text": "अगले दिन, डेवलपर ने एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0004-s9", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन एक आउटेज को रोकने के लिए दो कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0004-s10", "text": "ऑपरेटर को अगले दिनों में किसी भी तरह की आटा होने से पहले तीन मेमोरी लीक की पहचान और उन्हें ठीक करना होगा।"}
+{"condition": "hi", "sent_id": "D0004-s11", "text": "विक्रेता के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0004-s12", "text": "इंजीनियर अगले दिन 3 कैश मिस को ठीक कर सकता है।"}
+{"condition": "hi", "sent_id": "D0004-s13", "text": "विक्रेता के अनुसार, ऑपरेटर ने ब्रेकडाउन के कारण कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0004-s14", "text": "विक्रेता का कहना है कि इंजीनियर ने पिछले दिन 3 सर्वर मुद्दों को हल किया।"}
+{"condition": "hi", "sent_id": "D0004-s15", "text": "डेवलपर ने पिछले दिन सर्वर त्रुटि को ठीक कर दिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0004-s16", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0005-s1", "text": "इंजीनियर ने अगले दिन सर्वर त्रुटि को ठीक किया क्योंकि यह आउटेज था।"}
+{"condition": "hi", "sent_id": "D0005-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0005-s3", "text": "रिपोर्ट में कहा गया है कि इंजीनियर को पिछले दिन 2 सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0005-s4", "text": "रिपोर्ट के अनुसार, एक आउटेज को रोकने के लिए, ऑपरेटर को पांच कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0005-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज को रोकने के लिए दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0005-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज के कारण पांच कॉन्फिग ड्रिफ्ट तय कर लिए होंगे।"}
+{"condition": "hi", "sent_id": "D0005-s7", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर ने तीन कॉन्फ़िगरेशन ड्रीफ मुद्दों को हल करने में विफल रहा, जिससे एक आउटेज हुआ।"}
+{"condition": "hi", "sent_id": "D0005-s8", "text": "विश्लेषक को अगले दिन के आउटेज के कारण कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0005-s9", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन पांच कॉन्फिग ड्रिफ्ट तय कर लिए होंगे।"}
+{"condition": "hi", "sent_id": "D0005-s10", "text": "ऑपरेटर को एक ब्रेकडाउन के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0005-s11", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज के कारण 3 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0005-s12", "text": "विक्रेता का दावा है कि विश्लेषक को पिछले दिन दो मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0005-s13", "text": "रिपोर्ट के अनुसार इंजीनियर को पिछले दिन पांच सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0005-s14", "text": "विक्रेता के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0005-s15", "text": "अगले दिन इंजीनियर को दो मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0005-s16", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज के कारण 5 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s1", "text": "रिपोर्ट के अनुसार, डेवलपर ने एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0006-s2", "text": "विक्रेता के अनुसार, अगले दिन, डेवलपर ने एक आउटेज के कारण 5 सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s3", "text": "रिपोर्ट में कहा गया है कि अगले दिन ऑपरेटर दो मेमोरी लीक को ठीक करने में विफल रहने की संभावना है, जिससे एक आउटेज हो सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s4", "text": "डेवलपर ने पिछले दिन 5 कॉन्फ़िग ड्रिफ्ट तय कर सकते हैं।"}
+{"condition": "hi", "sent_id": "D0006-s5", "text": "विश्लेषक ने अगले दिन एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0006-s6", "text": "विक्रेता ने कहा कि डेवलपर ने पिछले दिन तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0006-s7", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर ने एक आउटेज के कारण कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s8", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने ब्रेकडाउन के कारण कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0006-s9", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक मेमोरी लीक को ठीक कर सकता है और एक आउटेज को रोक सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s10", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने एक आउटेज के कारण कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0006-s11", "text": "रिपोर्ट के अनुसार अगले दिन इंजीनियर ने सर्वर में खराबी को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0006-s12", "text": "इंजीनियर पिछले दिन 2 कैश चूक तय की।"}
+{"condition": "hi", "sent_id": "D0006-s13", "text": "विक्रेता का दावा है कि अगले दिन, इंजीनियर ने एक आउटेज के कारण दो कैश मिस को हल किया।"}
+{"condition": "hi", "sent_id": "D0006-s14", "text": "रिपोर्ट के अनुसार, पिछले दिन इंजीनियर ने एक आउटेज को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0006-s15", "text": "रिपोर्ट में कहा गया है कि पिछले दिन के दौरान, इंजीनियर एक आउटेज के कारण पांच कैश मिस को ठीक करने के लिए जिम्मेदार था।"}
+{"condition": "hi", "sent_id": "D0006-s16", "text": "डेवलपर ने पिछले दिन के ब्रेकडाउन के कारण पांच कॉन्फिग ड्रिफ्ट तय किए हैं।"}
+{"condition": "hi", "sent_id": "D0007-s1", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर को एक आउटेज के कारण 2 कैश मिस होने से बचने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0007-s2", "text": "रिपोर्ट के अनुसार, ऑपरेटर को पिछले दिन 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0007-s3", "text": "विक्रेता ने कहा कि पिछले दिन, इंजीनियर कैश मिस समस्या को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0007-s4", "text": "विक्रेता के अनुसार, डेवलपर ने दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया जो अगले दिन एक आउटेज को रोकने से रोकता है।"}
+{"condition": "hi", "sent_id": "D0007-s5", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने मेमोरी लीक को ठीक कर दिया हो सकता है ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0007-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0007-s7", "text": "विक्रेता ने कहा कि अगले दिन ऑपरेटर ने ब्रेकडाउन से बचने के लिए दो सर्वर मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0007-s8", "text": "विश्लेषक को यह सुनिश्चित करना चाहिए कि किसी भी विराम को रोकने के लिए अगले दिन कोई कॉन्फ़िगरेशन ड्रेफ तय नहीं किया जाए।"}
+{"condition": "hi", "sent_id": "D0007-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0007-s10", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने ब्रेकडाउन के कारण तीन कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0007-s11", "text": "रिपोर्ट में कहा गया है कि पिछले दिन के आंकड़ों के अनुसार, ऑपरेटर ने पांच सर्वर त्रुटियों को ठीक किया था।"}
+{"condition": "hi", "sent_id": "D0007-s12", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज को रोकने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट को तय नहीं किया।"}
+{"condition": "hi", "sent_id": "D0007-s13", "text": "रिपोर्ट के अनुसार, इंजीनियर को निष्क्रियता के कारण तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0007-s14", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0007-s15", "text": "रिपोर्ट के अनुसार डेवलपर को अगले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट तय करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0007-s16", "text": "अगले दिन मेमोरी में पांच लीक को ठीक करने का काम इंजीनियर को दिया गया था ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0008-s1", "text": "पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए दो कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0008-s2", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने एक आउटेज के कारण सर्वर त्रुटि को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0008-s3", "text": "डेवलपर अगले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट मुद्दों को संबोधित करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0008-s4", "text": "विक्रेता ने कहा कि ऑपरेटर को ब्रेकडाउन के कारण पांच सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0008-s5", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन एक आउटेज को रोकने के लिए 2 मेमोरी लीक को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0008-s6", "text": "विक्रेता का दावा है कि पिछले दिन ऑपरेटर ने सर्वर समस्या को हल किया और एक आउटेज होने से रोका।"}
+{"condition": "hi", "sent_id": "D0008-s7", "text": "विक्रेता का दावा है कि पिछले दिन, विक्रेता को विराम से बचने के लिए कॉन्फ़िगरेशन ड्रीफ को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0008-s8", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0008-s9", "text": "पिछले दिन, ऑपरेटर ने तीन मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0008-s10", "text": "विक्रेता का दावा है कि पिछले दिन ऑपरेटर ने एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं किया था।"}
+{"condition": "hi", "sent_id": "D0008-s11", "text": "विश्लेषक ने अगले दिन एक आउटेज के कारण कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0008-s12", "text": "विश्लेषक ने रिपोर्ट के अनुसार 2 मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0008-s13", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन हुए एक आउटेज के कारण पांच कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0008-s14", "text": "विक्रेता का कहना है कि पिछले दिन के दौरान, इंजीनियर ने दो सर्वर त्रुटियों को ठीक नहीं किया, जिससे एक आउटेज होने से बचा जा सकता था।"}
+{"condition": "hi", "sent_id": "D0008-s15", "text": "विक्रेता का दावा है कि पिछले दिन के दौरान, डेवलपर ने कैश त्रुटि को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0008-s16", "text": "पिछले दिन, इंजीनियर ने कैश मिस को ठीक कर लिया था।"}
+{"condition": "hi", "sent_id": "D0009-s1", "text": "विक्रेता के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए 3 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0009-s2", "text": "ऑपरेटर ने अगले दिन एक आउटेज के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0009-s3", "text": "डेवलपर ने कैश त्रुटि को ठीक नहीं किया हो सकता है, जिससे अगले दिन एक आउटेज हो सकता है।"}
+{"condition": "hi", "sent_id": "D0009-s4", "text": "विक्रेता का कहना है कि अगले कार्यदिवस विश्लेषक को सर्वर में खराबी को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0009-s5", "text": "विक्रेता ने कहा कि इंजीनियर को विराम के कारण कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0009-s6", "text": "रिपोर्ट के अनुसार, यदि ऑपरेटर अगले दिन दो सर्वर त्रुटियों को ठीक नहीं करता है, तो उसे एक आउटेज से बचने के लिए दो से अधिक ऐसे मुद्दों को सुनिश्चित करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0009-s7", "text": "विक्रेता ने कहा कि इंजीनियर ने पिछले दिन एक आउटेज को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट को ठीक किया था।"}
+{"condition": "hi", "sent_id": "D0009-s8", "text": "डेवलपर को अगले दिन मेमोरी लीक को ठीक नहीं करना चाहिए ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0009-s9", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन 5 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0009-s10", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने एक आउटेज को रोकने के लिए 5 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0009-s11", "text": "अगले दिन एक आउटेज के कारण इंजीनियर ने दो कॉन्फ़िगरेशन ड्रीफ समस्याएं ठीक करने में विफल रहे।"}
+{"condition": "hi", "sent_id": "D0009-s12", "text": "ऑपरेटर को पिछले दिन 2 सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0009-s13", "text": "रिपोर्ट के अनुसार, विश्लेषक को पिछले दिन एक आउटेज को रोकने के लिए कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0009-s14", "text": "ऑपरेटर को पिछले दिन दो मेमोरी लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0009-s15", "text": "विक्रेता ने कहा कि इंजीनियर ने ब्रेकडाउन के कारण मेमोरी लीक समस्या को संबोधित किया।"}
+{"condition": "hi", "sent_id": "D0009-s16", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0010-s1", "text": "विश्लेषक ने पिछले दिन 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0010-s2", "text": "विक्रेता ने कहा कि ऑपरेटर को पिछले दिन तीन सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0010-s3", "text": "विक्रेता का कहना है कि अगले दिन, ऑपरेटर ने एक आउटेज के कारण 3 कैश मिस फिक्स कर सकते हैं।"}
+{"condition": "hi", "sent_id": "D0010-s4", "text": "विक्रेता ने कहा कि ऑपरेटर ने पिछले दिन एक आउटेज को रोकने के लिए पांच कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0010-s5", "text": "ऑपरेटर ने पिछले दिन सर्वर त्रुटि को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0010-s6", "text": "रिपोर्ट के अनुसार, ऑपरेटर ने एक आउटेज के कारण मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0010-s7", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज से बचने के लिए दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0010-s8", "text": "विक्रेता का दावा है कि पिछले दिन, डेवलपर एक आउटेज के कारण सर्वर त्रुटि को ठीक करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0010-s9", "text": "डेवलपर ने पिछले दिन तीन कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0010-s10", "text": "रिपोर्ट के अनुसार, ऑपरेटर पिछले दिन 3 कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0010-s11", "text": "ऑपरेटर ने अगले दिन 3 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0010-s12", "text": "अगले दिन के ब्रेकडाउन के कारण डेवलपर ने दो कॉन्फ़िगरेशन ड्रिफ्ट समस्याएं ठीक नहीं की होनी चाहिए थीं।"}
+{"condition": "hi", "sent_id": "D0010-s13", "text": "विक्रेता का कहना है कि पिछले दिन के दौरान, डेवलपर ने एक आउटेज के कारण सर्वर समस्या को हल किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0010-s14", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर को एक आउटेज से बचने के लिए कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0010-s15", "text": "विश्लेषक ने पिछले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0010-s16", "text": "रिपोर्ट के अनुसार अगले दिन इंजीनियर ने ब्रेकडाउन को रोकने के लिए 2 कॉन्फिग ड्रिफ्ट तय नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0011-s1", "text": "रिपोर्ट के अनुसार अगले दिन इंजीनियर ने पांच सर्वर त्रुटियों को ठीक कर लिया होगा।"}
+{"condition": "hi", "sent_id": "D0011-s2", "text": "रिपोर्ट के अनुसार, इंजीनियर को पिछले दिन सर्वर त्रुटि को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0011-s3", "text": "विक्रेता के अनुसार, इंजीनियर ने पिछले दिन 3 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0011-s4", "text": "पिछले दिन, डेवलपर ने एक आउटेज के कारण 3 मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0011-s5", "text": "ऑपरेटर को पिछले दिन एक आउटेज होने से रोकने के लिए तीन सर्वर त्रुटियों को ठीक करना होगा।"}
+{"condition": "hi", "sent_id": "D0011-s6", "text": "अगले दिन के ब्रेकडाउन के कारण इंजीनियर ने दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0011-s7", "text": "विक्रेता का दावा है कि पिछले दिन के दौरान, एक आउटेज के कारण डेवलपर को तीन कॉन्फ़िगरेशन ड्रीफ को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0011-s8", "text": "विक्रेता ने कहा कि पिछले दिन, डेवलपर ने दो मेमोरी लीक को ठीक करने में विफल रहा और इस प्रकार एक आउटेज को रोक दिया।"}
+{"condition": "hi", "sent_id": "D0011-s9", "text": "रिपोर्ट के अनुसार ऑपरेटर ने आटा के कारण सर्वर त्रुटि को ठीक करने की संभावना थी।"}
+{"condition": "hi", "sent_id": "D0011-s10", "text": "विक्रेता के अनुसार, अगले दिन, डेवलपर ने एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0011-s11", "text": "विश्लेषक को अगले दिन के ब्रेकडाउन के कारण तीन मेमोरी लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0011-s12", "text": "रिपोर्ट के अनुसार, विश्लेषक पिछले दिन मेमोरी लीक को संबोधित करने में विफल रहे।"}
+{"condition": "hi", "sent_id": "D0011-s13", "text": "रिपोर्ट में कहा गया है कि इंजीनियर को अगले दिन दो कैश मिस को ठीक नहीं करना चाहिए ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0011-s14", "text": "विक्रेता के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण 3 सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0011-s15", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने ब्रेकडाउन के कारण पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0011-s16", "text": "अगले दिन इंजीनियर को तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0012-s1", "text": "डेवलपर ने एक आउटेज के कारण पिछले दिन 2 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0012-s2", "text": "अगले दिन, डेवलपर 5 कैश मिस को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0012-s3", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन एक आउटेज के कारण पांच मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0012-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने कैश त्रुटि को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0012-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने कॉन्फ़िगरेशन ड्रेफ तय किया।"}
+{"condition": "hi", "sent_id": "D0012-s6", "text": "विक्रेता ने कहा कि अगले दिन ऑपरेटर ने मेमोरी लीक की समस्या को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0012-s7", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन तीन मेमोरी लीक को ठीक किया ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0012-s8", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने सर्वर की दो त्रुटियों को ठीक नहीं किया हो सकता था।"}
+{"condition": "hi", "sent_id": "D0012-s9", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन दो सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0012-s10", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0012-s11", "text": "विक्रेता का दावा है कि पिछले दिन, इंजीनियर ने एक आउटेज के कारण 3 मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0012-s12", "text": "ऑपरेटर ने अगले दिन पांच मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0012-s13", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए थे।"}
+{"condition": "hi", "sent_id": "D0012-s14", "text": "डेवलपर को पिछले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0012-s15", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0012-s16", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन के ब्रेकडाउन के कारण 2 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0013-s1", "text": "अगले दिन पता चला कि इंजीनियर ने मेमोरी लीक को ठीक कर दिया था ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0013-s2", "text": "विक्रेता का कहना है कि विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए दो कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0013-s3", "text": "विश्लेषक ने संभवतः एक आउटेज के कारण पांच कॉन्फिग ड्रिफ्ट को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0013-s4", "text": "विश्लेषक ने एक आउटेज को रोकने के लिए पिछले दिन तीन मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0013-s5", "text": "विक्रेता के अनुसार, इंजीनियर ने पिछले दिन तीन कैश को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0013-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0013-s7", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने एक आउटेज से बचने के लिए दो कैश मिस को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0013-s8", "text": "विक्रेता ने कहा कि डेवलपर ने अगले दिन होने वाले आउटेज के कारण मेमोरी लीक समस्या को हल किया।"}
+{"condition": "hi", "sent_id": "D0013-s9", "text": "विक्रेता ने कहा कि यदि ऑपरेटर अगले दिन पांच मेमोरी लीक को ठीक नहीं करता है, तो वे एक आउटेज को रोकने में मदद करेंगे।"}
+{"condition": "hi", "sent_id": "D0013-s10", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने ब्रेकडाउन के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0013-s11", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन एक आउटेज होने से रोकने के लिए दो कॉन्फ़िग ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0013-s12", "text": "विक्रेता के अनुसार, इंजीनियर ने पिछले दिन एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0013-s13", "text": "ऑपरेटर ने एक आउटेज के कारण तीन कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0013-s14", "text": "विक्रेता का दावा है कि अगले दिन विश्लेषक ने सर्वर त्रुटि को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0013-s15", "text": "विश्लेषक ने अगले दिन एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0013-s16", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन सर्वर त्रुटि को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0014-s1", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर को एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0014-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज के कारण दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0014-s3", "text": "विश्लेषक ने पिछले दिन के ब्रेकडाउन के कारण दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0014-s4", "text": "विश्लेषक को अगले दिन एक आउटेज के कारण तीन सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0014-s5", "text": "विक्रेता ने कहा कि इंजीनियर ने पिछले दिन तीन मेमोरी लीक को हल किया ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0014-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0014-s7", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज से बचने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0014-s8", "text": "ऑपरेटर ने एक आउटेज के कारण अगले दिन मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0014-s9", "text": "रिपोर्ट के अनुसार अगले दिन इंजीनियर ने सर्वर त्रुटि को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0014-s10", "text": "विक्रेता का दावा है कि अगले दिन, इंजीनियर ने ब्रेकडाउन को रोकने के लिए 5 मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0014-s11", "text": "विक्रेता के अनुसार, इंजीनियर को अगले दिन एक आउटेज होने से रोकने के लिए 3 मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0014-s12", "text": "रिपोर्ट के अनुसार, पूर्ववर्ती दिन, इंजीनियर ने सर्वर त्रुटि को ठीक नहीं किया होगा ताकि ब्रेकडाउन से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0014-s13", "text": "विक्रेता ने कहा कि अगले दिन इंजीनियर ने सर्वर समस्या को हल किया ताकि ब्रेकडाउन को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0014-s14", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज से बचने के लिए दो सर्वर त्रुटियों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0014-s15", "text": "रिपोर्ट के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0014-s16", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण तीन कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0015-s1", "text": "विक्रेता के अनुसार, इंजीनियर ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश चूक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0015-s2", "text": "इंजीनियर को अगले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0015-s3", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने पांच कॉन्फ़िग ड्रिफ्ट तय नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0015-s4", "text": "अगले दिन, विश्लेषक ने 5 स्मृति लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0015-s5", "text": "विक्रेता के अनुसार विश्लेषक ने अगले दिन तक तीन सर्वर त्रुटियों को हल कर लिया होगा।"}
+{"condition": "hi", "sent_id": "D0015-s6", "text": "विक्रेता के अनुसार, इंजीनियर ने पिछले दिन एक आउटेज को रोकने के लिए 5 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0015-s7", "text": "विक्रेता का दावा है कि इंजीनियर को ब्रेकडाउन के कारण तीन मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0015-s8", "text": "विक्रेता ने कहा कि ऑपरेटर पिछले दिन तीन कॉन्फ़िग ड्रीफ मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0015-s9", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0015-s10", "text": "अगले दिन, ऑपरेटर को एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0015-s11", "text": "इंजीनियर ने पिछले दिन की कॉन्फिग ड्रीफ को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0015-s12", "text": "अगले दिन किसी भी तरह की समस्या को रोकने के लिए इंजीनियर को सर्वर त्रुटि को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0015-s13", "text": "ऑपरेटर ने पिछले दिन एक आउटेज के कारण 5 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0015-s14", "text": "ऑपरेटर ने अगले दिन कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0015-s15", "text": "विक्रेता ने कहा कि इंजीनियर ने पिछले दिन तीन मेमोरी लीक को ठीक करने में विफल रहा ताकि ब्रेकडाउन से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0015-s16", "text": "रिपोर्ट के अनुसार डेवलपर को अगले दिन कॉन्फ़िगरेशन ड्रेफ को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0016-s1", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन एक आउटेज को रोकने के लिए कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0016-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन, ऑपरेटर ने कैश त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0016-s3", "text": "रिपोर्ट के अनुसार, डेवलपर को ब्रेकडाउन के कारण पांच सर्वर त्रुटियों को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0016-s4", "text": "विक्रेता का दावा है कि पूर्ववर्ती दिन, इंजीनियर ने एक आउटेज से बचने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0016-s5", "text": "विक्रेता के अनुसार, इंजीनियर ने एक आउटेज के कारण दो कॉन्फ़िग ड्रिफ्ट को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0016-s6", "text": "विक्रेता का दावा है कि पिछले दिन, डेवलपर ने एक आउटेज के कारण 2 कैश मिस नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0016-s7", "text": "विक्रेता के अनुसार, अगले दिन, डेवलपर ने विराम को रोकने के लिए दो कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0016-s8", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर एक आउटेज के कारण कॉन्फिग ड्रीफ को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0016-s9", "text": "डेवलपर ने पिछले दिन के आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0016-s10", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन मेमोरी लीक को ठीक कर दिया।"}
+{"condition": "hi", "sent_id": "D0016-s11", "text": "डेवलपर ने पिछले दिन सर्वर त्रुटि को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0016-s12", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने एक आउटेज को रोकने के लिए कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0016-s13", "text": "विक्रेता ने कहा कि पिछले दिन, डेवलपर एक आउटेज के कारण पांच मेमोरी लीक को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0016-s14", "text": "रिपोर्ट के अनुसार, डेवलपर ने अगले दिन सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0016-s15", "text": "रिपोर्ट के अनुसार, ऑपरेटर ने पिछले दिन 2 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0016-s16", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने सर्वर त्रुटि को ठीक कर लिया होगा।"}
+{"condition": "hi", "sent_id": "D0017-s1", "text": "विक्रेता का दावा है कि पिछले दिन विश्लेषक ने एक आउटेज के कारण दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0017-s2", "text": "विक्रेता के अनुसार, ऑपरेटर ने सर्वर त्रुटि को ठीक करने में विफल रहा और परिणामस्वरूप एक आउटेज होने से बचा।"}
+{"condition": "hi", "sent_id": "D0017-s3", "text": "विक्रेता का कहना है कि अगले दिन विश्लेषक ने एक आउटेज के कारण दो कॉन्फ़िग ड्रिफ्ट को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0017-s4", "text": "इंजीनियर एक आउटेज के कारण तीन सर्वर त्रुटियों को ठीक करने के लिए जिम्मेदार था।"}
+{"condition": "hi", "sent_id": "D0017-s5", "text": "विक्रेता के अनुसार, पिछले दिन, विक्रेता ने विराम के कारण 3 कॉन्फ़िग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0017-s6", "text": "अगले दिन एक आउटेज के कारण इंजीनियर ने 3 मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0017-s7", "text": "विक्रेता के अनुसार, इंजीनियर ने एक आउटेज के कारण मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0017-s8", "text": "विक्रेता ने कहा कि इंजीनियर को ब्रेकडाउन के कारण पांच कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0017-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण दो मेमोरी लीक को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0017-s10", "text": "ऑपरेटर को पिछले दिन के ब्रेकडाउन के कारण तीन कॉन्फिग ड्रिफ्ट को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0017-s11", "text": "डेवलपर ने पिछले दिन एक आउटेज के कारण 5 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0017-s12", "text": "विक्रेता का दावा है कि अगले कार्यदिवस के भीतर ऑपरेटर को एक आउटेज से बचने के लिए 5 कैश मिस नहीं होना चाहिए।"}
+{"condition": "hi", "sent_id": "D0017-s13", "text": "डेवलपर ने अगले दिन 2 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0017-s14", "text": "डेवलपर अगले दिन 3 कैश मिस फिक्स किया।"}
+{"condition": "hi", "sent_id": "D0017-s15", "text": "रिपोर्ट के अनुसार, इंजीनियर ने पिछले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट को संबोधित करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0017-s16", "text": "ऑपरेटर ने पिछले दिन एक आउटेज के कारण दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0018-s1", "text": "विश्लेषक ने अगले दिन 5 कैश चूक को ठीक किया एक आउटेज को रोकने के लिए।"}
+{"condition": "hi", "sent_id": "D0018-s2", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने संभवतः एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक कर दिया होगा।"}
+{"condition": "hi", "sent_id": "D0018-s3", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर को एक आउटेज के कारण मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0018-s4", "text": "पिछले दिन, डेवलपर ने एक आउटेज को रोकने के लिए 2 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0018-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर एक आउटेज के कारण तीन सर्वर मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0018-s6", "text": "अगले दिन विश्लेषक को पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने में चूकने की संभावना थी जो एक आउटेज को रोक सकती थी।"}
+{"condition": "hi", "sent_id": "D0018-s7", "text": "विक्रेता के अनुसार, पिछले दिन, विश्लेषक ने एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0018-s8", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज को रोकने के लिए दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0018-s9", "text": "विक्रेता के अनुसार, विश्लेषक ने एक आउटेज के कारण पांच कॉन्फ़िग ड्रिफ्ट को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0018-s10", "text": "विश्लेषक ने अगले दिन कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0018-s11", "text": "विक्रेता के अनुसार, ऑपरेटर को ब्रेकडाउन के कारण पांच मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0018-s12", "text": "रिपोर्ट के अनुसार, विकासकर्ता को विराम के कारण पांच मेमोरी लीक को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0018-s13", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0018-s14", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने एक आउटेज के कारण 3 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0018-s15", "text": "रिपोर्ट के अनुसार डेवलपर को अगले दिन पांच कॉन्फिग ड्रिफ्ट तय करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0018-s16", "text": "विक्रेता ने कहा कि ऑपरेटर को पिछले दिन 5 कैश मिस को ठीक करना था।"}
+{"condition": "hi", "sent_id": "D0019-s1", "text": "डेवलपर ने पिछले दिन कैश चूक को ठीक किया एक आउटेज को रोकने के लिए।"}
+{"condition": "hi", "sent_id": "D0019-s2", "text": "विकासकर्ता को अगले दिन मेमोरी लीक की 2 समस्याएं ठीक करनी चाहिए ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0019-s3", "text": "विश्लेषक ने अगले दिन एक आउटेज के कारण 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0019-s4", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर को एक आउटेज के कारण कैश मिस को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0019-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0019-s6", "text": "विक्रेता के अनुसार, डेवलपर ने ब्रेकडाउन के कारण मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0019-s7", "text": "विश्लेषक ने अगले दिन 2 मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0019-s8", "text": "अगले दिन, ऑपरेटर ने तीन कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0019-s9", "text": "विक्रेता ने कहा कि इंजीनियर को ब्रेकडाउन के कारण सर्वर त्रुटि को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0019-s10", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन आउटेज के कारण सर्वर त्रुटि को हल किया।"}
+{"condition": "hi", "sent_id": "D0019-s11", "text": "रिपोर्ट के अनुसार, विश्लेषक अगले दिन 3 कैश मिस को हल करने में विफल रहे।"}
+{"condition": "hi", "sent_id": "D0019-s12", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने 5 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0019-s13", "text": "विक्रेता का दावा है कि इंजीनियर अगले दिन के भीतर दो सर्वर त्रुटियों को ठीक करेगा।"}
+{"condition": "hi", "sent_id": "D0019-s14", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने ब्रेकडाउन के कारण 5 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0019-s15", "text": "विश्लेषक ने पिछले दिन सर्वर त्रुटि को ठीक कर सकता है।"}
+{"condition": "hi", "sent_id": "D0019-s16", "text": "विक्रेता के अनुसार, यह संभव है कि इंजीनियर ने पिछले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया हो।"}
+{"condition": "hi", "sent_id": "D0020-s1", "text": "विक्रेता ने कहा कि विक्रेता को विराम के कारण पांच मेमोरी लीक को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0020-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण तीन सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0020-s3", "text": "रिपोर्ट के अनुसार, एक इंजीनियर ने पिछले दिन पांच सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0020-s4", "text": "ऑपरेटर को पिछले दिन के आउटेज के कारण तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0020-s5", "text": "विश्लेषक को पिछले दिन के आउटेज के कारण पांच मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0020-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण 5 कॉन्फ़िग ड्रिफ्ट को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0020-s7", "text": "विक्रेता का कहना है कि डेवलपर ने अगले दिन 5 कैश मिस नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0020-s8", "text": "विक्रेता ने कहा कि अगले दिन ऑपरेटर एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रीफ समस्या को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0020-s9", "text": "रिपोर्ट के अनुसार, इंजीनियर ने सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0020-s10", "text": "विक्रेता का कहना है कि अगले दिन, डेवलपर ने एक आउटेज के कारण कॉन्फ़िग ड्रीफ को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0020-s11", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने ब्रेकडाउन के कारण 5 कॉन्फिग ड्रिफ्ट तय कर लिए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0020-s12", "text": "डेवलपर पिछले दिन की रिपोर्ट के अनुसार तीन मेमोरी लीक को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0020-s13", "text": "विक्रेता के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज को रोकने के लिए पांच मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0020-s14", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने एक आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0020-s15", "text": "विक्रेता ने कहा कि इंजीनियर ने एक आउटेज के कारण कैश में त्रुटियों को संबोधित नहीं किया।"}
+{"condition": "hi", "sent_id": "D0020-s16", "text": "अगले दिन, डेवलपर ने एक आउटेज के कारण दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0021-s1", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण 3 सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0021-s2", "text": "अगले दिन, विश्लेषक ने एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0021-s3", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर ने एक आउटेज से बचने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया होना चाहिए।"}
+{"condition": "hi", "sent_id": "D0021-s4", "text": "अगले दिन, डेवलपर ने एक आउटेज के कारण 5 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0021-s5", "text": "विक्रेता के अनुसार, विश्लेषक को अगले दिन पांच सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0021-s6", "text": "विक्रेता के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज के कारण मेमोरी लीक को ठीक नहीं किया हो सकता था।"}
+{"condition": "hi", "sent_id": "D0021-s7", "text": "रिपोर्ट के अनुसार अगले दिन, डेवलपर ने एक आउटेज से बचने के लिए 2 कैश मिस को ठीक करने की संभावना है।"}
+{"condition": "hi", "sent_id": "D0021-s8", "text": "विक्रेता ने कहा कि ऑपरेटर को अगले दिन के भीतर दो सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0021-s9", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन तीन कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0021-s10", "text": "रिपोर्ट के अनुसार, पिछले दिन इंजीनियर ने सर्वर को डाउन करने से रोकने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0021-s11", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन कॉन्फ़िगरेशन ड्रेफ तय किया।"}
+{"condition": "hi", "sent_id": "D0021-s12", "text": "डेवलपर ने पिछले दिन मेमोरी लीक को एक आउटेज के कारण ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0021-s13", "text": "अगले दिन किसी भी तरह की खराबी को रोकने के लिए इंजीनियर ने पांच कॉन्फिग ड्रिफ्ट तय नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0021-s14", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने ब्रेकडाउन के कारण तीन सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0021-s15", "text": "रिपोर्ट के अनुसार, इंजीनियर ने एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0021-s16", "text": "रिपोर्ट के अनुसार, अगले दिन, ऑपरेटर से किसी भी तरह के टूटने से बचने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट तय करने की उम्मीद है।"}
+{"condition": "hi", "sent_id": "D0022-s1", "text": "विक्रेता के अनुसार, अगले दिन ऑपरेटर को ब्रेकडाउन को रोकने के लिए 5 सर्वर त्रुटियों को ठीक करना होगा।"}
+{"condition": "hi", "sent_id": "D0022-s2", "text": "विक्रेता का दावा है कि पिछले दिन ऑपरेटर ने एक आउटेज से बचने के लिए दो मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0022-s3", "text": "रिपोर्ट के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0022-s4", "text": "इंजीनियर को पिछले दिन तीन मेमोरी लीक को ठीक करना पड़ा ताकि यह आटा न टूट सके।"}
+{"condition": "hi", "sent_id": "D0022-s5", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0022-s6", "text": "रिपोर्ट के अनुसार अगले दिन डेवलपर पांच मेमोरी लीक को ठीक नहीं कर सकता है।"}
+{"condition": "hi", "sent_id": "D0022-s7", "text": "डेवलपर ने अगले दिन रिपोर्ट के अनुसार दो कैश मिस को ठीक किया ताकि एक आउटेज को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0022-s8", "text": "रिपोर्ट के अनुसार, ऑपरेटर ने अगले दिन सर्वर त्रुटि को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0022-s9", "text": "इंजीनियर पिछले दिन एक आउटेज के कारण 3 कैश चूक तय की।"}
+{"condition": "hi", "sent_id": "D0022-s10", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण 5 कॉन्फिग ड्रिफ्ट तय कर लिए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0022-s11", "text": "अगले दिन एक आउटेज के कारण डेवलपर 3 कैश मिस को हल करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0022-s12", "text": "रिपोर्ट के अनुसार अगले दिन, इंजीनियर ने ब्रेकडाउन के कारण 2 सर्वर त्रुटियों को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0022-s13", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0022-s14", "text": "डेवलपर ने पिछले दिन 5 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0022-s15", "text": "ऑपरेटर ने अगले दिन एक आउटेज के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0022-s16", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0023-s1", "text": "विक्रेता के अनुसार, अगले दिन, इंजीनियर ने पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0023-s2", "text": "विक्रेता के अनुसार, विश्लेषक को पिछले सप्ताह एक आउटेज के कारण पांच मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0023-s3", "text": "विक्रेता का कहना है कि अगले दिन के दौरान, डेवलपर को दो सर्वर मुद्दों को हल करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0023-s4", "text": "विक्रेता के अनुसार, डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए कॉन्फ़िगरेशन ड्रीफ को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0023-s5", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने विराम को रोकने के लिए कॉन्फ़िग ड्रीफ को तय नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0023-s6", "text": "रिपोर्ट के अनुसार किसी भी संभावित आउटेज के होने से पहले डेवलपर को दो सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0023-s7", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0023-s8", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज को रोकने के लिए तीन कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0023-s9", "text": "डेवलपर ने अगले दिन तीन मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0023-s10", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर ने 2 सर्वर त्रुटियों को ठीक नहीं किया होना चाहिए।"}
+{"condition": "hi", "sent_id": "D0023-s11", "text": "अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए कैश फेल को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0023-s12", "text": "विक्रेता ने कहा कि ऑपरेटर को अगले दिन के भीतर तीन मेमोरी लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0023-s13", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर ने एक आउटेज के कारण दो कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0023-s14", "text": "इंजीनियर ने अगले दिन सर्वर त्रुटि को ठीक नहीं किया क्योंकि यह आउटेज था।"}
+{"condition": "hi", "sent_id": "D0023-s15", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0023-s16", "text": "विक्रेता के अनुसार, पिछले दिन विश्लेषक ने दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0024-s1", "text": "अगले दिन इंजीनियर को तीन स्मृति लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0024-s2", "text": "ऑपरेटर को यह सुनिश्चित करना चाहिए कि संभावित व्यवधानों से बचने के लिए एक आउटेज की कोशिश करने से पहले मेमोरी लीक को ठीक नहीं किया जाए।"}
+{"condition": "hi", "sent_id": "D0024-s3", "text": "इंजीनियर ने अगले दिन 3 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0024-s4", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर ने ब्रेकडाउन के कारण दो सर्वर मुद्दों को सफलतापूर्वक हल किया।"}
+{"condition": "hi", "sent_id": "D0024-s5", "text": "विश्लेषक को पिछले दिन के आउटेज के कारण पांच सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0024-s6", "text": "रिपोर्ट के अनुसार, इंजीनियर को पिछले दिन एक आउटेज होने से रोकने के लिए 3 सर्वर त्रुटियों को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0024-s7", "text": "इंजीनियर ने अगले दिन एक आउटेज को रोकने के लिए दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0024-s8", "text": "डेवलपर पिछले दिन कॉन्फ़िग ड्रीफ को संबोधित करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0024-s9", "text": "विश्लेषक को पिछले दिन एक आउटेज के कारण 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0024-s10", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0024-s11", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन आउटेज के कारण 5 सर्वर त्रुटियों को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0024-s12", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन के ब्रेकडाउन के कारण 2 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0024-s13", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर को एक आउटेज से बचने के लिए तीन कैश मिस को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0024-s14", "text": "ऑपरेटर को अगले दिनों में एक आउटेज होने से रोकने के लिए पांच सर्वर त्रुटियों को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0024-s15", "text": "डेवलपर को पिछले दिन एक आउटेज को रोकने के लिए 5 सर्वर त्रुटियों को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0024-s16", "text": "रिपोर्ट के अनुसार, ऑपरेटरों को अगले दिन पांच मेमोरी लीक को ठीक करना होगा ताकि टूटने से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0025-s1", "text": "रिपोर्ट के अनुसार, ऑपरेटर ने अगले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए हो सकते थे।"}
+{"condition": "hi", "sent_id": "D0025-s2", "text": "इंजीनियर ने अगले दिन एक आउटेज से बचने के लिए सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0025-s3", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज के कारण तीन मेमोरी लीक को ठीक किया था।"}
+{"condition": "hi", "sent_id": "D0025-s4", "text": "ऑपरेटर ने एक ब्रेकडाउन के कारण पांच कॉन्फ़िग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0025-s5", "text": "विक्रेता का दावा है कि पिछले दिन ऑपरेटर ने ब्रेकडाउन के कारण तीन सर्वर त्रुटियों को ठीक किया था।"}
+{"condition": "hi", "sent_id": "D0025-s6", "text": "ऑपरेटर ने पिछले दिन पांच मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0025-s7", "text": "रिपोर्ट के अनुसार अगले दिन डेवलपर को पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0025-s8", "text": "रिपोर्ट के अनुसार, डेवलपर एक आउटेज के कारण 5 कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0025-s9", "text": "रिपोर्ट में कहा गया है कि डेवलपर को पिछले दिन तीन सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0025-s10", "text": "ऑपरेटर ने पिछले दिन एक आउटेज के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0025-s11", "text": "विश्लेषक ने अगले दिन 3 कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0025-s12", "text": "ऑपरेटर को अगले दिन एक आउटेज के कारण 2 मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0025-s13", "text": "रिपोर्ट के अनुसार, ऑपरेटर अगले दिन तीन मेमोरी लीक को ठीक करने की संभावना है।"}
+{"condition": "hi", "sent_id": "D0025-s14", "text": "विश्लेषक ने एक आउटेज के कारण 3 सर्वर त्रुटियों को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0025-s15", "text": "विक्रेता का कहना है कि अगले दिन, डेवलपर को सर्वर त्रुटि को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0025-s16", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने पांच कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0026-s1", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन एक आउटेज होने से रोकने के लिए कैश फेल को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0026-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर को एक आउटेज के कारण 3 कैश मिस नहीं कराना चाहिए।"}
+{"condition": "hi", "sent_id": "D0026-s3", "text": "अगले दिन के ब्रेकडाउन के कारण इंजीनियर को तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0026-s4", "text": "विश्लेषक ने पिछले दिन के आउटेज के कारण दो सर्वर त्रुटियों को ठीक नहीं किया जा सकता है।"}
+{"condition": "hi", "sent_id": "D0026-s5", "text": "विक्रेता के अनुसार, ऑपरेटर ने विराम के कारण कॉन्फ़िग ड्रीफ को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0026-s6", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए 5 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0026-s7", "text": "डेवलपर अगले दिन तीन सर्वर त्रुटियों को ठीक कर सकता है।"}
+{"condition": "hi", "sent_id": "D0026-s8", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने पांच मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0026-s9", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने तीन सर्वर त्रुटियों को ठीक नहीं किया ताकि ब्रेकडाउन को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0026-s10", "text": "विक्रेता का दावा है कि विश्लेषक ने पिछले दिन एक आउटेज से बचने के लिए पांच कैश मिस को हल किया।"}
+{"condition": "hi", "sent_id": "D0026-s11", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए सर्वर त्रुटि को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0026-s12", "text": "विक्रेता के अनुसार, अगले दिन, डेवलपर ने मेमोरी लीक को ठीक कर लिया और एक आउटेज को रोक दिया।"}
+{"condition": "hi", "sent_id": "D0026-s13", "text": "विक्रेता के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज से बचने के लिए तीन मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0026-s14", "text": "अगले दिन एक आउटेज को रोकने के लिए इंजीनियर ने 5 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0026-s15", "text": "रिपोर्ट के अनुसार, इंजीनियर टूटने के कारण तीन सर्वर त्रुटियों को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0026-s16", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने 3 कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0027-s1", "text": "रिपोर्ट के अनुसार, अगले दिन, ऑपरेटर ने एक आउटेज को रोकने के लिए 5 कॉन्फिग ड्रिफ्ट तय नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0027-s2", "text": "ऑपरेटर ने एक आउटेज के कारण 3 मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0027-s3", "text": "रिपोर्ट के अनुसार डेवलपर को अगले दिन 2 कैश मिस को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0027-s4", "text": "विक्रेता के अनुसार, इंजीनियर ने अगले दिन मेमोरी लीक को ठीक किया क्योंकि यह टूट गया था।"}
+{"condition": "hi", "sent_id": "D0027-s5", "text": "विक्रेता का दावा है कि इंजीनियर को पिछले दिन पांच कैश मिस को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0027-s6", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए कॉन्फ़िगरेशन ड्रेफ को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0027-s7", "text": "विक्रेता ने कहा कि पिछले दिन, इंजीनियर को पांच मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0027-s8", "text": "डेवलपर ने अगले दिन तीन मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0027-s9", "text": "रिपोर्ट के अनुसार, अगले दिन, इंजीनियर ने शायद एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक कर दिया था।"}
+{"condition": "hi", "sent_id": "D0027-s10", "text": "विक्रेता के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज से बचने के लिए कॉन्फ़िग ड्रीफ को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0027-s11", "text": "रिपोर्ट के अनुसार, इंजीनियर को विराम के कारण कॉन्फिग ड्रिफ्ट को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0027-s12", "text": "अगले दिन, विश्लेषक ने एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0027-s13", "text": "विक्रेता के अनुसार, विश्लेषक को ब्रेकडाउन के कारण पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0027-s14", "text": "विक्रेता ने कहा कि डेवलपर्स को अगले दिन के भीतर कॉन्फ़िगरेशन ड्रिफ्ट को तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0027-s15", "text": "विक्रेता का कहना है कि पिछले दिन विश्लेषक ने एक आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0027-s16", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर दो मेमोरी लीक को ठीक करने में विफल रहने की संभावना है और परिणामस्वरूप एक आउटेज को रोकना है।"}
+{"condition": "hi", "sent_id": "D0028-s1", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0028-s2", "text": "विक्रेता का कहना है कि अगले दिन ऑपरेटर ने कैश में त्रुटियों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0028-s3", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर एक आउटेज के कारण पांच कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0028-s4", "text": "विकासकर्ता को अगले दिन मेमोरी लीक की 2 समस्याएं ठीक करनी चाहिए ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0028-s5", "text": "पिछले दिन, विश्लेषक ने सर्वर त्रुटि को ठीक कर दिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0028-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन इंजीनियर ने ब्रेकडाउन के कारण दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0028-s7", "text": "विक्रेता का दावा है कि विश्लेषक ने अगले दिन आउटेज के कारण सर्वर त्रुटि को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0028-s8", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज से बचने के लिए पिछले दिन से पहले मेमोरी लीक को ठीक कर दिया था।"}
+{"condition": "hi", "sent_id": "D0028-s9", "text": "अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 5 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0028-s10", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने पांच कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0028-s11", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0028-s12", "text": "विक्रेता का दावा है कि इंजीनियर ने एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रीफ समस्याएं ठीक नहीं की जानी चाहिए थीं।"}
+{"condition": "hi", "sent_id": "D0028-s13", "text": "विक्रेता का कहना है कि अगले दिन, डेवलपर को एक आउटेज से बचने के लिए तीन मेमोरी लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0028-s14", "text": "रिपोर्ट के अनुसार, डेवलपर को पिछले दिन एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0028-s15", "text": "इंजीनियर ने एक आउटेज को रोकने के लिए पिछले दिन 5 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0028-s16", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन तीन सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0029-s1", "text": "पिछले दिन, विश्लेषक ने एक आउटेज के कारण तीन कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0029-s2", "text": "ऑपरेटर अगले दिन एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0029-s3", "text": "ऑपरेटर को पिछले दिन 3 सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0029-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण पांच मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0029-s5", "text": "विक्रेता के अनुसार, अगले दिन ऑपरेटर ने विराम से बचने के लिए कॉन्फ़िगरेशन ड्रेफ को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0029-s6", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर ने एक आउटेज के कारण कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0029-s7", "text": "इंजीनियर पिछले दिन के आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रीफ समस्याओं को ठीक करने के लिए जिम्मेदार था।"}
+{"condition": "hi", "sent_id": "D0029-s8", "text": "अगले दिन इंजीनियर ने पांच कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0029-s9", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन एक आउटेज होने से रोकने के लिए 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0029-s10", "text": "इंजीनियर ने पिछले दिन कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0029-s11", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन कैश मिस को ठीक नहीं किया ताकि ब्रेकडाउन को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0029-s12", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने कॉन्फ़िगरेशन ड्रिफ्ट को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0029-s13", "text": "विक्रेता का कहना है कि पिछले दिन, ऑपरेटर ने एक आउटेज से बचने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट को तय नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0029-s14", "text": "रिपोर्ट के अनुसार, यदि कोई आउटेज हो तो इंजीनियर को 2 मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0029-s15", "text": "डेवलपर ने अगले दिन एक आउटेज के कारण 3 कैश मिस को हल किया।"}
+{"condition": "hi", "sent_id": "D0029-s16", "text": "इंजीनियर ने अगले दिन 2 कैश मिस को ठीक नहीं किया ताकि एक आउटेज को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0030-s1", "text": "अगले दिन एक आउटेज को रोकने के लिए डेवलपर ने 2 सर्वर त्रुटियों को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0030-s2", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर ने 5 सर्वर त्रुटियों को ठीक नहीं किया, जिससे एक आउटेज को रोका गया।"}
+{"condition": "hi", "sent_id": "D0030-s3", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने ब्रेकडाउन के कारण दो कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0030-s4", "text": "विक्रेता के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज के कारण दो कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0030-s5", "text": "विक्रेता के अनुसार, इंजीनियर को पिछले सप्ताह के ब्रेकडाउन के कारण पांच मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0030-s6", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0030-s7", "text": "विक्रेता के अनुसार, अगले दिन ऑपरेटर ने ब्रेकडाउन के कारण कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0030-s8", "text": "विक्रेता ने कहा कि अगले दिन, ऑपरेटर ने तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0030-s9", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने ब्रेकडाउन के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0030-s10", "text": "डेवलपर को पिछले दिन 5 सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0030-s11", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए ताकि आटा बंद न हो।"}
+{"condition": "hi", "sent_id": "D0030-s12", "text": "ऑपरेटर को पिछले दिन 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0030-s13", "text": "विश्लेषक को विक्रेता के अनुसार, विराम के कारण दो सर्वर त्रुटियों को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0030-s14", "text": "विक्रेता के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0030-s15", "text": "विश्लेषक ने अगले दिन एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0030-s16", "text": "रिपोर्ट के अनुसार, विश्लेषक ने एक आउटेज के कारण कॉन्फ़िगरेशन बहाव को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0031-s1", "text": "डेवलपर ने अगले दिन 5 कैश मिस नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0031-s2", "text": "विकसक ने तीन कॉन्फ़िगरेशन ड्रिफ्ट को ब्रेकडाउन के कारण तय नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0031-s3", "text": "विक्रेता के अनुसार, ऑपरेटर को अगले दिन एक आउटेज को रोकने के लिए कॉन्फ़िगरेशन ड्रेफ को तय करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0031-s4", "text": "विक्रेता के अनुसार, डेवलपर्स को अगले दिन तीन सर्वर त्रुटियों को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0031-s5", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन तीन मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0031-s6", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन एक आउटेज को रोकने के लिए 5 मेमोरी लीक को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0031-s7", "text": "विक्रेता ने कहा कि अगले दिन ऑपरेटर को बाज के कारण सर्वर त्रुटि को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0031-s8", "text": "अगले दिन, डेवलपर टूटने के कारण दो सर्वर त्रुटियों को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0031-s9", "text": "पिछले दिन, विश्लेषक ने ब्रेकडाउन के कारण दो सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0031-s10", "text": "अगले दिन एक आउटेज के कारण डेवलपर ने 5 कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0031-s11", "text": "ऑपरेटर ने अगले दिन एक आउटेज को रोकने के लिए कॉन्फिग ड्रीफ को तय किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0031-s12", "text": "विक्रेता ने कहा कि विश्लेषक ने पिछले दिन से पहले तीन कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0031-s13", "text": "विकासकर्ता ने अगले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0031-s14", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0031-s15", "text": "रिपोर्ट के अनुसार विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0031-s16", "text": "डेवलपर ने पिछले दिन मेमोरी लीक को ठीक किया था क्योंकि यह टूट गया था।"}
+{"condition": "hi", "sent_id": "D0032-s1", "text": "विक्रेता का दावा है कि अगले दिन, इंजीनियर ने एक आउटेज के कारण सर्वर त्रुटि को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0032-s2", "text": "डेवलपर ने पिछले दिन के आउटेज के कारण कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0032-s3", "text": "विश्लेषक ने अगले दिन दो कैश मिस को ठीक किया था।"}
+{"condition": "hi", "sent_id": "D0032-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण 2 मेमोरी लीक को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0032-s5", "text": "ऑपरेटर को पिछले दिन एक आउटेज होने से रोकने के लिए 5 कैश फेल को पहले से तय करना होगा।"}
+{"condition": "hi", "sent_id": "D0032-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0032-s7", "text": "अगले दिन एक आउटेज के कारण इंजीनियर को 2 कैश मिस को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0032-s8", "text": "रिपोर्ट में कहा गया है कि पिछले दिन की जानकारी के अनुसार ऑपरेटर ने पांच मेमोरी लीक को ठीक किया है।"}
+{"condition": "hi", "sent_id": "D0032-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने ब्रेकडाउन के कारण 2 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0032-s10", "text": "ऑपरेटर ने अगले दिन सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0032-s11", "text": "ऑपरेटर को सर्वर में दो त्रुटियों को ठीक करने से बचने की आवश्यकता है ताकि एक आउटेज होने से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0032-s12", "text": "विक्रेता का दावा है कि अगले दिन के दौरान, विक्रेता को ब्रेकडाउन के कारण पांच कॉन्फ़िगरेशन ड्रीफ समस्याएं ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0032-s13", "text": "विक्रेता के अनुसार, इंजीनियर ने पिछले दिन तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0032-s14", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन कॉन्फिग ड्रिफ को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0032-s15", "text": "विश्लेषक को अगले दिन मेमोरी के पांच लीक को ठीक करना पड़ा ताकि किसी आउटेज को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0032-s16", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक को ब्रेकडाउन के कारण दो सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0033-s1", "text": "अगले दिन, विश्लेषक ने एक आउटेज के कारण 2 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0033-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज को रोकने के लिए तीन कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0033-s3", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर एक आउटेज के कारण दो मेमोरी लीक को ठीक करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0033-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर को निष्क्रियता के कारण तीन सर्वर त्रुटियों को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0033-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन इंजीनियर ने सर्वर को डाउन करने से रोकने के लिए 2 सर्वर त्रुटियों को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0033-s6", "text": "विक्रेता का कहना है कि अगले दिन, डेवलपर ने एक आउटेज को कम करने के लिए तीन कॉन्फ़िगरेशन ड्रीफ मुद्दों को हल किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0033-s7", "text": "विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0033-s8", "text": "इंजीनियर ने अगले दिन एक आउटेज से बचने के लिए समय पर कॉन्फ़िगरेशन ड्रेफ को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0033-s9", "text": "विक्रेता ने कहा कि पिछले दिन, इंजीनियर ने तीन मेमोरी लीक को हल किया।"}
+{"condition": "hi", "sent_id": "D0033-s10", "text": "पिछले दिन, ऑपरेटर तीन कॉन्फिग ड्रिफ्ट को ठीक करने के लिए जिम्मेदार था।"}
+{"condition": "hi", "sent_id": "D0033-s11", "text": "विश्लेषक पिछले दिन एक आउटेज के कारण 2 कैश मिस को ठीक नहीं कर सकता है।"}
+{"condition": "hi", "sent_id": "D0033-s12", "text": "रिपोर्ट के अनुसार, ऑपरेटर को पिछले दिन पांच कॉन्फिग ड्रिफ्ट को रोकने के लिए कहा जाता है।"}
+{"condition": "hi", "sent_id": "D0033-s13", "text": "डेवलपर ने अगले दिन पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0033-s14", "text": "पिछले दिन, डेवलपर ने एक आउटेज को रोकने के लिए 3 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0033-s15", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर ने एक आउटेज के कारण मेमोरी लीक को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0033-s16", "text": "विक्रेता ने कहा कि अगले दिन, डेवलपर ने ब्रेकडाउन से बचने के लिए दो सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0034-s1", "text": "विक्रेता के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0034-s2", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0034-s3", "text": "डेवलपर पिछले दिन 2 कैश त्रुटियों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0034-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण तीन कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0034-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0034-s6", "text": "विश्लेषक ने अगले दिन के ब्रेकडाउन के कारण पांच मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0034-s7", "text": "रिपोर्ट के अनुसार विश्लेषक को अगले दिन दो कैश मिस होने से बचना होगा।"}
+{"condition": "hi", "sent_id": "D0034-s8", "text": "विक्रेता ने कहा कि अगले दिन, ऑपरेटर एक आउटेज को रोकने के लिए कॉन्फ़िगरेशन बहाव को ठीक करेगा।"}
+{"condition": "hi", "sent_id": "D0034-s9", "text": "डेवलपर ने अगले दिन एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0034-s10", "text": "ऑपरेटर को विराम के कारण कॉन्फिग ड्रिफ्ट को तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0034-s11", "text": "डेवलपर को पिछले दिन के आउटेज के कारण सर्वर त्रुटि को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0034-s12", "text": "ऑपरेटर ने अगले दिन की रिपोर्ट के अनुसार तीन मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0034-s13", "text": "रिपोर्ट के अनुसार विश्लेषक को अगले दिन कैश मिस को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0034-s14", "text": "विश्लेषक को अगले दिन के आउटेज के कारण 5 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0034-s15", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने कैश मिस को ठीक करने में विफल रहने की संभावना है और इस प्रकार एक आउटेज का कारण बन सकता है।"}
+{"condition": "hi", "sent_id": "D0034-s16", "text": "विक्रेता के अनुसार, पिछले दिन, डेवलपर ने कॉन्फ़िग ड्रीफ को ठीक कर दिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0035-s1", "text": "रिपोर्ट के अनुसार, यदि ऑपरेटर ने अगले दिन के दौरान पांच सर्वर त्रुटियों को ठीक किया है, तो उन्हें किसी भी आउटेज के लिए जिम्मेदार नहीं होना चाहिए।"}
+{"condition": "hi", "sent_id": "D0035-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक को एक आउटेज के कारण 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0035-s3", "text": "ऑपरेटर ने पिछले दिन सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0035-s4", "text": "विक्रेता के अनुसार, डेवलपर्स ने पिछले दिन 3 कैश मिस नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0035-s5", "text": "अगले दिन के ब्रेकडाउन के कारण ऑपरेटर को दो मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0035-s6", "text": "विश्लेषक ने अगले दिन एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0035-s7", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने ब्रेकडाउन को रोकने के लिए 2 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0035-s8", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने मेमोरी के दो लीक को ठीक कर लिया था ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0035-s9", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज के कारण कॉन्फ़िगरेशन ड्रेफ तय किया।"}
+{"condition": "hi", "sent_id": "D0035-s10", "text": "रिपोर्ट के अनुसार, डेवलपर ने अगले दिन होने वाले एक आउटेज को रोकने के लिए 5 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0035-s11", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर को एक आउटेज से बचने के लिए कैश मिस को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0035-s12", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण 2 कॉन्फिग ड्रिफ्ट तय नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0035-s13", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने ब्रेकडाउन के कारण 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0035-s14", "text": "इंजीनियर ने पिछले दिन एक आउटेज को रोकने के लिए सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0035-s15", "text": "अगले दिन इंजीनियर को तीन कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0035-s16", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन एक आउटेज से बचने के लिए कॉन्फ़िग ड्रीफ को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0036-s1", "text": "ऑपरेटर ने पिछले दिन एक आउटेज को रोकने के लिए तीन कॉन्फिग ड्रिफ्ट तय कर सकते हैं।"}
+{"condition": "hi", "sent_id": "D0036-s2", "text": "इंजीनियर ने एक आउटेज के कारण पिछले दिन 3 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0036-s3", "text": "रिपोर्ट के अनुसार, विश्लेषक को पिछले दिन दो मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0036-s4", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर ने 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0036-s5", "text": "विक्रेता ने कहा कि इंजीनियर ने अगले दिन तीन सर्वर समस्याओं को हल कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0036-s6", "text": "विक्रेता के अनुसार, डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0036-s7", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर ने मेमोरी लीक को ठीक नहीं किया हो सकता है ताकि यह रोक दिया जा सके।"}
+{"condition": "hi", "sent_id": "D0036-s8", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने ब्रेकडाउन के कारण 3 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0036-s9", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन दो मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0036-s10", "text": "विक्रेता का दावा है कि विक्रेता ने तीन सर्वर त्रुटियों को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0036-s11", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए दो मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0036-s12", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने एक आउटेज से बचने के लिए तीन कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0036-s13", "text": "विक्रेता के अनुसार, पिछले दिन विश्लेषक ने तीन मेमोरी लीक को ठीक नहीं किया ताकि यह टूट न जाए।"}
+{"condition": "hi", "sent_id": "D0036-s14", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने तीन कॉन्फ़िग ड्रिफ्ट तय किए होंगे।"}
+{"condition": "hi", "sent_id": "D0036-s15", "text": "ऑपरेटर अगले दिन 5 कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0036-s16", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन होने वाले एक आउटेज को रोकने के लिए सर्वर त्रुटि को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0037-s1", "text": "डेवलपर ने पिछले दिन मेमोरी लीक को ठीक कर दिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0037-s2", "text": "विक्रेता के अनुसार, इंजीनियर ने एक आउटेज को रोकने के लिए तीन कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए होने चाहिए।"}
+{"condition": "hi", "sent_id": "D0037-s3", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज को रोकने के लिए दो कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0037-s4", "text": "ऑपरेटर ने अगले दिन एक आउटेज को रोकने के लिए 5 मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0037-s5", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन एक आउटेज के कारण 3 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0037-s6", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज से बचने के लिए तीन कॉन्फ़िगरेशन ड्रिफ्ट को तय नहीं किया।"}
+{"condition": "hi", "sent_id": "D0037-s7", "text": "ऑपरेटर को अगले दिनों में 5 मेमोरी लीक को ठीक करने की अनुमति नहीं है।"}
+{"condition": "hi", "sent_id": "D0037-s8", "text": "अगले दिन, ऑपरेटर ने संभवतः दो मेमोरी लीक को ठीक कर दिया ताकि यह टूटना कम हो सके।"}
+{"condition": "hi", "sent_id": "D0037-s9", "text": "विक्रेता ने कहा कि ऑपरेटर को विराम के कारण कॉन्फ़िगरेशन ड्रेफ को तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0037-s10", "text": "विश्लेषक ने पिछले दिन के आउटेज के कारण सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0037-s11", "text": "विक्रेता ने कहा कि अगले दिन, इंजीनियर ने संभावित रूप से एक आउटेज से बचने के लिए तीन कॉन्फ़िगरेशन ड्रिफ्ट को ठीक नहीं किया हो सकता था।"}
+{"condition": "hi", "sent_id": "D0037-s12", "text": "डेवलपर ने कैश फेल को ठीक नहीं किया हो सकता है और इसलिए अगले दिन एक आउटेज को रोक सकता है।"}
+{"condition": "hi", "sent_id": "D0037-s13", "text": "अगले दिन, ऑपरेटर को एक आउटेज के कारण 3 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0037-s14", "text": "रिपोर्ट में कहा गया है कि पिछले दिन डेवलपर एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं कर सका।"}
+{"condition": "hi", "sent_id": "D0037-s15", "text": "डेवलपर एक आउटेज को रोकने के लिए पिछले दिन 2 कैश चूक तय की।"}
+{"condition": "hi", "sent_id": "D0037-s16", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर को एक आउटेज के कारण तीन कॉन्फ़िगरेशन ड्रीफ समस्याएं ठीक करनी पड़ी थीं।"}
+{"condition": "hi", "sent_id": "D0038-s1", "text": "विश्लेषक को पिछले दिन दो कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0038-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने 3 कैश मिस फिक्स कर सकते हैं।"}
+{"condition": "hi", "sent_id": "D0038-s3", "text": "अगले दिन, डेवलपर ने 5 कैश मिस नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0038-s4", "text": "रिपोर्ट में कहा गया है कि उपलब्ध कराई गई जानकारी के अनुसार, अगले दिन ऑपरेटर ने तीन कॉन्फ़िगरेशन ड्रीफ मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0038-s5", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने 5 कॉन्फिग ड्रिफ्ट तय नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0038-s6", "text": "विश्लेषक को एक ब्रेकडाउन से बचने के लिए पांच कॉन्फिग ड्रिफ्ट तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0038-s7", "text": "विक्रेता का दावा है कि विश्लेषक ने पिछले दिन एक आउटेज से बचने के लिए दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0038-s8", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन 2 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0038-s9", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने मेमोरी लीक को ठीक कर दिया।"}
+{"condition": "hi", "sent_id": "D0038-s10", "text": "डेवलपर ने पिछले दिन कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0038-s11", "text": "ऑपरेटर ने अगले दिन 2 सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0038-s12", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर को एक आउटेज से बचने के लिए दो कॉन्फिग ड्रिफ्ट को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0038-s13", "text": "रिपोर्ट के अनुसार, पिछले दिन इंजीनियर ने 2 कॉन्फिग ड्रिफ्ट तय कर लिए होंगे।"}
+{"condition": "hi", "sent_id": "D0038-s14", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन हुए एक आउटेज के कारण 5 सर्वर त्रुटियों को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0038-s15", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए दो मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0038-s16", "text": "रिपोर्ट के अनुसार, ऑपरेटर ने अगले दिन आटा के कारण 2 सर्वर त्रुटियों को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0039-s1", "text": "विश्लेषक ने पांच सर्वर मुद्दों को हल करने में विफल रहा जो अगले दिन एक आउटेज को रोक सकते थे।"}
+{"condition": "hi", "sent_id": "D0039-s2", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए 5 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0039-s3", "text": "इंजीनियर को अगले दिन कैश मिस को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0039-s4", "text": "विक्रेता का कहना है कि पिछले दिन विश्लेषक ने पांच सर्वर मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0039-s5", "text": "विक्रेता के अनुसार, पिछले दिन विश्लेषक ने पांच कॉन्फ़िगरेशन ड्रिफ्ट तय कर लिए होंगे।"}
+{"condition": "hi", "sent_id": "D0039-s6", "text": "विक्रेता के अनुसार, विश्लेषक को अगले दिन कैश मिस को ठीक नहीं करना चाहिए ताकि ब्रेकडाउन से बच सके।"}
+{"condition": "hi", "sent_id": "D0039-s7", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने ब्रेकडाउन को रोकने के प्रयास में 2 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0039-s8", "text": "विश्लेषक ने पिछले दिन एक आउटेज को रोकने के लिए तीन कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0039-s9", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज से बचने के लिए तीन सर्वर त्रुटियों को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0039-s10", "text": "विक्रेता के अनुसार, विश्लेषक ने एक आउटेज के कारण दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0039-s11", "text": "विश्लेषक को पिछले दिन के आउटेज के कारण तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0039-s12", "text": "रिपोर्ट के अनुसार अगले दिन डेवलपर ने 2 मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0039-s13", "text": "विक्रेता ने कहा कि इंजीनियर को एक ब्रेकडाउन की संभावना को कम करने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट को तय करने से बचना चाहिए।"}
+{"condition": "hi", "sent_id": "D0039-s14", "text": "विश्लेषक को विक्रेता के अनुसार, विराम के कारण पांच सर्वर त्रुटियों को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0039-s15", "text": "रिपोर्ट में कहा गया है कि पिछले दिन इंजीनियर ने मेमोरी लीक के मुद्दे को संबोधित किया।"}
+{"condition": "hi", "sent_id": "D0039-s16", "text": "विश्लेषक ने एक आउटेज के कारण पिछले दिन सर्वर त्रुटि को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0040-s1", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0040-s2", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर एक आउटेज से बचने के लिए 3 कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0040-s3", "text": "रिपोर्ट के अनुसार, डेवलपर ने पिछले दिन पांच मेमोरी लीक को ठीक नहीं किया था।"}
+{"condition": "hi", "sent_id": "D0040-s4", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर एक आउटेज के कारण 2 कैश मिस को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0040-s5", "text": "विश्लेषक को अगले दिन 5 सर्वर त्रुटियों को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0040-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने ब्रेकडाउन को रोकने के लिए 3 कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0040-s7", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन एक आउटेज को रोकने के लिए 5 कॉन्फ़िग ड्रिफ्ट तय नहीं किए होने चाहिए।"}
+{"condition": "hi", "sent_id": "D0040-s8", "text": "विक्रेता के अनुसार, इंजीनियर को ब्रेकडाउन के कारण पांच कॉन्फ़िग ड्रिफ्ट को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0040-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन, इंजीनियर को एक आउटेज के कारण तीन सर्वर त्रुटियों को ठीक करने के लिए कहा गया था।"}
+{"condition": "hi", "sent_id": "D0040-s10", "text": "विक्रेता का कहना है कि एक विश्लेषक पूर्ववर्ती दिन में दो सर्वर त्रुटियों को ठीक नहीं कर सकता है ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0040-s11", "text": "विक्रेता के अनुसार, डेवलपर ने एक आउटेज को रोकने के लिए पिछले दिन 5 कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0040-s12", "text": "इंजीनियर ने मेमोरी लीक को ठीक नहीं किया है।"}
+{"condition": "hi", "sent_id": "D0040-s13", "text": "रिपोर्ट के अनुसार, डेवलपर ने ब्रेकडाउन के कारण मेमोरी लीक समस्या को हल किया।"}
+{"condition": "hi", "sent_id": "D0040-s14", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने विराम को रोकने के लिए कॉन्फ़िगरेशन ड्रेफ तय किया।"}
+{"condition": "hi", "sent_id": "D0040-s15", "text": "विक्रेता का कहना है कि पिछले दिन ऑपरेटर को एक आउटेज से बचने के लिए कॉन्फ़िगरेशन ड्रेफ को तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0040-s16", "text": "रिपोर्ट के अनुसार अगले दिन इंजीनियर ने 2 कॉन्फिग ड्रिफ्ट तय नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0041-s1", "text": "विक्रेता के अनुसार, इंजीनियर ने एक आउटेज को रोकने के लिए दो सर्वर त्रुटियों को ठीक नहीं किया होना चाहिए।"}
+{"condition": "hi", "sent_id": "D0041-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने पांच सर्वर त्रुटियों को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0041-s3", "text": "डेवलपर अगले दिन तीन मेमोरी लीक को ठीक कर सकता है।"}
+{"condition": "hi", "sent_id": "D0041-s4", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0041-s5", "text": "अगले दिन, डेवलपर ने 2 कैश मिस को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0041-s6", "text": "विक्रेता के अनुसार, ऑपरेटर ने पिछले दिन मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0041-s7", "text": "ऑपरेटर ने अगले दिन 5 कैश मिस को ठीक किया ताकि एक आउटेज को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0041-s8", "text": "विक्रेता का दावा है कि अगले दिन, ऑपरेटर एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक नहीं कर पाएगा।"}
+{"condition": "hi", "sent_id": "D0041-s9", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने 5 मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0041-s10", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने सर्वर में खराबी को ठीक कर दिया होगा।"}
+{"condition": "hi", "sent_id": "D0041-s11", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0041-s12", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने एक आउटेज के कारण 5 कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0041-s13", "text": "पिछले दिन, इंजीनियर ने दो मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0041-s14", "text": "ऑपरेटर ने पिछले दिन एक आउटेज के कारण तीन कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0041-s15", "text": "विक्रेता ने कहा कि पिछले दिन, डेवलपर ने कॉन्फ़िगरेशन ड्रिफ समस्या को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0041-s16", "text": "विक्रेता के अनुसार, विश्लेषक को अगले दिन दो मेमोरी लीक को ठीक नहीं करना चाहिए था ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0042-s1", "text": "ऑपरेटर ने पिछले दिन एक आउटेज को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0042-s2", "text": "रिपोर्ट में कहा गया है कि पिछले दिन ऑपरेटर को ब्रेकडाउन से बचने के लिए पांच सर्वर त्रुटियों को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0042-s3", "text": "इंजीनियर ने पिछले दिन एक आउटेज के कारण कॉन्फिग ड्रीफ को ठीक नहीं किया है।"}
+{"condition": "hi", "sent_id": "D0042-s4", "text": "विश्लेषक को पिछले दिन दो कॉन्फिग ड्रिफ्ट तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0042-s5", "text": "रिपोर्ट में कहा गया है कि अगले दिन ऑपरेटर ने दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0042-s6", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर को एक आउटेज के कारण 5 कैश मिस को ठीक करने की आवश्यकता थी।"}
+{"condition": "hi", "sent_id": "D0042-s7", "text": "रिपोर्ट के अनुसार, इंजीनियर ने पिछले दिन दो मेमोरी लीक नहीं तय की होंगी।"}
+{"condition": "hi", "sent_id": "D0042-s8", "text": "अगले दिन एक आउटेज के कारण ऑपरेटर ने दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0042-s9", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने ब्रेकडाउन के कारण कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0042-s10", "text": "अगले दिन विश्लेषक ने एक ब्रेकडाउन को रोकने के लिए पांच कॉन्फिग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0042-s11", "text": "इंजीनियर को आउटेज के कारण सर्वर त्रुटि को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0042-s12", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने दो कॉन्फ़िग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0042-s13", "text": "डेवलपर पिछले दिन पांच मेमोरी लीक को ठीक करने में विफल रहा ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0042-s14", "text": "ऑपरेटर को पिछले दिन के आउटेज के कारण दो कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0042-s15", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए कैश चूक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0042-s16", "text": "अगले दिन, इंजीनियर ने एक आउटेज के कारण 5 कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0043-s1", "text": "विश्लेषक को पिछले दिन 5 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0043-s2", "text": "रिपोर्ट के अनुसार, विश्लेषक अगले दिन एक आउटेज से बचने के लिए कॉन्फ़िगरेशन बहाव को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0043-s3", "text": "रिपोर्ट के अनुसार, विश्लेषक को पिछले दिन के ब्रेकडाउन के कारण पांच कॉन्फिग ड्रिफ्ट को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0043-s4", "text": "रिपोर्ट में कहा गया है कि पिछले दिन, ऑपरेटर ने एक आउटेज के कारण दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0043-s5", "text": "इंजीनियर ने पिछले दिन एक आउटेज होने से रोकने के लिए कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0043-s6", "text": "ऑपरेटर ने एक आउटेज के कारण पिछले दिन 3 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0043-s7", "text": "अगले दिन इंजीनियर को पांच सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0043-s8", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए तीन मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0043-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन, डेवलपर ने एक आउटेज से बचने के लिए तीन कॉन्फ़िगरेशन ड्रीफ मुद्दों को संबोधित करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0043-s10", "text": "रिपोर्ट के अनुसार, इंजीनियर को एक आउटेज होने से पहले कम से कम पांच सर्वर त्रुटियों को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0043-s11", "text": "विक्रेता ने कहा कि पिछले दिन के दौरान, डेवलपर तीन कॉन्फ़िगरेशन ड्रिफ्ट को ठीक करने में कामयाब नहीं हुआ।"}
+{"condition": "hi", "sent_id": "D0043-s12", "text": "विक्रेता के अनुसार, अगले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 3 मेमोरी लीक को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0043-s13", "text": "अगले दिन के ब्रेकडाउन के कारण ऑपरेटर ने 2 मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0043-s14", "text": "रिपोर्ट के अनुसार, डेवलपर्स को यह सुनिश्चित करना चाहिए कि अगले दिन के भीतर वे पांच कॉन्फ़िगरेशन ड्रिफ्ट को ठीक न करें।"}
+{"condition": "hi", "sent_id": "D0043-s15", "text": "डेवलपर ने पिछले दिन 2 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0043-s16", "text": "विक्रेता के अनुसार, विक्रेता ने एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0044-s1", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने पांच सर्वर त्रुटियों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0044-s2", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने 2 कॉन्फ़िग ड्रिफ्ट तय किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0044-s3", "text": "रिपोर्ट में कहा गया है कि पिछले दिन डेवलपर ने एक आउटेज से बचने के प्रयास में 5 कैश मिस को ठीक करने का प्रयास किया।"}
+{"condition": "hi", "sent_id": "D0044-s4", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन दो कॉन्फ़िग ड्रिफ्ट को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0044-s5", "text": "रिपोर्ट के अनुसार, इंजीनियर ने अगले दिन एक आउटेज होने से रोकने के लिए 3 कैश मिस को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0044-s6", "text": "ऑपरेटर को पिछले दिन मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0044-s7", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन दो कैश मिस को ठीक नहीं किया हो सकता है ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0044-s8", "text": "विकासकर्ता को विराम के कारण 5 कॉन्फ़िग ड्रिफ्ट तय नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0044-s9", "text": "विक्रेता के अनुसार, विश्लेषक ने समस्या से बचने के लिए एक आउटेज से पहले पांच मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0044-s10", "text": "विश्लेषक ने पिछले दिन 3 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0044-s11", "text": "अगले दिन ऑपरेटर को पांच मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0044-s12", "text": "रिपोर्ट के अनुसार, ऑपरेटर अगले दिन दो मेमोरी लीक को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0044-s13", "text": "रिपोर्ट के अनुसार, इंजीनियर ने ब्रेकडाउन के कारण सर्वर त्रुटि को ठीक करने की संभावना थी।"}
+{"condition": "hi", "sent_id": "D0044-s14", "text": "विक्रेता का दावा है कि डेवलपर ने अगले दिन कॉन्फ़िग ड्रिफ को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0044-s15", "text": "इंजीनियर ने पिछले दिन एक आउटेज को रोकने के लिए दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0044-s16", "text": "विक्रेता के अनुसार, विश्लेषक को ब्रेकडाउन के कारण पांच मेमोरी लीक को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0045-s1", "text": "विक्रेता के अनुसार, डेवलपर्स को यह सुनिश्चित करना होगा कि वे किसी भी संभावित आउटेज से बचने के लिए अगले दिन के भीतर 3 कैश मिस का अनुभव न करें।"}
+{"condition": "hi", "sent_id": "D0045-s2", "text": "रिपोर्ट में कहा गया है कि पिछले दिन के दौरान इंजीनियर ने दो कॉन्फ़िगरेशन ड्रिफ्ट तय कर लिए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0045-s3", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर एक आउटेज से बचने के लिए 5 कैश मिस को ठीक करने में विफल रहने की संभावना है।"}
+{"condition": "hi", "sent_id": "D0045-s4", "text": "विकसक ने सर्वर त्रुटि को ठीक नहीं किया होना चाहिए था ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0045-s5", "text": "विश्लेषक अगले दिन 3 कैश मिस को ठीक नहीं कर सकता था।"}
+{"condition": "hi", "sent_id": "D0045-s6", "text": "अगले दिन, ऑपरेटर को एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0045-s7", "text": "विश्लेषक ने अगले दिन की रिपोर्ट के अनुसार 2 मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0045-s8", "text": "इंजीनियर ने पिछले दिन एक आउटेज से बचने के लिए कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0045-s9", "text": "विक्रेता का दावा है कि पिछले दिन, इंजीनियर ने एक आउटेज के कारण पांच सर्वर त्रुटियों को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0045-s10", "text": "डेवलपर ने पिछले दिन 2 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0045-s11", "text": "विक्रेता के अनुसार, ऑपरेटर को एक आउटेज के कारण 5 कैश मिस को ठीक करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0045-s12", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने एक आउटेज से बचने के लिए दो कैश फेल को पहले से ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0045-s13", "text": "विक्रेता के अनुसार, अगले दिन विश्लेषक ने एक आउटेज के कारण 2 कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0045-s14", "text": "विश्लेषक को अगले दिन कम से कम दो कैश मिस करने की आवश्यकता होती है क्योंकि यह आउटेज है।"}
+{"condition": "hi", "sent_id": "D0045-s15", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने मेमोरी लीक को ठीक कर दिया हो सकता है ताकि एक आउटेज को रोका जा सके।"}
+{"condition": "hi", "sent_id": "D0045-s16", "text": "विक्रेता ने कहा कि इंजीनियर को पिछले दिन 2 मेमोरी लीक को ठीक नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0046-s1", "text": "डेवलपर ने पिछले दिन के ब्रेकडाउन को रोकने के लिए कॉन्फ़िगरेशन ड्रिफ्ट को तय किया।"}
+{"condition": "hi", "sent_id": "D0046-s2", "text": "इंजीनियर अगले दिन 5 कैश मिस फिक्स।"}
+{"condition": "hi", "sent_id": "D0046-s3", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज के कारण कॉन्फ़िग ड्रीफ को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0046-s4", "text": "विक्रेता का कहना है कि इंजीनियर ने तीन मेमोरी लीक को ठीक नहीं किया हो ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0046-s5", "text": "विक्रेता ने कहा कि पिछले दिन ऑपरेटर ने तीन कॉन्फ़िगरेशन ड्रिफ समस्याएं हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0046-s6", "text": "विश्लेषक ने अगले दिन मेमोरी लीक को ठीक कर दिया होगा।"}
+{"condition": "hi", "sent_id": "D0046-s7", "text": "विक्रेता ने बताया कि पिछले दिन के दौरान, इंजीनियर ने दो कॉन्फ़िग ड्रीफ समस्याएं हल कर ली हो सकती हैं।"}
+{"condition": "hi", "sent_id": "D0046-s8", "text": "इंजीनियर ने एक आउटेज के कारण दो कॉन्फिग ड्रिफ्ट को ठीक नहीं किया है।"}
+{"condition": "hi", "sent_id": "D0046-s9", "text": "विश्लेषक ने एक आउटेज को रोकने के लिए पिछले दिन 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0046-s10", "text": "रिपोर्ट के अनुसार, अगले दिन इंजीनियर ने 5 मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0046-s11", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर ने एक आउटेज के कारण कॉन्फिग ड्रीफ को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0046-s12", "text": "इंजीनियर ने पिछले दिन 5 सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0046-s13", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन पांच कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए होंगे।"}
+{"condition": "hi", "sent_id": "D0046-s14", "text": "रिपोर्ट के अनुसार, अगले दिन, ऑपरेटर ने एक आउटेज से बचने के लिए पांच कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए हो सकते थे।"}
+{"condition": "hi", "sent_id": "D0046-s15", "text": "विक्रेता के अनुसार, अगले दिन, ऑपरेटर को दो कॉन्फ़िग ड्रिफ्ट तय नहीं करना चाहिए था।"}
+{"condition": "hi", "sent_id": "D0046-s16", "text": "इंजीनियर पिछले दिन के आउटेज के कारण 5 कैश चूक तय की।"}
+{"condition": "hi", "sent_id": "D0047-s1", "text": "इंजीनियर ने एक आउटेज के कारण पिछले दिन 3 कैश को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0047-s2", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने एक आउटेज के कारण कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0047-s3", "text": "विक्रेता के अनुसार, पिछले दिन विश्लेषक ने दो सर्वर त्रुटियों को ठीक नहीं किया जो एक आउटेज को रोक सकती थीं।"}
+{"condition": "hi", "sent_id": "D0047-s4", "text": "ऑपरेटर ने पिछले दिन एक आउटेज के कारण पांच मेमोरी लीक को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0047-s5", "text": "इंजीनियर को पिछले दिन एक आउटेज को रोकने के लिए 2 कैश मिस को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0047-s6", "text": "अगले दिन के आटा के कारण डेवलपर ने पांच मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0047-s7", "text": "विक्रेता के अनुसार, विश्लेषक ने पिछले दिन कॉन्फिग ड्रिफ को ठीक कर लिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0047-s8", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने 2 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0047-s9", "text": "रिपोर्ट के अनुसार, अगले दिन, इंजीनियर ने विराम को रोकने के लिए कॉन्फ़िगरेशन ड्रेफ को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0047-s10", "text": "विक्रेता ने कहा कि पिछले दिन के ऑपरेटर ने एक आउटेज से बचने के लिए दो कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0047-s11", "text": "पिछले दिन, इंजीनियर ने एक आउटेज को रोकने के लिए 3 कैश मिस को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0047-s12", "text": "विश्लेषक ने पिछले दिन एक आउटेज से बचने के लिए तीन सर्वर त्रुटियों को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0047-s13", "text": "रिपोर्ट के अनुसार, विकसक को विराम के कारण कॉन्फ़िग ड्रीफ को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0047-s14", "text": "रिपोर्ट के अनुसार, अगले दिन, डेवलपर ने एक आउटेज के कारण कॉन्फ़िगरेशन ड्रेफ तय किया।"}
+{"condition": "hi", "sent_id": "D0047-s15", "text": "विक्रेता के अनुसार, ऑपरेटर ने अगले दिन एक आउटेज को रोकने के लिए तीन कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0047-s16", "text": "विश्लेषक को पिछले दिन सर्वर त्रुटि को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0048-s1", "text": "विश्लेषक ने अगले दिन सर्वर में 2 त्रुटियों को ठीक किया होगा ताकि कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0048-s2", "text": "डेवलपर अगले दिन पांच कैश मिस को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0048-s3", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने 2 सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0048-s4", "text": "डेवलपर ने अगले दिन आउटेज के कारण सर्वर त्रुटि को ठीक कर सकता है।"}
+{"condition": "hi", "sent_id": "D0048-s5", "text": "रिपोर्ट के अनुसार इंजीनियर ने एक आउटेज के कारण 5 कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0048-s6", "text": "इंजीनियर विक्रेता के अनुसार एक आउटेज के कारण 5 कैश मिस को ठीक करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0048-s7", "text": "विक्रेता के अनुसार, ऑपरेटर ने ब्रेकडाउन के कारण मेमोरी लीक को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0048-s8", "text": "रिपोर्ट के अनुसार, ऑपरेटर को अगले दिन एक आउटेज से बचने के लिए तीन कॉन्फ़िगरेशन ड्रिफ्ट तय करने की आवश्यकता है।"}
+{"condition": "hi", "sent_id": "D0048-s9", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज से बचने के लिए दो कैश मिस को पहले से ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0048-s10", "text": "विक्रेता बताता है कि अगले दिन, डेवलपर ने एक आउटेज के कारण पांच कॉन्फ़िगरेशन ड्रिफ्ट को तय नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0048-s11", "text": "रिपोर्ट के अनुसार, अगले दिन ऑपरेटर ने कैश मिस को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0048-s12", "text": "विक्रेता के अनुसार, डेवलपर ने अगले दिन पांच कॉन्फ़िग ड्रिफ्ट तय किए।"}
+{"condition": "hi", "sent_id": "D0048-s13", "text": "रिपोर्ट के अनुसार, पिछले दिन ऑपरेटर ने एक आउटेज के कारण दो कॉन्फ़िगरेशन ड्रीफ को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0048-s14", "text": "विक्रेता के अनुसार, डेवलपर ने पिछले दिन 5 मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0048-s15", "text": "विश्लेषक को पिछले दिन तीन सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0048-s16", "text": "रिपोर्ट के अनुसार, अगले दिन विश्लेषक ने एक आउटेज के कारण 2 मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0049-s1", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0049-s2", "text": "विक्रेता के अनुसार, पिछले दिन ऑपरेटर ने पांच सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0049-s3", "text": "विक्रेता के अनुसार, ऑपरेटर ने एक आउटेज के कारण 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0049-s4", "text": "अगले दिन के ब्रेकडाउन के कारण इंजीनियर ने 2 कैश मिस को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0049-s5", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने दो सर्वर त्रुटियों को ठीक करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0049-s6", "text": "ऑपरेटर ने सर्वर त्रुटि को ठीक किया होगा ताकि पिछले दिन एक आउटेज होने से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0049-s7", "text": "रिपोर्ट के अनुसार, विश्लेषक ने अगले दिन दो मेमोरी लीक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0049-s8", "text": "डेवलपर ने पिछले दिन एक आउटेज को रोकने के लिए तीन सर्वर त्रुटियों को ठीक किया होगा।"}
+{"condition": "hi", "sent_id": "D0049-s9", "text": "ऑपरेटर को यह सुनिश्चित करना होगा कि किसी भी दिन में सर्वर में दो से अधिक त्रुटियां न हो, जिससे कोई आउटेज न हो।"}
+{"condition": "hi", "sent_id": "D0049-s10", "text": "विश्लेषक ने पिछले दिन तीन कैश मिस को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0049-s11", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने 2 कैश मिस को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0049-s12", "text": "विक्रेता का कहना है कि पिछले दिन, डेवलपर को 2 कैश मिस को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0049-s13", "text": "ऑपरेटर उस पूर्ववर्ती दिन एक आउटेज से बचने के लिए तीन कॉन्फ़िगरेशन ड्रीफ मुद्दों को हल करने में विफल रहा।"}
+{"condition": "hi", "sent_id": "D0049-s14", "text": "ऑपरेटर को पिछले दिन दो मेमोरी लीक नहीं तय करनी चाहिए।"}
+{"condition": "hi", "sent_id": "D0049-s15", "text": "रिपोर्ट के अनुसार, विश्लेषक ने पिछले दिन मेमोरी लीक को संबोधित करने में विफल रहा और इस प्रकार एक आउटेज का कारण बन गया।"}
+{"condition": "hi", "sent_id": "D0049-s16", "text": "रिपोर्ट के अनुसार, डेवलपर को पिछले दिन पांच सर्वर त्रुटियों को ठीक करना पड़ा।"}
+{"condition": "hi", "sent_id": "D0050-s1", "text": "विक्रेता का कहना है कि इंजीनियर पिछले दिन 5 कैश मिस को ठीक करने में सक्षम था।"}
+{"condition": "hi", "sent_id": "D0050-s2", "text": "डेवलपर ने अगले दिन दो सर्वर त्रुटियों को ठीक नहीं किया।"}
+{"condition": "hi", "sent_id": "D0050-s3", "text": "विक्रेता का कहना है कि अगले दिन, इंजीनियर ने सर्वर त्रुटि को ठीक नहीं किया हो सकता है ताकि एक आउटेज से बचा जा सके।"}
+{"condition": "hi", "sent_id": "D0050-s4", "text": "डेवलपर ने अगले दिन एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0050-s5", "text": "इंजीनियर को एक आउटेज के कारण तीन मेमोरी लीक को ठीक नहीं करना चाहिए।"}
+{"condition": "hi", "sent_id": "D0050-s6", "text": "रिपोर्ट के अनुसार, पिछले दिन विश्लेषक ने सर्वर त्रुटि को ठीक कर दिया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0050-s7", "text": "विक्रेता ने कहा कि पिछले दिन विश्लेषक ने एक आउटेज से बचने के लिए दो कॉन्फ़िग ड्रीफ फिक्स किए।"}
+{"condition": "hi", "sent_id": "D0050-s8", "text": "रिपोर्ट में कहा गया है कि डेवलपर ने एक आउटेज के कारण दो कॉन्फ़िगरेशन ड्रिफ्ट को फिक्स्ड नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0050-s9", "text": "विक्रेता ने कहा कि अगले दिन ऑपरेटर ने पांच मेमोरी लीक को ठीक नहीं किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0050-s10", "text": "अगले दिन एक आउटेज को रोकने के लिए डेवलपर ने 3 मेमोरी लीक को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0050-s11", "text": "विक्रेता के अनुसार, पिछले दिन, ऑपरेटर ने एक आउटेज के कारण 2 सर्वर त्रुटियों को ठीक किया हो सकता है।"}
+{"condition": "hi", "sent_id": "D0050-s12", "text": "विक्रेता के अनुसार, पिछले दिन, इंजीनियर एक आउटेज के कारण दो कॉन्फ़िगरेशन ड्रिफ्ट समस्याएं ठीक करने में असमर्थ था।"}
+{"condition": "hi", "sent_id": "D0050-s13", "text": "विश्लेषक ने अगले दिन एक आउटेज को रोकने के लिए कैश चूक को ठीक किया।"}
+{"condition": "hi", "sent_id": "D0050-s14", "text": "डेवलपर ने पिछले दिन पांच मेमोरी लीक को ठीक नहीं किया होगा।"}
+{"condition": "hi", "sent_id": "D0050-s15", "text": "अगले दिन विश्लेषक ने एक ब्रेकडाउन को रोकने के लिए दो कॉन्फ़िगरेशन ड्रिफ्ट तय नहीं किए हो सकते हैं।"}
+{"condition": "hi", "sent_id": "D0050-s16", "text": "विक्रेता के अनुसार, विश्लेषक ने अगले दिन आटा को रोकने के लिए तीन कॉन्फ़िगरेशन ड्रिफ्ट तय किए।"}

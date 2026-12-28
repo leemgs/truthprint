@@ -1,0 +1,8 @@
+{
+ "status": "ENVIRONMENT_BLOCKED",
+ "log": [
+  {
+   "error": "conda not found in the Kaggle image"
+  }
+ ]
+}

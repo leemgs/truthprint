@@ -1,0 +1,282 @@
+{
+ "natural_text_operating_point_q2": {
+  "primary_exclude": {
+   "document_rule": ">=5/10",
+   "n_sentences_per_doc": 10,
+   "false_pairs_by_contract": {
+    "cat4": 57306,
+    "cat6": 48733,
+    "core6": 40,
+    "robust7": 40,
+    "full9": 14
+   },
+   "contracts": {
+    "cat4": {
+     "pairs": 73304,
+     "false_pairs": 57306,
+     "p_pair": 0.781758,
+     "wilson_hi": 0.784733,
+     "nmax_1pct_point": 0,
+     "nmax_5pct_point": 0,
+     "nmax_1pct_wilson_hi": 0,
+     "nmax_5pct_wilson_hi": 0
+    },
+    "cat6": {
+     "pairs": 73304,
+     "false_pairs": 48733,
+     "p_pair": 0.664807,
+     "wilson_hi": 0.668215,
+     "nmax_1pct_point": 0,
+     "nmax_5pct_point": 0,
+     "nmax_1pct_wilson_hi": 0,
+     "nmax_5pct_wilson_hi": 0
+    },
+    "core6": {
+     "pairs": 73304,
+     "false_pairs": 40,
+     "p_pair": 0.000546,
+     "wilson_hi": 0.000743,
+     "nmax_1pct_point": 18,
+     "nmax_5pct_point": 93,
+     "nmax_1pct_wilson_hi": 13,
+     "nmax_5pct_wilson_hi": 69
+    },
+    "robust7": {
+     "pairs": 73304,
+     "false_pairs": 40,
+     "p_pair": 0.000546,
+     "wilson_hi": 0.000743,
+     "nmax_1pct_point": 18,
+     "nmax_5pct_point": 93,
+     "nmax_1pct_wilson_hi": 13,
+     "nmax_5pct_wilson_hi": 69
+    },
+    "full9": {
+     "pairs": 73304,
+     "false_pairs": 14,
+     "p_pair": 0.000191,
+     "wilson_hi": 0.000321,
+     "nmax_1pct_point": 52,
+     "nmax_5pct_point": 268,
+     "nmax_1pct_wilson_hi": 31,
+     "nmax_5pct_wilson_hi": 159
+    }
+   }
+  },
+  "sensitivity_nomatch": {
+   "document_rule": ">=5/10",
+   "n_sentences_per_doc": 10,
+   "false_pairs_by_contract": {
+    "cat4": 57306,
+    "cat6": 48733,
+    "core6": 40,
+    "robust7": 40,
+    "full9": 14
+   },
+   "contracts": {
+    "cat4": {
+     "pairs": 85680,
+     "false_pairs": 57306,
+     "p_pair": 0.668838,
+     "wilson_hi": 0.671981,
+     "nmax_1pct_point": 0,
+     "nmax_5pct_point": 0,
+     "nmax_1pct_wilson_hi": 0,
+     "nmax_5pct_wilson_hi": 0
+    },
+    "cat6": {
+     "pairs": 85680,
+     "false_pairs": 48733,
+     "p_pair": 0.568779,
+     "wilson_hi": 0.572092,
+     "nmax_1pct_point": 0,
+     "nmax_5pct_point": 0,
+     "nmax_1pct_wilson_hi": 0,
+     "nmax_5pct_wilson_hi": 0
+    },
+    "core6": {
+     "pairs": 85680,
+     "false_pairs": 40,
+     "p_pair": 0.000467,
+     "wilson_hi": 0.000636,
+     "nmax_1pct_point": 21,
+     "nmax_5pct_point": 109,
+     "nmax_1pct_wilson_hi": 15,
+     "nmax_5pct_wilson_hi": 80
+    },
+    "robust7": {
+     "pairs": 85680,
+     "false_pairs": 40,
+     "p_pair": 0.000467,
+     "wilson_hi": 0.000636,
+     "nmax_1pct_point": 21,
+     "nmax_5pct_point": 109,
+     "nmax_1pct_wilson_hi": 15,
+     "nmax_5pct_wilson_hi": 80
+    },
+    "full9": {
+     "pairs": 85680,
+     "false_pairs": 14,
+     "p_pair": 0.000163,
+     "wilson_hi": 0.000274,
+     "nmax_1pct_point": 61,
+     "nmax_5pct_point": 314,
+     "nmax_1pct_wilson_hi": 36,
+     "nmax_5pct_wilson_hi": 187
+    }
+   }
+  },
+  "template_envelope_reference": {
+   "rule": ">=8/16, 16-sentence documents (Table 63)",
+   "cat4_measured": {
+    "nmax_1pct": 0,
+    "nmax_5pct": 0
+   },
+   "core6_analytic": {
+    "nmax_1pct": 894,
+    "nmax_5pct": 4566
+   }
+  }
+ },
+ "open_domain_document_clusters_q4": {
+  "cat4": {
+   "units_hits": 48,
+   "units_n": 48,
+   "units_rate": 1.0,
+   "units_wilson": [
+    1.0,
+    0.9259,
+    1.0
+   ],
+   "docs_hits": 12,
+   "docs_n": 12,
+   "docs_wilson": [
+    1.0,
+    0.757506,
+    1.0
+   ],
+   "per_language": {
+    "t1_ko": {
+     "hits": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "t1_zh": {
+     "hits": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "t1_de": {
+     "hits": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "t1_ar": {
+     "hits": 12,
+     "n": 12,
+     "rate": 1.0
+    }
+   },
+   "cluster_bootstrap_seed": 20261228,
+   "cluster_bootstrap_resamples": 2000,
+   "cluster_bootstrap_ci": [
+    1.0,
+    1.0
+   ],
+   "cluster_bootstrap_note": "resamples the 12 documents (each contributes its 4 language units); degenerate at 1.000 when every unit passes"
+  },
+  "cat6": {
+   "units_hits": 43,
+   "units_n": 48,
+   "units_rate": 0.895833,
+   "units_wilson": [
+    0.895833,
+    0.778326,
+    0.954678
+   ],
+   "docs_hits": 11,
+   "docs_n": 12,
+   "docs_wilson": [
+    0.916667,
+    0.64612,
+    0.985135
+   ],
+   "per_language": {
+    "t1_ko": {
+     "hits": 10,
+     "n": 12,
+     "rate": 0.833333
+    },
+    "t1_zh": {
+     "hits": 11,
+     "n": 12,
+     "rate": 0.916667
+    },
+    "t1_de": {
+     "hits": 11,
+     "n": 12,
+     "rate": 0.916667
+    },
+    "t1_ar": {
+     "hits": 11,
+     "n": 12,
+     "rate": 0.916667
+    }
+   },
+   "cluster_bootstrap_seed": 20261228,
+   "cluster_bootstrap_resamples": 2000,
+   "cluster_bootstrap_ci": [
+    0.708333,
+    1.0
+   ],
+   "cluster_bootstrap_note": "resamples the 12 documents (each contributes its 4 language units); degenerate at 1.000 when every unit passes"
+  },
+  "core6": {
+   "units_hits": 12,
+   "units_n": 48,
+   "units_rate": 0.25,
+   "units_wilson": [
+    0.25,
+    0.149206,
+    0.387844
+   ],
+   "docs_hits": 6,
+   "docs_n": 12,
+   "docs_wilson": [
+    0.5,
+    0.253782,
+    0.746218
+   ],
+   "per_language": {
+    "t1_ko": {
+     "hits": 3,
+     "n": 12,
+     "rate": 0.25
+    },
+    "t1_zh": {
+     "hits": 2,
+     "n": 12,
+     "rate": 0.166667
+    },
+    "t1_de": {
+     "hits": 3,
+     "n": 12,
+     "rate": 0.25
+    },
+    "t1_ar": {
+     "hits": 4,
+     "n": 12,
+     "rate": 0.333333
+    }
+   },
+   "cluster_bootstrap_seed": 20261228,
+   "cluster_bootstrap_resamples": 2000,
+   "cluster_bootstrap_ci": [
+    0.083333,
+    0.458333
+   ],
+   "cluster_bootstrap_note": "resamples the 12 documents (each contributes its 4 language units); degenerate at 1.000 when every unit passes"
+  }
+ },
+ "note": "All numbers are recomputed from committed result files; no model, no network. N_max uses the ledger envelope formula floor(ln(1-delta)/ln(1-p_pair)) with the Wikipedia 10-sentence >=5/10 document rule (not the template 16-sentence >=8/16 rule)."
+}

@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+% ACL requires Times. The official template loads times/fontenc/latexsym; mathptmx
+% also sets math (numbers are typeset in math mode throughout) in Times, and
+% Latin Modern Typewriter (Type 1) replaces Computer Modern Typewriter in T1.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{latexsym}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,multirow,array,tabularx,graphicx,xcolor,url,listings,enumitem,microtype,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{codegray}{gray}{0.95}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codegray},frame=single,framesep=3pt,framerule=0.4pt,xleftmargin=3.4pt,xrightmargin=3.4pt,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=2}
+% Tighter float and display spacing, mirroring main.tex.
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\title{Supplementary Appendix (moved appendices of the Truthprint submission)}
+\author{Anonymous ACL Submission}
+\begin{document}
+\maketitle
+
+% Cross-reference bridge (prints nothing): labels of items kept in the main
+% paper, with their (unchanged) numbers, so refs from the moved appendices resolve.
+\makeatletter
+\begingroup
+\phantomsection\def\@currentlabel{P}\label{app:ablation}%
+\phantomsection\def\@currentlabel{L}\label{app:carrier}%
+\phantomsection\def\@currentlabel{W.1}\label{app:dependence}%
+\phantomsection\def\@currentlabel{F}\label{app:diagnostic}%
+\phantomsection\def\@currentlabel{W}\label{app:e2efpr}%
+\phantomsection\def\@currentlabel{I.1}\label{app:floor}%
+\phantomsection\def\@currentlabel{Y}\label{app:humanprotocol}%
+\phantomsection\def\@currentlabel{I}\label{app:lemmas}%
+\phantomsection\def\@currentlabel{V}\label{app:paired}%
+\phantomsection\def\@currentlabel{R}\label{app:pvsa}%
+\phantomsection\def\@currentlabel{X}\label{app:sametextdet}%
+\phantomsection\def\@currentlabel{O}\label{app:taxonomy}%
+\phantomsection\def\@currentlabel{1}\label{cor:boundary}%
+\phantomsection\def\@currentlabel{2}\label{cor:majority}%
+\phantomsection\def\@currentlabel{1}\label{eq:validremoval}%
+\phantomsection\def\@currentlabel{7}\label{eq:zscore}%
+\phantomsection\def\@currentlabel{1}\label{lem:additive}%
+\phantomsection\def\@currentlabel{2}\label{lem:bias}%
+\phantomsection\def\@currentlabel{3}\label{lem:tag}%
+\phantomsection\def\@currentlabel{6}\label{prop:cliff}%
+\phantomsection\def\@currentlabel{1}\label{prop:fidelity}%
+\phantomsection\def\@currentlabel{4}\label{prop:floor}%
+\phantomsection\def\@currentlabel{7}\label{sec:analysis}%
+\phantomsection\def\@currentlabel{8.6}\label{sec:baselines}%
+\phantomsection\def\@currentlabel{B}\label{sec:eval}%
+\phantomsection\def\@currentlabel{8.4}\label{sec:holdout}%
+\phantomsection\def\@currentlabel{A}\label{sec:impl}%
+\phantomsection\def\@currentlabel{5}\label{sec:ledger}%
+\phantomsection\def\@currentlabel{8.6}\label{sec:matched}%
+\phantomsection\def\@currentlabel{8.2}\label{sec:neural}%
+\phantomsection\def\@currentlabel{8.5}\label{sec:opendomain}%
+\phantomsection\def\@currentlabel{8.7}\label{sec:paraphrase}%
+\phantomsection\def\@currentlabel{8.3}\label{sec:provenance}%
+\phantomsection\def\@currentlabel{8.1}\label{sec:realmt}%
+\phantomsection\def\@currentlabel{2}\label{sec:relhash}%
+\phantomsection\def\@currentlabel{8.6}\label{sec:retrieval}%
+\phantomsection\def\@currentlabel{8.2}\label{sec:stage2}%
+\phantomsection\def\@currentlabel{64}\label{tab:blocknull}%
+\phantomsection\def\@currentlabel{59}\label{tab:e2ecandidates}%
+\phantomsection\def\@currentlabel{3}\label{tab:erasure}%
+\phantomsection\def\@currentlabel{15}\label{tab:fieldmatrix}%
+\phantomsection\def\@currentlabel{1}\label{tab:holdout}%
+\phantomsection\def\@currentlabel{4}\label{tab:matrix}%
+\phantomsection\def\@currentlabel{2}\label{tab:opendomain}%
+\phantomsection\def\@currentlabel{6}\label{tab:threatmodel}%
+\phantomsection\def\@currentlabel{5}\label{tab:w4real}%
+\endgroup
+\makeatother
+
+\noindent\emph{Supplementary appendix of the Truthprint submission.} This file contains the appendices of the paper that are stored in the folder \texttt{paper/\allowbreak appendix\_moved/} (main paper: \emph{Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation---A Closed-Domain Template Feasibility Study}). They are printed with the same appendix letters and table numbers as the full-length appendix (Tables~1--92): this supplement contains Tables~9--12, 21--23, 28--57 and 70--92 (Apps.~G, N, Q, T, U, Z), and every other numbered table is in the main PDF. Cross-references to items kept in the main paper (e.g.\ Tables or Assumptions) point to the main PDF through its label file. The source files of this appendix are \texttt{S1}--\texttt{S6} next to this file.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{App.~G} --- Reproducibility and Notation (\texttt{S1\_\allowbreak reproducibility\_\allowbreak and\_\allowbreak notation.tex}): Primitive instantiation (SHA-256 digest, HMAC tag, keyed carrier map, [96,48] GF(2) code, detector decision); notation-to-code map; pinned environment and model inventory; run-status and response-cache record; generator plural fix.
+  \item \textbf{App.~N} --- Practical Software Architecture (\texttt{S2\_\allowbreak practical\_\allowbreak software\_\allowbreak architecture.tex}): Prototype module layout plus an illustrative Python core data model and keyed-mapping skeleton (no measurements).
+  \item \textbf{App.~Q} --- Typed Predicate vs.\ Metric Proximity and the Contract Frontier (\texttt{S3\_\allowbreak typed\_\allowbreak predicate\_\allowbreak and\_\allowbreak contract\_\allowbreak frontier.tex}): Derived comparison (no new run) of metric proximity with the typed predicate: acceptance geometry, the contract frontier priced in specificity and robustness bits, and the open-domain failure dissection by field class.
+  \item \textbf{App.~T} --- Open-Domain Benchmark: Construction, Models, and Full Results (\texttt{S4\_\allowbreak open\_\allowbreak domain\_\allowbreak benchmark.tex}): 120-sentence open-domain benchmark: corpus, attack families and extractors; full result tables, including the independent open-weight extractor X5 (W4-B), contract entropy and the blinded 50-sentence verification sheet.
+  \item \textbf{App.~U} --- Evaluation Coverage (\texttt{S5\_\allowbreak evaluation\_\allowbreak coverage.tex}): Baselines, languages/domains, attacks and metrics; claim--evidence maps; positioning; same-stack baseline fidelity and comparator roles; official KGW arms (same-text, post-hoc delta=4.0, W6-A Wikipedia text) and the blocked official SemStamp record; full matched-FPR, same-text and paraphrase tables.
+  \item \textbf{App.~Z} --- Lexical-Overlap Audit and Failure Attribution (\texttt{S6\_\allowbreak lexical\_\allowbreak audit.tex}): Offline lexical-overlap audit; held-out/out-of-vocabulary protocol; scope clarifications; lexicon-dependence, dependence-validation, threshold and sentence-drop sweeps; estimator audit; primary-vs-W4 reconciliation; deterministic robust-hash baselines; MAC-ledger bounds; open-domain failure taxonomy; out-of-lexicon stress curves; artifact manifest and reproduction commands; pre-registered Wikipedia stress test: document-level null, block stress and contract ladder (Tables 87--89); open-domain reliability audit, TPH-001--050 human-validation returns and local verification-cost benchmark (Tables 90--92).
+\end{itemize}
+
+\appendix
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{6}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{8}\fi\ifcsname c@figure\endcsname\setcounter{figure}{2}\fi\ifcsname c@equation\endcsname\setcounter{equation}{2}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{5}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{0}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{1}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{0}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@remark\endcsname\setcounter{remark}{0}\fi\makeatother%
+\input{S1_reproducibility_and_notation}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{13}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{14}\fi\ifcsname c@figure\endcsname\setcounter{figure}{2}\fi\ifcsname c@equation\endcsname\setcounter{equation}{7}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{6}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{3}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{2}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{4}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@remark\endcsname\setcounter{remark}{1}\fi\makeatother%
+\input{S2_practical_software_architecture}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{16}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{20}\fi\ifcsname c@figure\endcsname\setcounter{figure}{2}\fi\ifcsname c@equation\endcsname\setcounter{equation}{7}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{6}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{3}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{2}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{4}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@remark\endcsname\setcounter{remark}{1}\fi\makeatother%
+\input{S3_typed_predicate_and_contract_frontier}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{19}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{27}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{7}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{6}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{3}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{2}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{4}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@remark\endcsname\setcounter{remark}{1}\fi\makeatother%
+\input{S4_open_domain_benchmark}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{20}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{1}\fi\ifcsname c@table\endcsname\setcounter{table}{36}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{7}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{6}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{3}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{2}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{4}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@remark\endcsname\setcounter{remark}{1}\fi\makeatother%
+\input{S5_evaluation_coverage}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{25}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{69}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{8}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{6}\fi\ifcsname c@lemma\endcsname\setcounter{lemma}{3}\fi\ifcsname c@corollary\endcsname\setcounter{corollary}{2}\fi\ifcsname c@assumption\endcsname\setcounter{assumption}{4}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@remark\endcsname\setcounter{remark}{1}\fi\makeatother%
+\input{S6_lexical_audit}
+
+\bibliography{references}
+\end{document}

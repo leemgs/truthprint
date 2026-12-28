@@ -1,0 +1,98 @@
+{
+  "note": "Monte-Carlo check of occupancy_pred (exact-occupancy block model) using S = round(1/f) uniform draws from the open-domain floors.",
+  "seed": 20261225,
+  "n_trials": 300000,
+  "cases": [
+    {
+      "contract": "cat4",
+      "s": 2,
+      "S": 116,
+      "occupancy_pred": 0.012904167989100629,
+      "simulated_iid_with_replacement": 0.013273333333333333,
+      "simulated_distinct_without_replacement": 0.0094,
+      "ratio_iid_over_pred": 1.0286082252295936,
+      "ratio_distinct_over_pred": 0.7284468094292954,
+      "z": 1.7915828177115243,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    },
+    {
+      "contract": "cat4",
+      "s": 4,
+      "S": 116,
+      "occupancy_pred": 0.08413035420900153,
+      "simulated_iid_with_replacement": 0.08374666666666666,
+      "simulated_distinct_without_replacement": 0.08120666666666666,
+      "ratio_iid_over_pred": 0.9954393685139886,
+      "ratio_distinct_over_pred": 0.9652481251288724,
+      "z": -0.7570858590932724,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    },
+    {
+      "contract": "cat4",
+      "s": 8,
+      "S": 116,
+      "occupancy_pred": 0.2419271908177517,
+      "simulated_iid_with_replacement": 0.24206666666666668,
+      "simulated_distinct_without_replacement": 0.24332333333333334,
+      "ratio_iid_over_pred": 1.0005765199374388,
+      "ratio_distinct_over_pred": 1.005770920213071,
+      "z": 0.17838644050259583,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    },
+    {
+      "contract": "cat6",
+      "s": 2,
+      "S": 815,
+      "occupancy_pred": 9.443323908179686e-06,
+      "simulated_iid_with_replacement": 2e-05,
+      "simulated_distinct_without_replacement": 0.0,
+      "ratio_iid_over_pred": 2.117898336906167,
+      "ratio_distinct_over_pred": 0.0,
+      "z": 1.8816005493275296,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    },
+    {
+      "contract": "cat6",
+      "s": 4,
+      "S": 815,
+      "occupancy_pred": 0.0022130838812221333,
+      "simulated_iid_with_replacement": 0.00248,
+      "simulated_distinct_without_replacement": 0.0022366666666666668,
+      "ratio_iid_over_pred": 1.1206082250395621,
+      "ratio_distinct_over_pred": 1.0106560739268096,
+      "z": 3.1111259161520524,
+      "n_trials": 300000,
+      "iid_matches_within_3se": false
+    },
+    {
+      "contract": "cat6",
+      "s": 8,
+      "S": 815,
+      "occupancy_pred": 0.038525935060100304,
+      "simulated_iid_with_replacement": 0.037893333333333334,
+      "simulated_distinct_without_replacement": 0.03868333333333333,
+      "ratio_iid_over_pred": 0.9835798475551569,
+      "ratio_distinct_over_pred": 1.0040855146795915,
+      "z": -1.8003030585021842,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    },
+    {
+      "contract": "core6",
+      "s": 8,
+      "S": 214820,
+      "occupancy_pred": 0.00014895117398330005,
+      "simulated_iid_with_replacement": 0.00012666666666666666,
+      "simulated_distinct_without_replacement": 0.00013333333333333334,
+      "ratio_iid_over_pred": 0.8503905224732781,
+      "ratio_distinct_over_pred": 0.8951479183929243,
+      "z": -1.0001705109372614,
+      "n_trials": 300000,
+      "iid_matches_within_3se": true
+    }
+  ]
+}

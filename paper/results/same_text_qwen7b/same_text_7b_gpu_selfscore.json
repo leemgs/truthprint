@@ -1,0 +1,771 @@
+{
+  "generator": "Qwen/Qwen2.5-7B-Instruct",
+  "translator": "facebook/nllb-200-distilled-600M",
+  "docs": 50,
+  "sentences": 800,
+  "protocol": {
+    "variants": [
+      "none",
+      "kgw",
+      "unigram",
+      "synthid"
+    ],
+    "kgw": {
+      "gamma": 0.25,
+      "delta": 2.0,
+      "key": 15485863
+    },
+    "unigram": {
+      "gamma": 0.25,
+      "delta": 2.0,
+      "key": 32452843,
+      "vocab": 152064,
+      "green_fraction": 0.25
+    },
+    "synthid": {
+      "ngram_len": 5,
+      "keys": "eval_same_text.SYNTHID_KEYS",
+      "detector": "mean g-value"
+    },
+    "fpr_levels": {
+      "1pct": 0.01,
+      "5pct": 0.05
+    },
+    "threshold_rule": "threshold_at_fpr: smallest t with P(null > t) <= fpr (order statistic of the unwatermarked null documents)",
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 13
+  },
+  "truthprint_valid_realization": [
+    1.0,
+    0.9952,
+    1.0
+  ],
+  "conditions": {
+    "clean": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5854,
+        "mean_pos": 1.2573,
+        "mean_null": 1.0392,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 3.3288,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 2.4377,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.24
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5388,
+        "mean_pos": -2.6313,
+        "mean_null": -2.76,
+        "tpr_above_max_null": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "threshold_fpr_1pct": -1.1008,
+        "tpr_at_1pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.14
+        ],
+        "threshold_fpr_5pct": -1.2461,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.22
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5522,
+        "mean_pos": 0.5043,
+        "mean_null": 0.5033,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 0.5155,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 0.512,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.2
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9287,
+          1.0
+        ],
+        "sentence_authentication": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    },
+    "ko": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4804,
+        "mean_pos": -0.2163,
+        "mean_null": -0.1544,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 1.9791,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.08
+        ],
+        "threshold_fpr_5pct": 1.1097,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.16
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5234,
+        "mean_pos": 0.1427,
+        "mean_null": 0.1002,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 1.5662,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.12
+        ],
+        "threshold_fpr_5pct": 1.1091,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.18
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.62,
+        "mean_pos": 0.5032,
+        "mean_null": 0.5016,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 0.5115,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.16
+        ],
+        "threshold_fpr_5pct": 0.5077,
+        "tpr_at_5pct_fpr": [
+          0.08,
+          0.0315,
+          0.1884
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.28
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.96,
+          0.8654,
+          0.989
+        ],
+        "sentence_authentication": [
+          0.6538,
+          0.6201,
+          0.6859
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    },
+    "ar": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5006,
+        "mean_pos": -0.2705,
+        "mean_null": -0.2662,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 1.4986,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.08
+        ],
+        "threshold_fpr_5pct": 1.068,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.14
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4362,
+        "mean_pos": 3.9707,
+        "mean_null": 4.1443,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 6.1653,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.08
+        ],
+        "threshold_fpr_5pct": 5.28,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.12
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5174,
+        "mean_pos": 0.5006,
+        "mean_null": 0.5003,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 0.511,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.14
+        ],
+        "threshold_fpr_5pct": 0.5065,
+        "tpr_at_5pct_fpr": [
+          0.08,
+          0.0315,
+          0.1884
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.2
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.86,
+          0.7381,
+          0.9305
+        ],
+        "sentence_authentication": [
+          0.5875,
+          0.553,
+          0.6211
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    },
+    "de": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4888,
+        "mean_pos": 2.3178,
+        "mean_null": 2.3224,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 4.2809,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 3.8188,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.18
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.5024,
+        "mean_pos": 6.0074,
+        "mean_null": 6.0097,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 7.5588,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.12
+        ],
+        "threshold_fpr_5pct": 7.1307,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.2
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4998,
+        "mean_pos": 0.5004,
+        "mean_null": 0.5005,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 0.5132,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 0.5103,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.16
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9287,
+          1.0
+        ],
+        "sentence_authentication": [
+          0.8087,
+          0.78,
+          0.8345
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    },
+    "zh": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4632,
+        "mean_pos": -1.0508,
+        "mean_null": -0.9327,
+        "tpr_above_max_null": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "threshold_fpr_1pct": 0.668,
+        "tpr_at_1pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.08
+        ],
+        "threshold_fpr_5pct": 0.433,
+        "tpr_at_5pct_fpr": [
+          0.0,
+          0.0,
+          0.0713
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.14
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.483,
+        "mean_pos": -3.7463,
+        "mean_null": -3.7084,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": -2.319,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.08
+        ],
+        "threshold_fpr_5pct": -2.581,
+        "tpr_at_5pct_fpr": [
+          0.04,
+          0.011,
+          0.1346
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.18
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4834,
+        "mean_pos": 0.4954,
+        "mean_null": 0.4957,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 0.51,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.12
+        ],
+        "threshold_fpr_5pct": 0.5055,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.18
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          0.96,
+          0.8654,
+          0.989
+        ],
+        "sentence_authentication": [
+          0.6488,
+          0.615,
+          0.681
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    },
+    "hi": {
+      "KGW": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4866,
+        "mean_pos": 0.5744,
+        "mean_null": 0.5957,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 2.3235,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 1.693,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.2
+        ]
+      },
+      "Unigram": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.4616,
+        "mean_pos": -3.6212,
+        "mean_null": -3.5329,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": -1.955,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.12
+        ],
+        "threshold_fpr_5pct": -2.3238,
+        "tpr_at_5pct_fpr": [
+          0.08,
+          0.0315,
+          0.1884
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.18
+        ]
+      },
+      "SynthID-Text": {
+        "n_pos": 50,
+        "n_null": 50,
+        "roc_auc": 0.483,
+        "mean_pos": 0.4939,
+        "mean_null": 0.4942,
+        "tpr_above_max_null": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "threshold_fpr_1pct": 0.4992,
+        "tpr_at_1pct_fpr": [
+          0.02,
+          0.0035,
+          0.105
+        ],
+        "empirical_fpr_1pct": 0.0,
+        "tpr_at_1pct_fpr_joint_ci": [
+          0.0,
+          0.1
+        ],
+        "threshold_fpr_5pct": 0.4979,
+        "tpr_at_5pct_fpr": [
+          0.06,
+          0.0206,
+          0.1622
+        ],
+        "empirical_fpr_5pct": 0.04,
+        "tpr_at_5pct_fpr_joint_ci": [
+          0.0,
+          0.16
+        ]
+      },
+      "Truthprint (core6)": {
+        "document_attribution": [
+          1.0,
+          0.9287,
+          1.0
+        ],
+        "sentence_authentication": [
+          0.845,
+          0.8183,
+          0.8684
+        ],
+        "docs_with_false_attribution": [
+          0.0,
+          0.0,
+          0.0713
+        ]
+      }
+    }
+  }
+}

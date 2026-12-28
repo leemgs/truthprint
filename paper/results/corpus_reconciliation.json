@@ -1,0 +1,1546 @@
+{
+  "primary": {
+    "n_docs": 50,
+    "n_sent": 800,
+    "n_translations": 4800,
+    "doc_ids": [
+      "D0001",
+      "D0002",
+      "...",
+      "D0050"
+    ],
+    "contracts": {
+      "cat4": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 745,
+            "sentence_n": 800,
+            "sentence_tpr": 0.93125,
+            "sentence_ci": [
+              0.911576,
+              0.946802
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "ko": {
+            "sentence_pass": 774,
+            "sentence_n": 800,
+            "sentence_tpr": 0.9675,
+            "sentence_ci": [
+              0.952806,
+              0.977726
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "hi": {
+            "sentence_pass": 773,
+            "sentence_n": 800,
+            "sentence_tpr": 0.96625,
+            "sentence_ci": [
+              0.951341,
+              0.976703
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 713,
+            "sentence_n": 800,
+            "sentence_tpr": 0.89125,
+            "sentence_ci": [
+              0.867777,
+              0.910983
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "ar": {
+            "sentence_pass": 611,
+            "sentence_n": 800,
+            "sentence_tpr": 0.76375,
+            "sentence_ci": [
+              0.733098,
+              0.791881
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "de": {
+            "sentence_pass": 790,
+            "sentence_n": 800,
+            "sentence_tpr": 0.9875,
+            "sentence_ci": [
+              0.977144,
+              0.993196
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.76375,
+          0.9875
+        ],
+        "doc_attr_range": [
+          1.0,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.917917
+      },
+      "cat6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 445,
+            "sentence_n": 800,
+            "sentence_tpr": 0.55625,
+            "sentence_ci": [
+              0.521635,
+              0.590328
+            ],
+            "doc_pass": 38,
+            "doc_n": 50,
+            "doc_attr": 0.76,
+            "doc_ci": [
+              0.625873,
+              0.857026
+            ]
+          },
+          "ko": {
+            "sentence_pass": 488,
+            "sentence_n": 800,
+            "sentence_tpr": 0.61,
+            "sentence_ci": [
+              0.575752,
+              0.643196
+            ],
+            "doc_pass": 45,
+            "doc_n": 50,
+            "doc_attr": 0.9,
+            "doc_ci": [
+              0.786398,
+              0.956524
+            ]
+          },
+          "hi": {
+            "sentence_pass": 702,
+            "sentence_n": 800,
+            "sentence_tpr": 0.8775,
+            "sentence_ci": [
+              0.852959,
+              0.898433
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 406,
+            "sentence_n": 800,
+            "sentence_tpr": 0.5075,
+            "sentence_ci": [
+              0.472903,
+              0.542025
+            ],
+            "doc_pass": 34,
+            "doc_n": 50,
+            "doc_attr": 0.68,
+            "doc_ci": [
+              0.541897,
+              0.792418
+            ]
+          },
+          "ar": {
+            "sentence_pass": 607,
+            "sentence_n": 800,
+            "sentence_tpr": 0.75875,
+            "sentence_ci": [
+              0.727911,
+              0.787116
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "de": {
+            "sentence_pass": 608,
+            "sentence_n": 800,
+            "sentence_tpr": 0.76,
+            "sentence_ci": [
+              0.729207,
+              0.788308
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.5075,
+          0.8775
+        ],
+        "doc_attr_range": [
+          0.68,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.678333
+      },
+      "core6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 576,
+            "sentence_n": 800,
+            "sentence_tpr": 0.72,
+            "sentence_ci": [
+              0.687892,
+              0.750005
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          },
+          "ko": {
+            "sentence_pass": 547,
+            "sentence_n": 800,
+            "sentence_tpr": 0.68375,
+            "sentence_ci": [
+              0.650714,
+              0.71503
+            ],
+            "doc_pass": 47,
+            "doc_n": 50,
+            "doc_attr": 0.94,
+            "doc_ci": [
+              0.837829,
+              0.979385
+            ]
+          },
+          "hi": {
+            "sentence_pass": 721,
+            "sentence_n": 800,
+            "sentence_tpr": 0.90125,
+            "sentence_ci": [
+              0.87862,
+              0.920045
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 533,
+            "sentence_n": 800,
+            "sentence_tpr": 0.66625,
+            "sentence_ci": [
+              0.632848,
+              0.698063
+            ],
+            "doc_pass": 47,
+            "doc_n": 50,
+            "doc_attr": 0.94,
+            "doc_ci": [
+              0.837829,
+              0.979385
+            ]
+          },
+          "ar": {
+            "sentence_pass": 495,
+            "sentence_n": 800,
+            "sentence_tpr": 0.61875,
+            "sentence_ci": [
+              0.584602,
+              0.651763
+            ],
+            "doc_pass": 45,
+            "doc_n": 50,
+            "doc_attr": 0.9,
+            "doc_ci": [
+              0.786398,
+              0.956524
+            ]
+          },
+          "de": {
+            "sentence_pass": 680,
+            "sentence_n": 800,
+            "sentence_tpr": 0.85,
+            "sentence_ci": [
+              0.823587,
+              0.873068
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.61875,
+          0.90125
+        ],
+        "doc_attr_range": [
+          0.9,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.74
+      },
+      "robust7": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 454,
+            "sentence_n": 800,
+            "sentence_tpr": 0.5675,
+            "sentence_ci": [
+              0.532928,
+              0.601427
+            ],
+            "doc_pass": 41,
+            "doc_n": 50,
+            "doc_attr": 0.82,
+            "doc_ci": [
+              0.692039,
+              0.902298
+            ]
+          },
+          "ko": {
+            "sentence_pass": 430,
+            "sentence_n": 800,
+            "sentence_tpr": 0.5375,
+            "sentence_ci": [
+              0.502853,
+              0.571789
+            ],
+            "doc_pass": 35,
+            "doc_n": 50,
+            "doc_attr": 0.7,
+            "doc_ci": [
+              0.562496,
+              0.808964
+            ]
+          },
+          "hi": {
+            "sentence_pass": 715,
+            "sentence_n": 800,
+            "sentence_tpr": 0.89375,
+            "sentence_ci": [
+              0.870483,
+              0.913254
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 432,
+            "sentence_n": 800,
+            "sentence_tpr": 0.54,
+            "sentence_ci": [
+              0.505354,
+              0.574263
+            ],
+            "doc_pass": 36,
+            "doc_n": 50,
+            "doc_attr": 0.72,
+            "doc_ci": [
+              0.583349,
+              0.825258
+            ]
+          },
+          "ar": {
+            "sentence_pass": 493,
+            "sentence_n": 800,
+            "sentence_tpr": 0.61625,
+            "sentence_ci": [
+              0.582072,
+              0.649317
+            ],
+            "doc_pass": 45,
+            "doc_n": 50,
+            "doc_attr": 0.9,
+            "doc_ci": [
+              0.786398,
+              0.956524
+            ]
+          },
+          "de": {
+            "sentence_pass": 528,
+            "sentence_n": 800,
+            "sentence_tpr": 0.66,
+            "sentence_ci": [
+              0.626479,
+              0.691992
+            ],
+            "doc_pass": 47,
+            "doc_n": 50,
+            "doc_attr": 0.94,
+            "doc_ci": [
+              0.837829,
+              0.979385
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.5375,
+          0.89375
+        ],
+        "doc_attr_range": [
+          0.7,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.635833
+      },
+      "full9": {
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 306,
+            "sentence_n": 800,
+            "sentence_tpr": 0.3825,
+            "sentence_ci": [
+              0.34946,
+              0.416663
+            ],
+            "doc_pass": 14,
+            "doc_n": 50,
+            "doc_attr": 0.28,
+            "doc_ci": [
+              0.174742,
+              0.416651
+            ]
+          },
+          "ko": {
+            "sentence_pass": 333,
+            "sentence_n": 800,
+            "sentence_tpr": 0.41625,
+            "sentence_ci": [
+              0.382571,
+              0.450729
+            ],
+            "doc_pass": 16,
+            "doc_n": 50,
+            "doc_attr": 0.32,
+            "doc_ci": [
+              0.207582,
+              0.458103
+            ]
+          },
+          "hi": {
+            "sentence_pass": 555,
+            "sentence_n": 800,
+            "sentence_tpr": 0.69375,
+            "sentence_ci": [
+              0.660946,
+              0.724702
+            ],
+            "doc_pass": 47,
+            "doc_n": 50,
+            "doc_attr": 0.94,
+            "doc_ci": [
+              0.837829,
+              0.979385
+            ]
+          },
+          "zh": {
+            "sentence_pass": 260,
+            "sentence_n": 800,
+            "sentence_tpr": 0.325,
+            "sentence_ci": [
+              0.293447,
+              0.358226
+            ],
+            "doc_pass": 4,
+            "doc_n": 50,
+            "doc_attr": 0.08,
+            "doc_ci": [
+              0.03155,
+              0.188382
+            ]
+          },
+          "ar": {
+            "sentence_pass": 205,
+            "sentence_n": 800,
+            "sentence_tpr": 0.25625,
+            "sentence_ci": [
+              0.227213,
+              0.287617
+            ],
+            "doc_pass": 1,
+            "doc_n": 50,
+            "doc_attr": 0.02,
+            "doc_ci": [
+              0.003539,
+              0.104954
+            ]
+          },
+          "de": {
+            "sentence_pass": 527,
+            "sentence_n": 800,
+            "sentence_tpr": 0.65875,
+            "sentence_ci": [
+              0.625206,
+              0.690776
+            ],
+            "doc_pass": 47,
+            "doc_n": 50,
+            "doc_attr": 0.94,
+            "doc_ci": [
+              0.837829,
+              0.979385
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.25625,
+          0.69375
+        ],
+        "doc_attr_range": [
+          0.02,
+          0.94
+        ],
+        "mean_sentence_tpr": 0.455417
+      }
+    },
+    "committed_check": {
+      "file": "provenance_realmt.json",
+      "max_abs_diff": 0.0,
+      "matches": true
+    }
+  },
+  "secondary_w4": {
+    "n_docs": 50,
+    "n_sent": 800,
+    "n_translations": 4800,
+    "doc_ids": [
+      "D0000",
+      "D0001",
+      "...",
+      "D0049"
+    ],
+    "contracts": {
+      "cat4": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 772,
+            "sentence_n": 800,
+            "sentence_tpr": 0.965,
+            "sentence_ci": [
+              0.94988,
+              0.975675
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "ko": {
+            "sentence_pass": 756,
+            "sentence_n": 800,
+            "sentence_tpr": 0.945,
+            "sentence_ci": [
+              0.92697,
+              0.958776
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "hi": {
+            "sentence_pass": 798,
+            "sentence_n": 800,
+            "sentence_tpr": 0.9975,
+            "sentence_ci": [
+              0.990931,
+              0.999314
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 656,
+            "sentence_n": 800,
+            "sentence_tpr": 0.82,
+            "sentence_ci": [
+              0.791868,
+              0.845073
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "ar": {
+            "sentence_pass": 557,
+            "sentence_n": 800,
+            "sentence_tpr": 0.69625,
+            "sentence_ci": [
+              0.663507,
+              0.727117
+            ],
+            "doc_pass": 48,
+            "doc_n": 50,
+            "doc_attr": 0.96,
+            "doc_ci": [
+              0.865399,
+              0.988961
+            ]
+          },
+          "de": {
+            "sentence_pass": 795,
+            "sentence_n": 800,
+            "sentence_tpr": 0.99375,
+            "sentence_ci": [
+              0.985453,
+              0.997328
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.69625,
+          0.9975
+        ],
+        "doc_attr_range": [
+          0.96,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.902917
+      },
+      "cat6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 620,
+            "sentence_n": 800,
+            "sentence_tpr": 0.775,
+            "sentence_ci": [
+              0.744789,
+              0.802583
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          },
+          "ko": {
+            "sentence_pass": 662,
+            "sentence_n": 800,
+            "sentence_tpr": 0.8275,
+            "sentence_ci": [
+              0.79977,
+              0.8521
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "hi": {
+            "sentence_pass": 794,
+            "sentence_n": 800,
+            "sentence_tpr": 0.9925,
+            "sentence_ci": [
+              0.983735,
+              0.996558
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 551,
+            "sentence_n": 800,
+            "sentence_tpr": 0.68875,
+            "sentence_ci": [
+              0.655828,
+              0.719868
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          },
+          "ar": {
+            "sentence_pass": 546,
+            "sentence_n": 800,
+            "sentence_tpr": 0.6825,
+            "sentence_ci": [
+              0.649436,
+              0.71382
+            ],
+            "doc_pass": 48,
+            "doc_n": 50,
+            "doc_attr": 0.96,
+            "doc_ci": [
+              0.865399,
+              0.988961
+            ]
+          },
+          "de": {
+            "sentence_pass": 667,
+            "sentence_n": 800,
+            "sentence_tpr": 0.83375,
+            "sentence_ci": [
+              0.806368,
+              0.857942
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.6825,
+          0.9925
+        ],
+        "doc_attr_range": [
+          0.96,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.8
+      },
+      "core6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 633,
+            "sentence_n": 800,
+            "sentence_tpr": 0.79125,
+            "sentence_ci": [
+              0.761728,
+              0.817988
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "ko": {
+            "sentence_pass": 598,
+            "sentence_n": 800,
+            "sentence_tpr": 0.7475,
+            "sentence_ci": [
+              0.716261,
+              0.776374
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "hi": {
+            "sentence_pass": 764,
+            "sentence_n": 800,
+            "sentence_tpr": 0.955,
+            "sentence_ci": [
+              0.938331,
+              0.96732
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 492,
+            "sentence_n": 800,
+            "sentence_tpr": 0.615,
+            "sentence_ci": [
+              0.580808,
+              0.648093
+            ],
+            "doc_pass": 44,
+            "doc_n": 50,
+            "doc_attr": 0.88,
+            "doc_ci": [
+              0.761952,
+              0.943824
+            ]
+          },
+          "ar": {
+            "sentence_pass": 433,
+            "sentence_n": 800,
+            "sentence_tpr": 0.54125,
+            "sentence_ci": [
+              0.506605,
+              0.5755
+            ],
+            "doc_pass": 33,
+            "doc_n": 50,
+            "doc_attr": 0.66,
+            "doc_ci": [
+              0.521538,
+              0.775631
+            ]
+          },
+          "de": {
+            "sentence_pass": 661,
+            "sentence_n": 800,
+            "sentence_tpr": 0.82625,
+            "sentence_ci": [
+              0.798452,
+              0.85093
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.54125,
+          0.955
+        ],
+        "doc_attr_range": [
+          0.66,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.746042
+      },
+      "robust7": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 512,
+            "sentence_n": 800,
+            "sentence_tpr": 0.64,
+            "sentence_ci": [
+              0.606142,
+              0.67252
+            ],
+            "doc_pass": 48,
+            "doc_n": 50,
+            "doc_attr": 0.96,
+            "doc_ci": [
+              0.865399,
+              0.988961
+            ]
+          },
+          "ko": {
+            "sentence_pass": 512,
+            "sentence_n": 800,
+            "sentence_tpr": 0.64,
+            "sentence_ci": [
+              0.606142,
+              0.67252
+            ],
+            "doc_pass": 48,
+            "doc_n": 50,
+            "doc_attr": 0.96,
+            "doc_ci": [
+              0.865399,
+              0.988961
+            ]
+          },
+          "hi": {
+            "sentence_pass": 763,
+            "sentence_n": 800,
+            "sentence_tpr": 0.95375,
+            "sentence_ci": [
+              0.936902,
+              0.966262
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 425,
+            "sentence_n": 800,
+            "sentence_tpr": 0.53125,
+            "sentence_ci": [
+              0.496603,
+              0.565598
+            ],
+            "doc_pass": 35,
+            "doc_n": 50,
+            "doc_attr": 0.7,
+            "doc_ci": [
+              0.562496,
+              0.808964
+            ]
+          },
+          "ar": {
+            "sentence_pass": 429,
+            "sentence_n": 800,
+            "sentence_tpr": 0.53625,
+            "sentence_ci": [
+              0.501603,
+              0.570551
+            ],
+            "doc_pass": 33,
+            "doc_n": 50,
+            "doc_attr": 0.66,
+            "doc_ci": [
+              0.521538,
+              0.775631
+            ]
+          },
+          "de": {
+            "sentence_pass": 558,
+            "sentence_n": 800,
+            "sentence_tpr": 0.6975,
+            "sentence_ci": [
+              0.664788,
+              0.728324
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.53125,
+          0.95375
+        ],
+        "doc_attr_range": [
+          0.66,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.666458
+      },
+      "full9": {
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "conditions": {
+          "rt": {
+            "sentence_pass": 421,
+            "sentence_n": 800,
+            "sentence_tpr": 0.52625,
+            "sentence_ci": [
+              0.491607,
+              0.560642
+            ],
+            "doc_pass": 36,
+            "doc_n": 50,
+            "doc_attr": 0.72,
+            "doc_ci": [
+              0.583349,
+              0.825258
+            ]
+          },
+          "ko": {
+            "sentence_pass": 494,
+            "sentence_n": 800,
+            "sentence_tpr": 0.6175,
+            "sentence_ci": [
+              0.583337,
+              0.65054
+            ],
+            "doc_pass": 44,
+            "doc_n": 50,
+            "doc_attr": 0.88,
+            "doc_ci": [
+              0.761952,
+              0.943824
+            ]
+          },
+          "hi": {
+            "sentence_pass": 631,
+            "sentence_n": 800,
+            "sentence_tpr": 0.78875,
+            "sentence_ci": [
+              0.759118,
+              0.815622
+            ],
+            "doc_pass": 50,
+            "doc_n": 50,
+            "doc_attr": 1.0,
+            "doc_ci": [
+              0.928652,
+              1.0
+            ]
+          },
+          "zh": {
+            "sentence_pass": 369,
+            "sentence_n": 800,
+            "sentence_tpr": 0.46125,
+            "sentence_ci": [
+              0.426974,
+              0.495896
+            ],
+            "doc_pass": 23,
+            "doc_n": 50,
+            "doc_attr": 0.46,
+            "doc_ci": [
+              0.329697,
+              0.596011
+            ]
+          },
+          "ar": {
+            "sentence_pass": 174,
+            "sentence_n": 800,
+            "sentence_tpr": 0.2175,
+            "sentence_ci": [
+              0.190299,
+              0.247401
+            ],
+            "doc_pass": 1,
+            "doc_n": 50,
+            "doc_attr": 0.02,
+            "doc_ci": [
+              0.003539,
+              0.104954
+            ]
+          },
+          "de": {
+            "sentence_pass": 555,
+            "sentence_n": 800,
+            "sentence_tpr": 0.69375,
+            "sentence_ci": [
+              0.660946,
+              0.724702
+            ],
+            "doc_pass": 49,
+            "doc_n": 50,
+            "doc_attr": 0.98,
+            "doc_ci": [
+              0.895046,
+              0.996461
+            ]
+          }
+        },
+        "sentence_tpr_range": [
+          0.2175,
+          0.78875
+        ],
+        "doc_attr_range": [
+          0.02,
+          1.0
+        ],
+        "mean_sentence_tpr": 0.550833
+      }
+    },
+    "committed_check": {
+      "file": "w4_kaggle_gpu/provenance.json",
+      "max_abs_diff": 0.0,
+      "matches": true
+    }
+  },
+  "overlap": {
+    "primary_doc_ids": [
+      "D0001",
+      "D0002",
+      "D0050"
+    ],
+    "secondary_doc_ids": [
+      "D0000",
+      "D0001",
+      "D0049"
+    ],
+    "shared_doc_fact_sets": 0,
+    "shared_source_sentences": 0,
+    "shared_translation_outputs": 11,
+    "primary_translations": 4800,
+    "secondary_translations": 4800
+  },
+  "comparison_secondary_minus_primary": {
+    "cat4": {
+      "rt": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.93125,
+        "secondary_sent": 0.965,
+        "diff_sent": 0.03375,
+        "fisher_sent_p": 0.00316018
+      },
+      "ko": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.9675,
+        "secondary_sent": 0.945,
+        "diff_sent": -0.0225,
+        "fisher_sent_p": 0.03702544
+      },
+      "hi": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.96625,
+        "secondary_sent": 0.9975,
+        "diff_sent": 0.03125,
+        "fisher_sent_p": 1.34e-06
+      },
+      "zh": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.89125,
+        "secondary_sent": 0.82,
+        "diff_sent": -0.07125,
+        "fisher_sent_p": 6.352e-05
+      },
+      "ar": {
+        "primary_doc": 1.0,
+        "secondary_doc": 0.96,
+        "diff_doc": -0.04,
+        "fisher_doc_p": 0.494949,
+        "primary_sent": 0.76375,
+        "secondary_sent": 0.69625,
+        "diff_sent": -0.0675,
+        "fisher_sent_p": 0.00281667
+      },
+      "de": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.9875,
+        "secondary_sent": 0.99375,
+        "diff_sent": 0.00625,
+        "fisher_sent_p": 0.29945664
+      }
+    },
+    "cat6": {
+      "rt": {
+        "primary_doc": 0.76,
+        "secondary_doc": 0.98,
+        "diff_doc": 0.22,
+        "fisher_doc_p": 0.001807,
+        "primary_sent": 0.55625,
+        "secondary_sent": 0.775,
+        "diff_sent": 0.21875,
+        "fisher_sent_p": 0.0
+      },
+      "ko": {
+        "primary_doc": 0.9,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.1,
+        "fisher_doc_p": 0.056284,
+        "primary_sent": 0.61,
+        "secondary_sent": 0.8275,
+        "diff_sent": 0.2175,
+        "fisher_sent_p": 0.0
+      },
+      "hi": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.8775,
+        "secondary_sent": 0.9925,
+        "diff_sent": 0.115,
+        "fisher_sent_p": 0.0
+      },
+      "zh": {
+        "primary_doc": 0.68,
+        "secondary_doc": 0.98,
+        "diff_doc": 0.3,
+        "fisher_doc_p": 7.7e-05,
+        "primary_sent": 0.5075,
+        "secondary_sent": 0.68875,
+        "diff_sent": 0.18125,
+        "fisher_sent_p": 0.0
+      },
+      "ar": {
+        "primary_doc": 1.0,
+        "secondary_doc": 0.96,
+        "diff_doc": -0.04,
+        "fisher_doc_p": 0.494949,
+        "primary_sent": 0.75875,
+        "secondary_sent": 0.6825,
+        "diff_sent": -0.07625,
+        "fisher_sent_p": 0.00081822
+      },
+      "de": {
+        "primary_doc": 0.98,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.02,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.76,
+        "secondary_sent": 0.83375,
+        "diff_sent": 0.07375,
+        "fisher_sent_p": 0.00030468
+      }
+    },
+    "core6": {
+      "rt": {
+        "primary_doc": 0.98,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.02,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.72,
+        "secondary_sent": 0.79125,
+        "diff_sent": 0.07125,
+        "fisher_sent_p": 0.00110655
+      },
+      "ko": {
+        "primary_doc": 0.94,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.06,
+        "fisher_doc_p": 0.242424,
+        "primary_sent": 0.68375,
+        "secondary_sent": 0.7475,
+        "diff_sent": 0.06375,
+        "fisher_sent_p": 0.00555838
+      },
+      "hi": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.90125,
+        "secondary_sent": 0.955,
+        "diff_sent": 0.05375,
+        "fisher_sent_p": 4.012e-05
+      },
+      "zh": {
+        "primary_doc": 0.94,
+        "secondary_doc": 0.88,
+        "diff_doc": -0.06,
+        "fisher_doc_p": 0.486971,
+        "primary_sent": 0.66625,
+        "secondary_sent": 0.615,
+        "diff_sent": -0.05125,
+        "fisher_sent_p": 0.0371043
+      },
+      "ar": {
+        "primary_doc": 0.9,
+        "secondary_doc": 0.66,
+        "diff_doc": -0.24,
+        "fisher_doc_p": 0.007005,
+        "primary_sent": 0.61875,
+        "secondary_sent": 0.54125,
+        "diff_sent": -0.0775,
+        "fisher_sent_p": 0.00199263
+      },
+      "de": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.85,
+        "secondary_sent": 0.82625,
+        "diff_sent": -0.02375,
+        "fisher_sent_p": 0.22176599
+      }
+    },
+    "robust7": {
+      "rt": {
+        "primary_doc": 0.82,
+        "secondary_doc": 0.96,
+        "diff_doc": 0.14,
+        "fisher_doc_p": 0.051121,
+        "primary_sent": 0.5675,
+        "secondary_sent": 0.64,
+        "diff_sent": 0.0725,
+        "fisher_sent_p": 0.00355969
+      },
+      "ko": {
+        "primary_doc": 0.7,
+        "secondary_doc": 0.96,
+        "diff_doc": 0.26,
+        "fisher_doc_p": 0.000906,
+        "primary_sent": 0.5375,
+        "secondary_sent": 0.64,
+        "diff_sent": 0.1025,
+        "fisher_sent_p": 3.801e-05
+      },
+      "hi": {
+        "primary_doc": 1.0,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.89375,
+        "secondary_sent": 0.95375,
+        "diff_sent": 0.06,
+        "fisher_sent_p": 7.53e-06
+      },
+      "zh": {
+        "primary_doc": 0.72,
+        "secondary_doc": 0.7,
+        "diff_doc": -0.02,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.54,
+        "secondary_sent": 0.53125,
+        "diff_sent": -0.00875,
+        "fisher_sent_p": 0.7636053
+      },
+      "ar": {
+        "primary_doc": 0.9,
+        "secondary_doc": 0.66,
+        "diff_doc": -0.24,
+        "fisher_doc_p": 0.007005,
+        "primary_sent": 0.61625,
+        "secondary_sent": 0.53625,
+        "diff_sent": -0.08,
+        "fisher_sent_p": 0.00142791
+      },
+      "de": {
+        "primary_doc": 0.94,
+        "secondary_doc": 0.98,
+        "diff_doc": 0.04,
+        "fisher_doc_p": 0.617307,
+        "primary_sent": 0.66,
+        "secondary_sent": 0.6975,
+        "diff_sent": 0.0375,
+        "fisher_sent_p": 0.12047392
+      }
+    },
+    "full9": {
+      "rt": {
+        "primary_doc": 0.28,
+        "secondary_doc": 0.72,
+        "diff_doc": 0.44,
+        "fisher_doc_p": 2e-05,
+        "primary_sent": 0.3825,
+        "secondary_sent": 0.52625,
+        "diff_sent": 0.14375,
+        "fisher_sent_p": 1e-08
+      },
+      "ko": {
+        "primary_doc": 0.32,
+        "secondary_doc": 0.88,
+        "diff_doc": 0.56,
+        "fisher_doc_p": 0.0,
+        "primary_sent": 0.41625,
+        "secondary_sent": 0.6175,
+        "diff_sent": 0.20125,
+        "fisher_sent_p": 0.0
+      },
+      "hi": {
+        "primary_doc": 0.94,
+        "secondary_doc": 1.0,
+        "diff_doc": 0.06,
+        "fisher_doc_p": 0.242424,
+        "primary_sent": 0.69375,
+        "secondary_sent": 0.78875,
+        "diff_sent": 0.095,
+        "fisher_sent_p": 1.787e-05
+      },
+      "zh": {
+        "primary_doc": 0.08,
+        "secondary_doc": 0.46,
+        "diff_doc": 0.38,
+        "fisher_doc_p": 2.9e-05,
+        "primary_sent": 0.325,
+        "secondary_sent": 0.46125,
+        "diff_sent": 0.13625,
+        "fisher_sent_p": 3e-08
+      },
+      "ar": {
+        "primary_doc": 0.02,
+        "secondary_doc": 0.02,
+        "diff_doc": 0.0,
+        "fisher_doc_p": 1.0,
+        "primary_sent": 0.25625,
+        "secondary_sent": 0.2175,
+        "diff_sent": -0.03875,
+        "fisher_sent_p": 0.07764574
+      },
+      "de": {
+        "primary_doc": 0.94,
+        "secondary_doc": 0.98,
+        "diff_doc": 0.04,
+        "fisher_doc_p": 0.617307,
+        "primary_sent": 0.65875,
+        "secondary_sent": 0.69375,
+        "diff_sent": 0.035,
+        "fisher_sent_p": 0.14909806
+      }
+    }
+  },
+  "notes": {
+    "primary": "realmt_b2 = main paper corpus (Secs. 8.1-8.4; seed 20260924, plural-fixed; doc ids D0001-D0050)",
+    "secondary": "w4_kaggle_gpu = W4 Kaggle GPU run same-run provenance for Table 6 (notebook generator random.Random(20); doc ids D0000-D0049; independent draw)",
+    "evaluator": "identical frozen Stage-2 six-language lexicon, identical contract field lists, identical >=8/16 document rule"
+  }
+}

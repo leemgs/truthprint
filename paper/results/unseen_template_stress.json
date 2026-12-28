@@ -1,0 +1,326 @@
+{
+  "n_facts": 800,
+  "levels": [
+    "frozen",
+    "surface",
+    "canonical",
+    "extended",
+    "multilingual_ext"
+  ],
+  "templates": {
+    "seen_template": {
+      "frozen": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "core6_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "full9_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 1.0,
+          "24 hours prior": 1.0,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "surface": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "core6_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "full9_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 1.0,
+          "24 hours prior": 1.0,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "canonical": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "core6_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "full9_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 1.0,
+          "24 hours prior": 1.0,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "extended": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "core6_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "full9_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 1.0,
+          "24 hours prior": 1.0,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "multilingual_ext": {
+        "field_recovery": {
+          "agent": 1.0,
+          "patient": 1.0,
+          "predicate": 1.0,
+          "polarity": 1.0,
+          "quantity": 1.0,
+          "time_dir": 1.0,
+          "modality": 1.0,
+          "attribution": 1.0,
+          "causation": 1.0
+        },
+        "core6_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "full9_exact": [
+          1.0,
+          0.9952,
+          1.0
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 1.0,
+          "24 hours prior": 1.0,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      }
+    },
+    "unseen_template": {
+      "frozen": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 0.795,
+          "time_dir": 0.0,
+          "modality": 0.33,
+          "attribution": 0.3362,
+          "causation": 0.3225
+        },
+        "core6_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "full9_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 0.3778,
+          "24 hours prior": 0.4286,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "surface": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 0.795,
+          "time_dir": 0.0,
+          "modality": 0.33,
+          "attribution": 0.3362,
+          "causation": 0.3225
+        },
+        "core6_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "full9_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 0.3778,
+          "24 hours prior": 0.4286,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "canonical": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 0.795,
+          "time_dir": 0.0,
+          "modality": 0.33,
+          "attribution": 0.3362,
+          "causation": 0.3225
+        },
+        "core6_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "full9_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 0.3778,
+          "24 hours prior": 0.4286,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "extended": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 0.795,
+          "time_dir": 0.0,
+          "modality": 0.33,
+          "attribution": 0.3362,
+          "causation": 0.3225
+        },
+        "core6_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "full9_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 0.3778,
+          "24 hours prior": 0.4286,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      },
+      "multilingual_ext": {
+        "field_recovery": {
+          "agent": 0.0,
+          "patient": 0.0,
+          "predicate": 0.0,
+          "polarity": 1.0,
+          "quantity": 0.795,
+          "time_dir": 0.0,
+          "modality": 0.33,
+          "attribution": 1.0,
+          "causation": 0.3225
+        },
+        "core6_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "full9_exact": [
+          0.0,
+          0.0,
+          0.0048
+        ],
+        "quantity_recovery_by_time_phrase": {
+          "24 hours hence": 0.3778,
+          "24 hours prior": 0.4286,
+          "the day coming up": 1.0,
+          "the day gone by": 1.0,
+          "the day just past": 1.0,
+          "the day yet to come": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.env
+
+# Python
+__pycache__/
+
+# LaTeX build artifacts (paper/)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# anonymized supplementary artifact (built by tools/make_anonymous_artifact.py)
+dist/

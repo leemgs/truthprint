@@ -1,0 +1,427 @@
+{
+ "kit_dir": "/workspace/downloads/truthprint-human-eval",
+ "n_items_in_key": 50,
+ "annotator_files": [
+  {
+   "name": "Annotator_A",
+   "file": "Annotator_A_completed-b76d239ddc5943b893483450f26c21e0.csv",
+   "sha256": "7b5730d1564324ef73f25da2859513d381b314ee945275267a12bed5e9c76f6c",
+   "rows": 50,
+   "rows_with_any_annotation": 50,
+   "annotation_cells_filled": 550,
+   "issues": []
+  },
+  {
+   "name": "Annotator_B",
+   "file": "Annotator_B_completed-b581f43c4c7d46f4b66968acd1aafa93.csv",
+   "sha256": "28be03553eb308c36fd24f4d91a0e39f3212c8f0206edbdc4ff24497bdcb7527",
+   "rows": 50,
+   "rows_with_any_annotation": 50,
+   "annotation_cells_filled": 550,
+   "issues": []
+  }
+ ],
+ "human_annotation_cells_total": 1100,
+ "human_answers": true,
+ "n_human_annotators_with_data": 2,
+ "status": "HUMAN_ANSWERS_PRESENT",
+ "honesty_note": "No annotation value is created by this script. Empty cells stay empty; A1 (LLM assistant) is never counted as a human annotator.",
+ "iaa": {
+  "pairs": {
+   "Annotator_A vs Annotator_B": {
+    "n_overlap": 50,
+    "semantic_preservation": {
+     "kappa": 1.0,
+     "band": "almost_perfect",
+     "raw_agreement": 1.0,
+     "n": 50
+    },
+    "fluency": {
+     "quadratic_weighted_kappa": 0.9634,
+     "band": "almost_perfect",
+     "spearman": 0.9591,
+     "raw_agreement": 0.98,
+     "n": 50
+    },
+    "field_accuracy": {
+     "quadratic_weighted_kappa": 0.898,
+     "band": "almost_perfect",
+     "pearson": 0.9027,
+     "spearman": 0.9027,
+     "raw_agreement": 0.98,
+     "mean_abs_diff": 0.02,
+     "n": 50
+    },
+    "acc_fields": {
+     "per_field": {
+      "acc_agent": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_patient": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_predicate": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_polarity": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_quantity": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_time_dir": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_modality": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      },
+      "acc_attribution": {
+       "kappa": 0.0,
+       "band": "weak",
+       "raw_agreement": 0.98,
+       "n": 50
+      },
+      "acc_causation": {
+       "kappa": 1.0,
+       "band": "almost_perfect",
+       "raw_agreement": 1.0,
+       "n": 50
+      }
+     },
+     "pooled": {
+      "kappa": 0.908,
+      "band": "almost_perfect",
+      "raw_agreement": 0.9978,
+      "n": 450
+     }
+    }
+   }
+  },
+  "per_annotator": {
+   "Annotator_A": {
+    "annotator_id_declared": "Annotator_A",
+    "file": "Annotator_A_completed-b76d239ddc5943b893483450f26c21e0.csv",
+    "items_with_any_annotation": 50,
+    "semantic_preservation_n": 50,
+    "semantic_preservation_mean": 1.0,
+    "fluency_mean": 4.62,
+    "field_accuracy_mean": 8.88,
+    "acc_mean_over_sentences": 0.9866666666666667
+   },
+   "Annotator_B": {
+    "annotator_id_declared": "Annotator_B",
+    "file": "Annotator_B_completed-b581f43c4c7d46f4b66968acd1aafa93.csv",
+    "items_with_any_annotation": 50,
+    "semantic_preservation_n": 50,
+    "semantic_preservation_mean": 1.0,
+    "fluency_mean": 4.64,
+    "field_accuracy_mean": 8.9,
+    "acc_mean_over_sentences": 0.9888888888888888
+   }
+  },
+  "multi_rater": {
+   "semantic_preservation": {
+    "krippendorff_alpha_nominal": 1.0,
+    "fleiss_kappa": null,
+    "n_items_with_ge2": 50
+   },
+   "acc_fields": {
+    "acc_agent": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_patient": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_predicate": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_polarity": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_quantity": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_time_dir": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_modality": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_attribution": {
+     "krippendorff_alpha_nominal": 0.0,
+     "n_items_with_ge2": 50
+    },
+    "acc_causation": {
+     "krippendorff_alpha_nominal": 1.0,
+     "n_items_with_ge2": 50
+    }
+   },
+   "acc_pooled_krippendorff_alpha_nominal": 0.0428
+  },
+  "consensus_unanimous_only": {
+   "semantic_preservation": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50,
+    "unanimous_rate": 1.0
+   },
+   "acc_agent": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_patient": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_predicate": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_polarity": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_quantity": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_time_dir": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_modality": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_attribution": {
+    "n_unanimous": 49,
+    "n_pairs_with_ge2": 50
+   },
+   "acc_causation": {
+    "n_unanimous": 50,
+    "n_pairs_with_ge2": 50
+   }
+  }
+ },
+ "adjudication": {
+  "adjudication_required": false,
+  "flags": [],
+  "rule": "kappa < 0.61 on semantic_preservation or pooled acc_<field> flags adjudication before any consensus figure is used"
+ },
+ "human_vs_gold_auto_match": {
+  "Annotator_A": {
+   "acc_vs_auto_match": {
+    "acc_agent": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_patient": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_predicate": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_polarity": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_quantity": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_time_dir": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_modality": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_attribution": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_causation": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "pooled": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    }
+   },
+   "field_accuracy_vs_trans_field_match_count": {
+    "pearson": 0.116,
+    "spearman": 0.1416,
+    "mean_human": 8.88,
+    "mean_auto": 7.68,
+    "mean_abs_diff": 1.24,
+    "n": 50
+   }
+  },
+  "Annotator_B": {
+   "acc_vs_auto_match": {
+    "acc_agent": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_patient": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_predicate": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_polarity": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_quantity": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_time_dir": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_modality": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_attribution": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "acc_causation": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    },
+    "pooled": {
+     "kappa": null,
+     "band": "not_estimable",
+     "raw_agreement": null,
+     "n": 0
+    }
+   },
+   "field_accuracy_vs_trans_field_match_count": {
+    "pearson": 0.0846,
+    "spearman": 0.1007,
+    "mean_human": 8.9,
+    "mean_auto": 7.68,
+    "mean_abs_diff": 1.26,
+    "n": 50
+   }
+  }
+ },
+ "human_vs_LLM_assistant_A1": {
+  "source_of_labels": "LLM assistant A1 (NOT a human annotator)",
+  "Annotator_A": {
+   "semantic_preservation": {
+    "kappa": 0.0,
+    "band": "weak",
+    "raw_agreement": 0.88,
+    "n": 50
+   },
+   "acc_fields_pooled": {
+    "kappa": 0.2747,
+    "band": "weak",
+    "raw_agreement": 0.9778,
+    "n": 450
+   },
+   "field_accuracy": {
+    "quadratic_weighted_kappa": 0.2898,
+    "spearman": 0.2232,
+    "raw_agreement": 0.8,
+    "n": 50
+   }
+  },
+  "Annotator_B": {
+   "semantic_preservation": {
+    "kappa": 0.0,
+    "band": "weak",
+    "raw_agreement": 0.88,
+    "n": 50
+   },
+   "acc_fields_pooled": {
+    "kappa": 0.1421,
+    "band": "weak",
+    "raw_agreement": 0.9756,
+    "n": 450
+   },
+   "field_accuracy": {
+    "quadratic_weighted_kappa": 0.1791,
+    "spearman": 0.0806,
+    "raw_agreement": 0.78,
+    "n": 50
+   }
+  }
+ }
+}

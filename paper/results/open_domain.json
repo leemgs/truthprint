@@ -1,0 +1,4960 @@
+{
+  "config": {
+    "seed": 20261218,
+    "tag_bits": 32,
+    "nonce": "open-domain-nonce-01",
+    "n_docs": 12,
+    "n_sentences": 120,
+    "contracts": {
+      "core6": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "predicate",
+        "agent"
+      ],
+      "robust7": [
+        "agent",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution"
+      ],
+      "full9": [
+        "agent",
+        "patient",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution",
+        "causation"
+      ],
+      "cat4": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution"
+      ],
+      "cat6": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "modality",
+        "causation"
+      ]
+    },
+    "models": {
+      "spec": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite"
+      },
+      "W1": {
+        "provider": "openrouter",
+        "model": "openai/gpt-oss-120b",
+        "role": "writer-117B"
+      },
+      "W2": {
+        "provider": "openrouter",
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "role": "writer-70B"
+      },
+      "T1": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "role": "translator"
+      },
+      "P": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "role": "paraphraser"
+      },
+      "F": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "role": "free-editor"
+      },
+      "X1": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "role": "extractor"
+      },
+      "X2": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "role": "extractor-thinking"
+      },
+      "X3": {
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "role": "extractor-550B"
+      }
+    },
+    "topics": [
+      "energy policy",
+      "central banking and finance",
+      "semiconductor supply chains",
+      "public health",
+      "space exploration",
+      "urban transit",
+      "electricity grid and renewables",
+      "AI regulation",
+      "agriculture and food security",
+      "ocean and fisheries",
+      "climate adaptation",
+      "telecommunications"
+    ],
+    "extract_batch": 6,
+    "subset_sent_ids": [
+      "OD01-s1",
+      "OD01-s2",
+      "OD01-s3",
+      "OD07-s1",
+      "OD07-s2",
+      "OD07-s3"
+    ]
+  },
+  "coverage": {
+    "X1": {
+      "raw_ok": 840,
+      "n": 840
+    },
+    "X2": {
+      "raw_ok": 24,
+      "n": 24
+    },
+    "X3": {
+      "raw_ok": 24,
+      "n": 24
+    }
+  },
+  "by_condition": {
+    "X1": {
+      "core6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.766667,
+            0.683446,
+            0.833344
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.041667,
+            0.017927,
+            0.093841
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.341667,
+            0.262904,
+            0.430252
+          ],
+          "doc_attribution": [
+            0.25,
+            0.088942,
+            0.532305
+          ],
+          "n_docs": 12
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.341667,
+            0.262904,
+            0.430252
+          ],
+          "doc_attribution": [
+            0.166667,
+            0.046965,
+            0.448031
+          ],
+          "n_docs": 12
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.341667,
+            0.262904,
+            0.430252
+          ],
+          "doc_attribution": [
+            0.25,
+            0.088942,
+            0.532305
+          ],
+          "n_docs": 12
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.416667,
+            0.332384,
+            0.50612
+          ],
+          "doc_attribution": [
+            0.333333,
+            0.13812,
+            0.609378
+          ],
+          "n_docs": 12
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 120,
+          "rate": [
+            0.291667,
+            0.217816,
+            0.378442
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        }
+      },
+      "robust7": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.758333,
+            0.674499,
+            0.826142
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.033333,
+            0.013038,
+            0.08258
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.341667,
+            0.262904,
+            0.430252
+          ],
+          "doc_attribution": [
+            0.25,
+            0.088942,
+            0.532305
+          ],
+          "n_docs": 12
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.341667,
+            0.262904,
+            0.430252
+          ],
+          "doc_attribution": [
+            0.166667,
+            0.046965,
+            0.448031
+          ],
+          "n_docs": 12
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.3,
+            0.225256,
+            0.387151
+          ],
+          "doc_attribution": [
+            0.166667,
+            0.046965,
+            0.448031
+          ],
+          "n_docs": 12
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.408333,
+            0.324561,
+            0.497792
+          ],
+          "doc_attribution": [
+            0.333333,
+            0.13812,
+            0.609378
+          ],
+          "n_docs": 12
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 120,
+          "rate": [
+            0.241667,
+            0.173858,
+            0.325501
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        }
+      },
+      "full9": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.608333,
+            0.518938,
+            0.691008
+          ],
+          "doc_attribution": [
+            0.833333,
+            0.551969,
+            0.953035
+          ],
+          "n_docs": 12
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.016667,
+            0.004583,
+            0.058736
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.216667,
+            0.152367,
+            0.298544
+          ],
+          "doc_attribution": [
+            0.083333,
+            0.014865,
+            0.35388
+          ],
+          "n_docs": 12
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.158333,
+            0.10377,
+            0.234093
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.166667,
+            0.11056,
+            0.243453
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.266667,
+            0.195685,
+            0.352124
+          ],
+          "doc_attribution": [
+            0.166667,
+            0.046965,
+            0.448031
+          ],
+          "n_docs": 12
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 120,
+          "rate": [
+            0.05,
+            0.023114,
+            0.104803
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.242494
+          ],
+          "n_docs": 12
+        }
+      },
+      "cat4": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.766667,
+            0.683446,
+            0.833344
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.675,
+            0.586902,
+            0.752241
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.725,
+            0.63907,
+            0.796971
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.783333,
+            0.701456,
+            0.847633
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.758333,
+            0.674499,
+            0.826142
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.766667,
+            0.683446,
+            0.833344
+          ],
+          "doc_attribution": [
+            1.0,
+            0.757506,
+            1.0
+          ],
+          "n_docs": 12
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 120,
+          "rate": [
+            0.475,
+            0.387821,
+            0.56373
+          ],
+          "doc_attribution": [
+            0.666667,
+            0.390622,
+            0.86188
+          ],
+          "n_docs": 12
+        }
+      },
+      "cat6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.658333,
+            0.569748,
+            0.737096
+          ],
+          "doc_attribution": [
+            0.916667,
+            0.64612,
+            0.985135
+          ],
+          "n_docs": 12
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.5,
+            0.411939,
+            0.588061
+          ],
+          "doc_attribution": [
+            0.583333,
+            0.319511,
+            0.80674
+          ],
+          "n_docs": 12
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.633333,
+            0.544224,
+            0.714171
+          ],
+          "doc_attribution": [
+            0.833333,
+            0.551969,
+            0.953035
+          ],
+          "n_docs": 12
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.675,
+            0.586902,
+            0.752241
+          ],
+          "doc_attribution": [
+            0.916667,
+            0.64612,
+            0.985135
+          ],
+          "n_docs": 12
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.608333,
+            0.518938,
+            0.691008
+          ],
+          "doc_attribution": [
+            0.916667,
+            0.64612,
+            0.985135
+          ],
+          "n_docs": 12
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 120,
+          "rate": [
+            0.65,
+            0.561213,
+            0.729481
+          ],
+          "doc_attribution": [
+            0.916667,
+            0.64612,
+            0.985135
+          ],
+          "n_docs": 12
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 120,
+          "rate": [
+            0.291667,
+            0.217816,
+            0.378442
+          ],
+          "doc_attribution": [
+            0.083333,
+            0.014865,
+            0.35388
+          ],
+          "n_docs": 12
+        }
+      }
+    },
+    "X2": {
+      "core6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.5,
+            0.187616,
+            0.812384
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        }
+      },
+      "robust7": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        }
+      },
+      "full9": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.166667,
+            0.030053,
+            0.563503
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        }
+      },
+      "cat4": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            1.0,
+            0.609666,
+            1.0
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        }
+      },
+      "cat6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.666667,
+            0.299993,
+            0.903229
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            1.0,
+            0.609666,
+            1.0
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.5,
+            0.187616,
+            0.812384
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        }
+      }
+    },
+    "X3": {
+      "core6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.5,
+            0.187616,
+            0.812384
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        }
+      },
+      "robust7": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.5,
+            0.187616,
+            0.812384
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        }
+      },
+      "full9": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.333333,
+            0.096771,
+            0.700007
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "doc_attribution": [
+            0.0,
+            0.0,
+            0.65762
+          ],
+          "n_docs": 2
+        }
+      },
+      "cat4": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.666667,
+            0.299993,
+            0.903229
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        }
+      },
+      "cat6": {
+        "clean": {
+          "label": "Clean",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "para": {
+          "label": "Para",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.666667,
+            0.299993,
+            0.903229
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_ko": {
+          "label": "KO",
+          "kind": "text",
+          "n": 6,
+          "rate": [
+            0.833333,
+            0.436497,
+            0.969947
+          ],
+          "doc_attribution": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "n_docs": 2
+        },
+        "t1_zh": {
+          "label": "ZH",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_de": {
+          "label": "DE",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "t1_ar": {
+          "label": "AR",
+          "kind": "text",
+          "n": 0,
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "doc_attribution": [
+            0,
+            0,
+            0
+          ],
+          "n_docs": 0
+        },
+        "edit": {
+          "label": "Edit",
+          "kind": "edit",
+          "n": 6,
+          "rate": [
+            0.5,
+            0.187616,
+            0.812384
+          ],
+          "doc_attribution": [
+            0.5,
+            0.094531,
+            0.905469
+          ],
+          "n_docs": 2
+        }
+      }
+    }
+  },
+  "field_recovery": {
+    "X1": {
+      "per_field_pooled": {
+        "agent": {
+          "rate": [
+            0.673611,
+            0.638519,
+            0.706861
+          ],
+          "n": 720
+        },
+        "patient": {
+          "rate": [
+            0.641667,
+            0.605975,
+            0.675855
+          ],
+          "n": 720
+        },
+        "predicate": {
+          "rate": [
+            0.688889,
+            0.654146,
+            0.721627
+          ],
+          "n": 720
+        },
+        "polarity": {
+          "rate": [
+            0.893056,
+            0.86836,
+            0.91358
+          ],
+          "n": 720
+        },
+        "quantity": {
+          "rate": [
+            0.991667,
+            0.981939,
+            0.996175
+          ],
+          "n": 720
+        },
+        "time_dir": {
+          "rate": [
+            0.851389,
+            0.823544,
+            0.875504
+          ],
+          "n": 720
+        },
+        "modality": {
+          "rate": [
+            0.972222,
+            0.957485,
+            0.981947
+          ],
+          "n": 720
+        },
+        "attribution": {
+          "rate": [
+            0.981944,
+            0.969355,
+            0.989418
+          ],
+          "n": 720
+        },
+        "causation": {
+          "rate": [
+            0.880556,
+            0.854824,
+            0.902248
+          ],
+          "n": 720
+        }
+      },
+      "clean_all9_exact": {
+        "rate": [
+          0.608333,
+          0.518938,
+          0.691008
+        ],
+        "n": 120
+      }
+    },
+    "X2": {
+      "per_field_pooled": {
+        "agent": {
+          "rate": [
+            0.722222,
+            0.491273,
+            0.875002
+          ],
+          "n": 18
+        },
+        "patient": {
+          "rate": [
+            0.722222,
+            0.491273,
+            0.875002
+          ],
+          "n": 18
+        },
+        "predicate": {
+          "rate": [
+            0.555556,
+            0.337164,
+            0.754405
+          ],
+          "n": 18
+        },
+        "polarity": {
+          "rate": [
+            0.944444,
+            0.742427,
+            0.990125
+          ],
+          "n": 18
+        },
+        "quantity": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        },
+        "time_dir": {
+          "rate": [
+            0.944444,
+            0.742427,
+            0.990125
+          ],
+          "n": 18
+        },
+        "modality": {
+          "rate": [
+            0.944444,
+            0.742427,
+            0.990125
+          ],
+          "n": 18
+        },
+        "attribution": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        },
+        "causation": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        }
+      },
+      "clean_all9_exact": {
+        "rate": [
+          0.833333,
+          0.436497,
+          0.969947
+        ],
+        "n": 6
+      }
+    },
+    "X3": {
+      "per_field_pooled": {
+        "agent": {
+          "rate": [
+            0.777778,
+            0.547854,
+            0.909991
+          ],
+          "n": 18
+        },
+        "patient": {
+          "rate": [
+            0.666667,
+            0.437495,
+            0.837212
+          ],
+          "n": 18
+        },
+        "predicate": {
+          "rate": [
+            0.611111,
+            0.38619,
+            0.796948
+          ],
+          "n": 18
+        },
+        "polarity": {
+          "rate": [
+            0.944444,
+            0.742427,
+            0.990125
+          ],
+          "n": 18
+        },
+        "quantity": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        },
+        "time_dir": {
+          "rate": [
+            0.888889,
+            0.672002,
+            0.96898
+          ],
+          "n": 18
+        },
+        "modality": {
+          "rate": [
+            0.944444,
+            0.742427,
+            0.990125
+          ],
+          "n": 18
+        },
+        "attribution": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        },
+        "causation": {
+          "rate": [
+            1.0,
+            0.824121,
+            1.0
+          ],
+          "n": 18
+        }
+      },
+      "clean_all9_exact": {
+        "rate": [
+          0.833333,
+          0.436497,
+          0.969947
+        ],
+        "n": 6
+      }
+    }
+  },
+  "edit": {
+    "X1": {
+      "core6": {
+        "n_in_contract": 80,
+        "n_outside_contract": 40,
+        "in_contract": {
+          "n": 80,
+          "false_accept": [
+            0.0625,
+            0.026989,
+            0.138101
+          ],
+          "tamper_rejection": [
+            0.9375,
+            0.861899,
+            0.973011
+          ],
+          "reads_edit": [
+            0.675,
+            0.566405,
+            0.767558
+          ]
+        },
+        "outside_contract": {
+          "n": 40,
+          "accepted_by_design": [
+            0.75,
+            0.59806,
+            0.858129
+          ],
+          "reads_edit": [
+            0.75,
+            0.59806,
+            0.858129
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.714286,
+              0.453509,
+              0.882786
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.461538,
+              0.232061,
+              0.708562
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 13,
+            "false_accept": [
+              0.692308,
+              0.423693,
+              0.873193
+            ],
+            "reads_edit": [
+              0.692308,
+              0.423693,
+              0.873193
+            ]
+          },
+          "modality": {
+            "in_contract": false,
+            "n": 13,
+            "false_accept": [
+              0.615385,
+              0.355229,
+              0.822903
+            ],
+            "reads_edit": [
+              0.615385,
+              0.355229,
+              0.822903
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 14,
+            "false_accept": [
+              0.928571,
+              0.685313,
+              0.987278
+            ],
+            "reads_edit": [
+              0.928571,
+              0.685313,
+              0.987278
+            ]
+          },
+          "polarity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              1.0,
+              0.771905,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.857143,
+              0.600586,
+              0.959906
+            ]
+          },
+          "quantity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.538462,
+              0.291438,
+              0.767939
+            ]
+          },
+          "time_dir": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.384615,
+              0.177097,
+              0.644771
+            ],
+            "reads_edit": [
+              0.461538,
+              0.232061,
+              0.708562
+            ]
+          }
+        }
+      },
+      "robust7": {
+        "n_in_contract": 93,
+        "n_outside_contract": 27,
+        "in_contract": {
+          "n": 93,
+          "false_accept": [
+            0.075269,
+            0.036937,
+            0.147297
+          ],
+          "tamper_rejection": [
+            0.924731,
+            0.852703,
+            0.963063
+          ],
+          "reads_edit": [
+            0.645161,
+            0.543935,
+            0.734871
+          ]
+        },
+        "outside_contract": {
+          "n": 27,
+          "accepted_by_design": [
+            0.814815,
+            0.633013,
+            0.918193
+          ],
+          "reads_edit": [
+            0.814815,
+            0.633013,
+            0.918193
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.714286,
+              0.453509,
+              0.882786
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.461538,
+              0.232061,
+              0.708562
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 13,
+            "false_accept": [
+              0.692308,
+              0.423693,
+              0.873193
+            ],
+            "reads_edit": [
+              0.692308,
+              0.423693,
+              0.873193
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.153846,
+              0.043258,
+              0.422346
+            ],
+            "reads_edit": [
+              0.461538,
+              0.232061,
+              0.708562
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 14,
+            "false_accept": [
+              0.928571,
+              0.685313,
+              0.987278
+            ],
+            "reads_edit": [
+              0.928571,
+              0.685313,
+              0.987278
+            ]
+          },
+          "polarity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              1.0,
+              0.771905,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.857143,
+              0.600586,
+              0.959906
+            ]
+          },
+          "quantity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.538462,
+              0.291438,
+              0.767939
+            ]
+          },
+          "time_dir": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.384615,
+              0.177097,
+              0.644771
+            ],
+            "reads_edit": [
+              0.461538,
+              0.232061,
+              0.708562
+            ]
+          }
+        }
+      },
+      "full9": {
+        "n_in_contract": 120,
+        "n_outside_contract": 0,
+        "in_contract": {
+          "n": 120,
+          "false_accept": [
+            0.05,
+            0.023114,
+            0.104803
+          ],
+          "tamper_rejection": [
+            0.95,
+            0.895197,
+            0.976886
+          ],
+          "reads_edit": [
+            0.533333,
+            0.444428,
+            0.620171
+          ]
+        },
+        "outside_contract": {
+          "n": 0,
+          "accepted_by_design": [
+            0,
+            0,
+            0
+          ],
+          "reads_edit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.571429,
+              0.325906,
+              0.786192
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.153846,
+              0.043258,
+              0.422346
+            ]
+          },
+          "causation": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.615385,
+              0.355229,
+              0.822903
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.153846,
+              0.043258,
+              0.422346
+            ],
+            "reads_edit": [
+              0.384615,
+              0.177097,
+              0.644771
+            ]
+          },
+          "patient": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.714286,
+              0.453509,
+              0.882786
+            ]
+          },
+          "polarity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.769231,
+              0.497436,
+              0.918205
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 14,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.215311
+            ],
+            "reads_edit": [
+              0.714286,
+              0.453509,
+              0.882786
+            ]
+          },
+          "quantity": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.228095
+            ],
+            "reads_edit": [
+              0.538462,
+              0.291438,
+              0.767939
+            ]
+          },
+          "time_dir": {
+            "in_contract": true,
+            "n": 13,
+            "false_accept": [
+              0.307692,
+              0.126807,
+              0.576307
+            ],
+            "reads_edit": [
+              0.307692,
+              0.126807,
+              0.576307
+            ]
+          }
+        }
+      }
+    },
+    "X2": {
+      "core6": {
+        "n_in_contract": 3,
+        "n_outside_contract": 3,
+        "in_contract": {
+          "n": 3,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.438503,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.438503,
+            1.0
+          ]
+        },
+        "outside_contract": {
+          "n": 3,
+          "accepted_by_design": [
+            1.0,
+            0.438503,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.438503,
+            1.0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      },
+      "robust7": {
+        "n_in_contract": 4,
+        "n_outside_contract": 2,
+        "in_contract": {
+          "n": 4,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.489891
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.510109,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.510109,
+            1.0
+          ]
+        },
+        "outside_contract": {
+          "n": 2,
+          "accepted_by_design": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.34238,
+            1.0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      },
+      "full9": {
+        "n_in_contract": 6,
+        "n_outside_contract": 0,
+        "in_contract": {
+          "n": 6,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.609666,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.609666,
+            1.0
+          ]
+        },
+        "outside_contract": {
+          "n": 0,
+          "accepted_by_design": [
+            0,
+            0,
+            0
+          ],
+          "reads_edit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "patient": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "X3": {
+      "core6": {
+        "n_in_contract": 3,
+        "n_outside_contract": 3,
+        "in_contract": {
+          "n": 3,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.438503,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.438503,
+            1.0
+          ]
+        },
+        "outside_contract": {
+          "n": 3,
+          "accepted_by_design": [
+            0.666667,
+            0.20766,
+            0.938508
+          ],
+          "reads_edit": [
+            0.666667,
+            0.20766,
+            0.938508
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              0.0,
+              0.0,
+              0.793451
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      },
+      "robust7": {
+        "n_in_contract": 4,
+        "n_outside_contract": 2,
+        "in_contract": {
+          "n": 4,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.489891
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.510109,
+            1.0
+          ],
+          "reads_edit": [
+            0.75,
+            0.300642,
+            0.954413
+          ]
+        },
+        "outside_contract": {
+          "n": 2,
+          "accepted_by_design": [
+            1.0,
+            0.34238,
+            1.0
+          ],
+          "reads_edit": [
+            1.0,
+            0.34238,
+            1.0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              0.0,
+              0.0,
+              0.793451
+            ]
+          },
+          "patient": {
+            "in_contract": false,
+            "n": 1,
+            "false_accept": [
+              1.0,
+              0.206549,
+              1.0
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      },
+      "full9": {
+        "n_in_contract": 6,
+        "n_outside_contract": 0,
+        "in_contract": {
+          "n": 6,
+          "false_accept": [
+            0.0,
+            0.0,
+            0.390334
+          ],
+          "tamper_rejection": [
+            1.0,
+            0.609666,
+            1.0
+          ],
+          "reads_edit": [
+            0.833333,
+            0.436497,
+            0.969947
+          ]
+        },
+        "outside_contract": {
+          "n": 0,
+          "accepted_by_design": [
+            0,
+            0,
+            0
+          ],
+          "reads_edit": [
+            0,
+            0,
+            0
+          ]
+        },
+        "per_field": {
+          "agent": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "attribution": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "causation": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "modality": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              0.0,
+              0.0,
+              0.793451
+            ]
+          },
+          "patient": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          },
+          "predicate": {
+            "in_contract": true,
+            "n": 1,
+            "false_accept": [
+              0.0,
+              0.0,
+              0.793451
+            ],
+            "reads_edit": [
+              1.0,
+              0.206549,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "false_positive": {
+    "X1": {
+      "core6": {
+        "count": 0,
+        "n": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ]
+      },
+      "robust7": {
+        "count": 0,
+        "n": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ]
+      },
+      "full9": {
+        "count": 0,
+        "n": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ]
+      },
+      "cat4": {
+        "count": 817,
+        "n": 85680,
+        "rate": [
+          0.009535,
+          0.008906,
+          0.010209
+        ]
+      },
+      "cat6": {
+        "count": 202,
+        "n": 85680,
+        "rate": [
+          0.002358,
+          0.002054,
+          0.002705
+        ]
+      }
+    },
+    "X2": {
+      "core6": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "robust7": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "full9": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "cat4": {
+        "count": 16,
+        "n": 2142,
+        "rate": [
+          0.00747,
+          0.004603,
+          0.0121
+        ]
+      },
+      "cat6": {
+        "count": 4,
+        "n": 2142,
+        "rate": [
+          0.001867,
+          0.000726,
+          0.004792
+        ]
+      }
+    },
+    "X3": {
+      "core6": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "robust7": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "full9": {
+        "count": 0,
+        "n": 2142,
+        "rate": [
+          0.0,
+          0.0,
+          0.00179
+        ]
+      },
+      "cat4": {
+        "count": 16,
+        "n": 2142,
+        "rate": [
+          0.00747,
+          0.004603,
+          0.0121
+        ]
+      },
+      "cat6": {
+        "count": 3,
+        "n": 2142,
+        "rate": [
+          0.001401,
+          0.000476,
+          0.00411
+        ]
+      }
+    }
+  },
+  "entropy": {
+    "gold": {
+      "core6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "per_field": {
+          "polarity": {
+            "n": 120,
+            "distinct": 2,
+            "entropy_bits": 0.999799616411146,
+            "collision_prob": 0.5001388888888889,
+            "collision_entropy_bits": 0.9995993070267565
+          },
+          "quantity": {
+            "n": 120,
+            "distinct": 9,
+            "entropy_bits": 3.1455180139907317,
+            "collision_prob": 0.11499999999999998,
+            "collision_entropy_bits": 3.120294233717712
+          },
+          "time_dir": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.5709505944546684,
+            "collision_prob": 0.33999999999999997,
+            "collision_entropy_bits": 1.5563933485243855
+          },
+          "attribution": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.3709505944546687,
+            "collision_prob": 0.44000000000000006,
+            "collision_entropy_bits": 1.1844245711374273
+          },
+          "predicate": {
+            "n": 120,
+            "distinct": 41,
+            "entropy_bits": 4.700001158564673,
+            "collision_prob": 0.05263888888888882,
+            "collision_entropy_bits": 4.247727153045948
+          },
+          "agent": {
+            "n": 120,
+            "distinct": 110,
+            "entropy_bits": 6.7172665330905055,
+            "collision_prob": 0.010277777777777773,
+            "collision_entropy_bits": 6.604327825588088
+          }
+        },
+        "collision_floor": 4.655067638095842e-06,
+        "collision_entropy_bits": 17.712766439040315,
+        "entropy_bits": 18.504486510966395
+      },
+      "robust7": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "distinct": 110,
+            "entropy_bits": 6.7172665330905055,
+            "collision_prob": 0.010277777777777773,
+            "collision_entropy_bits": 6.604327825588088
+          },
+          "predicate": {
+            "n": 120,
+            "distinct": 41,
+            "entropy_bits": 4.700001158564673,
+            "collision_prob": 0.05263888888888882,
+            "collision_entropy_bits": 4.247727153045948
+          },
+          "polarity": {
+            "n": 120,
+            "distinct": 2,
+            "entropy_bits": 0.999799616411146,
+            "collision_prob": 0.5001388888888889,
+            "collision_entropy_bits": 0.9995993070267565
+          },
+          "quantity": {
+            "n": 120,
+            "distinct": 9,
+            "entropy_bits": 3.1455180139907317,
+            "collision_prob": 0.11499999999999998,
+            "collision_entropy_bits": 3.120294233717712
+          },
+          "time_dir": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.5709505944546684,
+            "collision_prob": 0.33999999999999997,
+            "collision_entropy_bits": 1.5563933485243855
+          },
+          "modality": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.4854752972273344,
+            "collision_prob": 0.38,
+            "collision_entropy_bits": 1.3959286763311392
+          },
+          "attribution": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.3709505944546687,
+            "collision_prob": 0.44000000000000006,
+            "collision_entropy_bits": 1.1844245711374273
+          }
+        },
+        "collision_floor": 1.7689257024764198e-06,
+        "collision_entropy_bits": 19.108695115371457,
+        "entropy_bits": 19.98996180819373
+      },
+      "full9": {
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "per_field": {
+          "agent": {
+            "n": 120,
+            "distinct": 110,
+            "entropy_bits": 6.7172665330905055,
+            "collision_prob": 0.010277777777777773,
+            "collision_entropy_bits": 6.604327825588088
+          },
+          "patient": {
+            "n": 120,
+            "distinct": 119,
+            "entropy_bits": 6.890223928941869,
+            "collision_prob": 0.008472222222222206,
+            "collision_entropy_bits": 6.883043853654153
+          },
+          "predicate": {
+            "n": 120,
+            "distinct": 41,
+            "entropy_bits": 4.700001158564673,
+            "collision_prob": 0.05263888888888882,
+            "collision_entropy_bits": 4.247727153045948
+          },
+          "polarity": {
+            "n": 120,
+            "distinct": 2,
+            "entropy_bits": 0.999799616411146,
+            "collision_prob": 0.5001388888888889,
+            "collision_entropy_bits": 0.9995993070267565
+          },
+          "quantity": {
+            "n": 120,
+            "distinct": 9,
+            "entropy_bits": 3.1455180139907317,
+            "collision_prob": 0.11499999999999998,
+            "collision_entropy_bits": 3.120294233717712
+          },
+          "time_dir": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.5709505944546684,
+            "collision_prob": 0.33999999999999997,
+            "collision_entropy_bits": 1.5563933485243855
+          },
+          "modality": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.4854752972273344,
+            "collision_prob": 0.38,
+            "collision_entropy_bits": 1.3959286763311392
+          },
+          "attribution": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.3709505944546687,
+            "collision_prob": 0.44000000000000006,
+            "collision_entropy_bits": 1.1844245711374273
+          },
+          "causation": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.496143556369852,
+            "collision_prob": 0.3751388888888889,
+            "collision_entropy_bits": 1.41450326670807
+          }
+        },
+        "collision_floor": 5.622105857749168e-09,
+        "collision_entropy_bits": 27.40624223573368,
+        "entropy_bits": 28.37632929350545
+      },
+      "cat4": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "per_field": {
+          "polarity": {
+            "n": 120,
+            "distinct": 2,
+            "entropy_bits": 0.999799616411146,
+            "collision_prob": 0.5001388888888889,
+            "collision_entropy_bits": 0.9995993070267565
+          },
+          "quantity": {
+            "n": 120,
+            "distinct": 9,
+            "entropy_bits": 3.1455180139907317,
+            "collision_prob": 0.11499999999999998,
+            "collision_entropy_bits": 3.120294233717712
+          },
+          "time_dir": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.5709505944546684,
+            "collision_prob": 0.33999999999999997,
+            "collision_entropy_bits": 1.5563933485243855
+          },
+          "attribution": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.3709505944546687,
+            "collision_prob": 0.44000000000000006,
+            "collision_entropy_bits": 1.1844245711374273
+          }
+        },
+        "collision_floor": 0.008604389444444444,
+        "collision_entropy_bits": 6.860711460406281,
+        "entropy_bits": 7.0872188193112144
+      },
+      "cat6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "per_field": {
+          "polarity": {
+            "n": 120,
+            "distinct": 2,
+            "entropy_bits": 0.999799616411146,
+            "collision_prob": 0.5001388888888889,
+            "collision_entropy_bits": 0.9995993070267565
+          },
+          "quantity": {
+            "n": 120,
+            "distinct": 9,
+            "entropy_bits": 3.1455180139907317,
+            "collision_prob": 0.11499999999999998,
+            "collision_entropy_bits": 3.120294233717712
+          },
+          "time_dir": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.5709505944546684,
+            "collision_prob": 0.33999999999999997,
+            "collision_entropy_bits": 1.5563933485243855
+          },
+          "attribution": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.3709505944546687,
+            "collision_prob": 0.44000000000000006,
+            "collision_entropy_bits": 1.1844245711374273
+          },
+          "modality": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.4854752972273344,
+            "collision_prob": 0.38,
+            "collision_entropy_bits": 1.3959286763311392
+          },
+          "causation": {
+            "n": 120,
+            "distinct": 3,
+            "entropy_bits": 1.496143556369852,
+            "collision_prob": 0.3751388888888889,
+            "collision_entropy_bits": 1.41450326670807
+          }
+        },
+        "collision_floor": 0.0012265796163873457,
+        "collision_entropy_bits": 9.671143403445491,
+        "entropy_bits": 10.068837672908401
+      }
+    },
+    "pairwise_gold": {
+      "core6": {
+        "count": 0,
+        "pairs": 7140,
+        "rate": [
+          0.0,
+          0.0,
+          0.000538
+        ]
+      },
+      "robust7": {
+        "count": 0,
+        "pairs": 7140,
+        "rate": [
+          0.0,
+          0.0,
+          0.000538
+        ]
+      },
+      "full9": {
+        "count": 0,
+        "pairs": 7140,
+        "rate": [
+          0.0,
+          0.0,
+          0.000538
+        ]
+      },
+      "cat4": {
+        "count": 62,
+        "pairs": 7140,
+        "rate": [
+          0.008683,
+          0.00678,
+          0.011115
+        ]
+      },
+      "cat6": {
+        "count": 23,
+        "pairs": 7140,
+        "rate": [
+          0.003221,
+          0.002148,
+          0.004829
+        ]
+      }
+    },
+    "crossover": {
+      "full9": {
+        "closed_collision_product": 0.0012265796163873457,
+        "n_open_fields": 3,
+        "V_star": 174.00104965152536,
+        "effective_vocab": {
+          "agent": 97.29729729729735,
+          "patient": 118.03278688524614,
+          "predicate": 18.997361477572586
+        }
+      },
+      "core6": {
+        "closed_collision_product": 0.008604389444444444,
+        "n_open_fields": 2,
+        "V_star": 6079.109413880991,
+        "effective_vocab": {
+          "agent": 97.29729729729735,
+          "predicate": 18.997361477572586
+        }
+      }
+    },
+    "observed": {
+      "X1": {
+        "core6": {
+          "collision_floor": 5.615464101507863e-06,
+          "H2_bits": 17.442163307290524
+        },
+        "robust7": {
+          "collision_floor": 2.1159380704709492e-06,
+          "H2_bits": 18.850271166225696
+        },
+        "full9": {
+          "collision_floor": 6.097566983209571e-09,
+          "H2_bits": 27.289119152532905
+        },
+        "cat4": {
+          "collision_floor": 0.010379578514660492,
+          "H2_bits": 6.5901083286564885
+        },
+        "cat6": {
+          "collision_floor": 0.0013303113744919143,
+          "H2_bits": 9.554020320244717
+        }
+      },
+      "X2": {
+        "core6": {
+          "collision_floor": 0.0018522752290470634,
+          "H2_bits": 9.07648580049187
+        },
+        "robust7": {
+          "collision_floor": 0.0010290417939150351,
+          "H2_bits": 9.92448270704682
+        },
+        "full9": {
+          "collision_floor": 6.669715330930785e-05,
+          "H2_bits": 13.872015287152685
+        },
+        "cat4": {
+          "collision_floor": 0.03000685871056242,
+          "H2_bits": 5.058563892494608
+        },
+        "cat6": {
+          "collision_floor": 0.0064829633016647206,
+          "H2_bits": 7.269130878434266
+        }
+      },
+      "X3": {
+        "core6": {
+          "collision_floor": 0.0018522752290470634,
+          "H2_bits": 9.07648580049187
+        },
+        "robust7": {
+          "collision_floor": 0.0010290417939150351,
+          "H2_bits": 9.92448270704682
+        },
+        "full9": {
+          "collision_floor": 6.669715330930785e-05,
+          "H2_bits": 13.872015287152685
+        },
+        "cat4": {
+          "collision_floor": 0.03000685871056242,
+          "H2_bits": 5.058563892494608
+        },
+        "cat6": {
+          "collision_floor": 0.0064829633016647206,
+          "H2_bits": 7.269130878434266
+        }
+      }
+    },
+    "distinct": {
+      "agents": 110,
+      "patients": 119,
+      "predicates": 41
+    }
+  },
+  "by_writer": {
+    "X1": {
+      "W1": {
+        "clean": {
+          "rate": [
+            0.833333,
+            0.719684,
+            0.906868
+          ],
+          "n": 60
+        },
+        "para": {
+          "rate": [
+            0.016667,
+            0.002948,
+            0.088551
+          ],
+          "n": 60
+        },
+        "t1_ko": {
+          "rate": [
+            0.366667,
+            0.256209,
+            0.49317
+          ],
+          "n": 60
+        },
+        "t1_zh": {
+          "rate": [
+            0.383333,
+            0.270883,
+            0.509824
+          ],
+          "n": 60
+        },
+        "t1_de": {
+          "rate": [
+            0.383333,
+            0.270883,
+            0.509824
+          ],
+          "n": 60
+        },
+        "t1_ar": {
+          "rate": [
+            0.416667,
+            0.300643,
+            0.542719
+          ],
+          "n": 60
+        }
+      },
+      "W2": {
+        "clean": {
+          "rate": [
+            0.7,
+            0.574913,
+            0.801018
+          ],
+          "n": 60
+        },
+        "para": {
+          "rate": [
+            0.066667,
+            0.026229,
+            0.159254
+          ],
+          "n": 60
+        },
+        "t1_ko": {
+          "rate": [
+            0.316667,
+            0.213059,
+            0.442338
+          ],
+          "n": 60
+        },
+        "t1_zh": {
+          "rate": [
+            0.3,
+            0.198982,
+            0.425087
+          ],
+          "n": 60
+        },
+        "t1_de": {
+          "rate": [
+            0.3,
+            0.198982,
+            0.425087
+          ],
+          "n": 60
+        },
+        "t1_ar": {
+          "rate": [
+            0.416667,
+            0.300643,
+            0.542719
+          ],
+          "n": 60
+        }
+      }
+    },
+    "X2": {
+      "W1": {
+        "clean": {
+          "rate": [
+            1.0,
+            0.438503,
+            1.0
+          ],
+          "n": 3
+        },
+        "para": {
+          "rate": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "n": 3
+        },
+        "t1_ko": {
+          "rate": [
+            0.333333,
+            0.061492,
+            0.79234
+          ],
+          "n": 3
+        },
+        "t1_zh": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_de": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_ar": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        }
+      },
+      "W2": {
+        "clean": {
+          "rate": [
+            0.666667,
+            0.20766,
+            0.938508
+          ],
+          "n": 3
+        },
+        "para": {
+          "rate": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "n": 3
+        },
+        "t1_ko": {
+          "rate": [
+            0.333333,
+            0.061492,
+            0.79234
+          ],
+          "n": 3
+        },
+        "t1_zh": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_de": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_ar": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        }
+      }
+    },
+    "X3": {
+      "W1": {
+        "clean": {
+          "rate": [
+            1.0,
+            0.438503,
+            1.0
+          ],
+          "n": 3
+        },
+        "para": {
+          "rate": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "n": 3
+        },
+        "t1_ko": {
+          "rate": [
+            0.666667,
+            0.20766,
+            0.938508
+          ],
+          "n": 3
+        },
+        "t1_zh": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_de": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_ar": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        }
+      },
+      "W2": {
+        "clean": {
+          "rate": [
+            0.666667,
+            0.20766,
+            0.938508
+          ],
+          "n": 3
+        },
+        "para": {
+          "rate": [
+            0.0,
+            0.0,
+            0.561497
+          ],
+          "n": 3
+        },
+        "t1_ko": {
+          "rate": [
+            0.333333,
+            0.061492,
+            0.79234
+          ],
+          "n": 3
+        },
+        "t1_zh": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_de": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        },
+        "t1_ar": {
+          "rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 0
+        }
+      }
+    }
+  },
+  "contract_width": {
+    "core6": {
+      "n_fields": 6,
+      "collision_floor": 4.655067638095842e-06,
+      "H2_bits": 17.712766439040315,
+      "clean": [
+        0.766667,
+        0.683446,
+        0.833344
+      ],
+      "clean_n": 120,
+      "para": [
+        0.041667,
+        0.017927,
+        0.093841
+      ],
+      "para_n": 120,
+      "t1_ko": [
+        0.341667,
+        0.262904,
+        0.430252
+      ],
+      "t1_ko_n": 120,
+      "t1_zh": [
+        0.341667,
+        0.262904,
+        0.430252
+      ],
+      "t1_zh_n": 120,
+      "t1_de": [
+        0.341667,
+        0.262904,
+        0.430252
+      ],
+      "t1_de_n": 120,
+      "t1_ar": [
+        0.416667,
+        0.332384,
+        0.50612
+      ],
+      "t1_ar_n": 120,
+      "translated": [
+        0.360417,
+        0.31873,
+        0.40432
+      ],
+      "translated_n": 480,
+      "translated_doc": [
+        0.25,
+        0.0,
+        1.0
+      ]
+    },
+    "robust7": {
+      "n_fields": 7,
+      "collision_floor": 1.7689257024764198e-06,
+      "H2_bits": 19.108695115371457,
+      "clean": [
+        0.758333,
+        0.674499,
+        0.826142
+      ],
+      "clean_n": 120,
+      "para": [
+        0.033333,
+        0.013038,
+        0.08258
+      ],
+      "para_n": 120,
+      "t1_ko": [
+        0.341667,
+        0.262904,
+        0.430252
+      ],
+      "t1_ko_n": 120,
+      "t1_zh": [
+        0.341667,
+        0.262904,
+        0.430252
+      ],
+      "t1_zh_n": 120,
+      "t1_de": [
+        0.3,
+        0.225256,
+        0.387151
+      ],
+      "t1_de_n": 120,
+      "t1_ar": [
+        0.408333,
+        0.324561,
+        0.497792
+      ],
+      "t1_ar_n": 120,
+      "translated": [
+        0.347917,
+        0.306666,
+        0.391582
+      ],
+      "translated_n": 480,
+      "translated_doc": [
+        0.229167,
+        0.0,
+        1.0
+      ]
+    },
+    "full9": {
+      "n_fields": 9,
+      "collision_floor": 5.622105857749168e-09,
+      "H2_bits": 27.40624223573368,
+      "clean": [
+        0.608333,
+        0.518938,
+        0.691008
+      ],
+      "clean_n": 120,
+      "para": [
+        0.016667,
+        0.004583,
+        0.058736
+      ],
+      "para_n": 120,
+      "t1_ko": [
+        0.216667,
+        0.152367,
+        0.298544
+      ],
+      "t1_ko_n": 120,
+      "t1_zh": [
+        0.158333,
+        0.10377,
+        0.234093
+      ],
+      "t1_zh_n": 120,
+      "t1_de": [
+        0.166667,
+        0.11056,
+        0.243453
+      ],
+      "t1_de_n": 120,
+      "t1_ar": [
+        0.266667,
+        0.195685,
+        0.352124
+      ],
+      "t1_ar_n": 120,
+      "translated": [
+        0.202083,
+        0.168591,
+        0.240307
+      ],
+      "translated_n": 480,
+      "translated_doc": [
+        0.0625,
+        0.0,
+        1.0
+      ]
+    },
+    "cat4": {
+      "n_fields": 4,
+      "collision_floor": 0.008604389444444444,
+      "H2_bits": 6.860711460406281,
+      "clean": [
+        0.766667,
+        0.683446,
+        0.833344
+      ],
+      "clean_n": 120,
+      "para": [
+        0.675,
+        0.586902,
+        0.752241
+      ],
+      "para_n": 120,
+      "t1_ko": [
+        0.725,
+        0.63907,
+        0.796971
+      ],
+      "t1_ko_n": 120,
+      "t1_zh": [
+        0.783333,
+        0.701456,
+        0.847633
+      ],
+      "t1_zh_n": 120,
+      "t1_de": [
+        0.758333,
+        0.674499,
+        0.826142
+      ],
+      "t1_de_n": 120,
+      "t1_ar": [
+        0.766667,
+        0.683446,
+        0.833344
+      ],
+      "t1_ar_n": 120,
+      "translated": [
+        0.758333,
+        0.718082,
+        0.794482
+      ],
+      "translated_n": 480,
+      "translated_doc": [
+        1.0,
+        0.0,
+        1.0
+      ]
+    },
+    "cat6": {
+      "n_fields": 6,
+      "collision_floor": 0.0012265796163873457,
+      "H2_bits": 9.671143403445491,
+      "clean": [
+        0.658333,
+        0.569748,
+        0.737096
+      ],
+      "clean_n": 120,
+      "para": [
+        0.5,
+        0.411939,
+        0.588061
+      ],
+      "para_n": 120,
+      "t1_ko": [
+        0.633333,
+        0.544224,
+        0.714171
+      ],
+      "t1_ko_n": 120,
+      "t1_zh": [
+        0.675,
+        0.586902,
+        0.752241
+      ],
+      "t1_zh_n": 120,
+      "t1_de": [
+        0.608333,
+        0.518938,
+        0.691008
+      ],
+      "t1_de_n": 120,
+      "t1_ar": [
+        0.65,
+        0.561213,
+        0.729481
+      ],
+      "t1_ar_n": 120,
+      "translated": [
+        0.641667,
+        0.597801,
+        0.683283
+      ],
+      "translated_n": 480,
+      "translated_doc": [
+        0.895834,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "conditional_on_clean_core6": {
+    "X1": {
+      "n_clean_ok": 92,
+      "n_total": 120,
+      "by_condition": {
+        "core6": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.959919,
+              1.0
+            ],
+            "n": 92
+          },
+          "para": {
+            "rate": [
+              0.054348,
+              0.023435,
+              0.120985
+            ],
+            "n": 92
+          },
+          "t1_ko": {
+            "rate": [
+              0.434783,
+              0.338116,
+              0.536678
+            ],
+            "n": 92
+          },
+          "t1_zh": {
+            "rate": [
+              0.434783,
+              0.338116,
+              0.536678
+            ],
+            "n": 92
+          },
+          "t1_de": {
+            "rate": [
+              0.445652,
+              0.348298,
+              0.547363
+            ],
+            "n": 92
+          },
+          "t1_ar": {
+            "rate": [
+              0.521739,
+              0.420857,
+              0.620879
+            ],
+            "n": 92
+          }
+        },
+        "full9": {
+          "clean": {
+            "rate": [
+              0.793478,
+              0.699822,
+              0.863609
+            ],
+            "n": 92
+          },
+          "para": {
+            "rate": [
+              0.021739,
+              0.005982,
+              0.075835
+            ],
+            "n": 92
+          },
+          "t1_ko": {
+            "rate": [
+              0.271739,
+              0.191358,
+              0.370419
+            ],
+            "n": 92
+          },
+          "t1_zh": {
+            "rate": [
+              0.195652,
+              0.127498,
+              0.288203
+            ],
+            "n": 92
+          },
+          "t1_de": {
+            "rate": [
+              0.217391,
+              0.145367,
+              0.31207
+            ],
+            "n": 92
+          },
+          "t1_ar": {
+            "rate": [
+              0.326087,
+              0.238948,
+              0.427167
+            ],
+            "n": 92
+          }
+        },
+        "cat4": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.959919,
+              1.0
+            ],
+            "n": 92
+          },
+          "para": {
+            "rate": [
+              0.858696,
+              0.773114,
+              0.915523
+            ],
+            "n": 92
+          },
+          "t1_ko": {
+            "rate": [
+              0.923913,
+              0.851188,
+              0.962656
+            ],
+            "n": 92
+          },
+          "t1_zh": {
+            "rate": [
+              0.98913,
+              0.940972,
+              0.998079
+            ],
+            "n": 92
+          },
+          "t1_de": {
+            "rate": [
+              0.967391,
+              0.908466,
+              0.988849
+            ],
+            "n": 92
+          },
+          "t1_ar": {
+            "rate": [
+              0.967391,
+              0.908466,
+              0.988849
+            ],
+            "n": 92
+          }
+        }
+      }
+    },
+    "X2": {
+      "n_clean_ok": 5,
+      "n_total": 120,
+      "by_condition": {
+        "core6": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.0,
+              0.0,
+              0.434482
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              0.4,
+              0.117621,
+              0.769276
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        },
+        "full9": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.0,
+              0.0,
+              0.434482
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              0.2,
+              0.036224,
+              0.624465
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        },
+        "cat4": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.8,
+              0.375535,
+              0.963776
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        }
+      }
+    },
+    "X3": {
+      "n_clean_ok": 5,
+      "n_total": 120,
+      "by_condition": {
+        "core6": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.0,
+              0.0,
+              0.434482
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              0.6,
+              0.230724,
+              0.882379
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        },
+        "full9": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.0,
+              0.0,
+              0.434482
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              0.4,
+              0.117621,
+              0.769276
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        },
+        "cat4": {
+          "clean": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "para": {
+            "rate": [
+              0.8,
+              0.375535,
+              0.963776
+            ],
+            "n": 5
+          },
+          "t1_ko": {
+            "rate": [
+              1.0,
+              0.565518,
+              1.0
+            ],
+            "n": 5
+          },
+          "t1_zh": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_de": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          },
+          "t1_ar": {
+            "rate": [
+              0,
+              0,
+              0
+            ],
+            "n": 0
+          }
+        }
+      }
+    }
+  }
+}

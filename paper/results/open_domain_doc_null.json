@@ -1,0 +1,494 @@
+{
+  "config": {
+    "extractor": "X1",
+    "conditions": [
+      "clean",
+      "para",
+      "t1_ko",
+      "t1_zh",
+      "t1_de",
+      "t1_ar"
+    ],
+    "docs": 12,
+    "sentences": 120,
+    "sentences_per_doc": 10,
+    "doc_rule": ">= 5/10 sentences (>= 50%)",
+    "tag_bits": 32,
+    "nonce": "open-domain-nonce-01",
+    "text": "120 LLM-written open-domain sentences (12 docs x 10; writers gpt-oss-120b and llama-3.3-70b-instruct); NOT human-authored text",
+    "block_regime": "gold specs spread fields: every contract record is 10/10 distinct within every document (0% repeated), so the repeated-contract block regime is NOT exercised",
+    "doc_pairs_per_contract": 792
+  },
+  "contracts": {
+    "cat4": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution"
+      ],
+      "sentence_null": {
+        "hits": 817,
+        "trials": 85680,
+        "rate": [
+          0.009535,
+          0.008906,
+          0.010209
+        ],
+        "by_condition": {
+          "clean": [
+            141,
+            14280
+          ],
+          "para": [
+            133,
+            14280
+          ],
+          "t1_ko": [
+            134,
+            14280
+          ],
+          "t1_zh": [
+            137,
+            14280
+          ],
+          "t1_de": [
+            135,
+            14280
+          ],
+          "t1_ar": [
+            137,
+            14280
+          ]
+        }
+      },
+      "doc_null": {
+        "pairs": 792,
+        "false_pairs": 0,
+        "rate_per_pair": [
+          0.0,
+          0.0,
+          0.004827
+        ],
+        "query_docs_with_any_false_doc": [
+          0,
+          72
+        ],
+        "max_sentence_matches_in_a_wrong_pair": 4,
+        "pair_match_count_histogram": {
+          "0": 0,
+          "1": 336,
+          "2": 180,
+          "3": 31,
+          "4": 7,
+          "5": 0
+        },
+        "false_pairs_detail": []
+      },
+      "iid_prediction_from_sentence_floor": {
+        "q_any_of_10": 0.091365,
+        "p_pair": 0.0010819405538485003,
+        "expected_false_pairs_of_792": 0.8569,
+        "p_at_least_one_false_pair": 0.5757
+      },
+      "repetition": {
+        "gold": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        },
+        "X1_clean": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        }
+      }
+    },
+    "cat6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "modality",
+        "causation"
+      ],
+      "sentence_null": {
+        "hits": 202,
+        "trials": 85680,
+        "rate": [
+          0.002358,
+          0.002054,
+          0.002705
+        ],
+        "by_condition": {
+          "clean": [
+            33,
+            14280
+          ],
+          "para": [
+            35,
+            14280
+          ],
+          "t1_ko": [
+            35,
+            14280
+          ],
+          "t1_zh": [
+            34,
+            14280
+          ],
+          "t1_de": [
+            31,
+            14280
+          ],
+          "t1_ar": [
+            34,
+            14280
+          ]
+        }
+      },
+      "doc_null": {
+        "pairs": 792,
+        "false_pairs": 0,
+        "rate_per_pair": [
+          0.0,
+          0.0,
+          0.004827
+        ],
+        "query_docs_with_any_false_doc": [
+          0,
+          72
+        ],
+        "max_sentence_matches_in_a_wrong_pair": 2,
+        "pair_match_count_histogram": {
+          "0": 0,
+          "1": 156,
+          "2": 23,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "false_pairs_detail": []
+      },
+      "iid_prediction_from_sentence_floor": {
+        "q_any_of_10": 0.023328,
+        "p_pair": 1.5782136741385357e-06,
+        "expected_false_pairs_of_792": 0.0012,
+        "p_at_least_one_false_pair": 0.0012
+      },
+      "repetition": {
+        "gold": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        },
+        "X1_clean": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        }
+      }
+    },
+    "core6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "predicate",
+        "agent"
+      ],
+      "sentence_null": {
+        "hits": 0,
+        "trials": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ],
+        "by_condition": {
+          "clean": [
+            0,
+            14280
+          ],
+          "para": [
+            0,
+            14280
+          ],
+          "t1_ko": [
+            0,
+            14280
+          ],
+          "t1_zh": [
+            0,
+            14280
+          ],
+          "t1_de": [
+            0,
+            14280
+          ],
+          "t1_ar": [
+            0,
+            14280
+          ]
+        }
+      },
+      "doc_null": {
+        "pairs": 792,
+        "false_pairs": 0,
+        "rate_per_pair": [
+          0.0,
+          0.0,
+          0.004827
+        ],
+        "query_docs_with_any_false_doc": [
+          0,
+          72
+        ],
+        "max_sentence_matches_in_a_wrong_pair": 0,
+        "pair_match_count_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "false_pairs_detail": []
+      },
+      "iid_prediction_from_sentence_floor": {
+        "q_any_of_10": 0.0,
+        "p_pair": 0.0,
+        "expected_false_pairs_of_792": 0.0,
+        "p_at_least_one_false_pair": 0.0
+      },
+      "repetition": {
+        "gold": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        },
+        "X1_clean": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        }
+      }
+    },
+    "robust7": {
+      "fields": [
+        "agent",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution"
+      ],
+      "sentence_null": {
+        "hits": 0,
+        "trials": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ],
+        "by_condition": {
+          "clean": [
+            0,
+            14280
+          ],
+          "para": [
+            0,
+            14280
+          ],
+          "t1_ko": [
+            0,
+            14280
+          ],
+          "t1_zh": [
+            0,
+            14280
+          ],
+          "t1_de": [
+            0,
+            14280
+          ],
+          "t1_ar": [
+            0,
+            14280
+          ]
+        }
+      },
+      "doc_null": {
+        "pairs": 792,
+        "false_pairs": 0,
+        "rate_per_pair": [
+          0.0,
+          0.0,
+          0.004827
+        ],
+        "query_docs_with_any_false_doc": [
+          0,
+          72
+        ],
+        "max_sentence_matches_in_a_wrong_pair": 0,
+        "pair_match_count_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "false_pairs_detail": []
+      },
+      "iid_prediction_from_sentence_floor": {
+        "q_any_of_10": 0.0,
+        "p_pair": 0.0,
+        "expected_false_pairs_of_792": 0.0,
+        "p_at_least_one_false_pair": 0.0
+      },
+      "repetition": {
+        "gold": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        },
+        "X1_clean": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        }
+      }
+    },
+    "full9": {
+      "fields": [
+        "agent",
+        "patient",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution",
+        "causation"
+      ],
+      "sentence_null": {
+        "hits": 0,
+        "trials": 85680,
+        "rate": [
+          0.0,
+          0.0,
+          4.5e-05
+        ],
+        "by_condition": {
+          "clean": [
+            0,
+            14280
+          ],
+          "para": [
+            0,
+            14280
+          ],
+          "t1_ko": [
+            0,
+            14280
+          ],
+          "t1_zh": [
+            0,
+            14280
+          ],
+          "t1_de": [
+            0,
+            14280
+          ],
+          "t1_ar": [
+            0,
+            14280
+          ]
+        }
+      },
+      "doc_null": {
+        "pairs": 792,
+        "false_pairs": 0,
+        "rate_per_pair": [
+          0.0,
+          0.0,
+          0.004827
+        ],
+        "query_docs_with_any_false_doc": [
+          0,
+          72
+        ],
+        "max_sentence_matches_in_a_wrong_pair": 0,
+        "pair_match_count_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "false_pairs_detail": []
+      },
+      "iid_prediction_from_sentence_floor": {
+        "q_any_of_10": 0.0,
+        "p_pair": 0.0,
+        "expected_false_pairs_of_792": 0.0,
+        "p_at_least_one_false_pair": 0.0
+      },
+      "repetition": {
+        "gold": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        },
+        "X1_clean": {
+          "mean_distinct_per_doc": 10.0,
+          "repeat_share": 0.0,
+          "mean_max_block": 1.0
+        }
+      }
+    }
+  },
+  "field_distinctness_gold": {
+    "agent": {
+      "mean_distinct_per_doc": 10.0,
+      "repeat_share": 0.0
+    },
+    "patient": {
+      "mean_distinct_per_doc": 10.0,
+      "repeat_share": 0.0
+    },
+    "predicate": {
+      "mean_distinct_per_doc": 10.0,
+      "repeat_share": 0.0
+    },
+    "polarity": {
+      "mean_distinct_per_doc": 2.0,
+      "repeat_share": 0.8
+    },
+    "quantity": {
+      "mean_distinct_per_doc": 8.75,
+      "repeat_share": 0.125
+    },
+    "time_dir": {
+      "mean_distinct_per_doc": 3.0,
+      "repeat_share": 0.7
+    },
+    "modality": {
+      "mean_distinct_per_doc": 3.0,
+      "repeat_share": 0.7
+    },
+    "attribution": {
+      "mean_distinct_per_doc": 3.0,
+      "repeat_share": 0.7
+    },
+    "causation": {
+      "mean_distinct_per_doc": 3.0,
+      "repeat_share": 0.7
+    }
+  }
+}

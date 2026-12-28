@@ -1,0 +1,2173 @@
+{
+  "frontier_figure": "tradeoff_frontier.tex",
+  "closed": {
+    "field_bits_measured": {
+      "agent": 1.807758,
+      "attribution": 1.393727,
+      "polarity": 0.86946,
+      "predicate": 0.0,
+      "quantity": 1.770008,
+      "time_dir": 0.88061,
+      "causation": 1.115947,
+      "modality": 1.103773,
+      "patient": 1.31034
+    },
+    "field_rates": {
+      "rt": {
+        "agent": 0.8325,
+        "patient": 0.8525,
+        "predicate": 0.9275,
+        "polarity": 0.97875,
+        "quantity": 1.0,
+        "time_dir": 0.9675,
+        "modality": 0.7975,
+        "attribution": 0.985,
+        "causation": 0.7
+      },
+      "ko": {
+        "agent": 0.8225,
+        "patient": 0.9525,
+        "predicate": 0.855,
+        "polarity": 0.99125,
+        "quantity": 0.97625,
+        "time_dir": 1.0,
+        "modality": 0.82,
+        "attribution": 1.0,
+        "causation": 0.74
+      },
+      "hi": {
+        "agent": 0.9825,
+        "patient": 0.825,
+        "predicate": 0.95,
+        "polarity": 1.0,
+        "quantity": 1.0,
+        "time_dir": 0.96625,
+        "modality": 0.99,
+        "attribution": 1.0,
+        "causation": 0.9175
+      },
+      "zh": {
+        "agent": 0.89625,
+        "patient": 0.9225,
+        "predicate": 0.84875,
+        "polarity": 1.0,
+        "quantity": 0.99625,
+        "time_dir": 0.895,
+        "modality": 0.815,
+        "attribution": 1.0,
+        "causation": 0.76625
+      },
+      "ar": {
+        "agent": 0.99875,
+        "patient": 0.4075,
+        "predicate": 0.7925,
+        "polarity": 1.0,
+        "quantity": 0.89375,
+        "time_dir": 1.0,
+        "modality": 0.995,
+        "attribution": 0.85125,
+        "causation": 0.99625
+      },
+      "de": {
+        "agent": 1.0,
+        "patient": 0.99875,
+        "predicate": 0.85625,
+        "polarity": 1.0,
+        "quantity": 0.98875,
+        "time_dir": 0.99875,
+        "modality": 0.76,
+        "attribution": 1.0,
+        "causation": 0.99875
+      }
+    },
+    "field_loss": {
+      "rt": {
+        "agent": 0.264477823,
+        "patient": 0.230228261,
+        "predicate": 0.108580813,
+        "polarity": 0.0309876925,
+        "quantity": -0.0,
+        "time_dir": 0.0476664336,
+        "modality": 0.326443576,
+        "attribution": 0.0218043703,
+        "causation": 0.514573173
+      },
+      "ko": {
+        "agent": 0.281912416,
+        "patient": 0.0702090023,
+        "predicate": 0.226003675,
+        "polarity": 0.0126791341,
+        "quantity": 0.0346774516,
+        "time_dir": -0.0,
+        "modality": 0.286304185,
+        "attribution": -0.0,
+        "causation": 0.434402824
+      },
+      "hi": {
+        "agent": 0.0254706875,
+        "patient": 0.277533976,
+        "predicate": 0.0740005814,
+        "polarity": -0.0,
+        "quantity": -0.0,
+        "time_dir": 0.0495315858,
+        "modality": 0.0144995697,
+        "attribution": -0.0,
+        "causation": 0.124219937
+      },
+      "zh": {
+        "agent": 0.158026881,
+        "patient": 0.116379184,
+        "predicate": 0.236588426,
+        "polarity": -0.0,
+        "quantity": 0.00542027578,
+        "time_dir": 0.160040413,
+        "modality": 0.295128036,
+        "attribution": -0.0,
+        "causation": 0.384112926
+      },
+      "ar": {
+        "agent": 0.00180449685,
+        "patient": 1.29512804,
+        "predicate": 0.33551716,
+        "polarity": -0.0,
+        "quantity": 0.162056758,
+        "time_dir": -0.0,
+        "modality": 0.00723156923,
+        "attribution": 0.232345202,
+        "causation": 0.00542027578
+      },
+      "de": {
+        "agent": -0.0,
+        "patient": 0.00180449685,
+        "predicate": 0.223896012,
+        "polarity": -0.0,
+        "quantity": 0.0163223053,
+        "time_dir": 0.00180449685,
+        "modality": 0.395928676,
+        "attribution": -0.0,
+        "causation": 0.00180449685
+      }
+    },
+    "validation": [
+      {
+        "name": "core6",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 6,
+        "H2_measured": 7.289122,
+        "H2_additive_pred": 6.721563,
+        "H2_facts_recomputed": 7.28912195,
+        "measured_tpr_mean": 0.74,
+        "predicted_tpr_mean": 0.738103013,
+        "per_condition": {
+          "rt": {
+            "measured": 0.72,
+            "predicted": 0.720206671,
+            "abs_error": 0.000206670937
+          },
+          "ko": {
+            "measured": 0.68375,
+            "predicted": 0.680528423,
+            "abs_error": 0.00322157721
+          },
+          "hi": {
+            "measured": 0.90125,
+            "predicted": 0.901873594,
+            "abs_error": 0.00062359375
+          },
+          "zh": {
+            "measured": 0.66625,
+            "predicted": 0.678266435,
+            "abs_error": 0.0120164347
+          },
+          "ar": {
+            "measured": 0.61875,
+            "predicted": 0.602184043,
+            "abs_error": 0.0165659573
+          },
+          "de": {
+            "measured": 0.85,
+            "predicted": 0.845558916,
+            "abs_error": 0.00444108398
+          }
+        }
+      },
+      {
+        "name": "core6_minus_agent",
+        "fields": [
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 5,
+        "H2_measured": 5.481364,
+        "H2_additive_pred": 4.913805,
+        "H2_facts_recomputed": 5.48136415,
+        "measured_tpr_mean": 0.805833333333,
+        "predicted_tpr_mean": 0.80262001,
+        "per_condition": {
+          "rt": {
+            "measured": 0.87,
+            "predicted": 0.865113118,
+            "abs_error": 0.00488688176
+          },
+          "ko": {
+            "measured": 0.82875,
+            "predicted": 0.82739018,
+            "abs_error": 0.00135982031
+          },
+          "hi": {
+            "measured": 0.91625,
+            "predicted": 0.9179375,
+            "abs_error": 0.0016875
+          },
+          "zh": {
+            "measured": 0.75,
+            "predicted": 0.756782633,
+            "abs_error": 0.00678263281
+          },
+          "ar": {
+            "measured": 0.62,
+            "predicted": 0.602937715,
+            "abs_error": 0.0170622852
+          },
+          "de": {
+            "measured": 0.85,
+            "predicted": 0.845558916,
+            "abs_error": 0.00444108398
+          }
+        }
+      },
+      {
+        "name": "core6_minus_attribution",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir"
+        ],
+        "n_fields": 5,
+        "H2_measured": 5.895395,
+        "H2_additive_pred": 5.327836,
+        "H2_facts_recomputed": 5.89539496,
+        "measured_tpr_mean": 0.75625,
+        "predicted_tpr_mean": 0.757468859,
+        "per_condition": {
+          "rt": {
+            "measured": 0.7325,
+            "predicted": 0.731174285,
+            "abs_error": 0.00132571479
+          },
+          "ko": {
+            "measured": 0.68375,
+            "predicted": 0.680528423,
+            "abs_error": 0.00322157721
+          },
+          "hi": {
+            "measured": 0.90125,
+            "predicted": 0.901873594,
+            "abs_error": 0.00062359375
+          },
+          "zh": {
+            "measured": 0.66625,
+            "predicted": 0.678266435,
+            "abs_error": 0.0120164347
+          },
+          "ar": {
+            "measured": 0.70375,
+            "predicted": 0.707411504,
+            "abs_error": 0.00366150391
+          },
+          "de": {
+            "measured": 0.85,
+            "predicted": 0.845558916,
+            "abs_error": 0.00444108398
+          }
+        }
+      },
+      {
+        "name": "core6_minus_polarity",
+        "fields": [
+          "agent",
+          "predicate",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 5,
+        "H2_measured": 6.419662,
+        "H2_additive_pred": 5.852103,
+        "H2_facts_recomputed": 6.41966153,
+        "measured_tpr_mean": 0.742708333333,
+        "predicted_tpr_mean": 0.741710323,
+        "per_condition": {
+          "rt": {
+            "measured": 0.73375,
+            "predicted": 0.735843342,
+            "abs_error": 0.00209334195
+          },
+          "ko": {
+            "measured": 0.68625,
+            "predicted": 0.686535609,
+            "abs_error": 0.000285609375
+          },
+          "hi": {
+            "measured": 0.90125,
+            "predicted": 0.901873594,
+            "abs_error": 0.00062359375
+          },
+          "zh": {
+            "measured": 0.66625,
+            "predicted": 0.678266435,
+            "abs_error": 0.0120164347
+          },
+          "ar": {
+            "measured": 0.61875,
+            "predicted": 0.602184043,
+            "abs_error": 0.0165659573
+          },
+          "de": {
+            "measured": 0.85,
+            "predicted": 0.845558916,
+            "abs_error": 0.00444108398
+          }
+        }
+      },
+      {
+        "name": "core6_minus_predicate",
+        "fields": [
+          "agent",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 5,
+        "H2_measured": 7.289122,
+        "H2_additive_pred": 6.721563,
+        "H2_facts_recomputed": 7.28912195,
+        "measured_tpr_mean": 0.843541666667,
+        "predicted_tpr_mean": 0.844714484,
+        "per_condition": {
+          "rt": {
+            "measured": 0.7675,
+            "predicted": 0.776503149,
+            "abs_error": 0.00900314926
+          },
+          "ko": {
+            "measured": 0.8,
+            "predicted": 0.795939676,
+            "abs_error": 0.00406032422
+          },
+          "hi": {
+            "measured": 0.95125,
+            "predicted": 0.949340625,
+            "abs_error": 0.001909375
+          },
+          "zh": {
+            "measured": 0.7925,
+            "predicted": 0.799135711,
+            "abs_error": 0.00663571094
+          },
+          "ar": {
+            "measured": 0.7625,
+            "predicted": 0.759853682,
+            "abs_error": 0.00264631836
+          },
+          "de": {
+            "measured": 0.9875,
+            "predicted": 0.987514063,
+            "abs_error": 1.40625e-05
+          }
+        }
+      },
+      {
+        "name": "core6_minus_quantity",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 5,
+        "H2_measured": 5.519114,
+        "H2_additive_pred": 4.951555,
+        "H2_facts_recomputed": 5.5191145,
+        "measured_tpr_mean": 0.756041666667,
+        "predicted_tpr_mean": 0.754822665,
+        "per_condition": {
+          "rt": {
+            "measured": 0.72,
+            "predicted": 0.720206671,
+            "abs_error": 0.000206670937
+          },
+          "ko": {
+            "measured": 0.70125,
+            "predicted": 0.697084172,
+            "abs_error": 0.00416582813
+          },
+          "hi": {
+            "measured": 0.90125,
+            "predicted": 0.901873594,
+            "abs_error": 0.00062359375
+          },
+          "zh": {
+            "measured": 0.66625,
+            "predicted": 0.680819508,
+            "abs_error": 0.0145695078
+          },
+          "ar": {
+            "measured": 0.6925,
+            "predicted": 0.673772355,
+            "abs_error": 0.0187276445
+          },
+          "de": {
+            "measured": 0.855,
+            "predicted": 0.855179687,
+            "abs_error": 0.0001796875
+          }
+        }
+      },
+      {
+        "name": "core6_minus_time_dir",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "attribution"
+        ],
+        "n_fields": 5,
+        "H2_measured": 6.408512,
+        "H2_additive_pred": 5.840953,
+        "H2_facts_recomputed": 6.40851206,
+        "measured_tpr_mean": 0.766458333333,
+        "predicted_tpr_mean": 0.760823984,
+        "per_condition": {
+          "rt": {
+            "measured": 0.75125,
+            "predicted": 0.74439966,
+            "abs_error": 0.00685034012
+          },
+          "ko": {
+            "measured": 0.68375,
+            "predicted": 0.680528423,
+            "abs_error": 0.00322157721
+          },
+          "hi": {
+            "measured": 0.9325,
+            "predicted": 0.933375,
+            "abs_error": 0.000875
+          },
+          "zh": {
+            "measured": 0.76125,
+            "predicted": 0.757839592,
+            "abs_error": 0.0034104082
+          },
+          "ar": {
+            "measured": 0.61875,
+            "predicted": 0.602184043,
+            "abs_error": 0.0165659573
+          },
+          "de": {
+            "measured": 0.85125,
+            "predicted": 0.846617187,
+            "abs_error": 0.0046328125
+          }
+        }
+      },
+      {
+        "name": "core6_plus_causation",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "causation"
+        ],
+        "n_fields": 7,
+        "H2_measured": 8.405069,
+        "H2_additive_pred": 7.83751,
+        "H2_facts_recomputed": 8.40506933,
+        "measured_tpr_mean": 0.628958333333,
+        "predicted_tpr_mean": 0.6332257,
+        "per_condition": {
+          "rt": {
+            "measured": 0.5075,
+            "predicted": 0.50414467,
+            "abs_error": 0.00335533034
+          },
+          "ko": {
+            "measured": 0.50625,
+            "predicted": 0.503591033,
+            "abs_error": 0.00265896713
+          },
+          "hi": {
+            "measured": 0.8225,
+            "predicted": 0.827469022,
+            "abs_error": 0.00496902227
+          },
+          "zh": {
+            "measured": 0.47,
+            "predicted": 0.519721656,
+            "abs_error": 0.0497216556
+          },
+          "ar": {
+            "measured": 0.6175,
+            "predicted": 0.599925853,
+            "abs_error": 0.0175741475
+          },
+          "de": {
+            "measured": 0.85,
+            "predicted": 0.844501967,
+            "abs_error": 0.00549803263
+          }
+        }
+      },
+      {
+        "name": "core6_plus_modality",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "n_fields": 7,
+        "H2_measured": 8.392895,
+        "H2_additive_pred": 7.825336,
+        "H2_facts_recomputed": 8.39289462,
+        "measured_tpr_mean": 0.635833333333,
+        "predicted_tpr_mean": 0.636639671,
+        "per_condition": {
+          "rt": {
+            "measured": 0.5675,
+            "predicted": 0.57436482,
+            "abs_error": 0.00686482007
+          },
+          "ko": {
+            "measured": 0.5375,
+            "predicted": 0.558033307,
+            "abs_error": 0.0205333067
+          },
+          "hi": {
+            "measured": 0.89375,
+            "predicted": 0.892854858,
+            "abs_error": 0.000895142188
+          },
+          "zh": {
+            "measured": 0.54,
+            "predicted": 0.552787144,
+            "abs_error": 0.0127871442
+          },
+          "ar": {
+            "measured": 0.61625,
+            "predicted": 0.599173122,
+            "abs_error": 0.0170768775
+          },
+          "de": {
+            "measured": 0.66,
+            "predicted": 0.642624776,
+            "abs_error": 0.0173752238
+          }
+        }
+      },
+      {
+        "name": "core6_plus_patient",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "n_fields": 7,
+        "H2_measured": 8.599462,
+        "H2_additive_pred": 8.031903,
+        "H2_facts_recomputed": 8.59946207,
+        "measured_tpr_mean": 0.62875,
+        "predicted_tpr_mean": 0.620302996,
+        "per_condition": {
+          "rt": {
+            "measured": 0.64375,
+            "predicted": 0.613976187,
+            "abs_error": 0.029773813
+          },
+          "ko": {
+            "measured": 0.675,
+            "predicted": 0.648203323,
+            "abs_error": 0.0267966773
+          },
+          "hi": {
+            "measured": 0.74375,
+            "predicted": 0.744045715,
+            "abs_error": 0.000295714844
+          },
+          "zh": {
+            "measured": 0.60375,
+            "predicted": 0.625700786,
+            "abs_error": 0.021950786
+          },
+          "ar": {
+            "measured": 0.2575,
+            "predicted": 0.245389997,
+            "abs_error": 0.0121100026
+          },
+          "de": {
+            "measured": 0.84875,
+            "predicted": 0.844501967,
+            "abs_error": 0.00424803263
+          }
+        }
+      },
+      {
+        "name": "full9",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "n_fields": 9,
+        "H2_measured": 9.454822,
+        "H2_additive_pred": 10.251623,
+        "H2_facts_recomputed": 9.45482237,
+        "measured_tpr_mean": 0.455416666667,
+        "predicted_tpr_mean": 0.447821699,
+        "per_condition": {
+          "rt": {
+            "measured": 0.3825,
+            "predicted": 0.342752206,
+            "abs_error": 0.0397477936
+          },
+          "ko": {
+            "measured": 0.41625,
+            "predicted": 0.393329776,
+            "abs_error": 0.0229202238
+          },
+          "hi": {
+            "measured": 0.69375,
+            "predicted": 0.675835324,
+            "abs_error": 0.0179146761
+          },
+          "zh": {
+            "measured": 0.325,
+            "predicted": 0.39074623,
+            "abs_error": 0.0657462302
+          },
+          "ar": {
+            "measured": 0.25625,
+            "predicted": 0.243247436,
+            "abs_error": 0.013002564
+          },
+          "de": {
+            "measured": 0.65875,
+            "predicted": 0.641019218,
+            "abs_error": 0.0177307817
+          }
+        }
+      },
+      {
+        "name": "robust7",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "n_fields": 7,
+        "H2_measured": 8.392895,
+        "H2_additive_pred": 7.825336,
+        "H2_facts_recomputed": 8.39289462,
+        "measured_tpr_mean": 0.635833333333,
+        "predicted_tpr_mean": 0.636639671,
+        "per_condition": {
+          "rt": {
+            "measured": 0.5675,
+            "predicted": 0.57436482,
+            "abs_error": 0.00686482007
+          },
+          "ko": {
+            "measured": 0.5375,
+            "predicted": 0.558033307,
+            "abs_error": 0.0205333067
+          },
+          "hi": {
+            "measured": 0.89375,
+            "predicted": 0.892854858,
+            "abs_error": 0.000895142188
+          },
+          "zh": {
+            "measured": 0.54,
+            "predicted": 0.552787144,
+            "abs_error": 0.0127871442
+          },
+          "ar": {
+            "measured": 0.61625,
+            "predicted": 0.599173122,
+            "abs_error": 0.0170768775
+          },
+          "de": {
+            "measured": 0.66,
+            "predicted": 0.642624776,
+            "abs_error": 0.0173752238
+          }
+        }
+      }
+    ],
+    "independence_check": {
+      "n_contracts": 12,
+      "n_cells": 72,
+      "H2_additive_mae_bits": 0.5866625,
+      "H2_additive_max_error_bits": 0.796801,
+      "tpr_prediction_mae": 0.0102776236,
+      "tpr_prediction_max_error": 0.0657462302,
+      "H2_recompute_matches_ablation_max_diff": 5e-07
+    },
+    "knapsack": {
+      "budget_bits": 1.0,
+      "mean_budget_optimum": {
+        "names": [
+          "agent",
+          "patient",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "causation"
+        ],
+        "value": 9.14785,
+        "weight": 0.8271408344300001,
+        "predicted_bits": 9.14785,
+        "predicted_loss_mean": 0.827140835,
+        "predicted_loss_max": 1.69675477,
+        "measured": {
+          "fields": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "attribution",
+            "causation"
+          ],
+          "per_condition": {
+            "rt": {
+              "sentence_tpr": 0.4875,
+              "document_attribution": 0.56
+            },
+            "ko": {
+              "sentence_tpr": 0.55,
+              "document_attribution": 0.78
+            },
+            "hi": {
+              "sentence_tpr": 0.74625,
+              "document_attribution": 0.98
+            },
+            "zh": {
+              "sentence_tpr": 0.53625,
+              "document_attribution": 0.78
+            },
+            "ar": {
+              "sentence_tpr": 0.29,
+              "document_attribution": 0.08
+            },
+            "de": {
+              "sentence_tpr": 0.98625,
+              "document_attribution": 1.0
+            }
+          },
+          "mean_sentence_tpr": 0.599375,
+          "loss_mean": 0.738469185,
+          "loss_max": 1.78587519,
+          "H2_measured": 9.23242994,
+          "collision_prob_measured": 0.0016625,
+          "doc_attribution_min": 0.08
+        }
+      },
+      "robust_optimum": {
+        "names": [
+          "agent",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "causation"
+        ],
+        "value": 7.83751,
+        "weight_max": 0.8795094919655677,
+        "weight_mean": 0.4952603425168942,
+        "predicted_bits": 7.83751,
+        "predicted_loss_mean": 0.495260343,
+        "predicted_loss_max": 0.879509492,
+        "measured": {
+          "fields": [
+            "agent",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "attribution",
+            "causation"
+          ],
+          "per_condition": {
+            "rt": {
+              "sentence_tpr": 0.5275,
+              "document_attribution": 0.68
+            },
+            "ko": {
+              "sentence_tpr": 0.5625,
+              "document_attribution": 0.8
+            },
+            "hi": {
+              "sentence_tpr": 0.8725,
+              "document_attribution": 1.0
+            },
+            "zh": {
+              "sentence_tpr": 0.5825,
+              "document_attribution": 0.86
+            },
+            "ar": {
+              "sentence_tpr": 0.76125,
+              "document_attribution": 1.0
+            },
+            "de": {
+              "sentence_tpr": 0.9875,
+              "document_attribution": 1.0
+            }
+          },
+          "mean_sentence_tpr": 0.715625,
+          "loss_mean": 0.482724307,
+          "loss_max": 0.922757001,
+          "H2_measured": 8.40506933,
+          "collision_prob_measured": 0.00295,
+          "doc_attribution_min": 0.68
+        }
+      },
+      "per_condition_optima": {
+        "rt": {
+          "names": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "modality",
+            "attribution"
+          ],
+          "value": 9.135676,
+          "weight": 0.9216081558962169
+        },
+        "ko": {
+          "names": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "attribution",
+            "causation"
+          ],
+          "value": 9.14785,
+          "weight": 0.8338808281701525
+        },
+        "hi": {
+          "names": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "modality",
+            "attribution",
+            "causation"
+          ],
+          "value": 10.251623,
+          "weight": 0.4912557555215314
+        },
+        "zh": {
+          "names": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "modality",
+            "attribution",
+            "causation"
+          ],
+          "value": 9.371013,
+          "weight": 0.959067302198992
+        },
+        "ar": {
+          "names": [
+            "agent",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "modality",
+            "attribution",
+            "causation"
+          ],
+          "value": 8.941283,
+          "weight": 0.4088583017337032
+        },
+        "de": {
+          "names": [
+            "agent",
+            "patient",
+            "polarity",
+            "quantity",
+            "time_dir",
+            "modality",
+            "attribution",
+            "causation"
+          ],
+          "value": 10.251623,
+          "weight": 0.4176644721733157
+        }
+      },
+      "measured_feasible_contracts": [
+        "core6",
+        "core6_minus_agent",
+        "core6_minus_attribution",
+        "core6_minus_polarity",
+        "core6_minus_predicate",
+        "core6_minus_quantity",
+        "core6_minus_time_dir",
+        "core6_plus_modality",
+        "robust7"
+      ],
+      "best_measured_feasible": {
+        "name": "core6_plus_modality",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 8.392895,
+        "loss": 0.653279444,
+        "mean_sentence_tpr": 0.635833333333,
+        "loss_max_condition": 0.89566334,
+        "doc_attribution_min": 0.7,
+        "doc_attribution_max": 1.0
+      }
+    },
+    "points": [
+      {
+        "name": "core6",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 7.289122,
+        "loss": 0.434402824,
+        "mean_sentence_tpr": 0.74,
+        "loss_max_condition": 0.692571475,
+        "doc_attribution_min": 0.9,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_agent",
+        "domain": "closed",
+        "fields": [
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 5.481364,
+        "loss": 0.311446611,
+        "mean_sentence_tpr": 0.805833333333,
+        "loss_max_condition": 0.689659879,
+        "doc_attribution_min": 0.9,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_attribution",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir"
+        ],
+        "bits": 5.895395,
+        "loss": 0.403064858,
+        "mean_sentence_tpr": 0.75625,
+        "loss_max_condition": 0.585864467,
+        "doc_attribution_min": 0.94,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_polarity",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 6.419662,
+        "loss": 0.429132329,
+        "mean_sentence_tpr": 0.742708333333,
+        "loss_max_condition": 0.692571475,
+        "doc_attribution_min": 0.9,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_predicate",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 7.289122,
+        "loss": 0.245468763,
+        "mean_sentence_tpr": 0.843541666667,
+        "loss_max_condition": 0.391190757,
+        "doc_attribution_min": 1.0,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_quantity",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 5.519114,
+        "loss": 0.403462349,
+        "mean_sentence_tpr": 0.756041666667,
+        "loss_max_condition": 0.585864467,
+        "doc_attribution_min": 0.94,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_minus_time_dir",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "attribution"
+        ],
+        "bits": 6.408512,
+        "loss": 0.38372073,
+        "mean_sentence_tpr": 0.766458333333,
+        "loss_max_condition": 0.692571475,
+        "doc_attribution_min": 0.9,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_causation",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "causation"
+        ],
+        "bits": 8.405069,
+        "loss": 0.668963649,
+        "mean_sentence_tpr": 0.628958333333,
+        "loss_max_condition": 1.08926734,
+        "doc_attribution_min": 0.5,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_modality",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 8.392895,
+        "loss": 0.653279444,
+        "mean_sentence_tpr": 0.635833333333,
+        "loss_max_condition": 0.89566334,
+        "doc_attribution_min": 0.7,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_patient",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 8.599462,
+        "loss": 0.6694416,
+        "mean_sentence_tpr": 0.62875,
+        "loss_max_condition": 1.95735566,
+        "doc_attribution_min": 0.02,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "full9",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "bits": 9.454822,
+        "loss": 1.134741,
+        "mean_sentence_tpr": 0.455416666667,
+        "loss_max_condition": 1.96437609,
+        "doc_attribution_min": 0.02,
+        "doc_attribution_max": 0.94
+      },
+      {
+        "name": "robust7",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 8.392895,
+        "loss": 0.653279444,
+        "mean_sentence_tpr": 0.635833333333,
+        "loss_max_condition": 0.89566334,
+        "doc_attribution_min": 0.7,
+        "doc_attribution_max": 1.0
+      }
+    ]
+  },
+  "open": {
+    "field_bits": {
+      "agent": 6.60432783,
+      "patient": 6.88304385,
+      "predicate": 4.24772715,
+      "polarity": 0.999599307,
+      "quantity": 3.12029423,
+      "time_dir": 1.55639335,
+      "modality": 1.39592868,
+      "attribution": 1.18442457,
+      "causation": 1.41450327
+    },
+    "field_distinct": {
+      "agent": 110,
+      "patient": 119,
+      "predicate": 41,
+      "polarity": 2,
+      "quantity": 9,
+      "time_dir": 3,
+      "modality": 3,
+      "attribution": 3,
+      "causation": 3
+    },
+    "field_rates": {
+      "clean": {
+        "agent": 1.0,
+        "patient": 0.933333333,
+        "predicate": 1.0,
+        "polarity": 0.908333333,
+        "quantity": 1.0,
+        "time_dir": 0.841666667,
+        "modality": 0.991666667,
+        "attribution": 0.991666667,
+        "causation": 0.891666667
+      },
+      "para": {
+        "agent": 0.6,
+        "patient": 0.383333333,
+        "predicate": 0.0666666667,
+        "polarity": 0.816666667,
+        "quantity": 0.991666667,
+        "time_dir": 0.858333333,
+        "modality": 0.933333333,
+        "attribution": 0.975,
+        "causation": 0.858333333
+      },
+      "t1_ko": {
+        "agent": 0.583333333,
+        "patient": 0.65,
+        "predicate": 0.741666667,
+        "polarity": 0.908333333,
+        "quantity": 0.983333333,
+        "time_dir": 0.841666667,
+        "modality": 1.0,
+        "attribution": 0.966666667,
+        "causation": 0.883333333
+      },
+      "t1_zh": {
+        "agent": 0.566666667,
+        "patient": 0.625,
+        "predicate": 0.8,
+        "polarity": 0.908333333,
+        "quantity": 1.0,
+        "time_dir": 0.858333333,
+        "modality": 1.0,
+        "attribution": 0.991666667,
+        "causation": 0.883333333
+      },
+      "t1_de": {
+        "agent": 0.625,
+        "patient": 0.625,
+        "predicate": 0.725,
+        "polarity": 0.908333333,
+        "quantity": 0.991666667,
+        "time_dir": 0.85,
+        "modality": 0.916666667,
+        "attribution": 0.983333333,
+        "causation": 0.891666667
+      },
+      "t1_ar": {
+        "agent": 0.666666667,
+        "patient": 0.633333333,
+        "predicate": 0.8,
+        "polarity": 0.908333333,
+        "quantity": 0.983333333,
+        "time_dir": 0.858333333,
+        "modality": 0.991666667,
+        "attribution": 0.983333333,
+        "causation": 0.875
+      }
+    },
+    "field_loss": {
+      "clean": {
+        "agent": -0.0,
+        "patient": 0.0995356736,
+        "predicate": -0.0,
+        "polarity": 0.138706271,
+        "quantity": -0.0,
+        "time_dir": 0.248679113,
+        "modality": 0.0120728323,
+        "attribution": 0.0120728323,
+        "causation": 0.165423609
+      },
+      "para": {
+        "agent": 0.736965594,
+        "patient": 1.38332864,
+        "predicate": 3.9068906,
+        "polarity": 0.292180751,
+        "quantity": 0.0120728323,
+        "time_dir": 0.220390068,
+        "modality": 0.0995356736,
+        "attribution": 0.036525876,
+        "causation": 0.220390068
+      },
+      "t1_ko": {
+        "agent": 0.777607579,
+        "patient": 0.621488377,
+        "predicate": 0.431157165,
+        "polarity": 0.138706271,
+        "quantity": 0.0242475462,
+        "time_dir": 0.248679113,
+        "modality": -0.0,
+        "attribution": 0.0489096005,
+        "causation": 0.178970141
+      },
+      "t1_zh": {
+        "agent": 0.819427754,
+        "patient": 0.678071905,
+        "predicate": 0.321928095,
+        "polarity": 0.138706271,
+        "quantity": -0.0,
+        "time_dir": 0.220390068,
+        "modality": -0.0,
+        "attribution": 0.0120728323,
+        "causation": 0.178970141
+      },
+      "t1_de": {
+        "agent": 0.678071905,
+        "patient": 0.678071905,
+        "predicate": 0.4639471,
+        "polarity": 0.138706271,
+        "quantity": 0.0120728323,
+        "time_dir": 0.234465254,
+        "modality": 0.125530882,
+        "attribution": 0.0242475462,
+        "causation": 0.165423609
+      },
+      "t1_ar": {
+        "agent": 0.584962501,
+        "patient": 0.658963082,
+        "predicate": 0.321928095,
+        "polarity": 0.138706271,
+        "quantity": 0.0242475462,
+        "time_dir": 0.220390068,
+        "modality": 0.0120728323,
+        "attribution": 0.0242475462,
+        "causation": 0.192645078
+      }
+    },
+    "validation": [
+      {
+        "name": "cat4",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "H2_additive": 6.86071146,
+        "H2_table": 6.860711460406281,
+        "measured_translated": 0.758333333,
+        "predicted_translated_independence": 0.7516595,
+        "abs_error_pooled": 0.00667383295,
+        "per_language": {
+          "t1_ko": {
+            "measured": 0.725,
+            "predicted": 0.726712924
+          },
+          "t1_zh": {
+            "measured": 0.783333333,
+            "predicted": 0.773155671
+          },
+          "t1_de": {
+            "measured": 0.758333333,
+            "predicted": 0.752888484
+          },
+          "t1_ar": {
+            "measured": 0.766666667,
+            "predicted": 0.753880922
+          }
+        }
+      },
+      {
+        "name": "cat6",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "H2_additive": 9.6711434,
+        "H2_table": 9.671143403445491,
+        "measured_translated": 0.641666667,
+        "predicted_translated_independence": 0.648603613,
+        "abs_error_pooled": 0.0069369464,
+        "per_language": {
+          "t1_ko": {
+            "measured": 0.633333333,
+            "predicted": 0.64192975
+          },
+          "t1_zh": {
+            "measured": 0.675,
+            "predicted": 0.682954176
+          },
+          "t1_de": {
+            "measured": 0.608333333,
+            "predicted": 0.615381768
+          },
+          "t1_ar": {
+            "measured": 0.65,
+            "predicted": 0.654148758
+          }
+        }
+      },
+      {
+        "name": "core6",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "H2_additive": 17.7127664,
+        "H2_table": 17.712766439040315,
+        "measured_translated": 0.360416667,
+        "predicted_translated_independence": 0.352030982,
+        "abs_error_pooled": 0.00838568439,
+        "per_language": {
+          "t1_ko": {
+            "measured": 0.341666667,
+            "predicted": 0.314404272
+          },
+          "t1_zh": {
+            "measured": 0.341666667,
+            "predicted": 0.350497238
+          },
+          "t1_de": {
+            "measured": 0.341666667,
+            "predicted": 0.341152594
+          },
+          "t1_ar": {
+            "measured": 0.416666667,
+            "predicted": 0.402069825
+          }
+        }
+      },
+      {
+        "name": "robust7",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "H2_additive": 19.1086951,
+        "H2_table": 19.108695115371457,
+        "measured_translated": 0.347916667,
+        "predicted_translated_independence": 0.344085991,
+        "abs_error_pooled": 0.00383067557,
+        "per_language": {
+          "t1_ko": {
+            "measured": 0.341666667,
+            "predicted": 0.314404272
+          },
+          "t1_zh": {
+            "measured": 0.341666667,
+            "predicted": 0.350497238
+          },
+          "t1_de": {
+            "measured": 0.3,
+            "predicted": 0.312723211
+          },
+          "t1_ar": {
+            "measured": 0.408333333,
+            "predicted": 0.398719243
+          }
+        }
+      },
+      {
+        "name": "full9",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "H2_additive": 27.4062422,
+        "H2_table": 27.40624223573368,
+        "measured_translated": 0.202083333,
+        "predicted_translated_independence": 0.192314772,
+        "abs_error_pooled": 0.00976856087,
+        "per_language": {
+          "t1_ko": {
+            "measured": 0.216666667,
+            "predicted": 0.180520453
+          },
+          "t1_zh": {
+            "measured": 0.158333333,
+            "predicted": 0.193503683
+          },
+          "t1_de": {
+            "measured": 0.166666667,
+            "predicted": 0.17427804
+          },
+          "t1_ar": {
+            "measured": 0.266666667,
+            "predicted": 0.220956914
+          }
+        }
+      }
+    ],
+    "knapsack": {
+      "budget_bits": 1.0,
+      "mean_budget_optimum": {
+        "names": [
+          "patient",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "value": 14.140084683364815,
+        "weight": 0.9670422341,
+        "predicted_bits": 14.1400847,
+        "H2_plug_in": 14.1400847,
+        "predicted_loss_mean": 0.967042234,
+        "predicted_loss_max": 1.07438842,
+        "measured": {
+          "clean": 0.766666667,
+          "para": 0.266666667,
+          "translated_pooled": 0.516666666,
+          "document_attribution_pooled": 0.645833333,
+          "per_language": {
+            "t1_ko": 0.533333333,
+            "t1_zh": 0.533333333,
+            "t1_de": 0.475,
+            "t1_ar": 0.525
+          }
+        }
+      },
+      "robust_optimum": {
+        "names": [
+          "patient",
+          "polarity",
+          "quantity",
+          "modality",
+          "attribution"
+        ],
+        "value": 13.583290641867185,
+        "weight_max": 0.9786294365753412,
+        "weight_mean": 0.8747673792290218,
+        "predicted_bits": 13.5832906,
+        "H2_plug_in": 13.5832906,
+        "predicted_loss_mean": 0.874767379,
+        "predicted_loss_max": 0.978629437,
+        "measured": {
+          "clean": 0.833333333,
+          "para": 0.275,
+          "translated_pooled": 0.539583333,
+          "document_attribution_pooled": 0.708333333,
+          "per_language": {
+            "t1_ko": 0.558333333,
+            "t1_zh": 0.558333333,
+            "t1_de": 0.5,
+            "t1_ar": 0.541666667
+          }
+        }
+      },
+      "per_language_optima": {
+        "t1_ko": {
+          "names": [
+            "patient",
+            "quantity",
+            "time_dir",
+            "modality",
+            "attribution"
+          ],
+          "value": 14.140084683364815,
+          "weight": 0.9433246363306176
+        },
+        "t1_zh": {
+          "names": [
+            "patient",
+            "predicate",
+            "quantity",
+            "modality"
+          ],
+          "value": 15.646993916748947,
+          "weight": 1.0
+        },
+        "t1_de": {
+          "names": [
+            "patient",
+            "polarity",
+            "quantity",
+            "modality",
+            "attribution"
+          ],
+          "value": 13.583290641867185,
+          "weight": 0.9786294365753412
+        },
+        "t1_ar": {
+          "names": [
+            "agent",
+            "predicate",
+            "quantity",
+            "modality",
+            "attribution"
+          ],
+          "value": 16.55270245982031,
+          "weight": 0.9674585204024483
+        }
+      },
+      "measured_feasible_contracts": [
+        "cat4",
+        "cat6"
+      ],
+      "best_measured_feasible": {
+        "name": "cat6",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "bits": 9.671143403445491,
+        "loss": 0.640103305,
+        "mean_sentence_tpr": 0.641667,
+        "loss_max_condition": 0.640103305,
+        "doc_attribution_min": 0.895834,
+        "doc_attribution_max": 0.895834,
+        "clean_tpr": 0.658333,
+        "paraphrase_tpr": 0.5
+      }
+    },
+    "points": [
+      {
+        "name": "cat4",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 6.860711460406281,
+        "loss": 0.39909659,
+        "mean_sentence_tpr": 0.758333,
+        "loss_max_condition": 0.39909659,
+        "doc_attribution_min": 1.0,
+        "doc_attribution_max": 1.0,
+        "clean_tpr": 0.766667,
+        "paraphrase_tpr": 0.675
+      },
+      {
+        "name": "cat6",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "bits": 9.671143403445491,
+        "loss": 0.640103305,
+        "mean_sentence_tpr": 0.641667,
+        "loss_max_condition": 0.640103305,
+        "doc_attribution_min": 0.895834,
+        "doc_attribution_max": 0.895834,
+        "clean_tpr": 0.658333,
+        "paraphrase_tpr": 0.5
+      },
+      {
+        "name": "core6",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "bits": 17.712766439040315,
+        "loss": 1.47226103,
+        "mean_sentence_tpr": 0.360417,
+        "loss_max_condition": 1.47226103,
+        "doc_attribution_min": 0.25,
+        "doc_attribution_max": 0.25,
+        "clean_tpr": 0.766667,
+        "paraphrase_tpr": 0.041667
+      },
+      {
+        "name": "robust7",
+        "domain": "open",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 19.108695115371457,
+        "loss": 1.52318492,
+        "mean_sentence_tpr": 0.347917,
+        "loss_max_condition": 1.52318492,
+        "doc_attribution_min": 0.229167,
+        "doc_attribution_max": 0.229167,
+        "clean_tpr": 0.758333,
+        "paraphrase_tpr": 0.033333
+      },
+      {
+        "name": "full9",
+        "domain": "open",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "bits": 27.40624223573368,
+        "loss": 2.30698013,
+        "mean_sentence_tpr": 0.202083,
+        "loss_max_condition": 2.30698013,
+        "doc_attribution_min": 0.0625,
+        "doc_attribution_max": 0.0625,
+        "clean_tpr": 0.608333,
+        "paraphrase_tpr": 0.016667
+      }
+    ]
+  },
+  "translation_channel_mi": {
+    "closed_translated_pooled": {
+      "core6": {
+        "n": 4800,
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "H_bits": 7.37943236,
+        "H2_bits": 7.24605323,
+        "collision_prob": 0.0065875,
+        "I_bits": 7.12227453,
+        "H_given_Y_bits": 0.25715783,
+        "I_over_H": 0.965152085,
+        "sentence_preservation": 0.74,
+        "loss_bits": 0.434402824
+      },
+      "robust7": {
+        "n": 4800,
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "H_bits": 8.59442971,
+        "H2_bits": 8.42352623,
+        "collision_prob": 0.0029125,
+        "I_bits": 8.14274343,
+        "H_given_Y_bits": 0.45168628,
+        "I_over_H": 0.947444299,
+        "sentence_preservation": 0.635833333,
+        "loss_bits": 0.653279444
+      },
+      "full9": {
+        "n": 4800,
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "H_bits": 9.51291258,
+        "H2_bits": 9.45798964,
+        "collision_prob": 0.001421875,
+        "I_bits": 9.3756051,
+        "H_given_Y_bits": 0.137307479,
+        "I_over_H": 0.9855662,
+        "sentence_preservation": 0.455416667,
+        "loss_bits": 1.134741
+      }
+    },
+    "open_translated_pooled": {
+      "cat4": {
+        "n": 480,
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "H_bits": 6.0439833,
+        "H2_bits": 6.86071146,
+        "I_bits": 5.68926711,
+        "H_given_Y_bits": 0.354716197,
+        "I_over_H": 0.941310857,
+        "sentence_preservation": 0.758333333,
+        "loss_bits": 0.399095955
+      },
+      "cat6": {
+        "n": 480,
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "H_bits": 6.56506101,
+        "H2_bits": 9.6711434,
+        "I_bits": 6.41167458,
+        "H_given_Y_bits": 0.153386433,
+        "I_over_H": 0.976635947,
+        "sentence_preservation": 0.641666667,
+        "loss_bits": 0.640104055
+      },
+      "core6": {
+        "n": 480,
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "H_bits": 6.9068906,
+        "H2_bits": 17.7127664,
+        "I_bits": 6.9068906,
+        "H_given_Y_bits": -4.35207426e-14,
+        "I_over_H": 1.0,
+        "sentence_preservation": 0.360416667,
+        "loss_bits": 1.47226237
+      },
+      "full9": {
+        "n": 480,
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "H_bits": 6.9068906,
+        "H2_bits": 27.4062422,
+        "I_bits": 6.9068906,
+        "H_given_Y_bits": -5.32907052e-14,
+        "I_over_H": 1.0,
+        "sentence_preservation": 0.202083333,
+        "loss_bits": 2.30697775
+      }
+    }
+  },
+  "frontiers": {
+    "closed_definition": "x = -log2(mean sentence TPR over 6 conditions), y = H2(C) bits; measure: measured contract",
+    "open_definition": "x = -log2(pooled translated sentence TPR over 4 languages), y = H2(C) bits",
+    "closed": [
+      {
+        "name": "core6_minus_predicate",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 7.289122,
+        "loss": 0.245468763,
+        "mean_sentence_tpr": 0.843541666667,
+        "loss_max_condition": 0.391190757,
+        "doc_attribution_min": 1.0,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_modality",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 8.392895,
+        "loss": 0.653279444,
+        "mean_sentence_tpr": 0.635833333333,
+        "loss_max_condition": 0.89566334,
+        "doc_attribution_min": 0.7,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_causation",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "causation"
+        ],
+        "bits": 8.405069,
+        "loss": 0.668963649,
+        "mean_sentence_tpr": 0.628958333333,
+        "loss_max_condition": 1.08926734,
+        "doc_attribution_min": 0.5,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "core6_plus_patient",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 8.599462,
+        "loss": 0.6694416,
+        "mean_sentence_tpr": 0.62875,
+        "loss_max_condition": 1.95735566,
+        "doc_attribution_min": 0.02,
+        "doc_attribution_max": 1.0
+      },
+      {
+        "name": "full9",
+        "domain": "closed",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "bits": 9.454822,
+        "loss": 1.134741,
+        "mean_sentence_tpr": 0.455416666667,
+        "loss_max_condition": 1.96437609,
+        "doc_attribution_min": 0.02,
+        "doc_attribution_max": 0.94
+      }
+    ],
+    "open": [
+      {
+        "name": "cat4",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution"
+        ],
+        "bits": 6.860711460406281,
+        "loss": 0.39909659,
+        "mean_sentence_tpr": 0.758333,
+        "loss_max_condition": 0.39909659,
+        "doc_attribution_min": 1.0,
+        "doc_attribution_max": 1.0,
+        "clean_tpr": 0.766667,
+        "paraphrase_tpr": 0.675
+      },
+      {
+        "name": "cat6",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "modality",
+          "causation"
+        ],
+        "bits": 9.671143403445491,
+        "loss": 0.640103305,
+        "mean_sentence_tpr": 0.641667,
+        "loss_max_condition": 0.640103305,
+        "doc_attribution_min": 0.895834,
+        "doc_attribution_max": 0.895834,
+        "clean_tpr": 0.658333,
+        "paraphrase_tpr": 0.5
+      },
+      {
+        "name": "core6",
+        "domain": "open",
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "bits": 17.712766439040315,
+        "loss": 1.47226103,
+        "mean_sentence_tpr": 0.360417,
+        "loss_max_condition": 1.47226103,
+        "doc_attribution_min": 0.25,
+        "doc_attribution_max": 0.25,
+        "clean_tpr": 0.766667,
+        "paraphrase_tpr": 0.041667
+      },
+      {
+        "name": "robust7",
+        "domain": "open",
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "bits": 19.108695115371457,
+        "loss": 1.52318492,
+        "mean_sentence_tpr": 0.347917,
+        "loss_max_condition": 1.52318492,
+        "doc_attribution_min": 0.229167,
+        "doc_attribution_max": 0.229167,
+        "clean_tpr": 0.758333,
+        "paraphrase_tpr": 0.033333
+      },
+      {
+        "name": "full9",
+        "domain": "open",
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "bits": 27.40624223573368,
+        "loss": 2.30698013,
+        "mean_sentence_tpr": 0.202083,
+        "loss_max_condition": 2.30698013,
+        "doc_attribution_min": 0.0625,
+        "doc_attribution_max": 0.0625,
+        "clean_tpr": 0.608333,
+        "paraphrase_tpr": 0.016667
+      }
+    ],
+    "closed_exchange_rates": [
+      {
+        "from": "core6_minus_predicate",
+        "to": "core6_plus_modality",
+        "delta_bits": 1.1037729999999994,
+        "delta_loss_bits": 0.40781068100000006,
+        "bits_per_loss_bit": 2.70658188082131
+      },
+      {
+        "from": "core6_plus_modality",
+        "to": "core6_plus_causation",
+        "delta_bits": 0.012173999999999907,
+        "delta_loss_bits": 0.015684205000000007,
+        "bits_per_loss_bit": 0.7761949043639701
+      },
+      {
+        "from": "core6_plus_causation",
+        "to": "core6_plus_patient",
+        "delta_bits": 0.1943930000000016,
+        "delta_loss_bits": 0.00047795099999992097,
+        "bits_per_loss_bit": 406.7216095374499
+      },
+      {
+        "from": "core6_plus_patient",
+        "to": "full9",
+        "delta_bits": 0.8553599999999992,
+        "delta_loss_bits": 0.46529940000000003,
+        "bits_per_loss_bit": 1.838300242811401
+      }
+    ],
+    "open_exchange_rates": [
+      {
+        "from": "cat4",
+        "to": "cat6",
+        "delta_bits": 2.8104319430392097,
+        "delta_loss_bits": 0.24100671500000004,
+        "bits_per_loss_bit": 11.661218414761635
+      },
+      {
+        "from": "cat6",
+        "to": "core6",
+        "delta_bits": 8.041623035594824,
+        "delta_loss_bits": 0.8321577250000001,
+        "bits_per_loss_bit": 9.663580345414475
+      },
+      {
+        "from": "core6",
+        "to": "robust7",
+        "delta_bits": 1.3959286763311418,
+        "delta_loss_bits": 0.05092388999999997,
+        "bits_per_loss_bit": 27.41205898314411
+      },
+      {
+        "from": "robust7",
+        "to": "full9",
+        "delta_bits": 8.297547120362221,
+        "delta_loss_bits": 0.7837952099999999,
+        "bits_per_loss_bit": 10.586371305282949
+      }
+    ]
+  }
+}

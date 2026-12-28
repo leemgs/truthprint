@@ -1,0 +1,132 @@
+\section{Reproducibility and Notation}
+\label{app:repro}\label{sec:repro}
+This section pins every choice needed to reimplement the language-independent core exactly, so that the reference scripts and the paper agree symbol for symbol. Nothing here is left to interpretation; the two scripts in \texttt{reference/} realize precisely these definitions.
+
+\subsection{Primitive Instantiation}
+The reference implementation fixes the following concrete choices.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Invariant digest.} $h_I=\mathrm{SHA\text{-}256}(\mathrm{JSON}(I))$, where $\mathrm{JSON}$ is canonical: keys sorted, separators ``\texttt{,}'' and ``\texttt{:}'', UTF-8 encoded. Canonicalization makes $h_I$ order- and whitespace-independent.
+  \item \textbf{Authentication.} $\mathrm{MAC}=\mathrm{HMAC\text{-}SHA256}$ \cite{krawczyk1997hmac}; the tag is the first $\tau$ bits of the MAC over $m\parallel n\parallel h_I$. The payload is $p=m\parallel\mathrm{tag}$ (length $|p|=\mu+\tau$).
+  \item \textbf{Keyed carrier map (binary carriers).} $\pi_j=\mathrm{LSB}\big(\mathrm{HMAC\text{-}SHA256}(K,\,h_I\parallel n\parallel \mathrm{ID}_j)\big)$ with $\mathrm{ID}_j$ the 4-byte big-endian carrier index. The realized option is $a_j^\star=\pi_j\oplus c_j$ and the recovered symbol is $\hat c_j=\pi_j\oplus a_j^{obs}$.
+  \item \textbf{Error-correcting code.} A systematic $[N,k]$ linear code over $\mathrm{GF}(2)$ with generator $G=[\,I_k\mid P\,]$, where $P$ is drawn once from a fixed pseudo-random seed. Erasure decoding solves the surviving linear equations by Gaussian elimination over $\mathrm{GF}(2)$; it succeeds iff the retained rows have rank $k$ (Proposition~\ref{prop:cliff}).
+  \item \textbf{Detection decision.} Attribute iff erasure decoding returns some $\hat p$ \emph{and} $\mathrm{MAC}$ verifies on $(\hat m,n,h_I)$; otherwise report the fallback statistic $z$ of Eq.~\eqref{eq:zscore} against a threshold $\tau_z$ calibrated on the deployment's own carrier observations, without asserting authenticated attribution (as written $z$ is not a calibrated FPR statistic; App.~\ref{app:e2efpr}).
+\end{itemize}
+
+\subsection{Notation-to-Code Map}
+Table~\ref{tab:notation} maps paper symbols to identifiers in \texttt{reference/truthprint\_poc.py}, removing any ambiguity between the formalism and the code.
+
+\begin{table}[t]
+\centering
+\caption{Mapping between paper notation and reference-implementation identifiers.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Symbol & Meaning & Code identifier \\
+\midrule
+$h_I$ & canonical invariant digest & \texttt{canonical\_\allowbreak invariant\_\allowbreak digest} \\
+$p$ & authenticated payload & \texttt{authenticate\_\allowbreak payload} \\
+$\mathrm{MAC}$ & tag verification & \texttt{verify\_payload} \\
+$\mathrm{ECC}$ & systematic GF(2) code & \texttt{GF2Code.encode} \\
+decode & erasure decoding & \texttt{GF2Code.\allowbreak decode\_\allowbreak erasure} \\
+$\pi_j$ & keyed carrier offset & \texttt{keyed\_bit} \\
+$a_j^\star$ & realized option & \texttt{realize\_option} \\
+$\hat c_j$ & recovered symbol & \texttt{recover\_symbol} \\
+$D_K$ & detector & \texttt{detect\_document} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Generator Plural Fix and Re-translation}
+\label{app:plural}
+An earlier generator pluralized by appending ``s'', so $153$ of the $800$ NLLB source sentences read \emph{cache misss}. We fixed the generator, which changes exactly those $153$ sources, and re-translated all $800$ with the same NLLB system on CPU (\texttt{scripts/\allowbreak make\_realmt.py}); all $3{,}882$ translations of the $647$ unchanged sources are identical to the original GPU run. Every real-MT number in this paper comes from the corrected run. The fix leaves core6 document attribution unchanged in all six conditions and moves sentence-level TPR by at most $0.015$ (Hindi $0.886\to0.901$). Scoring the $153$ sentences in both runs shows that the patient noun, not the misspelling, drives their behavior: Arabic still loses the patient on the corrected text ($0.007\to0.026$), and core6 recovery is similar ($0.837\to0.843$). These sentences are easier than average for core6 (which excludes the patient), so dropping them lowers Arabic document attribution ($0.900\to0.700$ in both runs). The neural-defense run (Table~\ref{tab:neuraldefense}) keeps the legacy text because its cached LLM outputs are keyed to it (\texttt{paper/results/plural\_artifact.md}).
+
+\subsection{Models, Data, and Licenses}
+All evaluation text is synthetic or LLM-written and produced by the released code (MIT license). Translation uses NLLB-200-distilled-600M \cite{nllb2024} (CC-BY-NC-4.0, non-commercial research use); the token-watermark baselines generate with GPT-2 (MIT), Qwen2.5-0.5B/3B/7B-Instruct (Apache-2.0) and Mistral-7B-Instruct-v0.3 (Apache-2.0), SynthID-Text through the \texttt{transformers} implementation (Apache-2.0); the encoders are \texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-L12-v2} (Apache-2.0) and \texttt{potion-\allowbreak multilingual-\allowbreak 128M} (MIT); the neural parsers are GPT-4o-mini (OpenAI API terms) and Llama-3.3-70B-Instruct (Llama 3.3 Community License), queried through OpenAI-compatible APIs. The open-domain benchmark (App.~\ref{app:opendomain}) queries three further instruction models through hosted APIs (\texttt{gemini-3.1-\allowbreak flash-\allowbreak lite}, \texttt{gemini-3.5-\allowbreak flash-\allowbreak lite}, \texttt{gemini-3.6-\allowbreak flash} under Google API terms; \texttt{openai/\allowbreak gpt-oss-\allowbreak 120b}, \texttt{meta-llama/\allowbreak llama-3.3-\allowbreak 70b-\allowbreak instruct} and \texttt{nvidia/nemotron-3-ultra-550b-a55b} under their respective open-model licenses through an OpenAI-compatible router). Every use is research evaluation within these terms; because of the NLLB license, the measured pipeline is not itself a deployable commercial system. No model is trained. All committed datasets are indexed file by file with row counts, byte sizes and SHA-256 in \texttt{data/MANIFEST\_SHA256.csv} and documented in \texttt{DATA\_CARD.md} (provenance, schemas, licences, intended and prohibited uses, and a lexical-overlap audit of the six-language lexicon against the closed-domain, unseen-template and open-domain texts); \texttt{code/scripts/audit\_datasets.py --check} verifies the manifest offline and reports $100$ independent human response rows from the two returned TPH-001--050 sheets ($0$ filled cells in the archival blank packet). Only model identifiers were recorded (run-time \texttt{run\_meta.json} for the 3B/7B/Mistral runs; per-row \texttt{model}/\texttt{system} fields otherwise): no hosted provider snapshot ID or Hugging Face revision hash was stored, so hosted API outputs may drift on re-query. On four CPU threads (\texttt{torch} 2.14.1, \texttt{transformers} 5.20.2) rebuilding the $4{,}800$ NLLB outputs takes about $30$ minutes (\texttt{scripts/\allowbreak make\_realmt.py}), the edited-text tamper corpus about $22$, its LLM rewording about $30$ for all $50$ documents, and the same-text run about $2.3$ hours for $50$ documents; every scoring script finishes in minutes. The original NLLB run and the neural-parser runs (hosted APIs) did not record wall-clock time; the W4 notebook run on a Kaggle GPU T4 took $102$\,s for the $100$ GPT-2 generations, $600$\,s for the $700$ condition translations, $2{,}104$\,s for the $4{,}800$ source translations ($800$ sentences $\times$ $6$ conditions) of the same-run provenance and $647$\,s for a SynthID-Text arm (generation, $700$ translations and scoring) on the same protocol. A Kaggle GPU $2\times$T4 batch run of the same-text 7B notebook took $1{,}353$\,s for generation ($3{,}200$ generations), $698$\,s for translation ($16{,}000$ translations) and $92$\,s for scoring.
+
+\subsection{Model Identifiers, Hosted Snapshot Status, and Response-Cache Hashes}
+\label{app:modelsnapshot}
+Table~\ref{tab:modelinventory} lists every model role with the identifier actually recorded in the committed files, the evidence field, whether an immutable snapshot or revision hash exists, and the SHA-256 prefix of the hosted-response cache. No hosted provider snapshot ID was recorded in the artifact, and no Hugging Face revision hash was stored for local weights; for the three same-text GPU runs \texttt{run\_meta.json} records the repository \texttt{git\_sha} at run time, \texttt{torch} $2.11.0{+}cu130$ and \texttt{transformers} $5.20.2$, which pins the code but not the weight revision. The open-domain cache was first committed on 2026-12-18 (KST), the neural-defense cache on 2026-10-01 (UTC) and the neural-parser pilot on 2026-09-27 (UTC); these are repository commit dates, not provider timestamps. Every number in this paper is re-scored offline from these cached files, so it is exactly reproducible from the artifact; re-querying a hosted API may return different outputs, and no claim of bit-identical re-query reproducibility is made. Pinning immutable provider snapshots and logging a per-output response revision is recorded as a deployment precondition in \texttt{DATA\_CARD.md}.
+
+\paragraph{Pinned versions and revision status (what the artifact records).} No lockfile pins transitive packages and no Hugging Face revision hash exists in the artifact; Table~\ref{tab:pinnedenv} lists every exact version and commit hash that is recorded, copied from \texttt{run\_meta.json}, the reproduction logs and \texttt{paper/results/pvsa.json}. The three same-text GPU runs name the repository commit at run time (\texttt{git\_sha}: \texttt{Qwen2.5-3B-Instruct} \texttt{c8e012c}, \texttt{Qwen2.5-7B-Instruct} \texttt{e78134b}, \texttt{Mistral-7B-Instruct-v0.3} \texttt{22b7142}, all ancestors of this paper's repository state; the full 40-character hashes are those files), \texttt{torch} 2.11.0{+}cu130 and \texttt{transformers} 5.20.2; the CPU NLLB rebuild records \texttt{torch} 2.14.1 and \texttt{transformers} 5.20.2, and the PVSA timing run records Python 3.12.16 on Linux x86\_64 (glibc 2.41). The core package has no runtime dependency (standard library only); the CI matrix runs Python 3.9, 3.11 and 3.12 on ubuntu-24.04 with \texttt{pytest}$\ge$7.0 declared (a floor, not a pin). Model identifiers are those written in the scripts and per-row fields of Table~\ref{tab:modelinventory}; no weight revision can be reconstructed after the fact, which is why snapshot pinning is a deployment precondition.
+
+\begin{table*}[t]
+\centering
+\caption{Exact versions and commit hashes recorded in the artifact (pinned-version audit; no Hugging Face revision hash or hosted snapshot ID exists). Every value is copied from \texttt{run\_meta.json}, the reproduction logs or \texttt{paper/results/pvsa.json}; none is inferred.}
+\label{tab:pinnedenv}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.2cm}X@{}}
+\toprule
+Run / artifact & Recorded pin & Value \\
+\midrule
+\texttt{same\_text\_qwen3b} & \texttt{git\_sha}, \texttt{torch}, \texttt{transformers} & \texttt{c8e012c}, 2.11.0{+}cu130, 5.20.2 \\
+\texttt{same\_text\_qwen7b} & \texttt{git\_sha}, \texttt{torch}, \texttt{transformers} & \texttt{e78134b}, 2.11.0{+}cu130, 5.20.2 \\
+\texttt{same\_text\_mistral7b} & \texttt{git\_sha}, \texttt{torch}, \texttt{transformers} & \texttt{22b7142}, 2.11.0{+}cu130, 5.20.2 \\
+NLLB rebuild (CPU) & \texttt{torch}, \texttt{transformers} & 2.14.1, 5.20.2 \\
+PVSA timing & Python, platform & 3.12.16, Linux-6.12.123-guest-1.2-x86\_64 (glibc 2.41) \\
+CI & OS, Python matrix, \texttt{pytest} & ubuntu-24.04, 3.9/3.11/3.12, $\ge$7.0 (floor) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Model inventory and hosted snapshot status (recorded identifiers only; no provider snapshot ID or Hugging Face revision hash exists in the artifact). SHA-256 prefixes ($16$ hex digits) identify the cached response files; full digests are in \texttt{data/MANIFEST\_SHA256.csv}.}
+\label{tab:modelinventory}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{2.05cm}X@{}}
+\toprule
+Role & Recorded identifier & Evidence file (field) & Snapshot / revision & Cache SHA-256 prefix \\
+\midrule
+Translator & \texttt{facebook/\allowbreak nllb-200-\allowbreak distilled-\allowbreak 600M} & \texttt{realmt\_b2/\allowbreak 02\_transformations.\allowbreak jsonl} (\texttt{system}); \texttt{run\_meta.json} & no (HF revision not stored) & --- (local weights) \\
+Open-domain spec, paraphrase, translation, edits & \texttt{gemini-3.5-\allowbreak flash-\allowbreak lite} (Google API) & \texttt{open\_domain/\allowbreak 00\_specs, \allowbreak 02\_paraphrases, \allowbreak 03\_translations, \allowbreak 04\_edits} (\texttt{model}) & no & \texttt{0867ff6d6ded6f76}, \texttt{8058af4c050511a0}, \texttt{74592ba437c8e48f}, \texttt{ae6c5300ceb2cccd} \\
+Writers W1 / W2 & \texttt{openai/\allowbreak gpt-oss-\allowbreak 120b} ($60$ sentences), \texttt{meta-llama/\allowbreak llama-3.3-\allowbreak 70b-\allowbreak instruct} ($60$) & \texttt{open\_domain/\allowbreak 01\_documents.\allowbreak jsonl} (\texttt{writer\_model}) & no & \texttt{2df5a52d3ce6fc4b} \\
+Extractors X1 / X2 / X3 & \texttt{gemini-3.1-\allowbreak flash-\allowbreak lite} ($840$ texts), \texttt{gemini-3.6-\allowbreak flash} ($24$), \texttt{nvidia/\allowbreak nemotron-3-\allowbreak ultra-\allowbreak 550b-\allowbreak a55b:free} ($24$) & \texttt{open\_domain/\allowbreak 05\_extractions.\allowbreak jsonl} (\texttt{model}) & no & \texttt{51d7b010e0ed5340} \\
+Neural frontends & \texttt{openai/\allowbreak gpt-4o-\allowbreak mini} ($240$), \texttt{meta-llama/\allowbreak llama-3.3-\allowbreak 70b-\allowbreak instruct} ($60$), tag \texttt{|prov-schema-v1} & \texttt{neural\_defense\_\allowbreak cache.\allowbreak jsonl} (\texttt{model}) & no & \texttt{851260ce7b554dc4} \\
+Neural-parser pilot & per-row identifier not stored ($96$ records) & \texttt{neural\_parser\_\allowbreak llmmt\_\allowbreak outputs.\allowbreak jsonl} & no & \texttt{cd334e50afe42f95} \\
+Local generators & \texttt{gpt2}, \texttt{Qwen/\allowbreak Qwen2.5-\allowbreak 0.5B/3B/7B-\allowbreak Instruct}, \texttt{mistralai/\allowbreak Mistral-7B-\allowbreak Instruct-\allowbreak v0.3} & script constants; \texttt{same\_text\_*/\allowbreak run\_meta.\allowbreak json} & no (git \texttt{sha}, torch/transformers only) & --- \\
+Local negative control & \texttt{Qwen/Qwen2.5-1.5B-Instruct} & \texttt{neural\_defense\_\allowbreak cache\_\allowbreak local.\allowbreak jsonl} & no & --- \\
+Encoders & \texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-L12-v2}, \texttt{potion-\allowbreak multilingual-\allowbreak 128M} & script constants & no & --- \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+A consolidated recording status of run metadata is given in Table~\ref{tab:runstatus}: what the artifact records (model identifiers, seeds, versions, some wall-clock timings) and what it does not (provider snapshot IDs, Hugging Face revisions, provider timestamps, the original NLLB and neural-parser wall-clock times). Repository dates are commit dates, not run times.
+
+\begin{table*}[t]
+\centering
+\caption{Recording status of run metadata (known vs.\ unrecorded). Repository date $=$ commit date of the first commit of the output path, not a provider timestamp; wall-clock entries are the only timings recorded in the artifact (App.~\ref{app:modelsnapshot}); no hosted provider snapshot ID and no Hugging Face revision hash is recorded for any model; $0/49$ JSONL caches carry a hosted response id or revision field (the Wikipedia stress-test raw-reply log alone records a client-side UTC call time).}
+\label{tab:runstatus}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Run / output & Recorded model identifier(s) & Repository date & Wall-clock recorded? & Snapshot / revision \\
+\midrule
+Closed-domain NLLB translations (\texttt{realmt\_b2}, $4{,}800$) & \texttt{facebook/\allowbreak nllb-200-\allowbreak distilled-\allowbreak 600M} & 2026-10-04 (re-translated 2026-11-02) & original: no; CPU rebuild $\approx30$ min & none (HF revision not stored) \\
+Edited tamper corpus ($800$) & NLLB-200-distilled-600M & 2026-11-09 & no; CPU rebuild $\approx22$ min & none \\
+LLM-reworded edits & \texttt{Qwen2.5-0.5B-Instruct} & 2026-11-10 & no; $\approx30$ min for $50$ documents & none \\
+Open-domain benchmark ($120$ sentences, attacks, $840$ X1 texts) & \texttt{gemini-3.5-flash-lite} (specs, attacks); \texttt{gpt-oss-120b}, \texttt{llama-3.3-70b-instruct} (writers); \texttt{gemini-3.1-flash-lite} (X1), \texttt{gemini-3.6-flash} (X2), \texttt{nemotron-3-ultra-550b} (X3) & 2026-12-18 & no & none; no response id or timestamp \\
+Neural-defense cache & \texttt{gpt-4o-mini}, \texttt{llama-3.3-70b-instruct} & 2026-10-01 & no & none \\
+Neural-parser pilot ($96$) & per-row identifier not stored & 2026-09-27 & no & none \\
+Same-text 3B / 7B / Mistral runs & \texttt{Qwen2.5-3B/\allowbreak 7B-Instruct}, \texttt{Mistral-7B-\allowbreak Instruct-\allowbreak v0.3} & 2026-12-20 / 2026-12-20 / 2026-12-21 & 7B: generation $1{,}353$\,s, translation $698$\,s, scoring $92$\,s; 3B, Mistral: no & weight revision none; run-time git sha, torch 2.11.0{+}cu130, transformers 5.20.2, Tesla T4 recorded \\
+Official KGW same-text arm ($\delta{=}2.0$; exploratory $\delta{=}4.0$) & \texttt{Qwen2.5-7B-Instruct}; official KGW commit \texttt{8292251} & 2026-12-25 & no & commit hash recorded \\
+W4 notebook run (GPT-2 baseline) & \texttt{gpt-2}; NLLB & 2026-12-19 & yes: $102$, $600$, $2{,}104$, $647$\,s & --- \\
+PVSA timing (CPU) & --- & 2026-12-21 & yes (\texttt{pvsa.json}) & Python 3.12.16, Linux x86\_64 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\subsection{Parameters, Determinism, and How to Run}
+The core script uses $\mu=16$, $\tau=32$, $[N,k]=[96,48]$; the linguistic script uses $\mu=12$, $\tau=20$, $[N,k]=[64,32]$ over $32$ sentences with two carriers each. All randomness is seeded: message bits and erasure sampling use fixed seeds, and the code matrix $P$ uses a fixed seed, so every reported number is reproducible. The document nonce $n$ is freshly sampled per run and passed explicitly to the detector; recovery is invariant to its value, so success does not depend on the nonce. Both scripts return a non-zero exit code if any asserted property fails, so they double as regression tests. These two scripts need only Python~3 (standard library); the real-MT scoring scripts also need the \texttt{truthprint} package, and the rebuild and same-text scripts \texttt{torch} and \texttt{transformers} (the artifact README lists the commands). The paper builds with \texttt{pdflatex} via \texttt{make}. The core commands are:
+\begin{lstlisting}
+python3 reference/truthprint_poc.py             # P1-P4
+python3 reference/truthprint_linguistic_demo.py # L1-L3
+make                                            # build main.pdf
+\end{lstlisting}
+Expected results are those reported in Section~\ref{sec:impl}: P1--P4 hold, and L1--L3 hold on sentence strings.
+
+The same primitives are also packaged as an installable Python distribution (\texttt{code/} in the accompanying repository) with a unit-test suite and continuous integration. Its command-line interface reruns all properties (\texttt{truthprint selftest}) and regenerates Table~\ref{tab:erasure} deterministically from a fixed seed with $500$ trials per erasure rate (\texttt{truthprint repro-table}).

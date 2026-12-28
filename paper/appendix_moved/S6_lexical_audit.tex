@@ -1,0 +1,622 @@
+\section{Lexical-Overlap Audit and Failure Attribution}
+\label{app:lexaudit}
+Table~\ref{tab:lexaudit} reports the offline lexical-overlap audit (no model; \texttt{code/scripts/audit\_datasets.py --markdown}) of the frozen six-language Stage-2 lexicon ($396$ surface markers: en $69$, ko $57$, hi $49$, zh $66$, ar $86$, de $69$) against the committed text sets. It measures lexical overlap, not extraction accuracy, and links the shared vocabulary to the three failure numbers of the body. The closed-domain anchor is shared by construction: all $800$ English sources and $0.996$ of pooled NLLB translations contain at least one marker of an open-class field ($6.53$ and $5.84$ of the eight families per sentence). On the out-of-inventory unseen template every open-class family drops to $0.000$, only closed-class negation survives ($0.514$), and the exact record is $0/800$---a dictionary/pattern-scope ceiling. On the $840$ open-domain texts the closed lexicon matches an open-class family on $0.063$ only (agent $0.044$, patient $0.000$, predicate $0.019$; time $0.000$; closed-class negation $0.338$, causation $0.418$, modality $0.385$). Reading there is done by the independent LLM extractor, which rarely abstains ($5$ of $1{,}026$ field mismatches) and fails paraphrase on substituted open lexemes (all $87$ failures among the $92$ clean-realized sentences); the collapse to core6 paraphrase $0.042$ and full9 document attribution $0.062$ is therefore its canonicalization limit, not dictionary coverage. The lexicon was committed before the NLLB outputs were added to our repository and no entry has changed since, which the anonymized artifact cannot show.
+
+\paragraph{Closed-tier re-scoring: how much the shared lexicon explains.}
+The same $4{,}800$ NLLB translations were re-scored with the closed categorical contracts next to the named ones by \texttt{scripts/eval\_dependence\_and\_budget.py} (\texttt{paper/results/dependence\_budget.md}; no model, same Stage-2 extractions). Table~\ref{tab:closedtier} gives the result. Two components can be separated. (i) The closed-class tier does not need the open-class lexicon: cat4 (polarity, quantity, time, attribution; $2$--$5$ values each) already authenticates translated documents at $1.000$ in all six languages and recovers $0.918$ of sentences, with $L{=}0.12$ bits; cat6 (adding modality and causation) drops to $0.678$ ($L{=}0.56$). (ii) Adding the open-class agent and predicate (core6) raises specificity from $H_2{=}5.48$ to $7.29$ bits ($f$ from $2.12\times10^{-2}$ to $5.15\times10^{-3}$) at a cost of $0.178$ sentence TPR ($L$ from $0.12$ to $0.43$ bits); pooled per-field losses are agent $0.12$ and predicate $0.20$ bits against at most $0.04$ for each cat4 field. The $99.6\%$ vocabulary overlap therefore supplies the open-class entropy extension, not the closed-tier attribution; the exploratory core6 numbers ($0.740$ TPR, $0.90$--$1.00$ document attribution) rest on both tiers. On open-domain text, where the shared open-class lexicon is absent, cat4 still holds $0.758$ under translation while core6 drops to $0.360$ (Table~\ref{tab:opendomain}).
+
+We did not run the hosted open-domain LLM extractor (\texttt{gemini-3.1-\allowbreak flash-\allowbreak lite}) on the $4{,}800$ closed-domain translations, so the exact independent-parser attribution requested in Q2 is not measured here. The nearest committed evidence is the $96$-record neural-parser pilot (Table~\ref{tab:claims}): on open wording the neural extractor recovers $0.614$ of fields against $0.481$ for the lexicon, but recovers all nine fields exactly in $0/96$ records against $0.479$ for the lexicon on the same records. Exact-record authentication requires all fields to agree after canonicalisation, so a parser that improves field recall without exact normalisation is not expected to raise sentence-level exact-match attribution on these templates. This is an inference, not a measured attribution; running that parser on the closed-domain corpus is the direct test, and the unseen-template check ($0/800$ exact at $0.000$ open-class overlap) already shows that removing the shared vocabulary removes open-field recovery.
+
+\begin{table}[t]
+\centering
+\caption{Closed-tier re-scoring of the same $4{,}800$ NLLB translations (no new measurement; \texttt{paper/results/dependence\_budget.md}). Mean sentence TPR over six conditions, document attribution range, loss $L=-\log_2$ TPR, bias-corrected collision floor $f$ and plug-in collision entropy $\hat H_2$ on the $800$ facts. cat4 $=$ polarity, quantity, time, attribution; cat6 adds modality and causation.}
+\label{tab:closedtier}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Contract & Sent.\ TPR & Doc attr. & $L$ (bits) & $f$ & $H_2$ \\
+\midrule
+cat4 & 0.918 & 1.00--1.00 & 0.12 & $2.12\times10^{-2}$ & 5.48 \\
+cat6 & 0.678 & 0.68--1.00 & 0.56 & $2.30\times10^{-3}$ & 8.14 \\
+core6 & 0.740 & 0.90--1.00 & 0.43 & $5.15\times10^{-3}$ & 7.29 \\
+robust7 & 0.636 & 0.70--1.00 & 0.65 & $1.73\times10^{-3}$ & 8.39 \\
+full9 & 0.455 & 0.02--0.94 & 1.13 & $1.75\times10^{-4}$ & 9.45 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Offline lexical-overlap audit (no model; $396$ lexicon markers; \texttt{audit\_datasets.py --markdown}). Open-class: share of sentences with $\ge1$ agent/patient/predicate marker; families: mean number of the $8$ field families matched per sentence (agent, patient, predicate, negation, time, modality, attribution, causation). On the unseen template only closed-class negation matches ($0.514$). The closed lexicon is not used to read the open-domain text.}
+\label{tab:lexaudit}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Corpus & $n$ & Open-class & Families & Result \\
+\midrule
+Closed EN source & 800 & 1.000 & 6.53 & $1.000$ read-back \\
+Closed NLLB pooled & 4{,}800 & 0.996 & 5.84 & doc $0.90$--$1.00$ \\
+Unseen template & 800 & 0.000 & 0.51 & $0/800$ exact \\
+Open-domain text & 840 & 0.063 & 1.43 & para $0.042$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Held-out, out-of-vocabulary, and similarity-baseline protocol}
+\label{app:holdout}
+This section documents the measurements of Sec.~\ref{sec:holdout} (\texttt{scripts/\allowbreak eval\_holdout\_generalization.py}, \texttt{scripts/\allowbreak eval\_paraphrase\_baselines.py}, \texttt{scripts/\allowbreak eval\_cluster\_bootstrap.py}; results \texttt{paper/\allowbreak results/\allowbreak holdout\_generalization.md}, \texttt{paraphrase\_baselines.md}, \texttt{cluster\_bootstrap.md}; no model is run).
+
+\paragraph{Nested-selection rule.} Lattice: contracts $\{$cat4, cat6, core6, robust7, full9$\}$ $\times$ document thresholds $\{6/16,\ldots,10/16\}$. A pair is admissible when (i) the worst-condition reliability loss on development data is $L_{\max}(\mathcal C)\le1$ bit (Corollary~\ref{cor:majority}) and (ii) the analytic id-addressed document-null bound $P[\mathrm{Bin}(16,a)\ge\lceil16t\rceil]\le10^{-9}$ per document pair holds with $a=f_{\mathcal C}+(1-f_{\mathcal C})2^{-32}$ (Lemma~\ref{lem:tag}, Proposition~\ref{prop:floor}: the ledger entry is supplied out of band, as in the reported id-addressed attribution); $f_{\mathcal C}$ is the unbiased pairwise collision estimate on the $800$-fact generator sample (seed $7$, same estimator as App.~\ref{app:floor}: cat4 $5.48$ bits / $2.12\times10^{-2}$, cat6 $8.14$ / $2.30\times10^{-3}$, core6 $7.29$ / $5.15\times10^{-3}$, robust7 $8.39$ / $1.73\times10^{-3}$, full9 $9.45$ / $1.75\times10^{-4}$). Among admissible pairs the rule maximizes mean development document attribution, tie-break higher $H_2(\mathcal C)$ then stricter threshold. Ten document folds (documents $k,k{+}10,\ldots$ held out; $45$ development/$5$ test; $300$ held-out document-condition units), leave-one-language-out ($6$ conditions, $50$ documents each), and leave-one-document-out on the open-domain benchmark ($12$ documents, cached X1 extractions). Result: cat4 selected $9/10$, $5/6$ and $12/12$; held-out attribution $298/300=0.9933$ (document-cluster bootstrap $[0.9833,1.0000]$), $0.9967$ mean over languages (min $0.98$ AR), $71/72=0.9861$ $[0.9583,1.0000]$; the single core6 fold (fold 6, threshold $6/16$) holds $29/30=0.9667$, and the nine cat4 folds hold $269/270=0.9963$; held-out sentence TPR of the selected contracts $0.8952$ $[0.8862,0.9036]$ ($n{=}4{,}800$); in-sample oracle cat4 at $8/16$ $=1.000$ (selection optimism $0.0067$); core6 fixed a priori: $6/16$ chosen in $10/10$ folds, held-out $299/300=0.9967$ $[0.9900,1.0000]$.
+
+\paragraph{Frozen rule on the independent W4 draw.} Re-scoring the committed W4 translations (doc ids D0000--D0049) with the frozen lexicon, floors and rule above (offline; \texttt{scripts/eval\_w4\_frozen\_rule.py}; \texttt{paper/results/w4\_frozen\_rule.md}) reproduces the committed W4 $8/16$ document attribution exactly (max abs diff $0$). On W4 the rule selects cat6 at $7/16$ ($L_{\max}{=}0.551$ bits, $H_2{=}8.14$ bits, doc-null bound $3.8\times10^{-15}$; $300/300{=}1.000$ documents); W4 sentence TPR (rt/ko/hi/zh/ar/de) is cat4 $0.965/0.945/0.998/0.820/0.696/0.994$ and cat6 $0.775/0.828/0.993/0.689/0.683/0.834$; $L_{\max}$ is cat4 $0.522$, core6 $0.886$, robust7 $0.913$, full9 $2.201$ (inadmissible). Applying the frozen primary rule (cat4, $8/16$) unchanged to W4 gives $298/300{=}0.993$ (Arabic $48/50$, others $50/50$). W4 is an independent draw of the same template generator, not a new domain; its run predates the rule commit, so this is a forward application of the frozen rule, not a pre-registered evaluation.
+
+\paragraph{Id-addressed versus id-free document nulls.} The admissibility condition (ii) is the id-addressed document null: with the entry supplied, a sentence passes with probability $a(\tau)=f_{\mathcal C}+(1-f_{\mathcal C})2^{-\tau}$ (Lemma~\ref{lem:tag}), so a $16$-sentence document is attributed with probability $P[\mathrm{Bin}(16,a)\ge\lceil16t\rceil]$; at $8/16$ this is $4.4\times10^{-10}$ for cat4 and $6.1\times10^{-15}$ for core6, and at $6/16$ it is $1.4\times10^{-10}$ for core6. Under id-free search the applicable per-document-pair null is the Proposition~\ref{prop:floor} majority tail with $q=1-(1-f_{\mathcal C})^{16}$: at $8/16$ it is $6.2\times10^{-2}$ for cat4 and $1.1\times10^{-5}$ for core6 (exact occupancy for core6: $1.3\times10^{-5}$, Table~\ref{tab:blocknull}); at $6/16$ it is $1.1\times10^{-3}$ for core6 (Table~\ref{tab:threshold}). The cat4 headline ($0.993$) is therefore id-addressed; id-free specificity is reported for core6 ($0.90$--$1.00$ attributed, $0/2{,}450$ false pairs per condition, Sec.~\ref{sec:provenance}) at its $8/16$ threshold. The script \texttt{scripts/\allowbreak eval\_\allowbreak contract\_\allowbreak roles.py} (\texttt{paper/\allowbreak results/\allowbreak contract\_\allowbreak roles.md}) re-derives the cat4-vs-core6 summary of Table~\ref{tab:holdout} from the committed run without a model. 
+
+\paragraph{Stage-2 field-rate product.} The six core6 field rates multiply to the measured sentence TPR within $0.02$ (AR $0.602$ vs.\ $0.619$, DE $0.846$ vs.\ $0.850$), and the majority rule over $16$ sentences reproduces the measured document attribution from the sentence rate alone (App.~\ref{app:lemmas}).
+
+\paragraph{Vocabulary-held-out split.} The $4\times4$ entity inventory is split into vocabulary A (the developer, the engineer; server error, memory leak) and B (the operator, the analyst; config drift, cache miss). Lexicon $L_A$ is the frozen Stage-2 lexicon with every B agent/patient entry deleted in all six languages, and vice versa. Every translation is scored by a lexicon that lacks its agent/patient vocabulary (OOD: both entities held out for $391$ sentences, one for $409$, so $800$ in the any-entity OOD pool) and, where possible, by the one that contains them (ID, $391$ sentences). ID: cat4 $0.9199$, cat6 $0.6760$, core6 $0.7255$, robust7 $0.6211$, full9 $0.4314$. OOD (both entities held out): cat4 $0.9199$ $[0.9082,0.9302]$, cat6 $0.6760$, core6 $0.0000$, robust7 $0.0000$, full9 $0.0000$; field recovery agent $0.000$, patient $0.000$, predicate $0.8534$, polarity $0.9936$, quantity $0.9791$, time\_dir $0.9723$, modality $0.8593$, attribution $0.9706$, causation $0.8457$. OOD (at least one entity held out): cat4 $0.9179$ $[0.9098,0.9254]$, cat6 $0.6783$, core6 $0.3854$ $[0.3717,0.3993]$, robust7 $0.3323$, full9 $0.0000$. Entity-marker rate (agent or patient marker returned): OOD both $0.000$, OOD any $0.470$, ID $0.985$. Per-lexicon document attribution over all $50$ documents (a deployment has one fixed lexicon): lexicon A cat4 $1.000$ / core6 $0.2733$; lexicon B cat4 $1.000$ / core6 $0.2067$. The coverage curve enumerates all $2^4\times2^4=256$ entity-vocabulary subsets: cat4 is constant at $0.9179$ at every coverage; core6 TPR is linear, $0.740\rho$ ($\rho$ the covered fraction), because a held-out value is an abstention.
+
+\paragraph{Rule variants and similarity baselines.} Variants are rendered deterministically from the $800$ gold facts (voice flip, time-phrase reflow, in-lexicon verb/time/attribution synonyms, their combination; out-of-lexicon entity/patient synonyms, predicate verbs, time and attribution expressions and their combination; tamper $=$ the $800$ committed single-field edits, $100$ per field). The out-of-lexicon pools are checked against the frozen English lexicon for marker substrings; one candidate verb (\emph{straightened out}) was excluded because the number-word substring matcher reads ``ten'' inside it. Truthprint: all six in-lexicon benign families $1.000$ for every contract; in-contract edits rejected $1.000$ (cat4 $400$, cat6 $600$, core6 $500$, robust7 $600$, full9 $800$; $0.875$ read-back per edited field); out-of-lexicon entity or predicate synonyms: cat4 $1.000$, core6 $0.000$; out-of-lexicon time: all contracts $0.000$; out-of-lexicon attribution: all $0.336$ (none-attribution facts only); all out-of-lexicon: $0.000$. Baselines on the same (original, variant) pairs: character 3-gram cosine, TF-IDF word cosine, TF-IDF \texttt{char\_wb} $3$--$5$-gram cosine, BM25 (Okapi, $k_1{=}1.5$, $b{=}0.75$, corpus $=$ the $800$ sources), token-set Jaccard, LSA cosine (SVD of the word TF-IDF fitted on the $800$ sources), and difflib edit similarity. Against the benign combination paraphrase, AUROC is $0.000$--$0.708$ (word TF-IDF $0.694$, LSA $0.708$, char TF-IDF $0.424$, BM25 $0.309$, char 3-gram $0.015$, Jaccard $0.000$, edit $0.000$); at a threshold accepting $95\%$ of that benign family the edits accepted are $0.821$ (word TF-IDF), $0.820$ (LSA), $0.934$ (char TF-IDF), $0.993$ (BM25) and $1.000$ (char 3-gram, Jaccard, edit). Per benign family (AUC vs.\ tamper / edits accepted at $95\%$ of that family): voice $0.845$/$0.799$ (word TF-IDF), time reflow $0.965$/$0.066$, verb $0.884$/$0.435$, time $0.906$/$0.151$, attribution $0.934$/$0.153$, combo $0.694$/$0.821$ --- larger benign changes are easier to separate, the natural minimal paraphrase is not.
+
+\paragraph{Cluster bootstrap and independent-document re-check.} Document attribution at $8/16$ with a document-cluster bootstrap ($2{,}000$ resamples of the $50$ documents): cat4 $1.000$ $[1.000,1.000]$, cat6 $0.8867$ $[0.8467,0.9233]$, core6 $0.9600$ $[0.9367,0.9800]$, robust7 $0.8467$ $[0.8000,0.8900]$, full9 $0.4300$ $[0.3900,0.4700]$. Sentence TPR, cluster vs.\ i.i.d.\ bootstrap: core6 $0.740$ $[0.7227,0.7581]$ vs.\ $[0.7283,0.7517]$; design effect (variance ratio) cat4 $0.77$, cat6 $2.01$, core6 $2.30$, robust7 $1.83$, full9 $1.81$. Paired contrasts (document-cluster bootstrap): cat4$-$core6 doc $+0.040$ $[0.0167,0.0667]$, sentence $+0.1779$ $[0.1615,0.1942]$; core6$-$robust7 doc $+0.1133$ $[0.0700,0.1567]$, sentence $+0.1042$ $[0.0900,0.1188]$; core6$-$full9 doc $+0.5300$ $[0.4900,0.5700]$, sentence $+0.2846$ $[0.2681,0.3029]$. For the matched-$1\%$ typed (meaning-digest) arm, $50$ real documents per condition are used once (no sentence reuse; a null document verifies document $d$ against document $d{+}1$'s registrations, $300$ independent null documents): the pooled $1\%$ threshold is $0.0625$ (the committed per-condition thresholds are the same; the independent-document re-check keeps threshold $0.0625$), pooled TPR $300/300$ (Wilson $[0.9874,1.000]$), null FP $0/300$ (per condition $50/50$, $0/50$); the null score histogram is $273$ zeros plus $27$ documents at $1/16$, i.e.\ one accidental contract match occurs in $9.0\%$ of unrelated $16$-sentence documents against the floor prediction $1-(1-f)^{16}=7.9\%$, which is why the $1\%$ cut sits just above $1/16$.
+
+\paragraph{Cache schema audit.} \texttt{scripts/\allowbreak audit\_cache\_schemas.py} enumerates all $49$ \texttt{*.jsonl} caches under \texttt{paper/\allowbreak results/\allowbreak} ($131{,}038$ rows; \texttt{paper/\allowbreak results/\allowbreak cache\_schema\_audit.json}, \texttt{CACHE\_SCHEMA\_AUDIT.md}): $10$ carry a per-row \texttt{model} field (the six the paper names plus the four Wikipedia open-weight run files), $19$ carry some identifier field (NLLB \texttt{system}, \texttt{impl}, writer/extractor labels, \texttt{model}), none carries a hosted response id or revision/snapshot field (only the Wikipedia stress-test raw-reply log records a client-side UTC call time, \texttt{ts}); $0$ parse errors, $0$ NaN/Infinity lines; four generation caches have two key-set groups (the \texttt{variant = none} rows add \texttt{valid}, \texttt{tries}, \texttt{first\_text}).
+
+\subsection{Methodological Notes and Scope Clarifications}
+\label{app:qa}
+This section records five methodological notes with the exact numbers and the locations of their evidence; every number is recomputed from committed files (\texttt{paper/results/dependence\_budget.md}; \texttt{scripts/eval\_dependence\_and\_budget.py}; \texttt{paper/results/document\_robustness.md}; \texttt{scripts/eval\_document\_robustness.py}).
+
+\paragraph{Human rating and the low $\kappa$.} The frozen TPH-001--050 packet was returned after submission by two independent non-author volunteers (Annotators A/B; unpaid in-kind, sealed key withheld; App.~\ref{app:humanprotocol}): semantic preservation $50/50$ for both (raw $1.000$, $\kappa{=}1.000$, $\alpha{=}1.000$; ceiling), pooled field accuracy $449/450$ ($99.78\%$, $\kappa{=}0.908$, Krippendorff $\alpha{=}0.0428$ under extreme imbalance), field accuracy QWK $0.898$ (MAD $0.02$), fluency QWK $0.9634$; two cells disagree (TPH-002 fluency, TPH-042 attribution) and notes overlap on $7$ rows. Against the LLM assistant A1 (not human), semantic preservation $\kappa{=}0.0$, pooled acc $\kappa{=}0.2747/0.1421$, field accuracy QWK $0.2898/0.1791$; against automatic X1-vs-gold match, field accuracy Pearson $r{=}0.116/0.0846$. The low A1-vs-automatic $\kappa$ ($\le0.10$) is a one-sided construct gap, not rater noise: against automatic full9, all $14$ automatic positives are A1-preserved, $30$ A1-preserved translations fail automatic full9 (of which $25$ are A1 nine-of-nine accurate), and there are $0$ cases of automatic-pass with A1-not-preserved; raw agreement $0.40$ with prevalence $0.88$ (A1) vs.\ $0.28$ (automatic) yields $\kappa{=}0.10$. The automatic match compares extraction with the declared spec and counts realization drift as failure; A1 and the human volunteers judge whether the translation keeps the source meaning. At $n{=}50$ at ceiling (Wilson half-width $0.134$ at $p{=}0.5$; paired McNemar MDE $17.6$ points at a $20\%$ discordant rate), a third independent annotator and natural-language variants remain future work (App.~\ref{app:humanprotocol}).
+
+\paragraph{Independent parser and the $99.6\%$ vocabulary overlap.} The hosted open-domain LLM extractor (\texttt{gemini-3.1-\allowbreak flash-\allowbreak lite}) was not run on the $4{,}800$ closed-domain translations (no API calls were made for the present evaluation), so the exact independent-parser attribution is not measured. The committed decomposition separates the two tiers (Table~\ref{tab:closedtier}, App.~\ref{app:lexaudit}): the closed-class tier cat4 needs no open-class lexicon and already gives mean sentence TPR $0.918$ and document attribution $1.000$ in all six languages ($L{=}0.12$ bits); adding the open-class agent and predicate (core6) buys specificity ($H_2$ $5.48\to7.29$ bits; floor $2.12\times10^{-2}\to5.15\times10^{-3}$) at a $0.178$ sentence-TPR cost ($L{=}0.43$ bits), with per-field losses agent $0.12$ and predicate $0.20$ bits vs.\ $\le0.04$ per cat4 field. Thus the $99.6\%$ overlap explains the open-class entropy extension, not the closed-tier attribution; the exploratory core6 numbers rest on both tiers. A lexicon-perturbation curve quantifies the dependence (App.~\ref{app:robust}, Table~\ref{tab:lexdecay}): deleting $10$, $20$ or $40\%$ of open-class markers per language lowers mean core6 document attribution to $0.79$, $0.54$ or $0.25$ (sentence TPR $0.623$, $0.467$, $0.275$), a single-marker lexicon gives $0.515$/$0.613$, removing one agent value costs $0.17$--$0.19$ TPR and $0.20$--$0.27$ document attribution, removing the predicate marker gives $0$, and cat4 stays at $0.918$/$1.000$ with no open-class marker at all. On open-domain text, where the shared lexicon is absent, cat4 translates at $0.758$ (document $1.000$) while core6 falls to $0.360$ (document $0.250$; Table~\ref{tab:opendomain}). The nearest independent-parser evidence is the $96$-record neural-parser pilot: field recovery on open wording $0.614$ vs.\ $0.481$ for the lexicon, but all-nine exact $0/96$ vs.\ $0.479$ (Table~\ref{tab:claims}); exact-record authentication rejects a sentence on a single canonicalisation error, so this pilot is an inference, not an attribution measurement. Running the host parser on the closed-domain corpus and re-scoring with the same ledger is the direct test. The vocabulary-held-out cross-validation (App.~\ref{app:holdout}) reaches the same conclusion without hand-deleted markers: with half of the entity inventory removed from the lexicon (entity-marker rate $0.000$ on held-out sentences), cat4 stays at $0.920$ while core6 falls to $0.000$ when both entities are held out ($0.385$ with at least one), and the nested held-out selection selects cat4 in $9/10$ document folds with $0.993$ held-out document attribution.
+
+\paragraph{Official KGW and SemStamp.} The official KGW reference implementation was run on the same $7$B same-text protocol (App.~\ref{app:officialkgw}): at the README defaults ($\gamma{=}0.25$, $\delta{=}2.0$, \texttt{selfhash}, \texttt{ignore\_repeated\_ngrams}) it is only weakly detectable on clean text (document TPR@$1\%$ $0.060$, AUC $0.707$) and at chance after translation (mean TPR@$1\%$ $0.016$), so the pre-registered clean sanity bar was not met and the pre-registered PASS is not awarded; an exploratory $\delta{=}4.0$ arm reaches clean TPR@$1\%$ $0.140$ and translation mean $0.032$ (App.~\ref{app:officialkgw_delta4}). On $50$ high-entropy Wikipedia documents (W6-A) the official KGW passes the clean sanity bar (TPR@$1\%$ $0.980$, AUC $0.999$) and collapses after translation (mean TPR@$1\%$ $0.020$; App.~\ref{app:officialkgw_natural}). The official SemStamp implementation was not run (dependency pins and a $195$--$205$-token continuation protocol; App.~\ref{app:officialkgw}; its W6-B isolated environment was blocked on the Kaggle image, App.~\ref{app:semstamp_blocked}). Our own arms still differ from the official systems in keyed partition, decoding protocol, detector statistic, encoder and region rule (Table~\ref{tab:baselinefidelity}, App.~\ref{app:protocol}), and a head-to-head on single-field edits is not available from these runs, so every comparative statement in Sec.~\ref{sec:baselines} remains a same-stack illustration, not a claim of superiority.
+
+\paragraph{Sentence dependence and estimating $f_{\mathcal C}$.} The sentence-level floor $f_{\mathcal C}$ is unchanged by within-document correlation; the majority-rule document tail is not. The committed gold corpora are near-independent at the record level (closed: $15.28/16$ distinct core6 per document, $8.75\%$ repeated; open: $10/10$), so the measured null does not test dependence. The Wikipedia stress test (App.~\ref{app:realdoc2b}) measures the natural case: cat4 has $4.4$ distinct records per $10$-sentence document ($77.5\%$ of sentences repeat a record in their document, only $58$ distinct values in $1{,}200$ sentences) and breaks the majority rule under repeated contracts ($0.878$ at $s{=}2$), while core6 repeats only $7.2\%$ yet still yields $40$ wrong-document pairs because a few translated documents collapse to one sparse record. Under the uniform $192$-value core6 block model, the per-pair id-free false attribution is $1.28\times10^{-5}$ ($s{=}1$, i.i.d.), $2.24\times10^{-3}$ ($s{=}2$, $200\times$), $3.46\times10^{-2}$ ($s{=}4$, $3{,}100\times$), $0.154$ ($s{=}8$) and $0.080$ ($s{=}16$); both documents repeating a single value gives $f_{\mathcal C}{=}5.15\times10^{-3}$ (Table~\ref{tab:blocknull}). Monte Carlo on the generator ledger reproduces the five model values within $1\%$ ($1.26\times10^{-5}$ at $s{=}1$) and on the released $187$-value ledger within $18\%$ ($1.51\times10^{-5}$); a repeated-block null built from the real extractor output is $1.2$--$5.3\times$ the uniform model ($6.7\times10^{-5}$ at $s{=}1$, $5.0\times10^{-3}$ at $s{=}2$) because the emitted records are skewed (cross-collision $0.00647$ vs.\ gold floor $0.00534$; weighted presence $4.90$ vs.\ $4.09$ of $50$ ledger documents per value) and $22.3\%$ are incomplete. A threshold sweep (App.~\ref{app:robust}, Table~\ref{tab:threshold}) places the fixed $8/16$ rule at the elbow: mean document attribution $0.960$ (worst condition $0.90$) at an i.i.d.\ per-pair null of $1.28\times10^{-5}$ ($6.4\times10^{-4}$ any-of-50), against $0.917$ (worst $0.72$) at $9/16$ with a $13\times$ smaller null. Dropping sentences makes the fixed rule collapse ($0.753$ after $4$ of $16$ dropped, $0.161$ after $8$), whereas a relative half-of-remaining rule holds ($0.950$/$0.938$) with a null that rises to $0.106$ any-of-50 at $8$ sentences (Table~\ref{tab:sentencedrop}); mixed-condition documents (sentences from a second language translation) attribute at $0.960$--$0.975$ (minimum pair $0.898$), and a field-correlation-aware bootstrap agrees with the product-of-rates prediction to within $0.03$ in all six conditions. A document-cluster bootstrap of the measured sentence FPR barely widens the Wilson interval on this near-independent corpus: $[0.00400,0.00420]$ vs.\ $[0.00404,0.00417]$ (single parser) and $[0.00450,0.00472]$ vs.\ $[0.00455,0.00468]$ (full search). In deployment, estimate $f_{\mathcal C}$ from a sample of the target corpus (per-field bias-corrected collision and joint cross-document collision rate, documents resampled as clusters), measure within-document repetition $s=n/\bar D$ (or intraclass correlation), use the block tail or an empirical cross-document document-level null when $s>1$, calibrate the document threshold on that null, and report the sentence floor and document-level null separately (App.~\ref{app:dependence}).
+
+\paragraph{Hosted snapshots.} Table~\ref{tab:modelinventory} lists the recorded model identifiers: \texttt{gemini-3.5-\allowbreak flash-\allowbreak lite} (specs, paraphrase, translation, edits), \texttt{openai/\allowbreak gpt-oss-\allowbreak 120b} and \texttt{meta-llama/\allowbreak llama-3.3-\allowbreak 70b-\allowbreak instruct} (writers), \texttt{gemini-3.1-\allowbreak flash-\allowbreak lite} (extractor X1), \texttt{gemini-3.6-\allowbreak flash} (X2), \texttt{nvidia/\allowbreak nemotron-3-\allowbreak ultra-\allowbreak 550b-\allowbreak a55b:free} (X3), GPT-4o-mini and Llama-3.3-70B-Instruct (neural frontends). No provider snapshot ID or Hugging Face revision hash was recorded. The hosted outputs are cached in committed JSONL files whose SHA-256 prefixes are in Table~\ref{tab:modelinventory} (full digests in \texttt{data/MANIFEST\_SHA256.csv}), so every reported number is exactly reproducible offline from the cache; re-querying the hosted APIs may drift and is not guaranteed to reproduce the outputs. Pinning snapshots and logging per-output response revisions are listed as deployment preconditions in \texttt{DATA\_CARD.md}. An audit of all $37$ JSONL caches finds model identifiers in $6$ and zero response-id, timestamp or revision fields, so snapshots cannot be reconstructed after the fact (App.~\ref{app:robust}).
+
+\begin{table}[t]
+\centering
+\caption{One-bit loss budget on the open-domain benchmark (extractor X1; $L=-\log_2$ mean sentence TPR, from \texttt{paper/results/dependence\_budget.md}). The majority rule of Corollary~\ref{cor:majority} survives while $L<1$ bit (document attribution $1.000$ for cat4; $0.250$/$0.062$ for core6/full9 in translation).}
+\label{tab:lossbudget}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Contract & Clean $L$ & Para $L$ & Transl.\ $L$ & Transl.\ doc \\
+\midrule
+cat4 & 0.38 & 0.57 & 0.40 & 1.000 \\
+cat6 & 0.60 & 1.00 & 0.64 & 0.896 \\
+core6 & 0.38 & 4.58 & 1.47 & 0.250 \\
+robust7 & 0.40 & 4.91 & 1.52 & 0.229 \\
+full9 & 0.72 & 5.91 & 2.31 & 0.062 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Scope of transfer and calibration boundary}
+\label{app:scope}
+\paragraph{What this evaluation does and does not transfer.}
+Two questions must be kept apart, because only the first is addressed here, and only partly. \emph{Mechanism validity} asks whether a typed contract plus a keyed tag can carry a provenance decision through real translation at all. The closed domain tests it: the evaluated path sees the same inputs in a closed vocabulary and in open text---a re-extracted typed record compared against a registered tag---while the transformations themselves are real NLLB output with genuine translation noise, so a mechanism that failed here would not work at scale, but passing is necessary, not sufficient, because the extractor shares the corpus vocabulary (audited: $1.000$ of closed sources and $0.996$ of NLLB translations on an open-class marker vs.\ $0.063$ of open-domain texts; Table~\ref{tab:lexaudit}). The open-domain benchmark (Sec.~\ref{sec:opendomain}) extends the same test to LLM-written open-vocabulary text read by independent LLM extractors: it confirms the collision-entropy law and closed-categorical translation robustness; one blinded LLM assistant (A1) gave translation preservation $0.880$ and field reading $8.84/9$, and two independent non-author volunteers who returned the frozen TPH-001--050 packet gave preservation $50/50$ (ceiling), pooled field accuracy $449/450$ ($\kappa{=}0.908$, Krippendorff $\alpha{=}0.043$ under imbalance; App.~\ref{app:humanprotocol}), but its gold records are not human-annotated and exact open lexemes collapse under free paraphrase ($0.042$; the LLM extractor misreads substituted lexemes in all $115/120$ paraphrases, whereas the unseen-template $0/800$ is the frozen lexicon's dictionary ceiling; Table~\ref{tab:lexaudit}), marking the boundary of structured factual provenance rather than arbitrary paraphrase. \emph{Deployment validity} asks what the rates would be on a target corpus, and no number in this paper transfers there. Contract entropy per domain sets the false-positive floor (measured here from $8.6\times10^{-3}$ for four closed fields to $5.6\times10^{-9}$ for full9, the latter approaching $2^{-\tau}$); extractor coverage sets the sentence rate ($79.5\%$ of the residual core6 error is abstention in the closed domain, App.~\ref{app:taxonomy}); every semantic verdict is the extractor's, with no human judgment of factual equivalence beyond the $50$-sentence TPH-001--050 packet (a blinded 50-sentence sheet and the annotations of one blinded LLM assistant---semantic preservation $0.880$, field accuracy $8.84/9$---are released with the artifact; two independent non-author human volunteers returned the packet; App.~\ref{app:humanprotocol}); and ledger governance, key rotation, nonce resolution, and threshold calibration are unexercised. Each must be estimated on the text a deployment would actually see, so the tables characterize a mechanism rather than predict deployment accuracy.
+
+\paragraph{Calibration scope.} The end-to-end FPR measured in App.~\ref{app:e2efpr} is a closed-domain template null over $7{,}654{,}670$ weighted trials ($3{,}835{,}200$ semantic translation--entry pairs $+$ $3{,}819{,}470$ translation-weighted tag-guess trials): the contract-collision rate of real NLLB translations against the released $800$-entry ledger. It does not extrapolate to open-domain text or to natural carrier-bearing text. Candidate parser search raises it by $12\%$ ($0.0041\!\to\!0.0046$), the tag-guess term $Q2^{-\tau}$ is validated only by truncating the HMAC to $8$ and $16$ bits (no accidental collision at $\tau{=}32$ in $358{,}322$ distinct digest--entry comparisons under $Q\le64$; exact one-sided $95\%$ upper bound $8.4\times10^{-6}$ per comparison), and nonce resolution, replay registries and a corpus-specific $f_{\mathcal C}$ remain deployment assumptions. The in-text fallback statistic of Eq.~\eqref{eq:zscore} is miscalibrated under the nominal $N(0,1)$ null once the ECC decoder has fitted $k$ carrier equations; the corrected residual statistic $z_{\mathrm{corr}}$ is calibrated only on parsed template carrier observations (the two deterministic template carriers voice and time-position from clean template sources, $96$ carriers per $48$-sentence document) and is not evaluated on natural carrier-bearing text, so no FPR claim is made for that path (App.~\ref{app:carrier} and \ref{app:e2efpr}). The same-text robust-hash baselines use local deterministic fingerprints rather than the embedding encoder, and their tamper rejection is measured on English template minimal pairs. The official SemStamp implementation on the same text remains untested (needs the original encoder and region threshold; the W6-B isolated environment was blocked, App.~\ref{app:semstamp_blocked}); the official KGW arm is measured in App.~\ref{app:officialkgw} and, on Wikipedia text, App.~\ref{app:officialkgw_natural}, so our own-implementation arms support same-stack statements only, not superiority over the official systems. The unseen-template check measures the closed lexicon's coverage ceiling ($0.000$ open-class overlap; Table~\ref{tab:lexaudit}), not a defense.
+
+\subsection{Document-Level Robustness: Lexicon Dependence, Dependence Validation, and Perturbations}
+\label{app:robust}
+This appendix answers the deployment questions left open by Secs.~\ref{sec:stage2}--\ref{sec:provenance} with the same $4{,}800$ NLLB translations and the same frozen Stage-2 lexicon (\texttt{scripts/eval\_document\_robustness.py}; \texttt{paper/results/document\_robustness.md}); no model, no API, no new label, seed 20261224.
+
+\paragraph{A. Lexicon-dependence curve.} The frozen lexicon has $396$ surface markers, $141$ of them open-class (agent $36$, patient $64$, predicate $41$; per language en $18$, ko $19$, hi $17$, zh $24$, ar $39$, de $24$). Table~\ref{tab:lexdecay} deletes a fraction of these open-class markers per language (12 seeded draws for each fraction; mean over draws and conditions) and re-scores every translation. The exploratory core6 numbers are conditional on near-complete coverage: deleting $10\%$ of the open-class markers per language lowers mean sentence TPR from $0.740$ to $0.623$ ($84\%$ of baseline) and mean document attribution from $0.960$ to $0.791$ (worst condition $0.675$); $20\%$ gives $0.467$/$0.536$, $30\%$ gives $0.417$/$0.456$, $40\%$ gives $0.275$/$0.246$ and $50\%$ gives $0.212$/$0.147$; full9 document attribution falls from $0.430$ to $0.280$ at $10\%$. A single-marker lexicon (one marker per field-value-language) leaves $0.515$ sentence TPR and $0.613$ document attribution (minimum condition $0.000$, Arabic). Removing one of the four agent values costs $0.17$--$0.19$ sentence TPR and $0.20$--$0.27$ document attribution; removing one patient value costs $0.08$--$0.17$ TPR and $0.15$--$0.24$ document attribution of full9; removing the predicate marker gives $0$. The closed-class tier cat4, which needs no open-class marker, stays at $0.918$ sentence TPR and $1.000$ document attribution in all six languages. The $99.6\%$ vocabulary overlap is therefore doing nearly all the work of the open-class tier: the exploratory core6 numbers are conditional on near-complete lexicon coverage, whereas the closed-tier attribution does not depend on it. This is a perturbation of the shared lexicon, not an independent parser; running an independent open-vocabulary parser on the closed-domain corpus remains the missing direct test.
+
+\begin{table}[t]
+\centering
+\caption{Lexicon-dependence curve on the same $4{,}800$ NLLB translations (frozen Stage-2 lexicon; $141$ open-class surface markers: agent $36$, patient $64$, predicate $41$). For each fraction, that share of open-class markers is deleted per language (12 seeded draws; mean over draws and six conditions); core6 sentence TPR, core6 document attribution (mean over conditions / worst condition) and full9 document attribution. Anchor: cat4 (closed-class tier, needs no open-class marker) sentence TPR $0.918$, document attribution $1.000$ in all six languages. Document attribution is id-addressed (Table~\ref{tab:baselines}): the frozen $0\%$ row reproduces its mean $0.960$ (worst condition $0.90$; the id-free Table~\ref{tab:stbhash} mean is $0.967$). \texttt{paper/results/document\_robustness.md}.}
+\label{tab:lexdecay}
+\scriptsize
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+\toprule
+Removed / lang & sent.\ TPR & doc mean / worst & full9 doc mean \\
+\midrule
+0\% (frozen) & 0.740 & 0.960 / 0.90 & 0.430 \\
+10\% & 0.623 & 0.791 / 0.68 & 0.280 \\
+20\% & 0.467 & 0.536 / 0.33 & 0.120 \\
+30\% & 0.417 & 0.456 / 0.31 & 0.066 \\
+40\% & 0.275 & 0.246 / 0.16 & 0.012 \\
+50\% & 0.212 & 0.147 / 0.05 & 0.001 \\
+75\% & 0.057 & 0.012 / 0.00 & 0.000 \\
+100\% & 0.000 & 0.000 / 0.00 & 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{B. Dependence model validated and document calibration.} Table~\ref{tab:depvalid} checks the exact-occupancy block model of Table~\ref{tab:blocknull} by Monte Carlo (uniform query blocks against the ledger's value sets; $10^7$ query--document pairs at $s{=}1$ and $5\times10^6$ for $s>1$). On the $800$-fact generator ledger (seed 7; $191$ distinct core6 values) the simulation reproduces the five model values within $1\%$ ($1.26\times10^{-5}$ vs.\ $1.28\times10^{-5}$ at $s{=}1$); on the released $800$-record ledger ($187$ distinct values; floor $5.34\times10^{-3}$) within $18\%$ ($1.51\times10^{-5}$ at $s{=}1$). The model therefore stands. A repeated-block null built from the actual extractor output (blocks drawn from the $3{,}731$ complete extracted records, $0.777$ of the translations; $99.8\%$ lie in the released value space) is higher by $1.2$--$5.3\times$: $6.7\times10^{-5}$ at $s{=}1$, $5.0\times10^{-3}$ at $s{=}2$, $5.1\times10^{-2}$ at $s{=}4$, $0.186$ at $s{=}8$ and $0.098$ at $s{=}16$. The reason is distributional skew: the extractor's emitted records cross-collide with the gold ledger at $0.00647$ against the gold floor $0.00534$, and their mean ledger-document presence is $4.90$ of $50$ against $4.09$ for a uniform value, with $22.3\%$ of translations returning an incomplete record. The uniform-contract block model is thus a lower bound for real extractor output, and the repeated-contract hazard is real: document thresholds must be calibrated on a document-level null.
+
+\begin{table*}[t]
+\centering
+\caption{Dependence model validated by Monte Carlo (per-pair id-free false attribution, core6, $n{=}16$, uniform query blocks vs.\ the ledger's value sets; $10^7$ query--document pairs at $s{=}1$ and $5\times10^6$ for $s>1$). Exact model $=$ Table~\ref{tab:blocknull}; generator ledger $=$ $800$ facts, seed 7, $191$ distinct values; released ledger $=$ $800$ gold records, $187$ distinct; real-extractor repeated block $=$ blocks drawn from the $3{,}731$ complete extracted records of the $4{,}800$ translations (Wilson $95\%$ CI); ratio $=$ real-text MC / exact model. \texttt{paper/results/document\_robustness.md}.}
+\label{tab:depvalid}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$s$ & exact model & generator ledger & released ledger & real-extractor block [CI] & ratio \\
+\midrule
+1 & $1.28\times10^{-5}$ & $1.26\times10^{-5}$ & $1.51\times10^{-5}$ & $6.71\times10^{-5}$ [$6.22$, $7.24$]$\times10^{-5}$ & 5.25 \\
+2 & $2.24\times10^{-3}$ & $2.25\times10^{-3}$ & $2.41\times10^{-3}$ & $4.99\times10^{-3}$ [$4.93$, $5.05$]$\times10^{-3}$ & 2.22 \\
+4 & $3.46\times10^{-2}$ & $3.46\times10^{-2}$ & $3.58\times10^{-2}$ & $5.08\times10^{-2}$ [$5.06$, $5.10$]$\times10^{-2}$ & 1.47 \\
+8 & $0.154$ & $0.154$ & $0.157$ & $0.186$ [$0.186$, $0.187$] & 1.21 \\
+16 & $0.080$ & $0.080$ & $0.082$ & $0.098$ [$0.098$, $0.098$] & 1.23 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:threshold} sweeps the document threshold on the real translations next to the exact i.i.d.\ null. The fixed $8/16$ rule sits at the elbow: mean attribution $0.960$ (worst condition $0.90$), i.i.d.\ null $1.28\times10^{-5}$ per pair and $6.4\times10^{-4}$ any-of-50. Raising the threshold to $9/16$ cuts the null $13\times$ ($9.9\times10^{-7}$; $4.9\times10^{-5}$ any-of-50) at $0.917$ mean attribution (worst $0.72$, Arabic); $10/16$ gives $0.810$ (worst $0.54$) at $6.0\times10^{-8}$. The threshold is the accuracy--specificity knob and should be chosen per deployment on its own document-level null.
+
+\begin{table}[t]
+\centering
+\caption{Document-attribution threshold sweep (core6, $16$-sentence documents, released $4{,}800$ translations) next to the exact i.i.d.\ null (occupancy model, per pair and union over $50$ ledger documents). \texttt{paper/results/document\_robustness.md}.}
+\label{tab:threshold}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+$t/16$ & mean attr. & worst cond. & null / pair & any-of-50 \\
+\midrule
+5 & 0.997 & 0.98 & $6.9\times10^{-3}$ & 0.293 \\
+6 & 0.997 & 0.98 & $1.1\times10^{-3}$ & 0.052 \\
+7 & 0.983 & 0.94 & $1.3\times10^{-4}$ & $6.5\times10^{-3}$ \\
+8 & 0.960 & 0.90 & $1.28\times10^{-5}$ & $6.4\times10^{-4}$ \\
+9 & 0.917 & 0.72 & $9.9\times10^{-7}$ & $4.9\times10^{-5}$ \\
+10 & 0.810 & 0.54 & $6.0\times10^{-8}$ & $3.0\times10^{-6}$ \\
+11 & 0.707 & 0.44 & $2.9\times10^{-9}$ & $1.4\times10^{-7}$ \\
+12 & 0.563 & 0.24 & $1.1\times10^{-10}$ & $5.3\times10^{-9}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:sentencedrop} drops sentences at random (200 draws) and compares the fixed $\ge8/16$ rule with a relative $\ge$half-of-remaining rule. The fixed rule collapses with sentence loss ($0.895$ after $2$ of $16$ dropped, $0.753$ after $4$, $0.503$ after $6$, $0.161$ after $8$), whereas the relative rule holds ($0.957$, $0.950$, $0.944$, $0.938$); however its i.i.d.\ null rises from $6.4\times10^{-4}$ any-of-50 at $n{=}16$ to $2.3\times10^{-3}$ ($n{=}14$), $8.2\times10^{-3}$ ($n{=}12$), $3.0\times10^{-2}$ ($n{=}10$) and $0.106$ ($n{=}8$). A relative rule is usable only with its own document-level null, and a verifier should return the per-sentence verdicts and the sentence count instead of a bare binary.
+
+\begin{table}[t]
+\centering
+\caption{Sentence-drop robustness (random removal of $d$ of $16$ sentences, 200 draws over the $50$ documents per condition, core6). Fixed rule $=$ attribute iff $\ge8$ matches; relative rule $=$ attribute iff $\ge$half of the remaining sentences match; null any-of-50 is the exact i.i.d.\ document null for the relative rule. \texttt{paper/results/document\_robustness.md}.}
+\label{tab:sentencedrop}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Kept & fixed $\ge8/16$ & rel.\ $\ge$half & null any-of-50 \\
+\midrule
+16 & 0.960 & 0.960 & $6.4\times10^{-4}$ \\
+15 & 0.938 & 0.938 & $3.4\times10^{-4}$ \\
+14 & 0.895 & 0.957 & $2.3\times10^{-3}$ \\
+12 & 0.753 & 0.950 & $8.2\times10^{-3}$ \\
+10 & 0.503 & 0.944 & $3.0\times10^{-2}$ \\
+8  & 0.161 & 0.938 & 0.106 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{C. Mixed translation conditions and field correlation.} Replacing $4$, $8$, $12$ or $16$ of the $16$ sentences of a document by the same sentences' translations from another condition (all $30$ ordered condition pairs, $10$ seeded subsets, all $50$ documents; language of each sentence known to the per-sentence extractor) leaves mean document attribution at $0.971$, $0.975$, $0.975$ and $0.960$ (minimum pair $0.898$; unmixed baseline $0.960$). Because verification is per sentence, a document does not need a single translator. Resampling whole $16$-sentence documents from the $800$ per-sentence six-field correctness vectors ($5{,}000$ resamples; preserves within-sentence field errors; max $|\phi|$ $0.081$--$0.159$) gives bootstrap means $0.963$ (ko), $1.000$ (hi), $0.950$ (zh), $0.890$ (ar), $1.000$ (de), $0.984$ (rt) with $95\%$ intervals $[0.900,1.000]$, $[1.000,1.000]$, $[0.880,1.000]$, $[0.800,0.960]$, $[1.000,1.000]$, $[0.940,1.000]$; the product-of-rates prediction ($0.962$, $1.000$, $0.960$, $0.862$, $1.000$, $0.984$) agrees with the bootstrap mean to within $0.03$ in every condition (worst Arabic $0.890$ vs.\ $0.862$; the German interval is the degenerate $[1.000,1.000]$), so the weak field correlation does not shift document attribution beyond the independent model on this corpus.
+
+\paragraph{D. Hosted cache metadata.} Of the $49$ JSONL caches under \texttt{paper/results/}, $10$ carry a model identifier; none carries a hosted response id, request id or revision/snapshot field (only the Wikipedia stress-test raw-reply log records a client-side UTC call time, \texttt{ts}). Hosted snapshots therefore cannot be reconstructed after the fact from the artifact, confirming the deployment precondition of App.~\ref{app:e2efpr} and \texttt{DATA\_CARD.md}.
+
+
+\subsection{Estimator audit: plug-in R\'enyi-2 entropy vs.\ bias-corrected collision floor}
+\label{app:estimator}
+The plug-in entropy and the collision floor are two estimators of one collision probability. With empirical contract-digest probabilities $\hat p$ over $n$ facts, the plug-in collision mass is $\hat c=\sum_v\hat p(v)^2$ and the plug-in R\'enyi-2 entropy is $\hat H_2=-\log_2\hat c$; it is biased upward because $\mathbb E[\hat c]=(1-\tfrac1n)c+\tfrac1n$ (Lemma~\ref{lem:bias}). The unbiased (order-2 U-statistic) pairwise collision probability is $f_{\mathcal C}=(n\hat c-1)/(n-1)=\sum_v c_v(c_v-1)/(n(n-1))$, and its bits $H_2^\circ=-\log_2 f_{\mathcal C}$ are exactly the crossover $\tau^\ast=\log_2(1/f_{\mathcal C})$ at which $2^{-\tau}=f_{\mathcal C}$. On the $800$-fact generator sample (seed $7$; \texttt{scripts/\allowbreak eval\_\allowbreak estimator\_\allowbreak audit.py}; \texttt{paper/results/estimator\_\allowbreak \allowbreak audit.md}) core6 has $\hat c=6.394\times10^{-3}$, $\hat H_2=7.289$ bits, $f_{\mathcal C}=5.150\times10^{-3}$ (order-2 U-statistic SE $2.25\times10^{-4}$, 95\% CI $[4.71,5.59]\times10^{-3}$; $200$ independent generator replicates mean $5.21\times10^{-3}$ $[4.98,5.45]\times10^{-3}=1/192$), $H_2^\circ=\tau^\ast=7.601$ bits, and $\hat c-f_{\mathcal C}=1.24\times10^{-3}=(1-f_{\mathcal C})/n$. The consistent pairing is $f_{\mathcal C}=5.15\times10^{-3}\leftrightarrow 7.60$ bits (crossover) and $\hat c=6.39\times10^{-3}\leftrightarrow 7.29$ bits (plug-in); throughout this paper $5.15\times10^{-3}$ is paired with the $7.60$-bit crossover and $\hat H_2=7.29$ bits with the plug-in mass (abstract, Sec.~\ref{sec:analysis} and Sec.~\ref{sec:provenance}). A naive bootstrap over individual facts is not a valid interval for $f_{\mathcal C}$---resampling creates artificial duplicates and centres the distribution on $\hat c$---so the interval uses the U-statistic variance. Table~\ref{tab:estimator} lists all five contracts. The non-uniform Dirichlet probe ($\alpha\in\{0.1,0.3,1.0\}$, $K\in\{48,192\}$, $n\in\{120,800\}$; $estimator\_audit.json$) shows the applicability condition: at $n=120$ the plug-in relative bias is $+4.3\%$ to $+82.2\%$ while the bias-corrected estimate stays within $+1.0\%$ to $+2.4\%$ and non-positive corrections occur in $0$ of the draws; correction becomes unstable only when $f_{\mathcal C}\le1/n$ (Lemma~\ref{lem:bias}), which is why open-domain plug-in floors are reported as upper bounds. On the same $800$-fact contract ablation, removing the single-valued predicate lifts mean sentence TPR $0.740\!\to\!0.844$ and attribution to $1.000$; each added closed field divides the floor only $3.0$--$3.9\times$ for $0.10$--$0.11$ mean TPR, and paired exact McNemar tests give core6 vs robust7 $\Delta{=}{+}0.104$ and vs full9 $+0.285$ ($p<10^{-150}$; App.~\ref{app:ablation}, App.~\ref{app:paired}). The edited-text tamper evaluation reads the in-contract edit back in $0.742$ of cases and falsely accepts $0.002$ ($0.751$ of outside-contract edits).
+
+\begin{table}[t]
+\centering
+\caption{Estimator separation on the $800$-fact generator sample (seed $7$). $\hat c$: plug-in collision mass; $\hat H_2=-\log_2\hat c$: plug-in R\'enyi-2 entropy; $f_{\mathcal C}=(n\hat c-1)/(n-1)$: unbiased pairwise collision probability with order-2 U-statistic 95\% CI; $H_2^\circ=\tau^\ast=-\log_2 f_{\mathcal C}$: bias-corrected collision bits $=$ crossover; identity gap $\hat c-f_{\mathcal C}=(1-f_{\mathcal C})/n$. \texttt{paper/results/estimator\_\allowbreak \allowbreak audit.md}.}
+\label{tab:estimator}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Contract & $\hat c$ & $\hat H_2$ & $f_{\mathcal C}$ & $f_{\mathcal C}$ CI & $H_2^\circ=\tau^\ast$ & $\hat c-f_{\mathcal C}$ \\
+\midrule
+cat4 & 2.238e-02 & 5.481 & 2.116e-02 & 2.02--2.21e-2 & 5.562 & 1.22e-03 \\
+cat6 & 3.547e-03 & 8.139 & 2.300e-03 & 2.02--2.58e-3 & 8.764 & 1.25e-03 \\
+core6 & 6.394e-03 & 7.289 & 5.150e-03 & 4.71--5.59e-3 & 7.601 & 1.24e-03 \\
+robust7 & 2.975e-03 & 8.393 & 1.727e-03 & 1.48--1.98e-3 & 9.177 & 1.25e-03 \\
+full9 & 1.425e-03 & 9.455 & 1.752e-04 & 9.39e-5--2.57e-4 & 12.479 & 1.25e-03 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Primary-run vs.\ W4-run reconciliation}
+\label{app:recon}
+\begin{table}[t]
+\centering
+\caption{Results map: which corpus scores which claim (doc/sent $=$ core6 document attribution / sentence TPR). Baselines are own re-implementations; the official KGW arms are Apps.~\ref{app:officialkgw} and \ref{app:officialkgw_natural}, and official SemStamp is environment-blocked (App.~\ref{app:semstamp_blocked}).}
+\label{tab:resultsmap}
+\scriptsize
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.18cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Run & Role and key numbers \\
+\midrule
+\texttt{realmt\_b2} & Primary (Secs.~8.1--8.4): doc $0.90$--$1.00$, sent $0.619$--$0.901$; cat4 $0.918$/$1.000$; held-out $0.993$; vocab-OOD cat4 $0.920$ (App.~\ref{app:recon}) \\
+W4 run & Secondary independent draw (Table~\ref{tab:w4real}, doc ids D0000--D0049): doc $0.66$--$1.00$, sent $0.541$--$0.955$ \\
+Matched text & Same-text LLM: Truthprint doc $0.640$--$1.000$ vs.\ token WM $\le0.040$ (7B); $1\%$ matched-FPR: typed $1.000$ vs.\ SemStamp-style $0.020$--$0.300$; deterministic hashes $0/50$ on \texttt{realmt\_b2} (Table~\ref{tab:stbhash}) \\
+Open domain & $12\times10$ LLM sentences, independent extractor (Table~\ref{tab:opendomain}): cat4 transl.\ $0.758$, core6 para.\ $0.042$, full9 doc $0.062$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sec.~\ref{sec:provenance} and Table~\ref{tab:w4real} report two different $50$-document draws of the same template generator scored by the same evaluator, not two pre-processings of one corpus. \texttt{realmt\_b2} is the primary corpus (doc ids D0001--D0050, generator seed 20260924, plural-fixed); the W4 Kaggle run used its own notebook draw (\texttt{random.Random(20)}, doc ids D0000--D0049). The corpora share $0/50$ document fact sets, $0/800$ source sentences and $11/4{,}800$ translation outputs (short coincidental renderings). Re-scoring both with the identical frozen Stage-2 lexicon, field lists and $\ge8/16$ document rule reproduces the committed JSONs exactly (max abs diff $0$; \texttt{scripts/\allowbreak eval\_\allowbreak corpus\_\allowbreak reconciliation.py}; \texttt{paper/results/corpus\_\allowbreak \allowbreak reconciliation.md}). The primary values are canonical (core6 doc $0.90$--$1.00$, sentence $0.619$--$0.901$, mean $0.740$); the W4 draw gives $0.66$--$1.00$ and $0.541$--$0.955$ (mean $0.746$). Table~\ref{tab:recon} shows the per-condition comparison: the two draws differ mostly in Arabic ($0.900$ vs.\ $0.660$ documents, Fisher exact $p=0.007$); the other five conditions do not differ significantly ($p\ge0.24$). The spread is the sampling variability of a single $50$-document draw, and all primary numbers remain those of \texttt{realmt\_b2}.
+
+\begin{table}[t]
+\centering
+\caption{Primary \texttt{realmt\_b2} vs.\ W4 run (an independent draw) with the identical evaluator: core6 sentence TPR, document attribution, and the W4-minus-primary document difference with two-sided Fisher exact $p$ ($50$ documents). \texttt{paper/results/corpus\_\allowbreak \allowbreak reconciliation.md}.}
+\label{tab:recon}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Condition & primary sent & primary doc & W4 sent & W4 doc & $\Delta$ doc & Fisher $p$ \\
+\midrule
+rt & 0.720 & 0.980 & 0.791 & 1.000 & +0.020 & 1.000 \\
+ko & 0.684 & 0.940 & 0.748 & 1.000 & +0.060 & 0.242 \\
+hi & 0.901 & 1.000 & 0.955 & 1.000 & +0.000 & 1.000 \\
+zh & 0.666 & 0.940 & 0.615 & 0.880 & -0.060 & 0.487 \\
+ar & 0.619 & 0.900 & 0.541 & 0.660 & -0.240 & 0.007 \\
+de & 0.850 & 1.000 & 0.826 & 1.000 & +0.000 & 1.000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Same-text deterministic baselines on the primary real-MT corpus}
+\label{app:stb}
+To supply same-text deterministic baselines on the primary corpus itself, we registered each of the $800$ clean English template sentences of \texttt{realmt\_b2} and verified its own NLLB translation in the six Sec.~\ref{sec:provenance} conditions with the deterministic robust-hash family (no model, no network; \texttt{scripts/\allowbreak eval\_\allowbreak same\_\allowbreak text\_\allowbreak baselines.py}; \texttt{paper/results/same\_\allowbreak \allowbreak text\_\allowbreak \allowbreak baselines.md}). Per-sentence thresholds are the $1\%$ quantile of null sentence scores ($300\times16$ draws per condition, the committed protocol); a document is attributed when $\ge8/16$ query sentences verify against at least one of a document's $16$ registered sentences (id-free); Wilson $95\%$ CI. The meaning-digest row is the paper's Truthprint core6 re-extraction scored under the same id-free document rule as the baselines; its range ($0.90$--$1.00$ documents, $0/2{,}450$ null false pairs in every condition) equals the primary id-addressed range of Table~\ref{tab:baselines}, but the id-free rule is higher in RT and KO ($1.00$ vs.\ $0.98$, $0.96$ vs.\ $0.94$; mean $0.967$ vs.\ $0.960$; Table~\ref{tab:baselines} explains the two threshold-crossing sentences). No deterministic baseline survives translation at the matched $1\%$ per-sentence FPR: SimHash-token, MinHash-char3 and exact SHA-256 attribute $0/50$ documents in every condition except SimHash-token $0.04$ in Chinese, where its sentence threshold also produces $145/2{,}450$ null false document pairs; lexical coverage attributes $0/50$ everywhere but produces $6$--$8/2{,}450$ null false document pairs in Chinese, Hindi and German (Table~\ref{tab:stbhash}). On $200$ English single-field challenge minimal pairs at the pooled $1\%$ threshold, SimHash-token, MinHash-char3 and lexical coverage reject $0/200$ edits while the exact hash rejects $200/200$ at $0$ survival. These rows are deterministic stand-ins, not official systems; the same-text, same-generator Qwen/Mistral control is in App.~\ref{app:sametextdet}.
+Null false document pairs above zero: SimHash (64-bit tokens): ko 1/2450, zh 145/2450; lexical coverage: hi 8/2450, zh 6/2450, de 6/2450. 
+
+\begin{table*}[t]
+\centering
+\caption{Deterministic robust-hash baselines on the same $4{,}800$ NLLB translations as the primary Truthprint result (register $=$ clean English template sentence; observe $=$ its translation; matched $1\%$ per-sentence FPR; document rule $\ge8/16$ id-free). Cell: document attribution (sentence TPR), $n=50$ documents / $800$ sentences. Null false document pairs are $0/2{,}450$ for the meaning digest in every condition; other non-zero values are listed in the text. The meaning-digest row is the id-free analogue of Table~\ref{tab:baselines}'s id-addressed row: a query sentence may match any of the document's $16$ registered sentences, which adds one threshold-crossing sentence in RT and KO (mean $0.967$ vs.\ $0.960$). \texttt{paper/results/same\_\allowbreak \allowbreak text\_\allowbreak \allowbreak baselines.md}.}
+\label{tab:stbhash}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Method & rt & ko & hi & zh & ar & de \\
+\midrule
+meaning digest (Truthprint core6) & 1.00 (0.720) & 0.96 (0.684) & 1.00 (0.901) & 0.94 (0.666) & 0.90 (0.619) & 1.00 (0.850) \\
+SimHash (64-bit tokens) & 0.00 (0.065) & 0.00 (0.007) & 0.00 (0.010) & 0.04 (0.026) & 0.00 (0.011) & 0.00 (0.015) \\
+MinHash (char-3) & 0.00 (0.210) & 0.00 (0.013) & 0.00 (0.000) & 0.00 (0.000) & 0.00 (0.000) & 0.00 (0.025) \\
+lexical coverage & 0.00 (0.146) & 0.00 (0.030) & 0.00 (0.013) & 0.00 (0.011) & 0.00 (0.011) & 0.00 (0.163) \\
+exact SHA-256 & 0.00 (0.001) & 0.00 (0.000) & 0.00 (0.000) & 0.00 (0.000) & 0.00 (0.000) & 0.00 (0.000) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{MAC-ledger threat model, adversarial simulation, and exact bounds}
+\label{app:mac}
+\begin{table*}[t]
+\centering
+\caption{End-to-end false-positive budget on the closed-domain template null (core6; App.~\ref{app:e2efpr}; measured or exactly enumerated, not a deployment estimate).}
+\label{tab:fprsummary}
+\scriptsize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{\hspace{1pt}}c@{}}
+\toprule
+Term & Value & Scope \\
+\midrule
+sentence FPR (meas.): single / full search $q\le5$ & $0.00410$ / $0.00461$ & $3.84$M trials; CIs in App. \\
+tag term $Q2^{-\tau}$, $Q\le64$, $\tau{=}32$ & $0$ obs / $1.5\times10^{-8}$ pred. & $358{,}322$ distinct; UB $8.4\times10^{-6}$ \\
+id-free doc pair, $n{=}16$: $s{=}1$ / $s{=}16$ & $1.28\times10^{-5}$ / $0.080$ & $0/14{,}700$ meas.; block model \\
+any-of-50, $8/16$ ($5/16$; $9/16$) & $6.4\times10^{-4}$ & $0.293$; $4.9\times10^{-5}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Threat model.} The MAC ledger (Sec.~\ref{sec:ledger}) attests that a participating keyed generator with $K$ registered a typed contract record (digest, sentence id, nonce); a positive proves consistency with a participating generator, not AI authorship, and replay of a genuine entry is accepted by design (provenance, not freshness). PVSA (App.~\ref{app:pvsa}) removes the shared key (signature check, selective disclosure) at the price of per-document Merkle evidence. Table~\ref{tab:threatmodel} separates the two from keyless watermarks; the simulations below (\texttt{scripts/\allowbreak eval\_\allowbreak mac\_\allowbreak adversarial.py}; \texttt{paper/results/mac\_\allowbreak \allowbreak adversarial.md}; realmt\_b2, core6, $\tau=32$) measure every attack that the ledger rule can face.
+
+\paragraph{Replay and swap.} A translation of sentence A verified against a randomly chosen other entry B (tag of B under B's id and nonce) is accepted only on a contract collision: $0.0025$--$0.0100$ per condition (mean $0.0046$, $0.89\times$ the complete-record floor $f_{\mathcal C}+(1-f_{\mathcal C})2^{-\tau}=5.15\times10^{-3}$; App.~\ref{app:e2efpr}); a tag generated under nonce $n_0$ verified under $n_1$ is rejected $0/4{,}800$; genuine own-document replay is accepted $0.72$--$0.90$ (the sentence authentication of each condition) and $1.000$ on the exact original text by design. Id-free cross-document false attribution is $0/14{,}700$ document pairs ($50\times49\times6$), while a sentence matches at least one of the $800$ entries (its own included) in $0.666$--$0.901$ of cases---$0.66$--$0.89$ against wrong entries only (Sec.~\ref{sec:provenance})---so specificity comes from the document rule, not from sentence uniqueness.
+
+\paragraph{Nonce reuse, linkability, and bankruptcy of short nonces.} If one $(K,n)$ pair is reused and local sentence ids repeat across documents ($s1\ldots s16$), identical tags appear across documents with share $0.0058$ (95\% CI $[0.0048,0.0069]$, equal to the contract collision rate); a fresh nonce per document yields $0/6{,}000$ duplicate tags. A nonce collision is a birthday event with probability $P\approx1-\exp(-D(D-1)/2^{r+1})$: for $r=64$, $D=10^5$ gives $2.7\times10^{-10}$ and $D=10^6$ gives $2.7\times10^{-8}$; for $r=32$, $D=10^5$ already gives $0.688$; $r=128$ is negligible at all scales ($<10^{-26}$). A bounded time-bucket search over $Q$ key--nonce pairs multiplies the tag term to $Q2^{-\tau}$ ($Q=16$: $3.7\times10^{-9}$; $Q=64$: $1.5\times10^{-8}$). A ledger must reject duplicate nonces and allocate at least $128$-bit (or counter) nonces per document; the nonce registry is part of the threat surface.
+
+\paragraph{Key compromise.} With $K$, an adversary forges accepted tags on $200/200$ fresh facts ($1.000$, CI $[0.981,1.000]$) and one key exposes every entry registered under it ($800$ here); without $K$, random $32$-bit tags are accepted $0/200{,}000$ (bound $2^{-32}=2.3\times10^{-10}$, CI upper $1.9\times10^{-5}$). Key rotation limits the exposure to one epoch, and revocation must invalidate ledger entries under the old key; neither is evaluated end to end here.
+
+\paragraph{Repeated-contract null and document-rule sensitivity.} Table~\ref{tab:rep} verifies the exact occupancy enumeration of Table~\ref{tab:blocknull} with an independent Monte Carlo ($10^6$ trials at $s=1$, $2\times10^5$ otherwise) and with an empirical resampling against the real $50$-document ledger ($10^5$ trials per $s$). The uniform model is exact ($1.28\times10^{-5}$ at $s=1$; $8.02\times10^{-2}$ at $s=16$); the empirical real-gold ledger is $1.6$--$6.3\times$ higher because the $800$ gold records are slightly skewed ($8.0\times10^{-5}$ at $s=1$, $5.1\times10^{-3}$ at $s=2$, $0.100$ at $s=16$), preserving the non-monotonicity ($s=8$ exceeds $s=16$ because two blocks need only one hit). Hence a deployment must estimate the document-level null on its own corpus and threshold, not on the uniform model: the threshold sweep of Table~\ref{tab:threshold} moves any-of-50 from $0.293$ at $5/16$ to $6.4\times10^{-4}$ at $8/16$ and $4.9\times10^{-5}$ at $9/16$. Finally, the majority rule alone cannot assign a spliced document: an ideal $8/8$ splice is attributed to both sources in $2{,}450/2{,}450$ pairs and $9/7$ only to the $9$-sentence source; with realized Korean translations the shares are $0.040$/$0.040$ ($8/8$) and $0.240$/$0$ ($9/7$). Document-root binding (a signed Merkle root per document, as in PVSA) plus published per-sentence verdicts is required to attribute spliced text.
+
+\begin{table*}[t]
+\centering
+\caption{Repeated-contract false attribution per document pair (core6, $n=16$, threshold $8/16$): exact occupancy enumeration (uniform $192$), independent Monte Carlo (uniform $192$; $10^6$ trials at $s=1$, $2\times10^5$ otherwise), and empirical resampling of query blocks and the real $50$-document ledger ($10^5$ trials per $s$). \texttt{paper/results/mac\_\allowbreak \allowbreak adversarial.md}.}
+\label{tab:rep}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$s$ & blocks & needed & exact (uniform) & MC [95\% CI] & empirical ledger [95\% CI] \\
+\midrule
+1 & 16 & 8 & 1.28e-05 & 1.50e-05 [9.09e-06,2.47e-05] & 8.00e-05 [4.05e-05,1.58e-04] \\
+2 & 8 & 4 & 2.24e-03 & 2.34e-03 [2.14e-03,2.56e-03] & 5.12e-03 [4.70e-03,5.58e-03] \\
+4 & 4 & 2 & 3.46e-02 & 3.45e-02 [3.37e-02,3.53e-02] & 5.31e-02 [5.17e-02,5.45e-02] \\
+8 & 2 & 1 & 1.54e-01 & 1.55e-01 [1.53e-01,1.56e-01] & 1.90e-01 [1.87e-01,1.92e-01] \\
+16 & 1 & 1 & 8.02e-02 & 8.00e-02 [7.88e-02,8.12e-02] & 1.00e-01 [9.84e-02,1.02e-01] \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Open-domain document-level failure taxonomy}
+\label{app:opentaxonomy}
+Re-scoring the committed X1 extractions on the $120$ open-domain sentences ($12$ documents $\times$ $10$) at the document rule ($\ge5/10$ sentences) locates the $120$-sentence collapse exactly (\texttt{scripts/\allowbreak eval\_\allowbreak open\_\allowbreak taxonomy.py}; \texttt{paper/results/open\_\allowbreak \allowbreak taxonomy.md}). Table~\ref{tab:tax} gives sentence TPR and document attribution: cat4 holds all $48$ translated and all $12$ paraphrased document units, core6 holds $12/48$ translated ($0.250$: ko $3/12$, zh $2/12$, de $3/12$, ar $4/12$) and $0/12$ paraphrased, and full9 holds only $3/48$ translated units (ko:OD07, ar:OD05, ar:OD07; zh $0/12$, de $0/12$, ko $1/12$, ar $2/12$). Table~\ref{tab:ftax} gives the majority cause of the failing units: for core6 paraphrase all $12$ units fail, $11$ with an open-lexeme majority and $1$ both (predicate $112$, agent $48$, polarity $22$, time direction $17$ mismatched sentences); for translation the majority is open-lexeme-only in $8/9$ (ko), $10/10$ (zh), $8/9$ (de) and $7/8$ (ar) failing units, with $0$--$1$ closed-only. The one-bit budget predicts the document rates from the sentence rates (Section~\ref{sec:opendomain}): measured vs.\ $P[\mathrm{Bin}(10,p)\ge5]$ is core6 translation $0.250$ vs.\ $0.272$ (p.$=0.360$), full9 $0.062$ vs.\ $0.034$ (p.$=0.202$), cat6 $0.896$ vs.\ $0.895$ (p.$=0.642$), cat4 $1.000$ vs.\ $0.983$ (p.$=0.758$). The collapse is therefore not a document-rule artefact: with $p\le0.042$ (core6 paraphrase) the majority tail is zero at $10$ sentences, and the lexeme mismatch is the necessary cause in every paraphrase failure.
+
+\begin{table*}[t]
+\centering
+\caption{Open-domain document-level attribution (X1; $12$ documents $\times$ $10$ sentences; $\ge5/10$ rule). Cells: sentence TPR / document attribution for clean and paraphrase; pooled translation sentence TPR and document attribution with $n_{\mathrm{attr}}/48$ document-language units. \texttt{paper/results/open\_\allowbreak \allowbreak taxonomy.md}.}
+\label{tab:tax}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Contract & clean sent/doc & para sent/doc & transl.\ sent & transl.\ doc & units \\
+\midrule
+cat4 & 0.767 / 1.000 & 0.675 / 1.000 & 0.758 & 1.000 (48/48) & 48/48 \\
+cat6 & 0.658 / 0.917 & 0.500 / 0.583 & 0.642 & 0.896 (43/48) & 43/48 \\
+core6 & 0.767 / 1.000 & 0.042 / 0.000 & 0.360 & 0.250 (12/48) & 12/48 \\
+robust7 & 0.758 / 1.000 & 0.033 / 0.000 & 0.348 & 0.229 (11/48) & 11/48 \\
+full9 & 0.608 / 0.833 & 0.017 / 0.000 & 0.202 & 0.062 (3/48) & 3/48 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Majority cause among the failing units of Table~\ref{tab:tax}: open\_only (only agent/patient/predicate mismatched), closed\_only, both, abstention. \texttt{paper/results/open\_\allowbreak \allowbreak taxonomy.md}.}
+\label{tab:ftax}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Contract & cond & failed units & open only & closed only & both & abst. \\
+\midrule
+core6 & clean & 0 & 0 & 0 & 0 & 0 \\
+core6 & para & 12 & 11 & 0 & 1 & 0 \\
+core6 & ko & 9 & 8 & 0 & 1 & 0 \\
+core6 & zh & 10 & 10 & 0 & 0 & 0 \\
+core6 & de & 9 & 8 & 0 & 1 & 0 \\
+core6 & ar & 8 & 7 & 0 & 1 & 0 \\
+full9 & clean & 2 & 0 & 2 & 0 & 0 \\
+full9 & para & 12 & 5 & 0 & 7 & 0 \\
+full9 & ko & 11 & 8 & 1 & 2 & 0 \\
+full9 & zh & 12 & 10 & 0 & 2 & 0 \\
+full9 & de & 12 & 10 & 1 & 1 & 0 \\
+full9 & ar & 10 & 7 & 0 & 3 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Out-of-lexicon paraphrase stress curve}
+\label{app:stress}
+The vocabulary-held-out and unseen-template checks are supplemented by a deterministic rate sweep on the $800$ English template sentences (\texttt{scripts/\allowbreak eval\_\allowbreak paraphrase\_\allowbreak stress.py}; \texttt{paper/results/paraphrase\_\allowbreak \allowbreak stress.md}). Meaning-preserving out-of-lexicon substitutions replace each open-class field independently with probability $p\in\{0,0.25,0.50,0.75,1.00\}$: family A replaces open lexemes (agent, patient, predicate: ``developer''$\to$``programmer'', ``memory leak''$\to$``memory drain'', ``fixed''$\to$``overhauled''), family B adds time, attribution and causation wording. Gold records are the original canonical records, parsed by the frozen English Stage-2 lexicon. Under Corollary~\ref{cor:boundary} the boundary predicts $r_f=1-p\,s_f$ ($s_f$ $=$ share of sentences with an explicit phrase: $1$ for agent, patient, predicate and time; $0.664$ attribution; $0.6775$ causation), contract TPR $=\prod_{f\in\mathcal C}r_f$, and the field-product column multiplies the measured per-field recoveries of the same $p$. Table~\ref{tab:strA}--\ref{tab:strB} show measured sentence TPR matching the field-product prediction within $0.02$ at every $p$: open-lexeme perturbation leaves cat4 at $1.000$/$1.000$ (document) and sends core6 from $1.000$ to $0.540$, $0.220$, $0.056$, $0.000$ (doc $1.000\to0.780\to0.020\to0\to0$) and full9 to $0.399$, $0.113$, $0.011$, $0.000$; wider wording breaks the closed tier too (cat4 $0.651$, $0.357$, $0.149$, $0.000$). This is the coverage--entropy boundary measured on one axis: closed fields survive until their own wording is paraphrased, and a contract containing any field with $r_f=0$ collapses regardless of its other fields. The scope is deterministic English wording, not NLLB translation or human paraphrase.
+
+\begin{table*}[t]
+\centering
+\caption{Family A (open lexemes agent, patient, predicate) out-of-lexicon paraphrase stress on $800$ template sentences. Cells: sentence TPR / document attribution; parentheses in core6/full9 columns give the field-product boundary prediction. \texttt{paper/results/paraphrase\_\allowbreak \allowbreak stress.md}.}
+\label{tab:strA}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$p$ & cat4 sent/doc & core6 sent (pred.)/doc & full9 sent (pred.)/doc & agent/patient/pred.\ rec. \\
+\midrule
+0.00 & 1.000 / 1.000 & 1.000 (1.000) / 1.000 & 1.000 (1.000) / 1.000 & 1.000 / 1.000 / 1.000 \\
+0.25 & 1.000 / 1.000 & 0.540 (0.550) / 0.780 & 0.399 (0.407) / 0.260 & 0.749 / 0.739 / 0.735 \\
+0.50 & 1.000 / 1.000 & 0.220 (0.230) / 0.020 & 0.113 (0.110) / 0.000 & 0.474 / 0.480 / 0.485 \\
+0.75 & 1.000 / 1.000 & 0.056 (0.060) / 0.000 & 0.011 (0.016) / 0.000 & 0.236 / 0.271 / 0.255 \\
+1.00 & 1.000 / 1.000 & 0.000 (0.000) / 0.000 & 0.000 (0.000) / 0.000 & 0.000 / 0.000 / 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Family B (agent, patient, predicate, time, attribution, causation) out-of-lexicon paraphrase stress on $800$ template sentences. Cells: sentence TPR / document attribution; parentheses: field-product boundary prediction. \texttt{paper/results/paraphrase\_\allowbreak \allowbreak stress.md}.}
+\label{tab:strB}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$p$ & cat4 sent/doc & core6 sent (pred.)/doc & full9 sent (pred.)/doc & agent/patient/pred.\ rec. \\
+\midrule
+0.00 & 1.000 / 1.000 & 1.000 (1.000) / 1.000 & 1.000 (1.000) / 1.000 & 1.000 / 1.000 / 1.000 \\
+0.25 & 0.651 / 0.860 & 0.347 (0.358) / 0.200 & 0.209 (0.216) / 0.000 & 0.749 / 0.739 / 0.735 \\
+0.50 & 0.357 / 0.200 & 0.070 (0.081) / 0.000 & 0.029 (0.026) / 0.000 & 0.474 / 0.480 / 0.485 \\
+0.75 & 0.149 / 0.000 & 0.004 (0.008) / 0.000 & 0.000 (0.001) / 0.000 & 0.236 / 0.271 / 0.255 \\
+1.00 & 0.000 / 0.000 & 0.000 (0.000) / 0.000 & 0.000 (0.000) / 0.000 & 0.000 / 0.000 / 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Anonymous artifact package, SHA-256 manifest, and reproduction commands}
+\label{app:artifact}
+The anonymous supplementary package consists of two zips. The \emph{source} zip has $6$ files (\texttt{paper/acl\_main.tex}, \texttt{acl.sty}, \texttt{acl\_natbib.bst}, \texttt{references.bib}, and the two included frontier files \texttt{results/tradeoff\_frontier.tex} and \texttt{results/tradeoff\_frontier\_body.tex}); it builds the PDF with \texttt{pdflatex} + \texttt{bibtex} (or \texttt{make}). The \emph{artifact} zip holds $340+$ repository files---\texttt{code/} (package, evaluation scripts, tests), \texttt{paper/results/} (all committed result files and the raw real-MT corpus \texttt{realmt\_b2/}: $50$ documents $\times$ $16$ sentences, $4{,}800$ NLLB translations), \texttt{data/}, \texttt{DATA\_CARD.md}, \texttt{human\_eval\_packet/} (the archival blank pre-registered TPH-001--050 packet; returned sheets in \texttt{paper/results/human\_validation\_tph/}), \texttt{handoff/} notebooks, \texttt{README.md} and \texttt{Makefile}---with repository URLs replaced by \texttt{<ANONYMIZED-REPOSITORY-URL>} and no author-identifying string (scan: $0$ hits). The dataset manifest \texttt{data/MANIFEST\_SHA256.csv} (SHA-256 prefix \texttt{16e38fc3bb94453e}) indexes $43$ dataset/annotation files ($24.2$ MB; rows, bytes, SHA-256 each); \texttt{DATA\_CARD.md} (prefix \texttt{60f82e59a6438ec3}) records provenance, schemas, licences and the lexical-overlap audit; \texttt{code/scripts/audit\_datasets.py --check} verifies the manifest offline and reports $100$ independent human response rows from the two returned TPH-001--050 sheets ($0$ filled cells in the archival blank packet). The supplementary result files have SHA-256 prefixes \texttt{c95291373d35b104} (\texttt{estimator\_audit.json}), \texttt{da06340c93bddfdc} (\texttt{corpus\_reconciliation.json}), \texttt{01cd3568d8e29f47} (\texttt{same\_text\_baselines.json}), \texttt{aa76cc617a835fd8} (\texttt{mac\_adversarial.json}), \texttt{554a6505a8463aa8} (\texttt{open\_taxonomy.json}) and \texttt{e783b286b712754a} (\texttt{paraphrase\_stress.json}) and \texttt{773c99ad0f644efa} (\texttt{contract\_roles.json}) and \texttt{a3a766be0a955f23} (\texttt{fpr\_gap\_decomposition.json}); every number in their companion \texttt{.md} files recomputes on a CPU with no network or API key:
+\begin{lstlisting}
+cd code && pip install -e ".[dev]" && pytest -q
+python3 -m truthprint.cli selftest
+for s in contract_roles fpr_gap_decomposition estimator_audit corpus_reconciliation \
+         cat4_measured_fpr same_text_baselines mac_adversarial open_taxonomy paraphrase_stress; do
+  python3 scripts/eval_$s.py --out ../paper/results/$s; done
+python3 scripts/audit_datasets.py --check && python3 scripts/audit_cache_schemas.py
+cd ../paper && make acl     # or: pdflatex acl_main; bibtex acl_main; pdflatex acl_main (x2)
+\end{lstlisting}
+Three preconditions remain outside offline reproduction: hosted API outputs may drift on re-query (no snapshot ID or revision was stored; App.~\ref{app:modelsnapshot}), NLLB-200-distilled-600M is CC-BY-NC-4.0 and needs a commercial-use replacement, and human-validation claims need responses under App.~\ref{app:humanprotocol} (two independent non-author volunteers returned the frozen TPH-001--050 packet).
+
+\subsection{Pre-Registered Wikipedia Stress Test: Document-Level Null, Block Stress, and Contract Ladder}
+\label{app:realdoc2b}
+The pre-registered Wikipedia experiment (protocol \texttt{realdoc\_r6\_2b\_protocol.md} with its \$0 open-weight addendum; seed $20261225$; data, runs and offline scorer in \texttt{paper/results/\allowbreak realdoc\_2b/}) measures the document-level null, the repeated-contract block stress and the contract ladder on human-written natural text: $120$ English Wikipedia articles $\times$ $10$ valid sentences $=1{,}200$ sentences (CC BY-SA 4.0; revision id per article), in the six text conditions (clean, paraphrase, t1\_ko, t1\_zh, t1\_de, t1\_ar; primary subset clean, para, t1\_ko, t1\_zh). The open-weight extractor X1$'$ (\texttt{Qwen/Qwen2.5-3B-Instruct}) reads all six conditions; the paraphraser and translator T1$'$ and the cross-extractor X2$'$ are \texttt{Qwen/Qwen2.5-7B-Instruct} (Apache-2.0; \$0 cost, Kaggle T4$\times2$). The gold record of a sentence is the clean-text extraction record of X1$'$---an extracted-record gold, \emph{not} human labels---so clean-condition TPR and document attribution are $1.0$ by construction and are self-consistency, not accuracy. Protocol constants match the committed open-domain one: $32$-bit HMAC tag, unordered; a document is attributed at $\ge5/10$ sentences; the block stress uses $s\in\{2,4,8\}$, $m=16/s$, $D=60$ documents and the $\ge8/16$ rule.
+
+\paragraph{Run, abstentions, and missing-row conventions.} A first attempt stopped at the $12$-hour batch limit after $2{,}706$ extraction records; a resumed run of the remaining $696$ batches completed all $7{,}070$ records (X1$'$: clean $1{,}200$; para $1{,}200$, $1{,}194$ \texttt{raw\_ok}; t1\_ko $900$; t1\_zh $1{,}010$; t1\_de $1{,}100$; t1\_ar $750$. X2$'$: clean $240$; para $240$, $228$ \texttt{raw\_ok}; t1\_ko $190$; t1\_zh $240$). Absent rows are whole-document translation abstentions: $104$ of $480$ document--language pairs (ko $30$ documents, zh $19$, de $10$, ar $45$; X2$'$ t1\_ko $5$ documents). The first scoring pass aborted with a \texttt{KeyError} on these rows; the completed extraction output was recovered and only the offline scoring was re-run (no re-extraction). Two conventions are reported throughout: \emph{exclude} (primary; conditional on translation success; $73{,}304$ ordered wrong-document pairs $=616$ present query-document--condition units $\times119$) and \emph{no-match} (sensitivity; full denominator, $85{,}680$ pairs; a missing sentence never matches). Filling absent rows with canonical all-\texttt{None} records (the categorical fields take their defaults) is not the no-match convention---it inflates the core6 false pairs from $40$ to $557$---and is not used.
+
+\paragraph{H2B-a: natural-text document-level id-free null.} Table~\ref{tab:realdocnull} gives the six-condition pooled document-level null for the five contracts. The confirmatory endpoint core6 yields $40$ false pairs of $73{,}304$ ($0.000546$; Wilson $95\%$ $[0.000401,0.000743]$) under exclude and $40/85{,}680$ ($0.000467$; $[0.000343,0.000636]$) under no-match; both fail the pre-registered criterion (zero false pairs and Wilson upper $<5\times10^{-4}$), and the observed rate is reported unchanged. False pairs by contract (identical in both conventions) are cat4 $57{,}306$, cat6 $48{,}733$, core6 $40$, robust7 $40$, full9 $14$; the four-condition subset gives $33/51{,}289$ ($0.000643$) for core6. The $40$ core6 pairs fall on $7$ of $616$ query-document--condition units (clean $1$, para $0$, t1\_ko $5$, t1\_zh $27$, t1\_de $2$, t1\_ar $5$); the largest number of matched sentences in a wrong pair is $8/10$, and $71{,}335$ of $73{,}304$ pairs have no match; literal hit multiplicity gives $102/73{,}304$ ($0.001391$, max $22$). The i.i.d.\ binomial prediction from the measured sentence floor expects $8.2\times10^{-5}$ false pairs, so natural text violates sentence independence. The failures are extractor collapse under translation: a few query documents produce one sparse record (agent null, predicate BE, polarity positive, quantity $1$, time\_dir none, attribution none) in $5$--$8$ of their $10$ translated sentences, and any unrelated document holding that record once in its gold is attributed (RD052 t1\_zh matches $16$ unrelated documents, RD083 t1\_zh $11$, RD075 t1\_ko and RD055 t1\_zh $5$ each). Natural text also repeats contracts at the record level: cat4 has $58$ distinct values over $1{,}200$ sentences (unbiased pairwise collision $0.222$; $4.4$ distinct records per $10$-sentence document, $77.5\%$ of sentences repeat a record in their document, mean max block $4.97$), cat6 $83$ distinct ($4.9$ distinct per document, $71.7\%$ repeated), core6 $1{,}093$ distinct ($9.6$ per document, $7.2\%$ repeated, mean max block $1.32$, $28/120$ documents repeat), full9 $1{,}161$ distinct ($9.8$ per document, $4.2\%$ repeated). A $16$-sentence document simulated from the empirical distribution has $6.8$ distinct cat4 records and mean max block $6.6$; the repetition is structural.
+
+\paragraph{H2B-b: repeated-contract block stress.} The pre-registered stress builds $60$ synthetic $16$-slot documents from the natural clean records for $s\in\{2,4,8\}$ (cat4 primary; eligible values $30$, $22$, $14$); Table~\ref{tab:realdocblock} reports the four-condition pool ($14{,}160$ ordered pairs per $s$) and the six-condition pool ($21{,}240$). The observed cat4 rate is $0.878$ at $s{=}2$ ($12{,}434/14{,}160$; $[0.8726,0.8834]$), $0.603$ at $s{=}4$ and $0.484$ at $s{=}8$. Each value is within a factor of $2$ of the design-matched prediction ($0.837$, $0.779$, $0.698$) and far above the pre-registered open-domain-floor occupancy ($0.0128$, $0.0839$, $0.2415$) because the natural record distribution is skewed; all three exceed the pre-registered break threshold $5\times10^{-3}$, so natural repeated contracts break the majority rule. Both missing-row conventions give identical values (the stress uses the clean gold records). The occupancy formula itself was checked by Monte Carlo on the open-domain floors ($300{,}000$ trials; i.i.d.\ draws match within $3$ SE in $6$ of $7$ cases; the cat6 $s{=}4$ case has ratio $1.12$, $z=3.11$). The core6 stress (not a pre-registered endpoint) is also high---$0.022$, $0.222$, $0.262$ at $s{=}2,4,8$ (eligible values $46$, $8$, $3$)---and full9 $s{=}8$ is not constructible (no value occurs eight times).
+
+\paragraph{H2B-c: contract ladder and cross-extractor.} Table~\ref{tab:realdocladder} gives the descriptive contract ladder over the four-language translated pool (clean is $1.0$ by construction; paraphrase cat4 $0.579$/document $0.733$, cat6 $0.523$/$0.633$, core6 $0.021$/$0.000$, full9 $0.012$/$0.000$). Under X1$'$ the ordering matches the committed open-domain benchmark---closed categoricals survive translation better than open lexemes---but at a lower level for the $3$B extractor: translated cat4 sentence TPR $0.539$ ($2{,}027/3{,}760$) and document attribution $0.673$ ($253/376$) under exclude, $0.422$ and $0.527$ under no-match; cat6 $0.464$/$0.516$ ($0.364$/$0.404$); core6 $0.032$/$0.000$ ($0.025$/$0.000$); robust7 the same as core6; full9 $0.010$/$0.000$ ($0.008$/$0.000$). The independent $7$B cross-extractor X2$'$ ($24$-document seeded subset, four conditions) gives $0/1{,}368$ core6 false document pairs under exclude ($19$ documents) and $0/2{,}208$ under no-match ($24$ documents; max matched $3/10$; sentence null $0.001114$/$0.000950$), while its cat4 and cat6 nulls are large ($795/1{,}368$ and $721/1{,}368$ under exclude). Clean-record agreement between X1$'$ and X2$'$ is low on open fields (agent $0.426$, patient $0.284$, predicate $0.489$) and high on closed fields (polarity $0.900$, attribution $0.984$, modality $0.995$, causation $0.868$, quantity $0.721$, time\_dir $0.705$; all-nine exact $6/190$): the open-field reading, not the contract design, limits this open-weight arm.
+
+\begin{table*}[t]
+\centering
+\caption{Wikipedia stress test: document-level id-free null (H2B-a; $120$ documents $\times$ $10$ sentences, $\ge5/10$ rule, six conditions pooled; X1$'$). Sentence null: sentence-level hits/trials. False pairs and rate [Wilson $95\%$ CI] under the two missing-row conventions: exclude (primary; $616$ present query-document--condition units, $73{,}304$ ordered pairs) and no-match (full denominator, $85{,}680$ pairs). False pairs are identical in both conventions; the four-condition subset gives cat4 $39{,}945$, cat6 $34{,}179$, core6 $33$, robust7 $33$, full9 $10$ of $51{,}289$ pairs. Pre-registered criterion for core6 ($0$ false pairs and Wilson upper $<5\times10^{-4}$): \emph{not met}. \texttt{paper/results/realdoc\_2b/realdoc\_2b.md}.}
+\label{tab:realdocnull}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Contract & Sentence null & \multicolumn{2}{c}{exclude (primary)} & \multicolumn{2}{c}{no-match (sensitivity)} & Max \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & hits/trials & pairs & rate [Wilson] & pairs & rate [Wilson] & sent. \\
+\midrule
+cat4 & $1{,}610{,}927/7{,}385{,}840$ & $57{,}306/73{,}304$ & $0.7818$ $[0.7788,0.7847]$ & $57{,}306/85{,}680$ & $0.6688$ $[0.6657,0.6720]$ & $10/10$ \\
+cat6 & $1{,}319{,}695/7{,}385{,}840$ & $48{,}733/73{,}304$ & $0.6648$ $[0.6614,0.6682]$ & $48{,}733/85{,}680$ & $0.5688$ $[0.5655,0.5721]$ & $10/10$ \\
+core6 & $3{,}989/7{,}385{,}840$ & $40/73{,}304$ & $0.000546$ $[0.000401,0.000743]$ & $40/85{,}680$ & $0.000467$ $[0.000343,0.000636]$ & $8/10$ \\
+robust7 & $3{,}989/7{,}385{,}840$ & $40/73{,}304$ & $0.000546$ $[0.000401,0.000743]$ & $40/85{,}680$ & $0.000467$ $[0.000343,0.000636]$ & $8/10$ \\
+full9 & $957/7{,}385{,}840$ & $14/73{,}304$ & $0.000191$ $[0.000114,0.000321]$ & $14/85{,}680$ & $0.000163$ $[0.000097,0.000274]$ & $8/10$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Wikipedia stress test: repeated-contract block stress (H2B-b; cat4 primary, $60$ documents $\times$ $16$ slots, $\ge8/16$ rule; identical in both missing-row conventions). Observed four-condition rate ($14{,}160$ ordered pairs per $s$) and six-condition rate ($21{,}240$), design-matched Monte-Carlo prediction, and pre-registered open-domain-floor occupancy prediction. Break $=$ observed $\ge5\times10^{-3}$; within $\times2$ $=$ observed/prediction in $[0.5,2]$. \texttt{paper/results/realdoc\_2b/realdoc\_2b.md}.}
+\label{tab:realdocblock}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+$s$ & Observed 4-cond [Wilson] & Pairs & Observed 6-cond & Design-matched & Open-floor occupancy & Break / $\times2$ \\
+\midrule
+2 & $0.8781$ $[0.8726,0.8834]$ & $12{,}434/14{,}160$ & $0.8145$ ($17{,}301/21{,}240$) & $0.8370$ & $0.0128$ & yes / yes \\
+4 & $0.6028$ $[0.5947,0.6109]$ & $8{,}536/14{,}160$ & $0.5540$ ($11{,}766/21{,}240$) & $0.7793$ & $0.0839$ & yes / yes \\
+8 & $0.4844$ $[0.4762,0.4926]$ & $6{,}859/14{,}160$ & $0.4282$ ($9{,}094/21{,}240$) & $0.6983$ & $0.2415$ & yes / yes \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Wikipedia stress test: contract ladder over the four-language translated pool (H2B-c; X1$'$; clean $1.0$ by construction). Sentence TPR and document attribution ($\ge5/10$) under exclude and no-match. Paraphrase (both conventions): cat4 $0.579$ / $0.733$, cat6 $0.523$ / $0.633$, core6 $0.021$ / $0.000$, robust7 $0.021$ / $0.000$, full9 $0.012$ / $0.000$. \texttt{paper/results/realdoc\_2b/realdoc\_2b.md}.}
+\label{tab:realdocladder}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Contract & Sentence TPR (exclude) & Sentence TPR (no-match) & Doc attr.\ (exclude) & Doc attr.\ (no-match) \\
+\midrule
+cat4 & $0.539$ ($2{,}027/3{,}760$) & $0.422$ ($2{,}027/4{,}800$) & $0.673$ ($253/376$) & $0.527$ ($253/480$) \\
+cat6 & $0.464$ ($1{,}745/3{,}760$) & $0.364$ ($1{,}745/4{,}800$) & $0.516$ ($194/376$) & $0.404$ ($194/480$) \\
+core6 & $0.032$ ($120/3{,}760$) & $0.025$ ($120/4{,}800$) & $0.000$ ($0/376$) & $0.000$ ($0/480$) \\
+robust7 & $0.032$ ($120/3{,}760$) & $0.025$ ($120/4{,}800$) & $0.000$ ($0/376$) & $0.000$ ($0/480$) \\
+full9 & $0.010$ ($38/3{,}760$) & $0.008$ ($38/4{,}800$) & $0.000$ ($0/376$) & $0.000$ ($0/480$) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Open-Domain Reliability, Human-Validation Returns, and Operational Cost}
+\label{app:r24}
+
+\paragraph{Open-domain reliability audit.}
+Re-aggregating every committed extraction row of the Wikipedia stress test ($7{,}070$ rows: X1$'$ $6{,}160$ + X2$'$ $910$; \texttt{scripts/\allowbreak eval\_\allowbreak r24\_\allowbreak reliability.py}; \texttt{paper/\allowbreak results/\allowbreak r24\_\allowbreak reliability.\allowbreak json/\allowbreak md}; $72/72$ independent recomputation checks match \texttt{realdoc\_2b.json}) makes the open-domain reliability gap explicit (Table~\ref{tab:r24reliability}).
+Of $8{,}160$ planned extraction rows, $1{,}090$ ($13.36\%$) are absent: $104$ of $480$ X1$'$ document--language translation pairs abstain as whole documents (ko $30$, zh $19$, de $10$, ar $45$; sentence coverage $75.0\%$, $84.2\%$, $91.7\%$, $62.5\%$; X2$'$ t1\_ko declines $5/48$ documents), and $6$ X1$'$ paraphrase plus $12+6$ X2$'$ paraphrase/t1\_zh rows are present with \texttt{raw\_ok=false}. Absent rows are therefore reported under both conventions (exclude, primary; no-match sensitivity) and every document-level rate states its convention.
+On translated human-written Wikipedia sentences, cat4 reaches sentence TPR $0.539$ and document attribution $0.673$ ($0.422$/$0.527$ no-match), whereas core6 reaches $0.032$ and $0.000$; the closed-template anchors ($0.918$/$0.993$ nested for cat4; $0.740$/$0.960$ in-sample for core6) do not transfer.
+Across the four translated languages cat4 is stable (TPR $0.511$--$0.570$, mean $0.537\pm0.022$; document $0.633$--$0.713$) while core6 stays near zero everywhere ($0.016$--$0.039$, mean $0.031\pm0.009$; document $0.000$ in all four).
+Per-field translated recovery locates the failure: closed categoricals survive (polarity $0.926$, attribution $0.958$, modality $0.998$, causation $0.839$, quantity $0.787$, time direction $0.751$; cat4-field mean $0.855$) while open lexemes fall (agent $0.303$, predicate $0.139$, patient $0.131$; open-field mean $0.191$).
+The independent $7$B cross-extractor X2$'$ agrees exactly with X1$'$ on clean text for only $0.442$ of cat4 records ($84/190$) and $0.100$ of core6 records ($19/190$; full9 $0.032$, $6/190$); per-field clean agreement is $0.828$ on closed fields versus $0.400$ on open fields (agent $0.426$, patient $0.284$, predicate $0.489$ vs.\ polarity $0.900$, attribution $0.984$, modality $0.995$, causation $0.868$, quantity $0.721$, time direction $0.705$).
+On its own clean-record gold, X2$'$ keeps the same ordering (translated cat4 $0.516$ TPR/$0.632$ doc on ko+zh; core6 $0.066$/$0.000$).
+Extractor heterogeneity, not the contract-id mechanism, is the reliability ceiling on open text: closed categoricals generalize best, while open lexemes collapse under translation and cross-extractor disagreement.
+
+\begin{table*}[t]
+\centering
+\caption{Open-domain reliability across regimes (offline re-aggregation of committed results; no new model run). Closed-template anchors: $4{,}800$ NLLB translations (cat4 document attribution is the nested ten-fold selection-stability value; core6 is in-sample); open-domain anchors: $120$ LLM-written sentences; Wikipedia rows: $1{,}200$ human-written sentences ($120$ documents $\times$ $10$, X1$'$ Qwen2.5-3B) from the committed extraction rows, exclude primary and no-match sensitivity in brackets. Cross-extractor exact $=$ X1$'$ vs.\ X2$'$ (Qwen2.5-7B) exact contract match on the $190$-sentence strict clean subset. Document-level false pairs are six-condition pooled (exclude). Language stability (X1$'$, four translations): cat4 TPR $0.511$--$0.570$ (SD $0.022$), document $0.633$--$0.713$; core6 TPR $0.016$--$0.039$ (SD $0.009$), document $0.000$. Per-field translated recovery: closed cat4-field mean $0.855$ vs.\ open-field mean $0.191$. \texttt{paper/\allowbreak results/\allowbreak r24\_\allowbreak reliability.\allowbreak json}.}
+\label{tab:r24reliability}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Regime (contract) & Trans.\ sent.\ TPR & Trans.\ doc attr. & Clean X1$'$--X2$'$ exact & Doc-level false pairs \\
+\midrule
+Closed template, cat4 ($4{,}800$ NLLB) & $0.918$ & $0.993$ (nested) & --- & --- \\
+Closed template, core6 & $0.740$ & $0.960$ (in-sample) & --- & --- \\
+Open-domain LLM, cat4 ($120$ sentences) & $0.758$ & $1.000$ & --- & --- \\
+Open-domain LLM, core6 & $0.360$ & $0.250$ & --- & --- \\
+Wikipedia human text, cat4 ($1{,}200$ sentences) & $0.539$ [$0.422$] & $0.673$ [$0.527$] & $0.442$ ($84/190$) & $57{,}306/73{,}304$ ($0.782$) \\
+Wikipedia human text, core6 & $0.032$ [$0.025$] & $0.000$ [$0.000$] & $0.100$ ($19/190$) & $40/73{,}304$ ($0.000546$) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{TPH-001--050 human-validation returns.}
+The frozen two-annotator packet of App.~\ref{app:humanprotocol} is no longer blank: after submission, two independent non-author volunteers (Annotators~A and~B) returned completed copies of the same $50$ translations in \texttt{paper/\allowbreak results/\allowbreak human\_\allowbreak validation\_\allowbreak tph/}.
+The original files are preserved verbatim (SHA-256 \texttt{7b5730d1\ldots} for A, \texttt{28be0355\ldots} for B), all $1{,}100$ scoring cells are filled, and the pre-registered adjudication rule did not trigger (pairwise $\kappa\ge0.61$).
+The two annotators contributed voluntarily in-kind, are not authors, and never received the sealed key (\texttt{KEY\_DO\_NOT\_OPEN}); the key, A1 reference labels, original sheets, $7$ overlapping notes and the scoring script (\texttt{scripts/\allowbreak score\_\allowbreak tph\_\allowbreak human.py}) are released verbatim.
+Table~\ref{tab:r24human} reports the results.
+Semantic preservation is $50/50$ for both annotators (raw $1.000$, $\kappa{=}1.000$, Krippendorff $\alpha{=}1.000$): a ceiling and prevalence effect that must not be read as evidence that the rubric discriminates preservation.
+Pooled \texttt{acc\_*} agreement is $449/450$ ($99.78\%$, $\kappa{=}0.908$), but multi-rater Krippendorff $\alpha$ is only $0.0428$ because $444/450$ (A) and $445/450$ (B) cells are $1$ (extreme class imbalance); per field, \texttt{acc\_attribution} has $\kappa{=}0.0$ (one $0$ vs.\ $1$ cell out of $50$) while the other eight fields are $50/50$.
+Ordinal \texttt{field\_accuracy} ($0$--$9$) has QWK $0.898$, Pearson $0.9027$, Spearman $0.9027$ and MAD $0.02$ (means $8.88$ and $8.90$); fluency ($1$--$5$) has QWK $0.9634$ and Spearman $0.9591$ (means $4.62$ and $4.64$).
+Only two cells disagree: TPH-002 fluency (A${=}4$ vs.\ B${=}5$) and TPH-042 \texttt{acc\_attribution} (A${=}0$ vs.\ B${=}1$; \texttt{field\_accuracy} $8$ vs.\ $9$); both annotators wrote notes on the same seven rows (TPH-004, 016, 017, 032, 039, 042, 045).
+Against the LLM assistant A1 (not a human annotator), semantic-preservation $\kappa{=}0.0$ (raw $0.88$), pooled \texttt{acc} $\kappa{=}0.2747$ (A)/$0.1421$ (B), and \texttt{field\_accuracy} QWK $0.2898$/$0.1791$; against automatic X1-vs-gold field matches, \texttt{field\_accuracy} Pearson $r{=}0.116$ (A)/$0.0846$ (B) (mean human $8.88/8.90$ vs.\ automatic $7.68$).
+Human agreement is high but saturated at the ceiling; the weak human--automatic correlation confirms that spec fidelity and human reading measure different constructs.
+A third independent annotator and natural-language paraphrase variants remain future work.
+
+\begin{table*}[t]
+\centering
+\caption{TPH-001--050 independent human validation returns (two non-author volunteers; $50$ translations each; no key access; original sheets and scoring script released verbatim in \texttt{paper/\allowbreak results/\allowbreak human\_\allowbreak validation\_\allowbreak tph/}). Agreement is Annotator~A vs.\ B (pairwise) and Krippendorff's nominal $\alpha$ (multi-rater). A1 is one blinded LLM assistant, not a human annotator.}
+\label{tab:r24human}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Metric & Annotator A & Annotator B & Agreement / note \\
+\midrule
+Rows / scoring cells & $50$ / $550$ & $50$ / $550$ & $1{,}100$ cells; $0$ missing \\
+\texttt{semantic\_\allowbreak preservation} & $50/50{=}1.000$ & $50/50{=}1.000$ & raw $1.000$, $\kappa{=}1.000$, $\alpha{=}1.000$ (ceiling) \\
+Pooled \texttt{acc\_*} ($450$ cells) & $444/450{=}0.987$ ones & $445/450{=}0.989$ ones & pairwise $449/450{=}0.9978$, $\kappa{=}0.908$, $\alpha{=}0.0428$ (imbalance) \\
+\texttt{field\_accuracy} ($0$--$9$) & $8.88$ ($9{:}44$, $8{:}6$) & $8.90$ ($9{:}45$, $8{:}5$) & QWK $0.898$, $r{=}0.9027$, $\rho{=}0.9027$, MAD $0.02$ \\
+\texttt{fluency} ($1$--$5$) & $4.62$ ($5{:}32$, $4{:}17$, $3{:}1$) & $4.64$ ($5{:}33$, $4{:}16$, $3{:}1$) & QWK $0.9634$, $\rho{=}0.9591$, raw $0.98$ \\
+Disagreements & TPH-002 fluency $4$; TPH-042 attr.\ $0$ & TPH-002 fluency $5$; TPH-042 attr.\ $1$ & $2$ cells; notes on same $7$ rows \\
+vs.\ A1 (LLM, not human) & sem.\ $\kappa{=}0.0$; acc $\kappa{=}0.2747$; QWK $0.2898$ & $0.0$; $0.1421$; $0.1791$ & A1 is not a human annotator \\
+vs.\ automatic X1 gold & $r{=}0.116$ (field accuracy vs.\ match count) & $r{=}0.0846$ & mean auto $7.68$ vs.\ human $8.88/8.90$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Local verification-cost benchmark and extraction throughput.}
+A standard-library benchmark on this CPU (Python~3.12, Linux x86\_64, $4$ logical CPUs; $1{,}000$ query-document samples per size; \texttt{scripts/\allowbreak eval\_\allowbreak r24\_\allowbreak cost\_\allowbreak benchmark.py}; \texttt{paper/\allowbreak results/\allowbreak r24\_\allowbreak cost\_\allowbreak benchmark.\allowbreak json/\allowbreak md}) builds a core6 ledger from the $1{,}200$ committed clean X1$'$ extraction records (each record receives a deterministic unique suffix on the open agent field before normalization so the $100{,}000$-record ledger has $100{,}000$ unique digests) and measures deterministic contract normalization, id-addressed typed-predicate MAC verification, id-free digest-index lookup, and storage (Table~\ref{tab:r24cost}).
+Latency is flat from $1{,}000$ to $100{,}000$ records: MAC verification p50 is $0.097$--$0.104$\,ms/doc (p95 $0.108$--$0.119$, p99 $0.115$--$0.146$), normalization+digest p50 $0.082$--$0.090$, and id-free digest lookup p50 $0.084$--$0.094$; index build is $14.4$\,ms, $166.5$\,ms and $1{,}893$\,ms at $1$K/$10$K/$100$K records.
+Correctness is $1.000$ on the deterministic $200$-document sample per size (MAC document attribution, id-free own-document attribution, single-sentence tamper rejection); a document with $1/10$ tampered sentences still attributes at $1.000$ under the $\ge5/10$ rule.
+Storage per record is $151$\,B compact JSON and $50.3$\,B zlib-9 for a full digest+tag record (tag-only id-addressed record: $75$\,B JSON, $9.4$\,B zlib-9; per-record zlib-9 streams are larger: $121$\,B and $66$--$68$\,B).
+The measured extraction path is four to six orders of magnitude slower: the committed realdoc\_2b run record reports a resumed GPU extraction phase of $4{,}166$ sentences in $696$ batches over $7$\,h\,$08$\,min ($25{,}680$\,s) on Kaggle T4$\times2$, i.e.\ $0.162$ sentences/s, $584$ sentences/h, $58.4$ documents/h at $10$ sentences/document, $61.6$\,s/doc and $123.3$ GPU-s/doc; a single-GPU continuation of $33$ batches ($198$ rows) over $14$\,min gives $42.4$\,s/doc ($84.9$ docs/h).
+The $7{,}070$-row extraction file aggregates three phases (a $12$\,h batch-limit phase, the $14$\,min continuation and the $7$\,h\,$08$\,min resumed phase) and is not divided by $7$\,h\,$08$\,min alone.
+Thus verification (p50 $0.104$\,ms/doc at $100{,}000$ records) is sub-millisecond and real-time, whereas post-hoc LLM IR extraction is the bottleneck ($61.6$\,s/doc, $\approx5.9\times10^5$ times slower); the operational lever is generation-time IR emission, not faster hashing.
+For illustration only, and explicitly as an \emph{assumption} rather than a measured bill, an assumed \$0.50 per T4 GPU-hour applied to the measured $123.3$ GPU-s/doc gives $\approx$\$0.017/doc ($\approx$\$1{,}712 per $100{,}000$ documents); provider prices vary and no cloud invoice was incurred.
+
+\begin{table*}[t]
+\centering
+\caption{Local operational-cost benchmark (core6, $10$ sentences/document, $\ge5/10$ rule; Python~3.12, Linux x86\_64, $4$ logical CPUs, $1{,}000$ query-document samples per size; ledger from $1{,}200$ committed clean X1$'$ records with deterministic unique agent suffixes). Latency per document in ms/doc: p50/p95/p99. Storage per record: compact JSON and zlib-9 over the whole ledger (full record $=$ doc/sent/contract/digest(64 hex)/tag(8 hex); tag-only $=$ doc/sent/contract/tag). Timings are machine-dependent; deterministic counts and sizes are exact. \texttt{paper/\allowbreak results/\allowbreak r24\_\allowbreak cost\_\allowbreak benchmark.\allowbreak json}.}
+\label{tab:r24cost}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Ledger records (docs) & Normalize+digest & MAC verify & Id-free lookup & JSON B/rec & zlib-9 B/rec & Index build \\
+ & p50/p95/p99 & p50/p95/p99 & p50/p95/p99 & full / tag-only & full / tag-only & ms \\
+\midrule
+$1{,}000$ ($100$) & $0.082/0.095/0.125$ & $0.097/0.108/0.115$ & $0.084/0.095/0.102$ & $151$ / $75$ & $50.5$ / $9.48$ & $14.4$ \\
+$10{,}000$ ($1{,}000$) & $0.090/0.115/0.163$ & $0.103/0.119/0.146$ & $0.093/0.108/0.149$ & $151$ / $75$ & $50.3$ / $9.44$ & $166.5$ \\
+$100{,}000$ ($10{,}000$) & $0.090/0.100/0.108$ & $0.104/0.115/0.122$ & $0.094/0.106/0.113$ & $151$ / $75$ & $50.3$ / $9.43$ & $1{,}893$ \\
+\midrule
+\multicolumn{7}{@{}l}{Measured extraction (2$\times$T4, $4{,}166$ sentences, $696$ batches, $\sim7$\,h\,$08$\,min): $61.6$\,s/doc $=$ $58.4$ docs/h $=$ $123.3$ GPU-s/doc.}\\
+\multicolumn{7}{@{}l}{Verification p50 $0.104$\,ms/doc at $100$K records is $\approx5.9\times10^5\times$ faster than extraction; cloud price is an assumption, not a bill.}\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Generalization conditions and generation-time IR trade-off.}
+Multilingual and multi-domain reliability requires (i) closed categorical contracts wherever possible, (ii) reporting translation abstentions and missingness alongside conditional rates, (iii) cross-extractor agreement checks (here X2$'$ exact agreement is only $0.442$ for cat4 and $0.100$ for core6), and (iv) target-corpus document-level null calibration.
+Generation-time IR emission---the generator emits the typed contract record together with the text---removes the measured $61.6$\,s/doc post-hoc extraction step and the extractor-heterogeneity ceiling, at the trade-off of requiring generator cooperation and a versioned shared schema.
+Without it, verification is sub-millisecond and scales flatly to $100{,}000$ records, but extracting the record from open text remains both the reliability and the throughput bottleneck.

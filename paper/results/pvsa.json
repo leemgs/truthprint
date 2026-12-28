@@ -1,0 +1,790 @@
+{
+  "results": {
+    "scheme": "truthprint-pvsa-v1",
+    "evaluated_contracts": [
+      "core6",
+      "robust7",
+      "full9"
+    ],
+    "tag_bits_mac": 32,
+    "signature_security_bits": 128,
+    "key_id": "ed25519:0b2832118377c75e",
+    "public_key": "c09520d0461d6c7153bb32362eb33aaeeef5d64f20b683f1e6d9a5759df87af3",
+    "contracts": {
+      "core6": {
+        "fields": [
+          "polarity",
+          "quantity",
+          "time_dir",
+          "attribution",
+          "predicate",
+          "agent"
+        ],
+        "conditions": {
+          "ko": {
+            "lang": "ko",
+            "sentence_tpr": [
+              0.68375,
+              0.6507138985202612,
+              0.7150298644733324
+            ],
+            "tamper_rejection": [
+              1.0,
+              0.9952211237920918,
+              1.0
+            ],
+            "document_attribution": [
+              0.94,
+              0.8378290830794766,
+              0.9793850296558022
+            ],
+            "false_positive": [
+              0.0075,
+              0.003441718772337476,
+              0.016265474292452137
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "hi": {
+            "lang": "hi",
+            "sentence_tpr": [
+              0.90125,
+              0.8786204162919531,
+              0.9200445355512006
+            ],
+            "tamper_rejection": [
+              1.0,
+              0.9952211237920918,
+              1.0
+            ],
+            "document_attribution": [
+              1.0,
+              0.9286524008355442,
+              1.0
+            ],
+            "false_positive": [
+              0.00625,
+              0.0026724940261653876,
+              0.014546646229143999
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "zh": {
+            "lang": "zh",
+            "sentence_tpr": [
+              0.66625,
+              0.6328477427371885,
+              0.6980632809236821
+            ],
+            "tamper_rejection": [
+              1.0,
+              0.9952211237920918,
+              1.0
+            ],
+            "document_attribution": [
+              0.94,
+              0.8378290830794766,
+              0.9793850296558022
+            ],
+            "false_positive": [
+              0.005,
+              0.0019460690030395928,
+              0.012785018442789562
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "ar": {
+            "lang": "ar",
+            "sentence_tpr": [
+              0.61875,
+              0.5846019861626746,
+              0.6517630307379474
+            ],
+            "tamper_rejection": [
+              0.99625,
+              0.9890331057900468,
+              0.9987238595736043
+            ],
+            "document_attribution": [
+              0.9,
+              0.7863976855921404,
+              0.956524235076295
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "de": {
+            "lang": "de",
+            "sentence_tpr": [
+              0.85,
+              0.8235866510265232,
+              0.8730681356279409
+            ],
+            "tamper_rejection": [
+              1.0,
+              0.9952211237920918,
+              1.0
+            ],
+            "document_attribution": [
+              1.0,
+              0.9286524008355442,
+              1.0
+            ],
+            "false_positive": [
+              0.00375,
+              0.0012761404263957046,
+              0.01096689420995322
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "rt": {
+            "lang": "en",
+            "sentence_tpr": [
+              0.72,
+              0.6878918156806015,
+              0.7500054787879189
+            ],
+            "tamper_rejection": [
+              0.9975,
+              0.9909308762797786,
+              0.9993141418933529
+            ],
+            "document_attribution": [
+              0.98,
+              0.8950455640726042,
+              0.9964607407295184
+            ],
+            "false_positive": [
+              0.0025,
+              0.0006858581066472302,
+              0.009069123720221466
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          }
+        }
+      },
+      "robust7": {
+        "fields": [
+          "agent",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution"
+        ],
+        "conditions": {
+          "ko": {
+            "lang": "ko",
+            "sentence_tpr": [
+              0.5375,
+              0.5028529684109903,
+              0.5717886158734166
+            ],
+            "tamper_rejection": [
+              0.99,
+              0.9803923891870879,
+              0.9949243121291621
+            ],
+            "document_attribution": [
+              0.7,
+              0.5624964953220304,
+              0.8089644650121872
+            ],
+            "false_positive": [
+              0.00125,
+              0.00022068978275413932,
+              0.007046239234634327
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "hi": {
+            "lang": "hi",
+            "sentence_tpr": [
+              0.89375,
+              0.8704826378463247,
+              0.9132539971399477
+            ],
+            "tamper_rejection": [
+              0.9975,
+              0.9909308762797786,
+              0.9993141418933529
+            ],
+            "document_attribution": [
+              1.0,
+              0.9286524008355442,
+              1.0
+            ],
+            "false_positive": [
+              0.00375,
+              0.0012761404263957046,
+              0.01096689420995322
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "zh": {
+            "lang": "zh",
+            "sentence_tpr": [
+              0.54,
+              0.505354391098852,
+              0.5742632988045153
+            ],
+            "tamper_rejection": [
+              0.99625,
+              0.9890331057900468,
+              0.9987238595736043
+            ],
+            "document_attribution": [
+              0.72,
+              0.5833487630067897,
+              0.8252582933608497
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "ar": {
+            "lang": "ar",
+            "sentence_tpr": [
+              0.61625,
+              0.582072355025928,
+              0.6493165562557331
+            ],
+            "tamper_rejection": [
+              0.99375,
+              0.9854533537708561,
+              0.9973275059738347
+            ],
+            "document_attribution": [
+              0.9,
+              0.7863976855921404,
+              0.956524235076295
+            ],
+            "false_positive": [
+              0.00125,
+              0.00022068978275413932,
+              0.007046239234634327
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "de": {
+            "lang": "de",
+            "sentence_tpr": [
+              0.66,
+              0.6264792435099344,
+              0.691991516103535
+            ],
+            "tamper_rejection": [
+              0.99125,
+              0.9820495953237105,
+              0.9957551588020197
+            ],
+            "document_attribution": [
+              0.94,
+              0.8378290830794766,
+              0.9793850296558022
+            ],
+            "false_positive": [
+              0.00375,
+              0.0012761404263957046,
+              0.01096689420995322
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "rt": {
+            "lang": "en",
+            "sentence_tpr": [
+              0.5675,
+              0.5329276178078446,
+              0.6014272339040878
+            ],
+            "tamper_rejection": [
+              0.9925,
+              0.9837345257075479,
+              0.9965582812276627
+            ],
+            "document_attribution": [
+              0.82,
+              0.6920394632230499,
+              0.9022980733116982
+            ],
+            "false_positive": [
+              0.0025,
+              0.0006858581066472302,
+              0.009069123720221466
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          }
+        }
+      },
+      "full9": {
+        "fields": [
+          "agent",
+          "patient",
+          "predicate",
+          "polarity",
+          "quantity",
+          "time_dir",
+          "modality",
+          "attribution",
+          "causation"
+        ],
+        "conditions": {
+          "ko": {
+            "lang": "ko",
+            "sentence_tpr": [
+              0.41625,
+              0.38257149997390777,
+              0.45072896179091687
+            ],
+            "tamper_rejection": [
+              0.99,
+              0.9803923891870879,
+              0.9949243121291621
+            ],
+            "document_attribution": [
+              0.32,
+              0.20758216258458134,
+              0.45810297311462284
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "hi": {
+            "lang": "hi",
+            "sentence_tpr": [
+              0.69375,
+              0.6609464858045775,
+              0.7247016996648581
+            ],
+            "tamper_rejection": [
+              0.99875,
+              0.9929537607653658,
+              0.9997793102172459
+            ],
+            "document_attribution": [
+              0.94,
+              0.8378290830794766,
+              0.9793850296558022
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "zh": {
+            "lang": "zh",
+            "sentence_tpr": [
+              0.325,
+              0.29344702468772743,
+              0.3582255819850405
+            ],
+            "tamper_rejection": [
+              0.98875,
+              0.9787584172521061,
+              0.9940702312546638
+            ],
+            "document_attribution": [
+              0.08,
+              0.03154951408206917,
+              0.18838246921607382
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "ar": {
+            "lang": "ar",
+            "sentence_tpr": [
+              0.25625,
+              0.2272131378741199,
+              0.28761656427723525
+            ],
+            "tamper_rejection": [
+              0.995,
+              0.9872149815572104,
+              0.9980539309969605
+            ],
+            "document_attribution": [
+              0.02,
+              0.003539259270481737,
+              0.10495443592739594
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "de": {
+            "lang": "de",
+            "sentence_tpr": [
+              0.65875,
+              0.6252063042300875,
+              0.6907764025739016
+            ],
+            "tamper_rejection": [
+              0.99625,
+              0.9890331057900468,
+              0.9987238595736043
+            ],
+            "document_attribution": [
+              0.94,
+              0.8378290830794766,
+              0.9793850296558022
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          },
+          "rt": {
+            "lang": "en",
+            "sentence_tpr": [
+              0.3825,
+              0.3494600894915681,
+              0.41666294641729035
+            ],
+            "tamper_rejection": [
+              0.9925,
+              0.9837345257075479,
+              0.9965582812276627
+            ],
+            "document_attribution": [
+              0.28,
+              0.1747417066391504,
+              0.4166512369932102
+            ],
+            "false_positive": [
+              0.0,
+              0.0,
+              0.004778876207908237
+            ],
+            "n_sent": 800,
+            "n_doc": 50
+          }
+        }
+      }
+    },
+    "verdict_agreement_mac_vs_pvsa": {
+      "own": {
+        "agree": 14400,
+        "total": 14400,
+        "rate": 1.0
+      },
+      "tamper": {
+        "agree": 14400,
+        "total": 14400,
+        "rate": 1.0
+      },
+      "fp": {
+        "agree": 14400,
+        "total": 14400,
+        "rate": 1.0
+      }
+    },
+    "selective_disclosure": {
+      "contract": "core6",
+      "disclosed_fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution"
+      ],
+      "conditions": {
+        "ko": {
+          "sentence_tpr": [
+            0.9675,
+            0.9528056546038012,
+            0.9777260961418047
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        },
+        "hi": {
+          "sentence_tpr": [
+            0.96625,
+            0.9513408280960094,
+            0.9767028698401163
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        },
+        "zh": {
+          "sentence_tpr": [
+            0.89125,
+            0.8677774634854174,
+            0.9109830658818945
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        },
+        "ar": {
+          "sentence_tpr": [
+            0.76375,
+            0.73309791120504,
+            0.7918812315952886
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        },
+        "de": {
+          "sentence_tpr": [
+            0.9875,
+            0.9771442922851409,
+            0.9931963034121488
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        },
+        "rt": {
+          "sentence_tpr": [
+            0.93125,
+            0.9115764053764134,
+            0.9468018138942659
+          ],
+          "document_attribution": [
+            1.0,
+            0.9286524008355442,
+            1.0
+          ]
+        }
+      }
+    },
+    "security_probes": {
+      "total": 9,
+      "rejected": 9,
+      "probes": [
+        {
+          "name": "altered_signature",
+          "rejected": true
+        },
+        {
+          "name": "altered_root",
+          "rejected": true
+        },
+        {
+          "name": "altered_doc_id",
+          "rejected": true
+        },
+        {
+          "name": "altered_nonce",
+          "rejected": true
+        },
+        {
+          "name": "wrong_key",
+          "rejected": true
+        },
+        {
+          "name": "altered_salt",
+          "rejected": true
+        },
+        {
+          "name": "altered_merkle_path",
+          "rejected": true
+        },
+        {
+          "name": "altered_field_value",
+          "rejected": true
+        },
+        {
+          "name": "ledger_reorder",
+          "rejected": true
+        }
+      ]
+    },
+    "ledger": {
+      "records": 150,
+      "head": "8dc07a95c45ab5f2ef2f3689f4f3ee94f3ec0cd71c9514dde112838e09039699",
+      "chain_valid": true,
+      "tamper_detected": true,
+      "reorder_detected": true
+    }
+  },
+  "floors": {
+    "floors": {
+      "closed_cat4": {
+        "floor_f": 0.02072903629536921,
+        "H2_bits": 5.592203143477415,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.0207290365233735,
+        "acceptance_pvsa_lambda128": 0.02072903629536921,
+        "crossover_bits": 5.592203143477415
+      },
+      "closed_core6": {
+        "floor_f": 0.005150187734668335,
+        "H2_bits": 7.2891219498041195,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.0051501879662998575,
+        "acceptance_pvsa_lambda128": 0.005150187734668335,
+        "crossover_bits": 7.601159262281076
+      },
+      "closed_robust7": {
+        "floor_f": 0.0017271589486858574,
+        "H2_bits": 8.392894616241511,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.0017271591811143655,
+        "acceptance_pvsa_lambda128": 0.0017271589486858574,
+        "crossover_bits": 9.177383425924532
+      },
+      "closed_full9": {
+        "floor_f": 0.00017521902377972467,
+        "H2_bits": 9.454822365384688,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.00017521925656957196,
+        "acceptance_pvsa_lambda128": 0.00017521902377972467,
+        "crossover_bits": 12.478552960645096
+      },
+      "open_cat4": {
+        "floor_f": 0.00860438945,
+        "H2_bits": 6.860711459474783,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.008604389680827277,
+        "acceptance_pvsa_lambda128": 0.00860438945,
+        "crossover_bits": 6.860711459474783,
+        "corrected_floor_f": 0.00776621899
+      },
+      "open_cat6": {
+        "floor_f": 0.00122657962,
+        "H2_bits": 9.67114339919631,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 0.0012265798525450582,
+        "acceptance_pvsa_lambda128": 0.00122657962,
+        "crossover_bits": 9.67114339919631,
+        "corrected_floor_f": 0.00107663308
+      },
+      "open_core6": {
+        "floor_f": 4.65506765e-06,
+        "H2_bits": 17.71276643535099,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 4.6553004795598116e-06,
+        "acceptance_pvsa_lambda128": 4.65506765e-06,
+        "crossover_bits": 17.71276643535099,
+        "corrected_floor_f": 6.80349277e-07
+      },
+      "open_full9": {
+        "floor_f": 5.62210587e-09,
+        "H2_bits": 27.406242232589978,
+        "mac_tau32_term": 2.3283064365386963e-10,
+        "pvsa_lambda128_term": 2.938735877055719e-39,
+        "acceptance_mac_tau32": 5.854936512344871e-09,
+        "acceptance_pvsa_lambda128": 5.62210587e-09,
+        "crossover_bits": 27.406242232589978,
+        "corrected_floor_f": 1.3209665e-11
+      }
+    },
+    "sizes": {
+      "core6": {
+        "n_sentences": 16,
+        "n_fields": 6,
+        "n_leaves": 96,
+        "merkle_depth_first_leaf": 6,
+        "record_bytes_json": 404,
+        "full_evidence_bytes_json": 57602,
+        "cat4_evidence_bytes_json": 37764,
+        "per_field_proof_bytes": 210,
+        "mac_tags_bytes_32bit": 64,
+        "signature_bytes": 64,
+        "salt_bytes": 16
+      },
+      "full9": {
+        "n_sentences": 16,
+        "n_fields": 9,
+        "n_leaves": 144,
+        "merkle_depth_first_leaf": 7,
+        "record_bytes_json": 404,
+        "full_evidence_bytes_json": 92129,
+        "cat4_evidence_bytes_json": 41292,
+        "per_field_proof_bytes": 242,
+        "mac_tags_bytes_32bit": 64,
+        "signature_bytes": 64,
+        "salt_bytes": 16
+      }
+    }
+  },
+  "timings": {
+    "environment": {
+      "python": "3.12.16",
+      "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+      "cryptography_available": true
+    },
+    "hmac_sha256_tag32_us": 1.185236999845074,
+    "ed25519": {
+      "pure_python": {
+        "sign_ms": 2.3533635332569247,
+        "verify_ms": 2.789190133383575
+      },
+      "cryptography": {
+        "sign_ms": 0.04007473326055333,
+        "verify_ms": 0.05978273341800862
+      }
+    },
+    "merkle_build_96_leaves_us": 56.95790001482237,
+    "pvsa_attest_document_core6_16_ms": 2.7320511000652914,
+    "pvsa_make_evidence_full_ms": 0.7417931001327815,
+    "pvsa_verify_document_full_ms": 3.5741313999096747,
+    "pvsa_check_sentence_core6_6_fields_us": 36.8070139993506,
+    "probe_sizes": {
+      "record_json_bytes": 401,
+      "evidence_json_bytes": 56927
+    }
+  }
+}

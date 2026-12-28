@@ -1,0 +1,16 @@
+{
+  "seed": 20261225,
+  "n_docs": 120,
+  "n_sentences": 1200,
+  "sentences_per_doc": 10,
+  "draw_batches": 12,
+  "candidates_unique": 600,
+  "candidates_after_title_filter": 587,
+  "candidates_examined_with_extract": 261,
+  "license": "CC BY-SA 4.0",
+  "built_at": "2026-12-24T15:16:06Z",
+  "sha256": {
+    "01_documents.jsonl": "7d9564830138f3d874d4977d7b8c0cd8b2590cf97a386977d530f2ef1a516a2e",
+    "02_sentences.jsonl": "87d4c5cb267ae598f7178f7fced62ad9a58a9f2908da6f241ecf15faa5a673da"
+  }
+}

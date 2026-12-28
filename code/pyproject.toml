@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truthprint"
+version = "0.1.0"
+description = "Invariant-constrained semantic provenance watermarking for LLM text (reference implementation)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Truthprint contributors" }]
+keywords = ["watermarking", "provenance", "llm", "ai-generated-text",
+            "semantic-watermark", "eu-ai-act"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []   # core is standard-library only
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+# Real multilingual sentence embedding for the semantic/robust-hash baselines
+# (SemStamp, SimHash) and the translator-independent neural frontend. Optional:
+# the stdlib-only core, its tests, and CI run without it; baseline scripts and
+# their tests skip cleanly when it is absent.
+baselines = ["model2vec>=0.3"]
+
+[project.urls]
+Homepage = "https://github.com/leemgs/truthprint"
+Repository = "https://github.com/leemgs/truthprint"
+
+[project.scripts]
+truthprint = "truthprint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["truthprint*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# tests import the evaluation scripts as `scripts.*`; put code/ on sys.path
+# so a bare `pytest` (as CI runs it) finds them.
+pythonpath = ["."]

@@ -1,0 +1,847 @@
+{
+  "key": "human_verification_50_key.csv",
+  "annotation_files": [
+    "human_verification_50_annotations.csv"
+  ],
+  "n_items_in_key": 50,
+  "n_annotated_rows": 50,
+  "annotators": {
+    "A1": {
+      "n_rows": 50,
+      "semantic_preservation": {
+        "n": 50,
+        "successes": 44,
+        "rate": [
+          0.88,
+          0.762,
+          0.9438
+        ]
+      },
+      "fluency": {
+        "n": 50,
+        "mean": 4.62,
+        "ci95": [
+          4.46,
+          4.76
+        ],
+        "median": 5,
+        "distribution": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 15,
+          "5": 33
+        }
+      },
+      "field_accuracy": {
+        "n": 50,
+        "mean": 8.84,
+        "ci95": [
+          8.72,
+          8.94
+        ],
+        "mean_fraction_correct": 0.982,
+        "all9_correct": {
+          "n": 50,
+          "successes": 43,
+          "rate": [
+            0.86,
+            0.7381,
+            0.9305
+          ]
+        }
+      },
+      "per_field_accuracy": {
+        "agent": {
+          "n": 50,
+          "successes": 48,
+          "rate": [
+            0.96,
+            0.8654,
+            0.989
+          ]
+        },
+        "patient": {
+          "n": 50,
+          "successes": 50,
+          "rate": [
+            1.0,
+            0.9287,
+            1.0
+          ]
+        },
+        "predicate": {
+          "n": 50,
+          "successes": 48,
+          "rate": [
+            0.96,
+            0.8654,
+            0.989
+          ]
+        },
+        "polarity": {
+          "n": 50,
+          "successes": 50,
+          "rate": [
+            1.0,
+            0.9287,
+            1.0
+          ]
+        },
+        "quantity": {
+          "n": 50,
+          "successes": 50,
+          "rate": [
+            1.0,
+            0.9287,
+            1.0
+          ]
+        },
+        "time_dir": {
+          "n": 50,
+          "successes": 50,
+          "rate": [
+            1.0,
+            0.9287,
+            1.0
+          ]
+        },
+        "modality": {
+          "n": 50,
+          "successes": 50,
+          "rate": [
+            1.0,
+            0.9287,
+            1.0
+          ]
+        },
+        "attribution": {
+          "n": 50,
+          "successes": 47,
+          "rate": [
+            0.94,
+            0.8378,
+            0.9794
+          ]
+        },
+        "causation": {
+          "n": 50,
+          "successes": 49,
+          "rate": [
+            0.98,
+            0.895,
+            0.9965
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "n_rows": 50,
+    "semantic_preservation": {
+      "n": 50,
+      "successes": 44,
+      "rate": [
+        0.88,
+        0.762,
+        0.9438
+      ]
+    },
+    "fluency": {
+      "n": 50,
+      "mean": 4.62,
+      "ci95": [
+        4.46,
+        4.76
+      ],
+      "median": 5,
+      "distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 15,
+        "5": 33
+      }
+    },
+    "field_accuracy": {
+      "n": 50,
+      "mean": 8.84,
+      "ci95": [
+        8.72,
+        8.94
+      ],
+      "mean_fraction_correct": 0.982,
+      "all9_correct": {
+        "n": 50,
+        "successes": 43,
+        "rate": [
+          0.86,
+          0.7381,
+          0.9305
+        ]
+      }
+    },
+    "per_field_accuracy": {
+      "agent": {
+        "n": 50,
+        "successes": 48,
+        "rate": [
+          0.96,
+          0.8654,
+          0.989
+        ]
+      },
+      "patient": {
+        "n": 50,
+        "successes": 50,
+        "rate": [
+          1.0,
+          0.9287,
+          1.0
+        ]
+      },
+      "predicate": {
+        "n": 50,
+        "successes": 48,
+        "rate": [
+          0.96,
+          0.8654,
+          0.989
+        ]
+      },
+      "polarity": {
+        "n": 50,
+        "successes": 50,
+        "rate": [
+          1.0,
+          0.9287,
+          1.0
+        ]
+      },
+      "quantity": {
+        "n": 50,
+        "successes": 50,
+        "rate": [
+          1.0,
+          0.9287,
+          1.0
+        ]
+      },
+      "time_dir": {
+        "n": 50,
+        "successes": 50,
+        "rate": [
+          1.0,
+          0.9287,
+          1.0
+        ]
+      },
+      "modality": {
+        "n": 50,
+        "successes": 50,
+        "rate": [
+          1.0,
+          0.9287,
+          1.0
+        ]
+      },
+      "attribution": {
+        "n": 50,
+        "successes": 47,
+        "rate": [
+          0.94,
+          0.8378,
+          0.9794
+        ]
+      },
+      "causation": {
+        "n": 50,
+        "successes": 49,
+        "rate": [
+          0.98,
+          0.895,
+          0.9965
+        ]
+      }
+    }
+  },
+  "inter_annotator_agreement": {},
+  "human_automatic_agreement": {
+    "A1": {
+      "trans_cat4_match": {
+        "n": 50,
+        "agreement": 0.72,
+        "weighted_agreement": 0.72,
+        "kappa": 0.0741,
+        "auto_positive_rate": 0.76
+      },
+      "trans_core6_match": {
+        "n": 50,
+        "agreement": 0.42,
+        "weighted_agreement": 0.42,
+        "kappa": 0.0669,
+        "auto_positive_rate": 0.34
+      },
+      "trans_full9_match": {
+        "n": 50,
+        "agreement": 0.4,
+        "weighted_agreement": 0.4,
+        "kappa": 0.1007,
+        "auto_positive_rate": 0.28
+      },
+      "all9_correct_vs_trans_full9_match": {
+        "n": 50,
+        "agreement": 0.42,
+        "weighted_agreement": 0.42,
+        "kappa": 0.1191
+      },
+      "per_field_accuracy": {
+        "agent": {
+          "n": 50,
+          "agreement": 0.66,
+          "weighted_agreement": 0.66,
+          "kappa": 0.1273,
+          "human_positive_rate": 0.96,
+          "auto_positive_rate": 0.62
+        },
+        "patient": {
+          "n": 50,
+          "agreement": 0.68,
+          "weighted_agreement": 0.68,
+          "kappa": 0.0,
+          "human_positive_rate": 1.0,
+          "auto_positive_rate": 0.68
+        },
+        "predicate": {
+          "n": 50,
+          "agreement": 0.78,
+          "weighted_agreement": 0.78,
+          "kappa": 0.212,
+          "human_positive_rate": 0.96,
+          "auto_positive_rate": 0.74
+        },
+        "polarity": {
+          "n": 50,
+          "agreement": 0.88,
+          "weighted_agreement": 0.88,
+          "kappa": 0.0,
+          "human_positive_rate": 1.0,
+          "auto_positive_rate": 0.88
+        },
+        "quantity": {
+          "n": 50,
+          "agreement": 1.0,
+          "weighted_agreement": 1.0,
+          "kappa": 1.0,
+          "human_positive_rate": 1.0,
+          "auto_positive_rate": 1.0
+        },
+        "time_dir": {
+          "n": 50,
+          "agreement": 0.92,
+          "weighted_agreement": 0.92,
+          "kappa": 0.0,
+          "human_positive_rate": 1.0,
+          "auto_positive_rate": 0.92
+        },
+        "modality": {
+          "n": 50,
+          "agreement": 1.0,
+          "weighted_agreement": 1.0,
+          "kappa": 1.0,
+          "human_positive_rate": 1.0,
+          "auto_positive_rate": 1.0
+        },
+        "attribution": {
+          "n": 50,
+          "agreement": 0.98,
+          "weighted_agreement": 0.98,
+          "kappa": 0.8466,
+          "human_positive_rate": 0.94,
+          "auto_positive_rate": 0.92
+        },
+        "causation": {
+          "n": 50,
+          "agreement": 0.94,
+          "weighted_agreement": 0.94,
+          "kappa": 0.3802,
+          "human_positive_rate": 0.98,
+          "auto_positive_rate": 0.92
+        }
+      }
+    }
+  },
+  "by_strata": {
+    "A1": {
+      "target_language": {
+        "ar": {
+          "n": 13,
+          "semantic_preservation": {
+            "n": 13,
+            "successes": 13,
+            "rate": [
+              1.0,
+              0.7719,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 13,
+            "successes": 13,
+            "rate": [
+              1.0,
+              0.7719,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.846
+        },
+        "de": {
+          "n": 12,
+          "semantic_preservation": {
+            "n": 12,
+            "successes": 9,
+            "rate": [
+              0.75,
+              0.4677,
+              0.9111
+            ]
+          },
+          "all9_correct": {
+            "n": 12,
+            "successes": 11,
+            "rate": [
+              0.9167,
+              0.6461,
+              0.9851
+            ]
+          },
+          "field_accuracy_mean": 0.991,
+          "fluency_mean": 4.75
+        },
+        "ko": {
+          "n": 12,
+          "semantic_preservation": {
+            "n": 12,
+            "successes": 10,
+            "rate": [
+              0.8333,
+              0.552,
+              0.953
+            ]
+          },
+          "all9_correct": {
+            "n": 12,
+            "successes": 8,
+            "rate": [
+              0.6667,
+              0.3906,
+              0.8619
+            ]
+          },
+          "field_accuracy_mean": 0.963,
+          "fluency_mean": 4.25
+        },
+        "zh": {
+          "n": 13,
+          "semantic_preservation": {
+            "n": 13,
+            "successes": 12,
+            "rate": [
+              0.9231,
+              0.6669,
+              0.9863
+            ]
+          },
+          "all9_correct": {
+            "n": 13,
+            "successes": 11,
+            "rate": [
+              0.8462,
+              0.5777,
+              0.9567
+            ]
+          },
+          "field_accuracy_mean": 0.974,
+          "fluency_mean": 4.615
+        }
+      },
+      "writer_role": {
+        "W1": {
+          "n": 25,
+          "semantic_preservation": {
+            "n": 25,
+            "successes": 21,
+            "rate": [
+              0.84,
+              0.6535,
+              0.936
+            ]
+          },
+          "all9_correct": {
+            "n": 25,
+            "successes": 20,
+            "rate": [
+              0.8,
+              0.6087,
+              0.9114
+            ]
+          },
+          "field_accuracy_mean": 0.973,
+          "fluency_mean": 4.68
+        },
+        "W2": {
+          "n": 25,
+          "semantic_preservation": {
+            "n": 25,
+            "successes": 23,
+            "rate": [
+              0.92,
+              0.7503,
+              0.9778
+            ]
+          },
+          "all9_correct": {
+            "n": 25,
+            "successes": 23,
+            "rate": [
+              0.92,
+              0.7503,
+              0.9778
+            ]
+          },
+          "field_accuracy_mean": 0.991,
+          "fluency_mean": 4.56
+        }
+      },
+      "topic": {
+        "AI regulation": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "field_accuracy_mean": 0.972,
+          "fluency_mean": 4.25
+        },
+        "agriculture and food security": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.75
+        },
+        "central banking and finance": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.75
+        },
+        "climate adaptation": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "field_accuracy_mean": 0.972,
+          "fluency_mean": 4.5
+        },
+        "electricity grid and renewables": {
+          "n": 5,
+          "semantic_preservation": {
+            "n": 5,
+            "successes": 4,
+            "rate": [
+              0.8,
+              0.3755,
+              0.9638
+            ]
+          },
+          "all9_correct": {
+            "n": 5,
+            "successes": 5,
+            "rate": [
+              1.0,
+              0.5655,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.6
+        },
+        "energy policy": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "field_accuracy_mean": 0.944,
+          "fluency_mean": 4.75
+        },
+        "ocean and fisheries": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.5
+        },
+        "public health": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 2,
+            "rate": [
+              0.5,
+              0.15,
+              0.85
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "field_accuracy_mean": 0.972,
+          "fluency_mean": 4.75
+        },
+        "semiconductor supply chains": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 2,
+            "rate": [
+              0.5,
+              0.15,
+              0.85
+            ]
+          },
+          "field_accuracy_mean": 0.944,
+          "fluency_mean": 4.25
+        },
+        "space exploration": {
+          "n": 5,
+          "semantic_preservation": {
+            "n": 5,
+            "successes": 5,
+            "rate": [
+              1.0,
+              0.5655,
+              1.0
+            ]
+          },
+          "all9_correct": {
+            "n": 5,
+            "successes": 5,
+            "rate": [
+              1.0,
+              0.5655,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.8
+        },
+        "telecommunications": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 4,
+            "rate": [
+              1.0,
+              0.5101,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.75
+        },
+        "urban transit": {
+          "n": 4,
+          "semantic_preservation": {
+            "n": 4,
+            "successes": 2,
+            "rate": [
+              0.5,
+              0.15,
+              0.85
+            ]
+          },
+          "all9_correct": {
+            "n": 4,
+            "successes": 3,
+            "rate": [
+              0.75,
+              0.3006,
+              0.9544
+            ]
+          },
+          "field_accuracy_mean": 0.972,
+          "fluency_mean": 4.75
+        }
+      },
+      "clean_core6_match": {
+        "0": {
+          "n": 10,
+          "semantic_preservation": {
+            "n": 10,
+            "successes": 8,
+            "rate": [
+              0.8,
+              0.4902,
+              0.9433
+            ]
+          },
+          "all9_correct": {
+            "n": 10,
+            "successes": 10,
+            "rate": [
+              1.0,
+              0.7225,
+              1.0
+            ]
+          },
+          "field_accuracy_mean": 1.0,
+          "fluency_mean": 4.4
+        },
+        "1": {
+          "n": 40,
+          "semantic_preservation": {
+            "n": 40,
+            "successes": 36,
+            "rate": [
+              0.9,
+              0.7695,
+              0.9604
+            ]
+          },
+          "all9_correct": {
+            "n": 40,
+            "successes": 33,
+            "rate": [
+              0.825,
+              0.6805,
+              0.9125
+            ]
+          },
+          "field_accuracy_mean": 0.978,
+          "fluency_mean": 4.675
+        }
+      }
+    }
+  },
+  "warnings": []
+}

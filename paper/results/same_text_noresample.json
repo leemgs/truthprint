@@ -1,0 +1,76 @@
+{
+  "sentences": 800,
+  "exact": true,
+  "redrawn": 207,
+  "first_sample_unavailable": 0,
+  "conditions": {
+    "clean": {
+      "document_attribution": [
+        0.94,
+        0.8378290830794766,
+        0.9793850296558022
+      ],
+      "sentence_authentication": [
+        0.60875,
+        0.5744890544253805,
+        0.6419715399993995
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "ko": {
+      "document_attribution": [
+        0.16,
+        0.08337420676765053,
+        0.2851421606641795
+      ],
+      "sentence_authentication": [
+        0.34875,
+        0.3165195466316631,
+        0.38242606342122915
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "ar": {
+      "document_attribution": [
+        0.18,
+        0.09770192668830174,
+        0.30796053677695
+      ],
+      "sentence_authentication": [
+        0.35125,
+        0.318953521261372,
+        0.3849681944104807
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "de": {
+      "document_attribution": [
+        0.66,
+        0.5215382604694402,
+        0.7756305077979341
+      ],
+      "sentence_authentication": [
+        0.51625,
+        0.48162580710316666,
+        0.5507188794200762
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    }
+  }
+}

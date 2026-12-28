@@ -1,0 +1,25 @@
+{
+ "w6a_ladder": {
+  "A": {
+   "clean_tpr_at_1pct": 0.98,
+   "verdict": "PASS_TRANSLATION_COLLAPSE_REPRODUCED",
+   "translation_mean_tpr_at_1pct": 0.02
+  }
+ },
+ "w6a_confirm_arm": "A",
+ "semstamp_smoke_status": "SKIPPED_ENV_BLOCKED",
+ "semstamp_status": "SKIPPED_ENV_BLOCKED",
+ "semstamp_verdict": null,
+ "env_status": "ENVIRONMENT_BLOCKED",
+ "truthprint_git": "81b4723f243d20dbafd8956744aa68be384678c2",
+ "official_kgw_commit": "82922516930c02f8aa322765defdb5863d07a00e",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "max_new_tokens": 256,
+ "conds": [
+  "ko",
+  "ar",
+  "de",
+  "zh",
+  "hi"
+ ]
+}

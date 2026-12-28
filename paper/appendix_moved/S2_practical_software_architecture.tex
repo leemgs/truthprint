@@ -1,0 +1,62 @@
+\section{Practical Software Architecture}
+\label{app:arch}
+A prototype can use the following modular layout:
+\begin{lstlisting}
+truthprint/
+  schema/        # entities, events, relations, mutability
+  parser/        # multilingual parser and canonicalizer
+  carriers/      # voice, packaging, discourse, ordering
+  encoding/      # payload, keyed mapping, ECC
+  realization/   # candidate generation and ranking
+  validation/    # hard constraints, NLI, numbers, quality
+  detection/     # extraction, decoding, statistics
+  attacks/       # translation, paraphrase, summary, splice
+  experiments/   # datasets, metrics, runners
+\end{lstlisting}
+
+\subsection{Core Data Model}
+\label{app:datamodel}
+\begin{lstlisting}[language=Python,caption={Illustrative Python data model.}]
+from enum import Enum
+from pydantic import BaseModel, Field
+
+class Mutability(str, Enum):
+    LOCKED = "locked"
+    CONDITIONAL = "conditional"
+    REALIZATION_ONLY = "realization_only"
+
+class Event(BaseModel):
+    id: str
+    predicate: str
+    roles: dict[str, str]
+    polarity: str = "positive"
+    modality: str = "asserted"
+    time: dict = Field(default_factory=dict)
+    quantity: dict | None = None
+    attribution: str | None = None
+
+class CarrierSite(BaseModel):
+    carrier_id: str
+    family: str
+    target_node_ids: list[str]
+    alternatives: list[str]
+    recoverability: float
+    quality_cost: float
+\end{lstlisting}
+
+\subsection{Keyed Mapping Skeleton}
+\begin{lstlisting}[language=Python,caption={Secret-keyed carrier assignment skeleton.}]
+import hmac
+from hashlib import sha256
+
+def keyed_index(key, invariant_hash, nonce,
+                carrier_id, symbol, option_count):
+    msg = b"|".join([
+        invariant_hash,
+        nonce,
+        carrier_id.encode(),
+        symbol.to_bytes(4, "big")
+    ])
+    digest = hmac.new(key, msg, sha256).digest()
+    return int.from_bytes(digest[:8], "big") % option_count
+\end{lstlisting}

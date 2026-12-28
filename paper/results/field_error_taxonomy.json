@@ -1,0 +1,1002 @@
+{
+ "conditions": {
+  "ar": {
+   "core6": {
+    "abstain_only": 116,
+    "abstain_only_share_of_failures": 0.380328,
+    "any_misread": 189,
+    "failed": 305,
+    "measured_sentence_rate": 0.61875,
+    "oracle_coverage_sentence_rate": 0.76375
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 1,
+     "abstain_rate": [
+      0.00125,
+      0.000221,
+      0.007046
+     ],
+     "correct": 799,
+     "correct_rate": 0.99875,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 681,
+     "correct_rate": 0.85125,
+     "misread": 119,
+     "misread_rate": [
+      0.14875,
+      0.125772,
+      0.175085
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 797,
+     "correct_rate": 0.99625,
+     "misread": 3,
+     "misread_rate": [
+      0.00375,
+      0.001276,
+      0.010967
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 796,
+     "correct_rate": 0.995,
+     "misread": 4,
+     "misread_rate": [
+      0.005,
+      0.001946,
+      0.012785
+     ]
+    },
+    "patient": {
+     "abstain": 474,
+     "abstain_rate": [
+      0.5925,
+      0.558087,
+      0.626029
+     ],
+     "correct": 326,
+     "correct_rate": 0.4075,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "predicate": {
+     "abstain": 166,
+     "abstain_rate": [
+      0.2075,
+      0.18083,
+      0.236966
+     ],
+     "correct": 634,
+     "correct_rate": 0.7925,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 715,
+     "correct_rate": 0.89375,
+     "misread": 85,
+     "misread_rate": [
+      0.10625,
+      0.086746,
+      0.129517
+     ]
+    },
+    "time_dir": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 402,
+    "abstain_only_share_of_failures": 0.67563,
+    "any_misread": 193,
+    "failed": 595
+   }
+  },
+  "de": {
+   "core6": {
+    "abstain_only": 111,
+    "abstain_only_share_of_failures": 0.925,
+    "any_misread": 9,
+    "failed": 120,
+    "measured_sentence_rate": 0.85,
+    "oracle_coverage_sentence_rate": 0.98875
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 799,
+     "correct_rate": 0.99875,
+     "misread": 1,
+     "misread_rate": [
+      0.00125,
+      0.000221,
+      0.007046
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 608,
+     "correct_rate": 0.76,
+     "misread": 192,
+     "misread_rate": [
+      0.24,
+      0.211692,
+      0.270793
+     ]
+    },
+    "patient": {
+     "abstain": 1,
+     "abstain_rate": [
+      0.00125,
+      0.000221,
+      0.007046
+     ],
+     "correct": 799,
+     "correct_rate": 0.99875,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "predicate": {
+     "abstain": 115,
+     "abstain_rate": [
+      0.14375,
+      0.12114,
+      0.169765
+     ],
+     "correct": 685,
+     "correct_rate": 0.85625,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 791,
+     "correct_rate": 0.98875,
+     "misread": 9,
+     "misread_rate": [
+      0.01125,
+      0.00593,
+      0.021242
+     ]
+    },
+    "time_dir": {
+     "abstain": 1,
+     "abstain_rate": [
+      0.00125,
+      0.000221,
+      0.007046
+     ],
+     "correct": 799,
+     "correct_rate": 0.99875,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 81,
+    "abstain_only_share_of_failures": 0.296703,
+    "any_misread": 192,
+    "failed": 273
+   }
+  },
+  "hi": {
+   "core6": {
+    "abstain_only": 79,
+    "abstain_only_share_of_failures": 1.0,
+    "any_misread": 0,
+    "failed": 79,
+    "measured_sentence_rate": 0.90125,
+    "oracle_coverage_sentence_rate": 1.0
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 14,
+     "abstain_rate": [
+      0.0175,
+      0.010453,
+      0.029159
+     ],
+     "correct": 786,
+     "correct_rate": 0.9825,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 734,
+     "correct_rate": 0.9175,
+     "misread": 66,
+     "misread_rate": [
+      0.0825,
+      0.065372,
+      0.103619
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 792,
+     "correct_rate": 0.99,
+     "misread": 8,
+     "misread_rate": [
+      0.01,
+      0.005076,
+      0.019608
+     ]
+    },
+    "patient": {
+     "abstain": 140,
+     "abstain_rate": [
+      0.175,
+      0.15024,
+      0.202866
+     ],
+     "correct": 660,
+     "correct_rate": 0.825,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "predicate": {
+     "abstain": 40,
+     "abstain_rate": [
+      0.05,
+      0.036931,
+      0.06737
+     ],
+     "correct": 760,
+     "correct_rate": 0.95,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "time_dir": {
+     "abstain": 27,
+     "abstain_rate": [
+      0.03375,
+      0.023297,
+      0.048659
+     ],
+     "correct": 773,
+     "correct_rate": 0.96625,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 171,
+    "abstain_only_share_of_failures": 0.697959,
+    "any_misread": 74,
+    "failed": 245
+   }
+  },
+  "ko": {
+   "core6": {
+    "abstain_only": 227,
+    "abstain_only_share_of_failures": 0.897233,
+    "any_misread": 26,
+    "failed": 253,
+    "measured_sentence_rate": 0.68375,
+    "oracle_coverage_sentence_rate": 0.9675
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 142,
+     "abstain_rate": [
+      0.1775,
+      0.152583,
+      0.2055
+     ],
+     "correct": 658,
+     "correct_rate": 0.8225,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 592,
+     "correct_rate": 0.74,
+     "misread": 208,
+     "misread_rate": [
+      0.26,
+      0.230803,
+      0.291491
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 656,
+     "correct_rate": 0.82,
+     "misread": 144,
+     "misread_rate": [
+      0.18,
+      0.154927,
+      0.208132
+     ]
+    },
+    "patient": {
+     "abstain": 38,
+     "abstain_rate": [
+      0.0475,
+      0.0348,
+      0.064525
+     ],
+     "correct": 762,
+     "correct_rate": 0.9525,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 793,
+     "correct_rate": 0.99125,
+     "misread": 7,
+     "misread_rate": [
+      0.00875,
+      0.004245,
+      0.01795
+     ]
+    },
+    "predicate": {
+     "abstain": 116,
+     "abstain_rate": [
+      0.145,
+      0.122297,
+      0.171096
+     ],
+     "correct": 684,
+     "correct_rate": 0.855,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 781,
+     "correct_rate": 0.97625,
+     "misread": 19,
+     "misread_rate": [
+      0.02375,
+      0.015256,
+      0.036795
+     ]
+    },
+    "time_dir": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 155,
+    "abstain_only_share_of_failures": 0.331906,
+    "any_misread": 312,
+    "failed": 467
+   }
+  },
+  "rt": {
+   "core6": {
+    "abstain_only": 195,
+    "abstain_only_share_of_failures": 0.870536,
+    "any_misread": 29,
+    "failed": 224,
+    "measured_sentence_rate": 0.72,
+    "oracle_coverage_sentence_rate": 0.96375
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 134,
+     "abstain_rate": [
+      0.1675,
+      0.143226,
+      0.194952
+     ],
+     "correct": 666,
+     "correct_rate": 0.8325,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 788,
+     "correct_rate": 0.985,
+     "misread": 12,
+     "misread_rate": [
+      0.015,
+      0.008601,
+      0.026034
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 560,
+     "correct_rate": 0.7,
+     "misread": 240,
+     "misread_rate": [
+      0.3,
+      0.269262,
+      0.332649
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 638,
+     "correct_rate": 0.7975,
+     "misread": 162,
+     "misread_rate": [
+      0.2025,
+      0.176105,
+      0.231739
+     ]
+    },
+    "patient": {
+     "abstain": 118,
+     "abstain_rate": [
+      0.1475,
+      0.124613,
+      0.173756
+     ],
+     "correct": 682,
+     "correct_rate": 0.8525,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 783,
+     "correct_rate": 0.97875,
+     "misread": 17,
+     "misread_rate": [
+      0.02125,
+      0.013309,
+      0.033767
+     ]
+    },
+    "predicate": {
+     "abstain": 58,
+     "abstain_rate": [
+      0.0725,
+      0.056501,
+      0.092585
+     ],
+     "correct": 742,
+     "correct_rate": 0.9275,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "time_dir": {
+     "abstain": 26,
+     "abstain_rate": [
+      0.0325,
+      0.022274,
+      0.047194
+     ],
+     "correct": 774,
+     "correct_rate": 0.9675,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 145,
+    "abstain_only_share_of_failures": 0.293522,
+    "any_misread": 349,
+    "failed": 494
+   }
+  },
+  "zh": {
+   "core6": {
+    "abstain_only": 264,
+    "abstain_only_share_of_failures": 0.988764,
+    "any_misread": 3,
+    "failed": 267,
+    "measured_sentence_rate": 0.66625,
+    "oracle_coverage_sentence_rate": 0.99625
+   },
+   "n": 800,
+   "per_field": {
+    "agent": {
+     "abstain": 83,
+     "abstain_rate": [
+      0.10375,
+      0.084479,
+      0.126809
+     ],
+     "correct": 717,
+     "correct_rate": 0.89625,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "attribution": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "causation": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 613,
+     "correct_rate": 0.76625,
+     "misread": 187,
+     "misread_rate": [
+      0.23375,
+      0.205738,
+      0.264307
+     ]
+    },
+    "modality": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 652,
+     "correct_rate": 0.815,
+     "misread": 148,
+     "misread_rate": [
+      0.185,
+      0.15962,
+      0.21339
+     ]
+    },
+    "patient": {
+     "abstain": 62,
+     "abstain_rate": [
+      0.0775,
+      0.060925,
+      0.098113
+     ],
+     "correct": 738,
+     "correct_rate": 0.9225,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "polarity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 800,
+     "correct_rate": 1.0,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "predicate": {
+     "abstain": 121,
+     "abstain_rate": [
+      0.15125,
+      0.128092,
+      0.177741
+     ],
+     "correct": 679,
+     "correct_rate": 0.84875,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    },
+    "quantity": {
+     "abstain": 0,
+     "abstain_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ],
+     "correct": 797,
+     "correct_rate": 0.99625,
+     "misread": 3,
+     "misread_rate": [
+      0.00375,
+      0.001276,
+      0.010967
+     ]
+    },
+    "time_dir": {
+     "abstain": 84,
+     "abstain_rate": [
+      0.105,
+      0.085612,
+      0.128163
+     ],
+     "correct": 716,
+     "correct_rate": 0.895,
+     "misread": 0,
+     "misread_rate": [
+      0.0,
+      0.0,
+      0.004779
+     ]
+    }
+   },
+   "sentences": {
+    "abstain_only": 218,
+    "abstain_only_share_of_failures": 0.403704,
+    "any_misread": 322,
+    "failed": 540
+   }
+  }
+ },
+ "core6_summary": {
+  "abstain_only": 992,
+  "abstain_only_share_of_failures": 0.794872,
+  "any_misread": 256,
+  "failed": 1248
+ },
+ "fields": [
+  "agent",
+  "patient",
+  "predicate",
+  "polarity",
+  "quantity",
+  "time_dir",
+  "modality",
+  "attribution",
+  "causation"
+ ],
+ "run": "realmt_b2",
+ "sentences": 800,
+ "translations": 4800
+}

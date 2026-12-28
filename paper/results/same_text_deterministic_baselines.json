@@ -1,0 +1,816 @@
+{
+  "config": {
+    "docs": 300,
+    "doc_len": 16,
+    "fpr": 0.01,
+    "seed": 20270101
+  },
+  "generators": {
+    "qwen7b": {
+      "generator": "Qwen/Qwen2.5-7B-Instruct",
+      "run": "same_text_qwen7b",
+      "docs": 300,
+      "doc_len": 16,
+      "fpr": 0.01,
+      "seed": 20270101,
+      "n_items": 800,
+      "n_valid": 800,
+      "n_docs": 50,
+      "conditions": {
+        "ko": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.6538,
+            "mean_pos": 0.6538,
+            "mean_null": 0.0029,
+            "doc_attribution": [
+              0.96,
+              0.8654,
+              0.989
+            ],
+            "doc_attributed": 48,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.625,
+            "sentence_tpr": 0.0037,
+            "mean_pos": 0.485,
+            "mean_null": 0.4846,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.015,
+            "mean_pos": 0.0004,
+            "mean_null": 0.0001,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.05882,
+            "sentence_tpr": 0.0362,
+            "mean_pos": 0.0035,
+            "mean_null": 0.0008,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "ar": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.5875,
+            "mean_pos": 0.5875,
+            "mean_null": 0.0044,
+            "doc_attribution": [
+              0.86,
+              0.7381,
+              0.9305
+            ],
+            "doc_attributed": 43,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.64063,
+            "sentence_tpr": 0.0025,
+            "mean_pos": 0.5025,
+            "mean_null": 0.5009,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.01563,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0028,
+            "mean_null": 0.0007,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.09091,
+            "sentence_tpr": 0.0125,
+            "mean_pos": 0.0445,
+            "mean_null": 0.0107,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 17
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "de": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.8087,
+            "mean_pos": 0.8087,
+            "mean_null": 0.0048,
+            "doc_attribution": [
+              1.0,
+              0.9287,
+              1.0
+            ],
+            "doc_attributed": 50,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.625,
+            "sentence_tpr": 0.0175,
+            "mean_pos": 0.5024,
+            "mean_null": 0.4882,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.14063,
+            "sentence_tpr": 0.0338,
+            "mean_pos": 0.0754,
+            "mean_null": 0.0492,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.11438,
+            "sentence_tpr": 0.175,
+            "mean_pos": 0.0636,
+            "mean_null": 0.0154,
+            "doc_attribution": [
+              0.02,
+              0.0035,
+              0.105
+            ],
+            "doc_attributed": 1,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 15
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "zh": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.6488,
+            "mean_pos": 0.6488,
+            "mean_null": 0.0044,
+            "doc_attribution": [
+              0.96,
+              0.8654,
+              0.989
+            ],
+            "doc_attributed": 48,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.65625,
+            "sentence_tpr": 0.0088,
+            "mean_pos": 0.511,
+            "mean_null": 0.5078,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "hi": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.845,
+            "mean_pos": 0.845,
+            "mean_null": 0.0044,
+            "doc_attribution": [
+              1.0,
+              0.9287,
+              1.0
+            ],
+            "doc_attributed": 50,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.625,
+            "sentence_tpr": 0.0075,
+            "mean_pos": 0.4968,
+            "mean_null": 0.4904,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.01563,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0039,
+            "mean_null": 0.001,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.09091,
+            "sentence_tpr": 0.0138,
+            "mean_pos": 0.0505,
+            "mean_null": 0.0122,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 30
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        }
+      },
+      "pooled_sentence_thresholds_1pct": {
+        "meaning-digest": 0.0,
+        "SimHash-token": 0.64063,
+        "MinHash-char3": 0.10938,
+        "lexical-coverage": 0.09091,
+        "exact-hash": 0.0
+      },
+      "tamper_rejection": {
+        "SimHash-token": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "MinHash-char3": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "lexical-coverage": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "exact-hash": [
+          1.0,
+          0.9812,
+          1.0
+        ]
+      },
+      "tamper_n": 200
+    },
+    "mistral7b": {
+      "generator": "mistralai/Mistral-7B-Instruct-v0.3",
+      "run": "same_text_mistral7b",
+      "docs": 300,
+      "doc_len": 16,
+      "fpr": 0.01,
+      "seed": 20270101,
+      "n_items": 800,
+      "n_valid": 742,
+      "n_docs": 50,
+      "conditions": {
+        "ko": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.5038,
+            "mean_pos": 0.5431,
+            "mean_null": 0.0052,
+            "doc_attribution": [
+              0.64,
+              0.5014,
+              0.7586
+            ],
+            "doc_attributed": 32,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.64063,
+            "sentence_tpr": 0.0025,
+            "mean_pos": 0.4922,
+            "mean_null": 0.4871,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0013,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0088,
+            "mean_pos": 0.0006,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "ar": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.5637,
+            "mean_pos": 0.6078,
+            "mean_null": 0.0058,
+            "doc_attribution": [
+              0.88,
+              0.762,
+              0.9438
+            ],
+            "doc_attributed": 44,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.65625,
+            "sentence_tpr": 0.005,
+            "mean_pos": 0.5148,
+            "mean_null": 0.514,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0587,
+            "mean_pos": 0.001,
+            "mean_null": 0.0001,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.0625,
+            "sentence_tpr": 0.125,
+            "mean_pos": 0.0166,
+            "mean_null": 0.0014,
+            "doc_attribution": [
+              0.02,
+              0.0035,
+              0.105
+            ],
+            "doc_attributed": 1,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 13
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "de": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.715,
+            "mean_pos": 0.7709,
+            "mean_null": 0.0067,
+            "doc_attribution": [
+              1.0,
+              0.9287,
+              1.0
+            ],
+            "doc_attributed": 50,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.625,
+            "sentence_tpr": 0.0112,
+            "mean_pos": 0.4917,
+            "mean_null": 0.4874,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 2
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.125,
+            "sentence_tpr": 0.0488,
+            "mean_pos": 0.0661,
+            "mean_null": 0.0393,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 1
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.08333,
+            "sentence_tpr": 0.1138,
+            "mean_pos": 0.0398,
+            "mean_null": 0.0061,
+            "doc_attribution": [
+              0.02,
+              0.0035,
+              0.105
+            ],
+            "doc_attributed": 1,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 65
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "zh": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.52,
+            "mean_pos": 0.5606,
+            "mean_null": 0.0058,
+            "doc_attribution": [
+              0.66,
+              0.5215,
+              0.7756
+            ],
+            "doc_attributed": 33,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.64063,
+            "sentence_tpr": 0.0088,
+            "mean_pos": 0.5,
+            "mean_null": 0.4996,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        },
+        "hi": {
+          "meaning-digest": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.5763,
+            "mean_pos": 0.6213,
+            "mean_null": 0.0073,
+            "doc_attribution": [
+              0.8,
+              0.6696,
+              0.8876
+            ],
+            "doc_attributed": 40,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "SimHash-token": {
+            "sentence_threshold": 0.64063,
+            "sentence_tpr": 0.0075,
+            "mean_pos": 0.5093,
+            "mean_null": 0.5077,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "MinHash-char3": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.095,
+            "mean_pos": 0.0016,
+            "mean_null": 0.0001,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          },
+          "lexical-coverage": {
+            "sentence_threshold": 0.06667,
+            "sentence_tpr": 0.115,
+            "mean_pos": 0.0196,
+            "mean_null": 0.0017,
+            "doc_attribution": [
+              0.02,
+              0.0035,
+              0.105
+            ],
+            "doc_attributed": 1,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 18
+          },
+          "exact-hash": {
+            "sentence_threshold": 0.0,
+            "sentence_tpr": 0.0,
+            "mean_pos": 0.0,
+            "mean_null": 0.0,
+            "doc_attribution": [
+              0.0,
+              0.0,
+              0.0713
+            ],
+            "doc_attributed": 0,
+            "null_doc_pairs": 2450,
+            "null_doc_false_pairs": 0
+          }
+        }
+      },
+      "pooled_sentence_thresholds_1pct": {
+        "meaning-digest": 0.0,
+        "SimHash-token": 0.64063,
+        "MinHash-char3": 0.09375,
+        "lexical-coverage": 0.07143,
+        "exact-hash": 0.0
+      },
+      "tamper_rejection": {
+        "SimHash-token": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "MinHash-char3": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "lexical-coverage": [
+          0.0,
+          0.0,
+          0.0188
+        ],
+        "exact-hash": [
+          1.0,
+          0.9812,
+          1.0
+        ]
+      },
+      "tamper_n": 200
+    }
+  }
+}

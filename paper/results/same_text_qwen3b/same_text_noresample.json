@@ -1,0 +1,110 @@
+{
+  "sentences": 800,
+  "exact": true,
+  "redrawn": 1,
+  "first_sample_unavailable": 0,
+  "conditions": {
+    "clean": {
+      "document_attribution": [
+        1.0,
+        0.9286524008355442,
+        1.0
+      ],
+      "sentence_authentication": [
+        0.99875,
+        0.9929537607653658,
+        0.9997793102172459
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "ko": {
+      "document_attribution": [
+        0.9,
+        0.7863976855921404,
+        0.956524235076295
+      ],
+      "sentence_authentication": [
+        0.6325,
+        0.5985318195236988,
+        0.6652017782812054
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "ar": {
+      "document_attribution": [
+        0.88,
+        0.7619518261345741,
+        0.9438239985004393
+      ],
+      "sentence_authentication": [
+        0.5875,
+        0.5530479588710386,
+        0.6211157377925776
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "de": {
+      "document_attribution": [
+        1.0,
+        0.9286524008355442,
+        1.0
+      ],
+      "sentence_authentication": [
+        0.84875,
+        0.8222588139152133,
+        0.8719079199297707
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "zh": {
+      "document_attribution": [
+        0.96,
+        0.8653990930933617,
+        0.9889611156753388
+      ],
+      "sentence_authentication": [
+        0.65375,
+        0.6201170599995272,
+        0.6859134355665413
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    },
+    "hi": {
+      "document_attribution": [
+        1.0,
+        0.9286524008355442,
+        1.0
+      ],
+      "sentence_authentication": [
+        0.875,
+        0.8502753870904441,
+        0.8961404557536247
+      ],
+      "docs_with_false_attribution": [
+        0.0,
+        0.0,
+        0.0713475991644559
+      ]
+    }
+  }
+}

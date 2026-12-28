@@ -1,0 +1,557 @@
+\section{Evaluation Coverage}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Claim--evidence map for the present submission (part 1 of 2: method
+and robustness claims; part 2 is Table~\ref{tab:claims2}). ``Not established''
+means that the claim must not be inferred from the diagnostic simulation.}
+\label{tab:claims}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Claim & Status & Supporting evidence or missing test \\
+\midrule
+Coding/\allowbreak authentication round trip & Verified in simulation (no semantic parser) & Deterministic core tests P1--P4 and closed-domain string tests L1--L3. \\
+Protected-field fidelity & Conditional (validator soundness measured) & Remark~\ref{prop:fidelity}, assuming a sound invariant extractor and validator. Soundness is measured as the false-accept rate on meaning-altering edits on the closed domain ($0$ observed, C1); under real MT, edited source text re-translated by NLLB is falsely accepted at $0.002$ (core6, in-contract fields) and $0.009$ (full9) for template edits, and at $0.011$ (core6) when a small LLM rewords the edit first (Sec.~\ref{sec:provenance}); on the open-domain benchmark, free LLM single-field edits are rejected at $0.938$ (core6, $n{=}80$) and $0.950$ (full9, $n{=}120$); wide-coverage soundness remains open. \\
+Fresh-payload unforgeability & Conditional & Reduction to EUF-CMA security of the MAC; replay and nonce discovery are separate deployment concerns. \\
+Surface-carrier translation robustness & Refuted (real MT) & Stage-1 surface parser reads $800/800$ source sentences but $1/4{,}800$ real NLLB translations (Sec.~\ref{sec:realmt}). \\
+Meaning-layer recovery under real MT & Demonstrated (closed-domain, six languages; data committed) & Stage-2 extractor recovers the nine fields at $0.407$--$1.000$ over $4{,}800$ real NLLB translations in six languages (Table~\ref{tab:fieldmatrix}; means $0.827$--$0.995$), and the meaning-digest authenticates documents cross-lingually (core6 document attribution $1.000$ for German/Hindi, $0.90$--$0.98$ for the rest; Secs.~\ref{sec:stage2},~\ref{sec:provenance}). The full run ships in-repo (\texttt{paper/results/realmt\_b2/}); wide-coverage parsing and larger document counts remain open. \\
+Neural parsing on open wording & Pilot (positive per field; no sentence fully exact) & In a small LLM-MT pilot ($16$ base sentences, $6$ with open wording; $96$ records) a neural extractor beats the lexicon on open wording ($0.614$ vs.\ $0.481$ field recovery) but recovers all nine fields exactly in none of the $96$ records (lexicon $0.479$) while the lexicon leads on closed templates; single-model and small-scale caveats apply (Sec.~\ref{sec:neural}). \\
+Open-domain natural text (LLM-written, LLM extractors) & $120$-sentence benchmark; limits: LLM-written, $50$-sentence human check (ceiling) & On $120$ LLM-written sentences (two large generators: \texttt{gpt-oss-120b} $117$B and Llama-3.3-70B) with free LLM paraphrase, four-language translation, and free single-field edits from a separate model, independent LLM extractors reproduce the declared record on clean text ($0.767$ core6, $0.608$ full9) and authenticate translations at $0.758$ for four closed categorical fields (document attribution $1.000$) vs.\ $0.360$ core6 and $0.202$ full9; paraphrase drops core6 to $0.042$ because synonyms change open lexemes, scoping the method to structured factual provenance rather than unconstrained paraphrase; free edits are rejected at $0.938$/$0.950$; two further extractor models on a six-sentence subset agree; a single blinded LLM annotator on a stratified $50$-translation subsample gives semantic preservation $0.880$ [$0.762,0.944$], fluency $4.62/5$ [$4.46,4.76$], field accuracy $8.84/9$ (all nine $0.860$) and weak annotator--automatic agreement ($\kappa\le0.10$) (Sec.~\ref{sec:opendomain}, App.~\ref{app:opendomain}). \\
+Benign paraphrase robustness & Closed-domain, partly by construction & On $200$ documents $\times16$ sentences, meaning-preserving in-lexicon paraphrase (voice, time reflow, verb/time synonyms, discourse hedge) authenticates at TPR $1.000$ and document attribution $1.000$; single-field altering edits rejected $1.000$ (Sec.~\ref{sec:paraphrase}). The paraphrases are rule-generated from the extractor's own lexicon, so this checks that the pipeline is consistent with its operators, not robustness to natural paraphrase; out-of-lexicon paraphrase is the adaptive attack, which removes the mark under the closed lexicon. \\
+Adaptive-attack robustness & Closed lexicon refuted; defended by extended coverage; open-vocabulary open & A schema-aware attacker swapping out-of-lexicon content synonyms (``took care of'' for ``fixed'') reaches ValidRemoval $1.000$ (Eq.~\ref{eq:validremoval}) under the closed lexicon, localized to the stripped predicate/time/attribution fields (polarity and agent survive $100\%$). An extended-coverage frontend recovers those fields, driving adaptive ValidRemoval to $0.000$ while benign auth ($1.000$) and tamper rejection ($1.000$) are unchanged; a held-out out-of-inventory attack still evades any fixed lexicon (ValidRemoval $1.000$), but two small real open-vocabulary neural runs (GPT-4o-mini $N{=}40$, Llama-3.3-70B $N{=}10$) cut even the held-out attack's ValidRemoval to $0.050$/$0.100$ (CIs disjoint from the lexicons') at benign/tamper $1.000$, whereas a local Qwen2.5-1.5B run does not ($0.200$ benign TPR, held-out ValidRemoval $0.810$). Coverage, not the meaning-digest, is the lever, and the neural frontend supplies it only when the extractor is capable enough (Sec.~\ref{sec:paraphrase}, Table~\ref{tab:neuraldefense}). \\
+Independent human validation & Established ($n{=}50$, 2 non-author volunteers) & Volunteers returned TPH-001--050: preservation $50/50$ (ceiling), pooled acc $449/450$ ($\kappa{=}0.908$, $\alpha{=}0.043$ imbalance), QWK $0.898$; weak vs.\ A1 and automatic match; A1 not human (App.~\ref{app:humanprotocol}). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Claim--evidence map (part 2 of 2, continued from Table~\ref{tab:claims}):
+false-positive and baseline-comparison claims.}
+\label{tab:claims2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Claim & Status & Supporting evidence or missing test \\
+\midrule
+System-level false-positive rate & Measured bound on the closed-domain template null; deployment terms conditional & On $3{,}835{,}200$ (translated sentence, unrelated ledger entry) trials the sentence FPR is $0.0041$ (core6, one parser; $0.0013$ robust7, $9.9\times10^{-5}$ full9) and $0.0046$ ($1.2\times10^{-4}$) under a multi-candidate parser search ($q\le5$, mean $2.3$); id-free document attribution $0/14{,}700$ pairs in every policy. No accidental tag match in $358{,}322$ distinct non-collision digest--entry comparisons ($3{,}819{,}470$ translation-weighted trials) for $Q\le64$ key--nonce pairs at $\tau{=}32$ (exact one-sided $95\%$ upper bound $8.4\times10^{-6}$ per comparison; predicted $64\cdot2^{-32}=1.5\times10^{-8}$); the $2^{-\tau}$ law matches when the HMAC is truncated to $8$ bits (distinct-pair counts within $1\%$) and the $16$-bit counts agree within $1.5\sigma$. The two sets total $7{,}654{,}670$ weighted closed-domain template null trials. The in-text fallback $z$ is $k/\sqrt{n}$-biased under H0 and needs the corrected residual statistic $z_{\mathrm{corr}}$ (parsed template carriers only; App.~\ref{app:e2efpr}). Remaining deployment assumptions: nonce resolution and replay registry, nonce search size, corpus-specific $f_{\mathcal C}$. \\
+Semantic-level false-positive rate (contract collision) & Measured (closed domain and open-domain benchmark) & The $2^{-\tau}$ bound covers cryptographic tag collision only; the meaning-digest floor is the contract-collision probability. On the closed-domain corpus this floor is $5.15\times10^{-3}$ ($\approx1/192$) for core6---matching the measured $0.000$--$0.0075$ real-MT sentence false positives (Table~\ref{tab:baselines}) and $\sim\!2\times10^{7}\times$ the $2^{-32}$ bound (Sec.~\ref{sec:provenance}). On the open-domain benchmark (Sec.~\ref{sec:opendomain}) the empirical floor ranges from $8.6\times10^{-3}$ for four closed fields to $4.7\times10^{-6}$ (core6) and $5.6\times10^{-9}$ (full9, collision entropy $27.4$ bits), and measured id-free false matches track it ($817/85{,}680$ for cat4, $202/85{,}680$ for cat6, and $0/85{,}680$ for core6 and full9). Contract entropy is corpus-dependent and must be estimated per deployment corpus. \\
+Comparative robustness vs.\ token and semantic baselines & Partly demonstrated: template corpus yes; free LLM wording only with resampling or for German (real MT: KGW token; matched-FPR SemStamp-style $+$ robust hashing) & Under the same NLLB translator a KGW watermark on GPT-2 generations collapses (TPR@$1\%$FPR $1.000$ clean $\to$ $0.000$--$0.260$ translated on the shipped W4 notebook run; $0.980$ $\to$ $0.020$--$0.300$ on its CPU re-run) while meaning-digest document attribution on the template corpus stays at $0.90$--$1.00$; different source texts, so not a controlled head-to-head (Table~\ref{tab:baselines}, Sec.~\ref{sec:baselines}). At a matched $1\%$ FPR on the $800$-sentence NLLB corpus the typed digest identifies every translated document ($1.000$, six conditions) while a SemStamp-style re-implementation reaches $0.020$--$0.300$ (templates handicap embedding methods; $0.377$--$1.000$ on a separate $16$-sentence set); with a paraphrase-tuned encoder SimHash also survives ($0.990$--$1.000$), so survival alone does not separate the methods, and only the typed contract rejects single-field tampers (Table~\ref{tab:matched}, Sec.~\ref{sec:matched}). On the same LLM text (Tables~\ref{tab:sametext}--\ref{tab:sametext7b}) KGW and SynthID-Text fall to $0.000$--$0.140$ after translation, on $7$B all three token watermarks (with a context-free Unigram arm) reach TPR $\le0.040$ at a matched $1\%$ FPR, Truthprint attributes $0.580$--$0.960$ on $0.5$B (resampled; $0.160$--$0.660$ single-sample, a $0.5$B realization-drift limitation), $0.880$--$1.000$ on $3$B and $0.860$--$1.000$ on $7$B with or without resampling ($50$ documents, five languages); SWAN and a trained SynthID detector remain future work. \\
+Distinction from robust/semantic hashing & Demonstrated (closed-domain, real MT) & Robust hashes (exact, MinHash, SimHash) either die under translation or cannot detect a typed field change (reject $\le0.005$ of single-field tampers vs.\ typed $1.000$); the meaning-digest is a typed, keyed member of the family with an analyzed collision floor (Secs.~\ref{sec:relhash},~\ref{sec:matched}). \\
+Distinction from store-and-retrieve (ledger) baseline & Demonstrated (closed-domain) & Under the same ledger, retrieval and a cheap NLI proxy reject $\le0.06$ of single-field tampers at matched benign acceptance ($\le0.20$ with a real multilingual encoder); only a perfect (unrealizable) oracle NLI reaches $1.000$, and needs a semantic model, which the typed digest does not (Sec.~\ref{sec:retrieval}). \\
+Translator-independent (separated) frontend & Pilot (open-domain positive on one field) & A model-separated embedding frontend recovers open-domain temporal direction ($0.944$) where the lexicon abstains ($0.000$); static embeddings remain insufficient for the full contract, motivating the separated-backend LLM frontend (Sec.~\ref{sec:neural}). \\
+Shared-vocabulary scope & Scoped to shared-vocabulary closed-domain templates & Offline audit (Table~\ref{tab:lexaudit}): open-class overlap $1.000$ sources / $0.996$ NLLB / $0.000$ unseen / $0.063$ open-domain; unseen $0/800$ is a dictionary ceiling, core6 $0.042$ / full9 doc $0.062$ the LLM extractor's open-lexeme canonicalization limit. Nested held-out selection holds doc $0.993$; with the entity vocabulary held out cat4 stays $0.920$ and core6 falls to $0.000$ (Sec.~\ref{sec:holdout}). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Positioning of Truthprint relative to representative watermarking and attack research (own re-implementations plus one official-KGW same-text arm, App.~\ref{app:officialkgw}; no official SemStamp).}
+\label{tab:positioning}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Category & Representative work & Main carrier or focus & Limitation addressed by Truthprint \\
+\midrule
+Token-level sampling & SynthID-Text \cite{dathathri2024synthid} & Keyed token-selection statistics & Translation and paraphrasing replace token decisions. \\
+Sentence-space watermarking & SemStamp \cite{hou2024semstamp} & Keyed sentence-embedding regions & Embedding regions are not typed by invariant category. \\
+Semantic-context watermarking & SIR \cite{liu2023sir}, SemaMark \cite{ren2024semmark} & Contextual semantic embeddings & Similarity does not explicitly protect negation, numbers, causality, or attribution. \\
+Hybrid defense & SynGuard \cite{han2025synguard} & Token watermark plus semantic alignment & Semantic constraints are less explicit than a typed IR contract. \\
+Structured semantics & SWAN \cite{ye2026swan} & AMR-level structures & Existing semantic form is not a complete watermark-specific mutability contract. \\
+Dual embeddings & DEW \cite{schaefer2026dew} & Context and token embeddings & Language invariance remains implicit rather than represented as a canonical IR. \\
+Cross-lingual watermarking & He et al.\ \cite{he2024crosslingual}, STEAM \cite{mohamed2026steam}, Al Ghanim et al.\ \cite{alghanim2025crosslingual} & Detection repaired after pivot translation or language-aware back-translation & Changes what is detected (a typed record) instead of restoring a token statistic after translation. \\
+Semantic anchors and multi-bit carriers & PMark \cite{huo2026pmark}, HSPMark \cite{wang2026hspmark}, PASA \cite{ai2026pasa} & Semantic or embedding anchors carrying a payload during generation & The payload is the protected contract itself, verified out of band, so no in-text recovery is needed. \\
+Registry and signed-payload schemes & DHMark \cite{fu2026dhmark}, SemTrace \cite{zhang2026semtrace} & Signed or document-specific code recovered from text evidence & Robustness comes from re-authenticating a typed record, not from accumulating statistical evidence. \\
+Attack analysis & SynthID-Text analysis \cite{omidi2026synthidanalysis}, black-box probing \cite{gloaguen2024blackbox}, adversarial paraphrasing \cite{cheng2025adversarial} & Detector assumptions and adaptive transformation & Motivates authenticated payloads, conservative interfaces, and erasure-aware decoding. \\
+Proposed system & Truthprint & Typed invariants and controlled realization classes & Explicitly specifies what must remain fixed and what may carry symbols. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+
+\paragraph{Adaptive-attack and neural-parser details.}\label{app:neuraldefense}
+The rule-based in-lexicon paraphrase authenticates at TPR $1.000$ and rejects altering edits at $1.000$. A schema-aware attacker swapping predicate and time for \emph{out-of-lexicon} synonyms reaches ValidRemoval $1.000$ under the \emph{closed} lexicon; an \emph{extended-coverage} frontend drives it to $0.000$, while a \emph{held-out} attack evades any fixed lexicon ($1.000$). Two open-vocabulary parsers cut the held-out novel attack to $0.050$ (GPT-4o-mini, $N{=}40$) / $0.100$ (Llama-3.3-70B, $N{=}10$); a local Qwen2.5-1.5B ($N{=}100$) authenticates $0.200$ and leaves it at $0.803$/$0.810$ (Table~\ref{tab:neuraldefense}).
+
+\begin{table*}[t]
+\centering
+\caption{Open-vocabulary neural frontend vs.\ fixed lexicons on the adaptive
+corpus (contract core6, cached real-LLM extractions; Wilson $95\%$ CI). \emph{Two}
+instruction LLMs cut the ValidRemoval of the \emph{held-out novel} attack, which both fixed lexicons
+fail ($1.000$), to $0.050$/$0.100$ at unchanged benign auth and tamper rejection (small $N$; see the intervals). $N$ = items scored per
+frontend; the adaptive-seen column scores three attack variants per item ($3N$). The two API rows use the legacy generator text recorded in the cache (Appendix~\ref{app:plural}). The last row is a negative control run locally on CPU (\texttt{eval\_neural\_defense.py --local}, fixed generator text, $N{=}100$, same seeded protocol): a $1.5$B extractor loses benign authentication (benign TPR $0.200$, CI $[0.133,0.289]$) and does not defend the attack, so the defense depends on extractor capability.}
+\label{tab:neuraldefense}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Frontend & Benign TPR & Adaptive-seen VR & Held-out novel VR & Tamper rej. \\
+\midrule
+Closed lexicon ($N{=}40$)         & $1.000$ & $1.000$ & $1.000$ & $1.000$ \\
+Extended lexicon ($N{=}40$)       & $1.000$ & $0.000$ & $1.000$ & $1.000$ \\
+Neural: GPT-4o-mini ($N{=}40$)    & $1.000$ & $0.050$ $[0.023,0.105]$ & $0.050$ $[0.014,0.165]$ & $1.000$ \\
+Neural: Llama-3.3-70B ($N{=}10$)  & $1.000$ & $0.200$ $[0.095,0.373]$ & $0.100$ $[0.018,0.404]$ & $1.000$ \\
+Neural: Qwen2.5-1.5B local ($N{=}100$) & $0.200$ & $0.803$ $[0.755,0.844]$ & $0.810$ $[0.722,0.875]$ & $0.990$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Matched-FPR comparison on the 800-sentence NLLB corpus: fraction of translated $16$-sentence documents identified at a common $1\%$ FPR ($300$ bootstrapped documents per condition, reusing sentences; not independent). Each method's threshold is calibrated on the null (unrelated-content) population at $1\%$ FPR; the typed digest's achieved FPR is $0.000$--$0.010$ per condition: $0.000$--$0.007$ at the $0.0625=1/16$-sentence threshold in RT/KO/HI/ZH/DE, and $0.010$ in AR, whose threshold is $0.0938$ ($\ge2/16$ sentences; the $0.094$ is that threshold, not an FPR). RT $=$ round trip via Korean; SemStamp $=$ our re-implementation (illustrative, not a controlled head-to-head with the official detector); $^\ast$ $=$ paraphrase-tuned encoder, else static. No official SemStamp same-text head-to-head is run (needs the original encoder and region threshold); the official KGW arm on the same-text protocol is App.~\ref{app:officialkgw}, and this comparison is same-stack only.}
+\label{tab:matched}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Method & RT & KO & HI & ZH & AR & DE \\
+\midrule
+Typed          & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+SemStamp       & 0.300 & 0.020 & 0.057 & 0.053 & 0.023 & 0.020 \\
+SimHash        & 0.973 & 0.293 & 0.240 & 0.773 & 0.050 & 0.450 \\
+SemStamp$^\ast$ & 0.213 & 0.110 & 0.090 & 0.060 & 0.030 & 0.053 \\
+SimHash$^\ast$  & 0.997 & 0.990 & 1.000 & 1.000 & 1.000 & 1.000 \\
+MinHash        & 0.737 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+SHA-256        & 0.020 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Matched-FPR comparison on a separate set of $16$ base sentences
+translated by an LLM (no German condition); the $300$ documents per condition
+resample these $16$ sentences. Same methods and protocol as Table~\ref{tab:matched}.}
+\label{tab:matched16}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & RT & KO & HI & ZH & AR \\
+\midrule
+Typed digest   & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+SemStamp       & 1.000 & 0.937 & 0.617 & 0.460 & 0.377 \\
+SimHash        & 1.000 & 0.590 & 0.000 & 0.883 & 0.633 \\
+MinHash        & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+SHA-256        & 0.867 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Token watermark vs.\ meaning digest under the same real NLLB
+translator. KGW (on GPT-2 generations) is scored per document at a calibrated
+$1\%$ FPR; the Truthprint rows are core6 on the template-fact corpus at its
+contract-collision operating point ($\sim\!5\times10^{-3}$). Source texts and
+operating points differ and the KGW arms are our own implementation (official KGW needs tokenizer-matched per-model null calibration), not
+head-to-head with the official detector, so this shows token-signal removal;
+the clean cell (---) is undefined for a ledger scheme with no
+in-text signal. Section~\ref{sec:matched} (Table~\ref{tab:matched}) gives the
+matched-FPR comparison with a SemStamp-style detector and robust hashing. The first KGW row is the shipped W4 notebook run on Kaggle GPU T4 ($50$ documents; generations, translations, provenance and raw detector scores are released under \texttt{paper/results/w4\_kaggle\_gpu/}); the second is the seeded CPU re-run of the same protocol (\texttt{kgw\_gpt2/}); Table~\ref{tab:w4real} adds the per-condition CIs and ROC-AUC. The Truthprint sentence-FPR row is the per-condition id-addressed false-positive rate against one unrelated registered entry ($n{=}800$ per condition; Wilson $95\%$ CI half-width at most $0.0065$); pooled over all $799$ unrelated entries it is $0.0041$ for one parser and $0.0046$ for full parser search (Table~\ref{tab:e2ecandidates}). These rows are the measured real-data counterpart of the diagnostic simulator (Appendix~\ref{app:diagnostic}). The Truthprint document-attribution and sentence rows are core6 under the id-addressed rule ($\tau{=}32$): each translated sentence is authenticated against its own registered sentence id, and a document is attributed when at least $8/16$ of its sentences pass. Table~\ref{tab:stbhash} scores the same re-extractions under the id-free document rule used for its baselines (a query sentence may match any of the document's $16$ registered sentences): one additional sentence crosses the $8/16$ threshold in RT (D0042-s15 matches D0042-s11) and in KO (D0023-s11 matches D0023-s14), giving $1.00$ and $0.96$ there instead of $0.98$ and $0.94$ (mean $0.967$ vs.\ $0.960$); the frozen baseline of Table~\ref{tab:lexdecay} uses these id-addressed values.}
+\label{tab:baselines}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Method & clean & RT & KO & HI & ZH & AR & DE \\
+\midrule
+KGW (token), W4 GPU run & 1.000 & 0.260 & 0.060 & 0.060 & 0.000 & 0.000 & 0.020 \\
+KGW (token), CPU re-run & 0.980 & 0.300 & 0.020 & 0.020 & 0.020 & 0.040 & 0.040 \\
+Truthprint, doc.\ attribution & --- & 0.980 & 0.940 & 1.000 & 0.940 & 0.900 & 1.000 \\
+Truthprint, sentence TPR & --- & 0.720 & 0.684 & 0.901 & 0.666 & 0.619 & 0.850 \\
+Truthprint, sentence FPR & --- & 0.0025 & 0.0075 & 0.0063 & 0.0050 & 0.000 & 0.0038 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Same-text control: one generator (\texttt{Qwen2.5-0.5B-Instruct}, CPU)
+rewords the facts of all $50$ committed $16$-sentence documents unwatermarked, with
+KGW ($\gamma{=}0.25,\delta{=}2$), and with SynthID-Text (\texttt{transformers}
+tournament sampling, unweighted mean $g$-score); all are translated by
+NLLB-200-distilled-600M. Token-watermark arms are our own implementation (our KGW, the \texttt{transformers} SynthID-Text wrapper); the official KGW arm on this same-text protocol is App.~\ref{app:officialkgw}. Token watermarks: TPR above the maximum score of the
+$50$ unwatermarked documents (empirical FPR $0/50$) and ROC-AUC. Truthprint uses
+the unwatermarked text, accepting a sample only if Stage-2 reads back its core6
+record (up to $4$ samples; $0.868$ $[0.842,0.889]$ of sentences validated, the
+rest count as failures), and attributes documents id-free against the $50$
+registered documents. False attributions: $0/50$ in every condition. Wilson
+$95\%$ CI in brackets. \texttt{paper/results/same\_text\_nllb.md}. Fact fidelity of the clean
+English text, by the extractor-based proxy (core6 read back; not human-judged):
+unwatermarked first sample $0.609$ $[0.574,0.642]$, KGW $0.504$ $[0.469,0.538]$,
+SynthID-Text $0.517$ $[0.483,0.552]$; the validation loop reaches $0.868$ at a
+mean of $1.80$ draws per sentence (\texttt{same\_text\_fidelity.md}). On its first sample only ($207$ redrawn sentences keep their stored first draw), Truthprint's document attribution is $0.940$ clean and $0.160$/$0.180$/$0.660$ for KO/AR/DE (\texttt{same\_text\_noresample.md}). Fluency proxy (perplexity under GPT-2, not the generator): unwatermarked first sample $95.6$, KGW $84.4$, SynthID-Text $107.7$, Truthprint validated $87.3$ (\texttt{same\_text\_quality.md}); no human quality judgment.}
+\label{tab:sametext}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & KGW TPR & KGW AUC & SynthID TPR & SynthID AUC & TP doc.\ attr. & TP sent.\ auth. \\
+\midrule
+clean & 0.920 [0.812,0.968] & 0.998 & 0.200 [0.112,0.330] & 0.870 & 1.000 [0.929,1.000] & 0.868 \\
+KO & 0.040 [0.011,0.135] & 0.607 & 0.000 [0.000,0.071] & 0.697 & 0.580 [0.442,0.706] & 0.481 \\
+AR & 0.040 [0.011,0.135] & 0.545 & 0.140 [0.070,0.262] & 0.533 & 0.580 [0.442,0.706] & 0.470 \\
+DE & 0.080 [0.032,0.188] & 0.631 & 0.000 [0.000,0.071] & 0.500 & 0.960 [0.865,0.989] & 0.716 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Why single-sample same-text attribution is low.} A deterministic re-analysis of the committed $0.5$B run (\texttt{scripts/\allowbreak eval\_same\_text\_diagnosis.py}; \texttt{paper/results/same\_text\_diagnosis.md}) separates three causes. (i)~\emph{Realization drift at generation.} Only $487/800$ first samples ($0.609$) read back their core6 record; $207$ are redrawn at draws $2$--$4$ and $106$ find no valid realization within four draws (mean $1.80$ draws). On the $207$ redrawn sentences the first English sample failed on time direction in $175$ ($84.5\%$: the $0.5$B rewriter simply omits the temporal phrase), polarity in $35$, modality in $25$, attribution and causation in $17$ each, predicate in $13$; the $313$ first samples that fail in English ($39.1\%$) cannot be repaired by translation. (ii)~\emph{Translation loss on the $487$ English-valid first samples.} Frozen core6 sentence authentication after translation is $0.548$ (KO), $0.552$ (AR) and $0.823$ (DE). The failing fields are almost all abstentions of the closed lexicon: KO quantity $131$ (the native attributive word forms of 2, 3 and 4 are not in the lexicon), agent $75$ (NLLB renders ``operator'' with the business-operator noun), predicate $52$ (verb stems meaning ``fix'', ``repair'', ``set''); AR quantity $97$ (construct-state numerals 3/5 and the dual suffix), predicate $73$, attribution $69$, polarity $27$ (the verb ``failed to''); DE predicate $71$ (festsetzen/festlegen for fixing a configuration) and quantity $16$ (the article ``ein Ausfall'' is matched as the numeral ``ein''). (iii)~\emph{The majority rule amplifies the sentence loss.} With per-sentence rates $0.349$/$0.351$/$0.516$ the binomial prediction for a $16$-sentence document is $0.157$/$0.162$/$0.648$ against the measured $0.160$/$0.180$/$0.660$: the document-level collapse follows from the sentence-level rate and is not a separate failure.
+
+\paragraph{A normalization probe on the same texts.} To test how much of the translation loss is surface normalisation rather than lost meaning, we re-score the same translations with a separate diagnostic canonicalizer (\texttt{truthprint.canonical}). It was designed after inspecting these failures, so it is a mechanism check, not a held-out estimate, and the frozen lexicon remains the primary extractor. The canonical level (NFKC; Arabic diacritics, alef/ya/ta-marbuta unification and clitic/definite-article stripping; boundary-aware numeral matching that prefers explicit numerals over the indefinite-article homograph; the Korean attributive numerals and the Arabic construct-state numerals and dual suffix) lifts the $487$-sentence first-sample authentication from $0.548\to0.731$ (KO), $0.552\to0.637$ (AR) and $0.823\to0.850$ (DE). Adding standard dictionary renderings the lexicon lacks (Korean verb stems for ``fix/repair/set'' and the business-operator noun; Arabic ``failed'' and ``lack'' as negators; German festsetzen/festlegen/festgesetzt) lifts it to $0.940$ (KO), $0.667$ (AR) and $0.971$ (DE). The residue is genuine translator drift that normalisation should not hide: NLLB renders ``the report'' as the word for ``the reading'' in $69$ Arabic sentences, renders ``fix'' as verbs for ``set/raise/install'', and drops the numeral in $41$ dual/plural quantity phrases; in Korean $12$ predicate errors are mis-renderings (verbs for ``choose/align'') and $12$ polarity flips come from purpose clauses (``so that the outage does not occur''). On the closed-domain template corpus the same probe leaves Hindi ($0.901$) and Chinese ($0.666$) unchanged and lifts KO $0.684\to0.701\to0.968$, DE $0.850\to0.855\to0.994$ and AR $0.619\to0.664\to0.664$, so the normalisation is not fitted to the same-text run; the frozen-lexicon numbers reported everywhere else stay primary.
+
+\paragraph*{Vocabulary-independent normalization, decomposed.} \label{app:norm}To separate what vocabulary-free rules can recover from dictionary expansion, \texttt{scripts/eval\_normalization.py} splits the probe into four cumulative levels---\emph{frozen} (Stage-2 lexicon), \emph{surface} (NFKC, whitespace, case, Arabic diacritics/clitics, boundary-aware numeral matching), \emph{canonical} ($+$ morphology of numerals already in the lexicon: Korean attributive, Arabic construct-state/dual), and \emph{extended} ($+$ new dictionary renderings)---and applies them to every committed text set (\texttt{paper/results/normalization.md}). On the $4{,}800$ template translations, $3{,}552$ sentences already pass at frozen, leaving $4{,}800-3{,}552=1{,}248$ frozen failures; vocabulary-independent levels fix $54$ of these $1{,}248$ ($4.3\%$; $6$ at surface, $48$ at canonical), the extended dictionary fixes $324$ ($378$, $30.3\%$, in total), and $870$ remain genuine drift. By field, quantity accounts for $10$ surface and $60$ canonical fixes, predicate for $2$ surface and $207$ extended, agent for $141$ extended. On the 3B and 7B same-text runs (all $800$ sentences per language), surface normalization lifts German $0.849\to0.895$ (3B) and $0.809\to0.825$ (7B), canonical numeral morphology lifts Korean $0.631\to0.663$/$0.654\to0.676$ and Arabic $0.588\to0.625$/$0.588\to0.633$, and no language decreases at any level; the frozen rates reproduce the committed runs exactly (Table~\ref{tab:norm}). The open-domain LLM extractor shows the opposite error profile: of $1{,}026$ field mismatches only $5$ are abstentions, and of $717$ mismatched open lexemes $450$ ($62.8\%$) share a content token (partial phrases after the extractor's own canonicalisation) while $267$ ($37.2\%$) are disjoint synonyms---so surface normalization cannot close the open-domain gap; it needs a cross-lingual glossary or embedding equivalence. Held out from the design, the same fixed rules were applied to the $4{,}800$ NLLB translations of the edited template sentences (\texttt{paper/results/edited\_tamper/}, committed 2026-11-09, before the canonicalizer was written) and to the $2{,}400$ LLM-reworded translations (\texttt{llm\_edited\_tamper/}): $3{,}576$ already pass at frozen, the vocabulary-independent levels fix $57$ of the $1{,}224$ frozen failures ($4.7\%$; $7$ at surface, $50$ at canonical), extended fixes $320$ more ($377$, $30.8\%$, in total) and $847$ remain wrong---the same rates as the design set ($4.3\%$, $30.3\%$); on the LLM-reworded translations canonicalization lifts Korean $0.343\to0.463$ and Arabic $0.360\to0.405$ (German $0.536\to0.553$ at surface). The rules therefore transfer off the set they were derived from. The second 7B generator family (Mistral-7B same-text run, $742$ validated sentences, rates per all $800$ as in Table~\ref{tab:sametext_mistral_tp}) is a further held-out text set: the fixed rules lift Korean $0.504\to0.673$ ($+0.169$), Arabic $0.564\to0.639$ ($+0.075$) and German $0.715\to0.748$ ($+0.033$), extended reaches $0.840$ (KO), $0.741$ (AR) and $0.803$ (DE), and ZH is unchanged ($0.520$); the one exception is Hindi, where surface normalization costs $0.004$ ($0.576\to0.573$)---a reminder that these rules are not guaranteed monotone for every language and generator.
+
+\begin{table*}[t]
+\centering
+\caption{Extractor levels on committed text (\texttt{paper/results/normalization.json}; no model). Surface and canonical are vocabulary-independent; extended adds dictionary entries. Frozen rates match the committed runs; all levels are monotone. $^*$first-sample English-valid draws ($n{=}487$); others validated ($n{=}800$ per language).}
+\label{tab:norm}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Set / language & frozen & surface & canonical & extended \\
+\midrule
+NLLB KO & 0.684 & 0.684 & 0.701 & 0.968 \\
+NLLB DE & 0.850 & 0.855 & 0.855 & 0.994 \\
+NLLB AR & 0.619 & 0.621 & 0.664 & 0.664 \\
+NLLB HI/ZH/RT & 0.901/0.666/0.720 & = & = & = \\
+0.5B$^*$ KO & 0.548 & 0.548 & 0.731 & 0.940 \\
+0.5B$^*$ AR & 0.552 & 0.554 & 0.637 & 0.667 \\
+0.5B$^*$ DE & 0.823 & 0.850 & 0.850 & 0.971 \\
+3B KO/DE & 0.631/0.849 & 0.631/0.895 & 0.663/0.895 & 0.928/0.984 \\
+7B KO/DE & 0.654/0.809 & 0.654/0.825 & 0.676/0.825 & 0.953/0.994 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Scaling the same-text generator to 3B.} Table~\ref{tab:sametext3b} repeats the identical protocol with \texttt{Qwen2.5-3B-Instruct} ($6\times$ larger, same tokenizer family; Kaggle GPU T4: $766$\,s generation, $579$\,s translation, $\sim$100\,s scoring; \texttt{torch} 2.11.0, \texttt{transformers} 5.20.2; raw generations and translations and the committed CPU re-score under \texttt{paper/results/same\_text\_qwen3b/}; \texttt{handoff/\allowbreak Truthprint\_SameText\_\allowbreak Kaggle.ipynb}). Validation now accepts every sentence ($1.000$ $[0.995,1.000]$; $799/800$ at draw 1, mean $1.00$ draws against $1.80$ at $0.5$B), so free wording no longer strains the extractor. The token watermarks behave as at $0.5$B: KGW reaches $0.140$ clean (TPR above max null; AUC $0.745$; the 3B sentences are short, so the per-document $z$ is noisy) and $0.000$--$0.040$ after translation (AUC $0.488$--$0.613$); SynthID-Text is at chance ($0.000$--$0.060$, AUC $0.458$--$0.544$). Truthprint attributes $0.880$--$1.000$ of documents after translation with resampling and the same $0.880$--$1.000$ on single first samples ($0/50$ false attributions), with validated-text sentence authentication $0.588$--$0.875$ (KO $0.631$, AR $0.588$, DE $0.849$, ZH $0.652$, HI $0.875$; Table~\ref{tab:sametext3b}). The $0.5$B single-sample drop ($0.160/0.180/0.660$) was therefore the small rewriter's realization drift, not a property of the contract: at $3$B the first sample reads back $799/800$ ($0.999$) and the residual translation loss is again lexicon normalisation (rates on the $799$ English-valid first samples: KO $0.632\to0.929$ [extended], AR $0.588\to0.686$, DE $0.849\to0.984$, ZH $0.653$ and HI $0.875$ unchanged; the $0.001$ difference from the $800$-sentence validated rates of Table~\ref{tab:sametext3b} is the denominator $522/799$ vs.\ $522/800$)---with the same dominant abstentions (KO agent $152$, predicate $126$; AR predicate $124$, attribution $119$, quantity $101$, polarity $56$; ZH time direction $102$, predicate $92$, agent $91$; HI polarity $57$). Adding the two further languages to the $0.5$B run gives first-sample sentence authentication $0.421$ (ZH) and $0.453$ (HI), retaining $0.669$/$0.721$ of its English-valid first samples (vs $0.548$/$0.552$/$0.823$ for KO/AR/DE; $0.669$/$0.721$ unchanged by normalisation).
+
+\begin{table*}[t]
+\centering
+\caption{Same-text control on the $6\times$ larger generator (\texttt{Qwen2.5-3B-Instruct}, GPU T4): identical protocol, prompt, seed, KGW ($\gamma{=}0.25$, $\delta{=}2$) and SynthID-Text (mean $g$-score) settings, NLLB-200-distilled-600M translator, $50$ documents $\times$ $16$ sentences, five target languages. Token watermarks: TPR above the maximum of the $50$ unwatermarked documents (empirical FPR $0/50$) and ROC-AUC; Truthprint: validated-text document attribution and sentence authentication (Wilson $95\%$ CI), $0/50$ false attributions in every condition. Validation accepts $1.000$ of sentences ($799/800$ at draw 1). On a single first sample (the same one-draw budget as the token watermarks) Truthprint attributes $0.900$/$0.880$/$1.000$/$0.960$/$1.000$ documents (KO/AR/DE/ZH/HI) and authenticates $0.632$/$0.588$/$0.849$/$0.654$/$0.875$ sentences (\texttt{same\_text\_noresample.md}). SynthID-Text entries are the committed CPU re-score; the notebook's GPU self-score differs only for SynthID-Text at the chance level (clean TPR $0.080$, AUC $0.659$; translated $0.000$--$0.020$). Token-watermark arms are our own implementation; the official KGW arm on the $7$B same-text protocol is App.~\ref{app:officialkgw}. \texttt{paper/results/same\_text\_qwen3b/}.}
+\label{tab:sametext3b}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & KGW TPR & KGW AUC & SynthID TPR & SynthID AUC & TP doc.\ attr. & TP sent.\ auth. \\
+\midrule
+clean & 0.140 [0.070,0.262] & 0.745 & 0.020 [0.004,0.105] & 0.508 & 1.000 [0.929,1.000] & 1.000 \\
+KO & 0.040 [0.011,0.135] & 0.532 & 0.000 [0.000,0.071] & 0.544 & 0.900 [0.786,0.957] & 0.631 \\
+AR & 0.040 [0.011,0.135] & 0.551 & 0.000 [0.000,0.071] & 0.458 & 0.880 [0.762,0.944] & 0.588 \\
+DE & 0.000 [0.000,0.071] & 0.488 & 0.060 [0.021,0.162] & 0.510 & 1.000 [0.929,1.000] & 0.849 \\
+ZH & 0.040 [0.011,0.135] & 0.514 & 0.000 [0.000,0.071] & 0.527 & 0.960 [0.865,0.989] & 0.652 \\
+HI & 0.020 [0.004,0.105] & 0.613 & 0.000 [0.000,0.071] & 0.486 & 1.000 [0.929,1.000] & 0.875 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Scaling to 7B with matched-FPR operating points and the Unigram arm.}
+Table~\ref{tab:sametext7b} repeats the protocol with \texttt{Qwen2.5-7B-Instruct} ($2\times$T4, fp16; Kaggle batch run: $1{,}353$\,s generation, $698$\,s translation, $92$\,s scoring; \texttt{torch} 2.11.0, \texttt{transformers} 5.20.2; raw files, CPU re-score and GPU self-score under \texttt{paper/results/same\_text\_qwen7b/}; \texttt{handoff/\allowbreak Truthprint\_\allowbreak SameText7B\_\allowbreak Kaggle.ipynb}) and adds the context-free Unigram watermark and matched $1\%$/$5\%$ FPR operating points.
+Validation accepts every sentence ($1.000$ $[0.995,1.000]$; $800/800$ at draw 1, so the validated text equals the first sample).
+At a matched $1\%$ FPR all three token watermarks are at chance in every condition: clean TPR $0.000$--$0.040$ and translated TPR $0.000$--$0.040$ (ROC-AUC $0.463$--$0.585$ KGW, $0.436$--$0.539$ Unigram, $0.483$--$0.495$ SynthID-Text; joint bootstrap $95\%$ CI upper bounds $\le0.14$).
+At $5\%$ FPR TPR stays $\le0.080$ in every condition (joint bootstrap CI upper bounds $\le0.24$).
+Truthprint attributes $0.860$--$1.000$ of translated documents ($0/50$ false attributions) with sentence authentication $0.588$--$0.845$ (KO $0.654$, AR $0.588$, DE $0.809$, ZH $0.649$, HI $0.845$; Table~\ref{tab:sametext7b_tp}).
+The scale-up therefore changes neither the token-watermark collapse nor the contract's survival.
+\paragraph{Calibration uncertainty of the 50-null thresholds.} With $50$ unwatermarked null documents the $1\%$ cut is the maximum null score ($0/50$ exceedances): the exact Clopper--Pearson $95\%$ one-sided upper bound on its true FPR is $5.8\%$ (two-sided $[0,7.1\%]$), and by exchangeability a fresh null document exceeds it with probability at most $1/51=2.0\%$, which is also the smallest non-zero FPR $50$ nulls can resolve. The uncertainty does not change the contrast: TPR is non-increasing in the threshold, so the $5\%$-cut TPR ($\le0.080$ in every condition and method; $2/50$, Clopper--Pearson $95\%$ upper bound $12.1\%$) bounds the TPR at any cut between the two operating points. Pooling the unwatermarked documents of the four committed generator runs (Qwen2.5-0.5B/3B/7B and Mistral-7B; $200$ null documents for clean/KO/AR/DE and $150$ for ZH/HI, each run re-scored with its own tokenizer) and re-calibrating on the pool moves the $1\%$ cut to the second-largest null score: the largest Qwen2.5-7B token-watermark TPR is then $0.060$ ($3/50$, DE Unigram) at the pooled $1\%$ cut and $0.200$ (HI KGW) at the pooled $5\%$ cut (KGW and Unigram; SynthID's sampling table is drawn on the generating device, so its committed GPU-scored numbers are kept: $150$/$100$ Qwen nulls, $1\%$ cut TPR $\le0.020$; \texttt{scripts/\allowbreak eval\_matched\_fpr\_calibration.py}; \texttt{paper/results/\allowbreak matched\_fpr\_calibration.md}). Pooling generators mixes null distributions, so this is a sensitivity check only, and Truthprint's document attribution ($0.860$--$1.000$ Qwen, $0.640$--$1.000$ Mistral; $0/50$ false attributions each) is unchanged.
+
+\begin{table*}[t]
+\centering
+\caption{Token-watermark contrast on the same \texttt{Qwen2.5-7B-Instruct} text (GPU $2\times$T4) at matched $1\%$ and $5\%$ FPR: identical prompt, seed, NLLB-200-distilled-600M translator, $50$ documents $\times$ $16$ sentences and five target languages as the $0.5$B/$3$B runs, with KGW ($\gamma{=}0.25$, $\delta{=}2$), a context-free Unigram watermark (keyed $25\%$ vocabulary subset, $\delta{=}2$) and SynthID-Text (mean $g$-score). Thresholds are order statistics of the $50$ unwatermarked null documents (the $1\%$ cut is the maximum null score); TPR at $1\%$ FPR with Wilson $95\%$ CI, TPR at $5\%$ FPR, and ROC-AUC. Joint bootstrap $95\%$ CI upper bounds at $1\%$ FPR are $\le0.10$ (KGW), $\le0.14$ (Unigram) and $\le0.12$ (SynthID-Text). SynthID-Text entries are the committed CPU re-score; the GPU self-score differs only for SynthID-Text at the chance level (clean TPR@$1\%$ $0.020$, AUC $0.552$; translated $0.000$--$0.020$, AUC $0.483$--$0.620$). Validation accepts $1.000$ of sentences ($800/800$ at draw 1). Token-watermark arms are our own implementation; the official KGW arm on this protocol is App.~\ref{app:officialkgw}. \texttt{paper/results/same\_text\_qwen7b/}.}
+\label{tab:sametext7b}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+& \multicolumn{3}{c}{KGW} & \multicolumn{3}{c}{Unigram} & \multicolumn{3}{c}{SynthID-Text} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Condition & TPR@1\% & TPR@5\% & AUC & TPR@1\% & TPR@5\% & AUC & TPR@1\% & TPR@5\% & AUC \\
+\midrule
+clean & 0.020 [0.004,0.105] & 0.040 & 0.585 & 0.040 [0.011,0.135] & 0.060 & 0.539 & 0.000 [0.000,0.071] & 0.020 & 0.494 \\
+KO & 0.000 [0.000,0.071] & 0.040 & 0.480 & 0.000 [0.000,0.071] & 0.060 & 0.523 & 0.020 [0.004,0.105] & 0.020 & 0.483 \\
+AR & 0.000 [0.000,0.071] & 0.040 & 0.501 & 0.020 [0.004,0.105] & 0.040 & 0.436 & 0.040 [0.011,0.135] & 0.060 & 0.495 \\
+DE & 0.020 [0.004,0.105] & 0.060 & 0.489 & 0.000 [0.000,0.071] & 0.060 & 0.502 & 0.000 [0.000,0.071] & 0.020 & 0.483 \\
+ZH & 0.000 [0.000,0.071] & 0.000 & 0.463 & 0.020 [0.004,0.105] & 0.040 & 0.483 & 0.000 [0.000,0.071] & 0.080 & 0.487 \\
+HI & 0.020 [0.004,0.105] & 0.060 & 0.487 & 0.020 [0.004,0.105] & 0.080 & 0.462 & 0.000 [0.000,0.071] & 0.040 & 0.484 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Truthprint (core6) on the same unwatermarked \texttt{Qwen2.5-7B-Instruct} text: validated-text document attribution, sentence authentication and documents with a false attribution (Wilson $95\%$ CI), $50$ documents and $800$ sentences per condition.}
+\label{tab:sametext7b_tp}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Condition & Document attr. & Sentence auth. & False-attr.\ docs \\
+\midrule
+clean & 1.000 [0.929,1.000] & 1.000 [0.995,1.000] & 0.000 [0.000,0.071] \\
+KO & 0.960 [0.865,0.989] & 0.654 [0.620,0.686] & 0.000 [0.000,0.071] \\
+AR & 0.860 [0.738,0.930] & 0.588 [0.553,0.621] & 0.000 [0.000,0.071] \\
+DE & 1.000 [0.929,1.000] & 0.809 [0.780,0.835] & 0.000 [0.000,0.071] \\
+ZH & 0.960 [0.865,0.989] & 0.649 [0.615,0.681] & 0.000 [0.000,0.071] \\
+HI & 1.000 [0.929,1.000] & 0.845 [0.818,0.868] & 0.000 [0.000,0.071] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Second $7$B generator family (Mistral).} The $7$B same-text run so far used only the Qwen tokenizer family. We therefore repeated the identical protocol with \texttt{mistralai/\allowbreak Mistral-7B-\allowbreak Instruct-\allowbreak v0.3} (Apache-2.0, ungated; $2\times$T4, fp16; $50$ documents $\times$ $16$ sentences; same seed, KGW/Unigram/SynthID settings and NLLB translator; raw files under \texttt{paper/results/same\_text\_mistral7b/}; \path{handoff/Truthprint_SameText7B_Kaggle.ipynb} with the model swapped). Validation accepts $742/800$ sentences within four draws ($570$ at draw 1, $115$ at 2, $37$ at 3, $78$ at 4; $0.927$ $[0.907,0.944]$), lower than Qwen's $1.000$; every validated sentence authenticates on clean text, so the clean sentence-authentication cell of Table~\ref{tab:sametext_mistral_tp} carries the same $742/800=0.927$ value, while translated sentence-authentication rates are over all $800$ sentences (the $58$ unvalidated sentences count as failures). On clean text the three token watermarks are now detectable at the $1\%$ cut (KGW $0.620$, Unigram $0.660$, SynthID-Text $0.460$; ROC-AUC $0.925$--$0.960$), unlike the Qwen2.5-7B run where the clean watermark sat at chance; translation still collapses them (translated TPR@$1\%$ $0.000$--$0.120$, AUC $0.344$--$0.585$; TPR@$5\%$ $\le0.160$; Tables~\ref{tab:sametext_mistral}--\ref{tab:sametext_mistral_tp}). Truthprint on the same validated text attributes $0.640$--$1.000$ of translated documents ($0/50$ false attributions) with sentence authentication $0.504$--$0.715$ over all $800$ sentences (clean $742/800=0.927$ over the validated set; Table~\ref{tab:sametext_mistral_tp}). The conclusion is therefore not a Qwen-family artefact: a token watermark can work in the source language on a second family, but does not survive NLLB translation, while the contract does---at a somewhat lower absolute level from the weaker instruction-following model.
+
+\begin{table*}[t]
+\centering
+\caption{Token-watermark contrast on the same second-family text (\texttt{Mistral-7B-Instruct-v0.3}, GPU $2\times$T4, fp16) at matched $1\%$ and $5\%$ FPR: identical prompt, seed, NLLB-200-distilled-600M translator, $50$ documents $\times$ $16$ sentences and five target languages. Thresholds are order statistics of the $50$ unwatermarked null documents ($1\%$ cut = maximum null score); TPR at $1\%$ FPR with Wilson $95\%$ CI, TPR at $5\%$ FPR, and ROC-AUC. Clean token watermarks are detectable here; every translated condition is at chance. Token-watermark arms are our own implementation; the official KGW arm on the $7$B protocol is App.~\ref{app:officialkgw}. \texttt{paper/results/same\_text\_mistral7b/}.}
+\label{tab:sametext_mistral}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+& \multicolumn{3}{c}{KGW} & \multicolumn{3}{c}{Unigram} & \multicolumn{3}{c}{SynthID-Text} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Condition & TPR@1\% & TPR@5\% & AUC & TPR@1\% & TPR@5\% & AUC & TPR@1\% & TPR@5\% & AUC \\
+\midrule
+clean & 0.620 [0.481,0.741] & 0.820 & 0.960 & 0.660 [0.521,0.776] & 0.840 & 0.937 & 0.460 [0.330,0.596] & 0.620 & 0.925 \\
+KO & 0.120 [0.056,0.238] & 0.140 & 0.582 & 0.000 [0.000,0.071] & 0.000 & 0.438 & 0.000 [0.000,0.071] & 0.060 & 0.522 \\
+AR & 0.000 [0.000,0.071] & 0.040 & 0.532 & 0.040 [0.011,0.135] & 0.140 & 0.585 & 0.000 [0.000,0.071] & 0.020 & 0.469 \\
+DE & 0.000 [0.000,0.071] & 0.000 & 0.478 & 0.020 [0.004,0.105] & 0.040 & 0.410 & 0.000 [0.000,0.071] & 0.000 & 0.344 \\
+ZH & 0.020 [0.004,0.105] & 0.060 & 0.447 & 0.040 [0.011,0.135] & 0.080 & 0.505 & 0.020 [0.004,0.105] & 0.060 & 0.524 \\
+HI & 0.100 [0.043,0.214] & 0.160 & 0.522 & 0.000 [0.000,0.071] & 0.060 & 0.459 & 0.020 [0.004,0.105] & 0.080 & 0.469 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Truthprint (core6) on the same unwatermarked \texttt{Mistral-7B-Instruct-v0.3} text (validation accepts $742/800$ sentences per condition): document attribution over the $50$ documents, sentence authentication over all $800$ generated sentences per condition (the $58$ unvalidated sentences count as failures, so the clean row equals $742/800=0.927$), and documents with a false attribution (Wilson $95\%$ CI).}
+\label{tab:sametext_mistral_tp}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Condition & Document attr. & Sentence auth. & False-attr.\ docs \\
+\midrule
+clean & 1.000 [0.929,1.000] & 0.927 [0.907,0.944] & 0.000 [0.000,0.071] \\
+KO & 0.640 [0.501,0.759] & 0.504 [0.469,0.538] & 0.000 [0.000,0.071] \\
+AR & 0.880 [0.762,0.944] & 0.564 [0.529,0.598] & 0.000 [0.000,0.071] \\
+DE & 1.000 [0.929,1.000] & 0.715 [0.683,0.745] & 0.000 [0.000,0.071] \\
+ZH & 0.660 [0.521,0.776] & 0.520 [0.485,0.554] & 0.000 [0.000,0.071] \\
+HI & 0.800 [0.670,0.888] & 0.576 [0.542,0.610] & 0.000 [0.000,0.071] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Ledger retrieval(+NLI) vs.\ the typed meaning-digest, same ledger and
+id-addressed verification, benign-paraphrase acceptance matched at $\approx0.95$
+($960$ closed-domain items, Wilson $95\%$ CI). Storing and retrieving the source
+survives paraphrase but cannot reject a single-field tamper; only a perfect
+(unrealizable) NLI matches the typed contract.}
+\label{tab:retrieval}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Method & Benign TPR & Tamper rej. & Model \\
+\midrule
+Meaning-digest (typed)      & $1.000$ & $1.000$ & none \\
+Retrieval (NN)              & $0.941$ & $0.047$ & encoder \\
+Retrieval $+$ NLI (proxy)   & $0.918$ & $0.061$ & NLI \\
+Retrieval $+$ NLI (oracle)  & $0.941$ & $1.000$ & perfect NLI \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Paraphrase, adaptive attack, and extended-lexicon defense on real
+English strings ($200$ documents $\times16$ sentences, contract core6, Wilson
+$95\%$ CI). Benign meaning-preserving paraphrase is authenticated (RQ4); a
+schema-aware adaptive attacker (RQ7) removes the mark under the \emph{closed}
+lexicon (ValidRemoval $1.000$), but an \emph{extended-coverage} frontend recovers
+the same invariants and drives ValidRemoval to $0.000$ while still rejecting
+altering edits; a held-out attack whose synonyms lie outside the extended
+inventory still evades (coverage bound). Auth TPR is over meaning-preserving
+paraphrases; tamper rejection for the altering row.}
+\label{tab:paraphrase}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Transform family & Auth TPR & ValidRemoval & Surface carrier \\
+\midrule
+Benign paraphrase              & $1.000$ & $0.000$ & $0.015$ \\
+Adaptive (RQ7), closed lexicon & $0.000$ & $1.000$ & $0.000$ \\
+Adaptive (RQ7), extended       & $1.000$ & $0.000$ & $0.000$ \\
+Held-out novel, extended       & $0.000$ & $1.000$ & $0.000$ \\
+Altering (tamper), extended    & $0.000$ & --- ($1.000$ rej.) & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\label{app:protocol}
+What this paper did and did not evaluate, against the protocol of
+Section~\ref{sec:eval}. Items marked \emph{not evaluated} are open, not implied.
+
+\subsection{Baselines}
+\emph{Evaluated:} unwatermarked generation; KGW on GPT-2 (different source text) and, with a context-free Unigram watermark and SynthID-Text (\texttt{transformers}, mean $g$-value), on the same Qwen2.5-0.5B, 3B and 7B text and on the Mistral-7B-Instruct-v0.3 second-family text, at matched $1\%$ and $5\%$ FPR on the $7$B runs; the official KGW reference implementation on the $7$B same-text protocol (App.~\ref{app:officialkgw}); our SemStamp-style re-implementation; embedding SimHash; MinHash; SHA-256; ledger retrieval alone and with an NLI proxy or oracle; the vocabulary-independent canonicalizer on design and held-out text (pre-canonicalizer edited-tamper translations, LLM-reworded and Mistral text; App.~\ref{app:norm}). \emph{Not evaluated:} the official SemStamp implementation on the same text (needs the original encoder, rejection-sampling generator and region threshold), SemaMark, semantic-invariant watermarking, SWAN, DEW, a trained SynthID detector, and a standardized toolkit such as MarkLLM \cite{pan2024markllm}.
+
+\subsection{Languages and Domains}
+\emph{Evaluated:} English source with NLLB translation into Korean, Hindi, Chinese, Arabic, and German, plus a Korean round trip, on one closed synthetic domain (software incidents); plus an open-domain benchmark (Sec.~\ref{sec:opendomain}, App.~\ref{app:opendomain}) of $120$ LLM-written news/technology/policy sentences over twelve topics, translated by a separate LLM into Korean, Chinese, German, and Arabic, paraphrased and edited by a third LLM, and read by independent instruction-LLM extractors (one full run; two further models on a six-sentence subset), and a pre-registered $120$-document English Wikipedia stress test (App.~\ref{app:realdoc2b}) of $1{,}200$ human-written encyclopedic sentences read by open-weight extractors (extracted-record gold, no human labels). \emph{Not evaluated:} human-written news, scientific, dialogue, or creative text beyond that encyclopedic stress test; human-annotated open-domain records beyond the $50$-sentence TPH-001--050 validation sheet; low-capacity spans (code, formulas, legal clauses, quotations).
+
+\subsection{Attacks}
+\emph{Evaluated:} direct and round-trip translation; rule-based benign paraphrase; single-field meaning-altering edits, applied to the record, to the source text, and to an LLM rewording of it before NLLB translation; a closed-lexicon adaptive paraphrase and a held-out out-of-inventory attack (Section~\ref{sec:paraphrase}); on open-domain text, free LLM paraphrase, LLM translation into four languages, and free LLM single-field edits over all nine fields (Section~\ref{sec:opendomain}). \emph{Not evaluated:} free-form human edits, Unicode and spelling edits, two-hop translation, deletion, insertion, splicing, summarization, regeneration, and detector-guided rewriting.
+
+\subsection{Metrics}
+\emph{Reported:} TPR at a matched $1\%$ FPR, ROC-AUC (same-text), document attribution, sentence authentication, tamper rejection, per-field recovery, false attributions per ledger pair, ValidRemoval, a perplexity fluency proxy (same-text), and on open-domain text the empirical contract-collision floor $f$ and collision entropy $H_2$ compared with measured id-free false matches. \emph{Not reported:} TPR at $0.1$/$0.01\%$ FPR, payload bit-error rate on real text, minimum reliable length on real text, end-to-end extraction latency, entailment-based integrity, and human factual-equivalence judgments beyond the $50$-sentence TPH-001--050 sheet (local verification latency is reported in App.~\ref{app:r24}).
+
+The invariant error rate of Table~\ref{tab:matrix} (not measured here) is
+\begin{equation}
+\mathrm{IER}=\frac{\sum_i w_iE_i}{\sum_i w_i},
+\end{equation}
+where critical categories such as polarity and numeric value receive larger weights or are treated as hard failures.
+
+\subsection{Same-Stack Baseline Fidelity: What Our KGW and SemStamp Arms Implement}
+\label{app:baselinefidelity}
+Table~\ref{tab:baselinefidelity} compares, from the committed code (\texttt{scripts/eval\_same\_text.py}, \texttt{scripts/eval\_kgw\_gpt2.py}, \texttt{truthprint/semstamp.py}, \texttt{truthprint/embedding.py}), what our own-implementation baseline arms do with what the official KGW and SemStamp systems require. The differences are not a single missing calibration step: they concern the keyed partition, the decoding protocol, the detector statistic, the encoder and the region rule. We therefore scope every comparative statement in Sec.~\ref{sec:baselines} and the matched-FPR tables to same-stack illustrations: the typed contract's $(1.000,1.000)$ is measured against our re-implemented arms on the same texts, and no superiority over the official systems is claimed. A same-text test of that claim would require (KGW) the official keyed hash and green-list fraction, the official sampling settings, and a per-model tokenizer-matched null calibration of the detector threshold; and (SemStamp) the original sentence encoder, its rejection-sampling generator, its region threshold and a null-calibrated detector, all evaluated on the identical generated and translated texts at matched FPR. The KGW test has since been run on the same $7$B text and on high-entropy natural documents (Apps.~\ref{app:officialkgw}, \ref{app:officialkgw_natural}); the official SemStamp test was attempted and blocked by its isolated environment (App.~\ref{app:semstamp_blocked}) and is the open test behind this scope. If an official system retains translated detection at matched FPR while accepting single-field edits at the same rate as ours, the comparative statement would have to be revised.
+
+\begin{table*}[t]
+\centering
+\caption{Same-stack baseline fidelity: official requirement (as needed to run the official system) vs.\ our re-implementation, from the committed code. Our arms are illustrative same-stack comparators; the official KGW arm on the same text is App.~\ref{app:officialkgw}, no official SemStamp head-to-head is run, and no superiority over the official systems is claimed.}
+\label{tab:baselinefidelity}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{4.45cm}X@{}}
+\toprule
+Aspect & Official system (requirement to run it) & Our arm (code) & Consequence \\
+\midrule
+KGW: green list & Authors' keyed hash over the previous token and secret key, green fraction $\gamma{=}0.25$ & \texttt{KGWProcessor} (\texttt{eval\_same\_text.py}): PyTorch \texttt{randperm} seeded by $\mathit{prev\_id}\times15485863$, $\gamma{=}0.25$, logits bias $\delta{=}2.0$; \texttt{eval\_kgw\_gpt2.py} for the GPT-2 row & Same green fraction and bias rule, different keyed partition; absolute rates not comparable to published KGW numbers \\
+KGW: decoding & Official sampling parameters per model/text & Fixed generator protocol (GPT-2: prompt + $60$ new tokens, top-$k$ $50$; same-text runs: $50$ documents $\times16$ sentences, seed $20261023$) & Operating point differs from published KGW settings \\
+KGW: detector & Official $z$/$t$ statistic with per-model tokenizer-matched null calibration and repetition handling & Pair-hit $z=(\text{hits}-\gamma n)/\sqrt{n\gamma(1-\gamma)}$, threshold calibrated at matched $1\%$ FPR on the same generator's unwatermarked texts; no repeated-$n$-gram correction & Threshold matched on the same stack; statistic and calibration implementation differ from official \\
+SemStamp: encoder & Original sentence encoder & \texttt{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-L12-v2} and \texttt{potion-\allowbreak multilingual-\allowbreak 128M} (\texttt{truthprint/embedding.py}) & Embedding space and region geometry differ \\
+SemStamp: generation & Rejection sampling into the keyed LSH region & Ideal generation side granted: a keyed $4$-bit target signature per sentence, no rejection sampling (\texttt{truthprint/semstamp.py}) & Generous to SemStamp on generation; isolates channel survival \\
+SemStamp: region / detector & Original region threshold and $z$-test & Per-sentence equality of the $4$-bit keyed SimHash signature, per-sentence threshold at matched $1\%$ FPR on null & Region rule differs; template text ($192$ core6 values) handicaps few-bit embedding regions \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\caption{Threat-model roles of the comparators (not a like-for-like leaderboard). Truthprint assumes a participating generator (a keyed ledger entry for MAC, a signed registry for PVSA); KGW, SemStamp and robust hashes are keyless detectors of a generation-time or surface signal, a setting in which Truthprint has no role. ``Same-stack'' marks our own re-implementations.}
+\label{tab:comparatormodels}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Method & Assumes & What it returns & Status in this paper \\
+\midrule
+Truthprint MAC ledger & keyed generator writes a ledger entry ($K$, nonce) & verification of a supplied entry (id-addressed) or ledger search (id-free) & evaluated; primary cat4 id-addressed, core6 exploratory \\
+Truthprint PVSA & generator signs a per-field salted Merkle root; public ledger & public verification, selective disclosure & evaluated (same verdicts as MAC) \\
+Official KGW ($7$B same text; $50$ Wikipedia docs) & watermarked generator, detector key; no ledger & document TPR at a matched threshold & keyless: Truthprint not applicable; sanity bar missed on template rewrites ($0.060$ clean), passed on natural text ($0.980$ clean; $0.020$ translated; App.~\ref{app:officialkgw_natural}) \\
+Official SemStamp & encoder, rejection-sampling generator, region threshold & sentence/region detection & keyless: Truthprint not applicable; environment-blocked on the Kaggle image (App.~\ref{app:semstamp_blocked}) \\
+Own KGW / SemStamp-style arms & our re-implementations of the above & same & keyless; same-stack illustration only \\
+Robust hashes (SimHash, MinHash, SHA-256, lexical) & deterministic text fingerprint, no key & similarity or hash match & keyless; matched-$1\%$ baselines \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Official KGW Arm on the Same-Text Protocol}
+\label{app:officialkgw}
+To test the official implementation under the same-text protocol, we ran the authors' reference KGW implementation (Apache-2.0, \texttt{jwkirchenbauer/\allowbreak lm-watermarking} at commit \texttt{8292251}, \texttt{extended\_\allowbreak watermark\_\allowbreak processor.py}; README-recommended settings $\gamma{=}0.25$, $\delta{=}2.0$, \texttt{seeding\_\allowbreak scheme=\allowbreak selfhash} (i.e.\ $h{=}4$, self-salted PRF, key $15485863$), detection \texttt{ignore\_\allowbreak repeated\_\allowbreak ngrams=\allowbreak True} with \texttt{normalizers=[]}) on the identical same-text protocol (\texttt{code/\allowbreak scripts/\allowbreak eval\_\allowbreak same\_\allowbreak text\_\allowbreak official\_\allowbreak kgw.py}; pre-registered in \texttt{paper/\allowbreak results/\allowbreak kgw\_\allowbreak semstamp\_\allowbreak official\_\allowbreak protocol.md} before measurement; results in \texttt{paper/\allowbreak results/\allowbreak same\_\allowbreak text\_\allowbreak official\_\allowbreak kgw/}). \texttt{Qwen2.5-7B-Instruct} rewrites the same $50$ documents $\times$ $16$ sentences; a fresh unwatermarked sample of the same generator and condition is the tokenizer-matched null; NLLB-200-distilled-600M translates into ko, ar, de, zh, hi; the statistic is the official detector's document $z$-score over the $16$ joined sentences; and the threshold is the paper's order statistic on the $50$ null documents (the $1\%$ cut is the maximum null $z$, empirical FPR $0/50$). Table~\ref{tab:officialkgw} reports all six conditions.
+
+\paragraph{Verdict (\textsc{sanity\_fail\_clean\_below\_0.80}).}
+On these short templated documents the official KGW at its default $\delta{=}2.0$ leaves only a weak clean-text signal---document TPR@$1\%$ $0.060$ $[0.021,0.162]$, AUC $0.707$, TPR@$5\%$ $0.260$, mean $z$ $0.683$ vs.\ $0.236$ null, and no document reaches the official fixed $z{>}4.0$---so the pre-registered sanity bar ($\ge0.80$) is not met and the pre-registered PASS for translation collapse is not awarded. The measured translation conditions are nevertheless at chance (mean TPR@$1\%$ $0.016$, max $0.060$; AUC $0.469$--$0.542$; $z>4$ $0/50$): the direction of the claim is unchanged, and the official implementation is only mildly stronger than our own KGW row on clean text (AUC $0.707$ vs.\ $0.585$; TPR@$1\%$ $0.060$ vs.\ $0.020$). Two recorded properties of the run explain the weak clean signal: with \texttt{ignore\_\allowbreak repeated\_\allowbreak ngrams=\allowbreak True} a document has $170$ unique scored $4$-grams on average (the template phrasing repeats), and $612/800$ sentence pairs are byte-identical between the arms because the $2.0$ bias does not move the sampled token at temperature $0.7$ on this low-entropy rewrite task (clean mean green fraction $0.273$ vs.\ $0.258$ null). The README notes that overconfident instruction-tuned models may need a larger $\delta$; we therefore report one exploratory post-hoc arm at $\delta{=}4.0$, registered in the protocol before the run, in App.~\ref{app:officialkgw_delta4} (not part of the pre-registered verdict).
+
+\paragraph{What the official KGW sanity failure means for the comparison.} The official arm is measured on $7$B same-text rewrites and fails its pre-registered clean sanity bar ($0.060<0.80$) on the short, repetitive template ($170$ unique scored $4$-grams per document on average; $612/800$ sentence pairs byte-identical to the null at $\delta{=}2.0$), so its low clean TPR is a property of the template's low spike entropy, not evidence that the official implementation fails under translation in general; its Wikipedia arm ($0.980$ clean $\to0.020$ translated, App.~\ref{app:officialkgw_natural}) passes the bar and confirms collapse on high-entropy text. Every other baseline row is our own re-implementation; the comparison therefore supports the mechanism contrast (typed predicate vs.\ metric proximity) but not a head-to-head superiority claim.
+
+\paragraph{Official SemStamp remains not evaluated.}
+\texttt{abehou/\allowbreak SemStamp} at \texttt{97db73d} pins \texttt{torch==\allowbreak 2.3.0} (PyPI wheels exist only for Python 3.8--3.12; the Kaggle image runs Python 3.13.16 with torch 2.11.0+cu130 and transformers 5.20.2) and \texttt{transformers==\allowbreak 4.35.2}/\texttt{tokenizers==\allowbreak 0.15.2}/\texttt{sentence-\allowbreak transformers==\allowbreak 3.0.1}, needs the \texttt{semstamp-\allowbreak data} submodule and the fine-tuned embedder and generator (\texttt{AbeHou/\allowbreak SemStamp-\allowbreak c4-sbert}, \texttt{AbeHou/\allowbreak opt-1.3b-\allowbreak semstamp}), and its sampling protocol is a $195$--$205$-token continuation with sentence-level LSH rejection sampling and GPU-RNG coupling between generation and detection; the MarkLLM fallback (\texttt{THU-BPM/\allowbreak MarkLLM} GitHub main \texttt{SEMSTAMP.json}: \texttt{max\_\allowbreak new\_\allowbreak tokens} $205$, \texttt{min\_\allowbreak new\_\allowbreak tokens} $195$, embedder \texttt{AbeHou/\allowbreak SemStamp-\allowbreak c4-sbert}) imposes the same continuation protocol, and the PyPI wheel \texttt{markllm 0.1.5} does not ship SemStamp. Applying it to the paper's one-sentence rewrite protocol (mean $17$ words) would replace the protocol rather than test it; the SemStamp-style re-implementation therefore keeps its same-stack scope (App.~\ref{app:baselinefidelity}). In a later attempt (W6-B) the isolated environment could not be built on the Kaggle image (no conda), so the system remains unexecuted (App.~\ref{app:semstamp_blocked}).
+
+\begin{table*}[t]
+\centering
+\caption{Official KGW reference implementation on the same-text protocol (Qwen2.5-7B-Instruct, $2\times$T4; pre-registered same-text experiment, \texttt{paper/\allowbreak results/\allowbreak same\_\allowbreak text\_\allowbreak official\_\allowbreak kgw/}). Official \texttt{jwkirchenbauer/\allowbreak lm-watermarking} at \texttt{8292251}: $\gamma{=}0.25$, $\delta{=}2.0$, \texttt{selfhash} ($h{=}4$), \texttt{ignore\_\allowbreak repeated\_\allowbreak ngrams=\allowbreak True}, \texttt{normalizers=[]}. Document-level official detector $z$-score on the $16$ joined sentences; threshold at matched $1\%$ FPR on the $50$ unwatermarked documents of the same generator and condition (order statistic; the $1\%$ cut is the maximum null $z$). Per condition: mean $z$ (positive / null), TPR@$1\%$ [Wilson $95\%$ CI], joint bootstrap $95\%$ CI, TPR@$5\%$, ROC-AUC, and fraction with $z>4$ (positive / null; the official demo's fixed threshold). Pre-registered H2A-a requires clean TPR@$1\%$ $\ge0.80$ (sanity) and mean translation TPR@$1\%$ $\le0.20$: measured clean $0.060$, mean translation $0.016$, verdict \textsc{sanity\_fail\_clean\_below\_0.80}.}
+\label{tab:officialkgw}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}lcccccc@{}}
+\toprule
+Condition & $z$ mean (pos / null) & TPR@$1\%$ [95\% CI] & joint 95\% CI & TPR@$5\%$ & AUC & $z{>}4$ (pos / null) \\
+\midrule
+clean & 0.683 / 0.236 & 0.060 [0.021,0.162] & [0.000,0.360] & 0.260 & 0.707 & 0.000 / 0.000 \\
+KO & $-1.334$ / $-1.233$ & 0.000 [0.000,0.071] & [0.000,0.000] & 0.000 & 0.469 & 0.000 / 0.000 \\
+AR & $-1.276$ / $-1.329$ & 0.060 [0.021,0.162] & [0.000,0.140] & 0.060 & 0.520 & 0.000 / 0.000 \\
+DE & 0.406 / 0.359 & 0.020 [0.004,0.105] & [0.000,0.180] & 0.080 & 0.525 & 0.000 / 0.000 \\
+ZH & $-0.134$ / $-0.241$ & 0.000 [0.000,0.071] & [0.000,0.100] & 0.040 & 0.542 & 0.000 / 0.000 \\
+HI & $-0.479$ / $-0.441$ & 0.000 [0.000,0.071] & [0.000,0.020] & 0.000 & 0.475 & 0.000 / 0.000 \\
+\midrule
+Mean translation & $-0.563$ / $-0.577$ & 0.016 & --- & 0.036 & 0.506 & 0.000 / 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Exploratory Post-Hoc Official KGW Arm at $\delta{=}4.0$}
+\label{app:officialkgw_delta4}
+Because the pre-registered arm did not meet its clean-text sanity bar, we report one exploratory, post-hoc arm, registered in the protocol before this run, that changes only $\delta$ ($2.0\to4.0$), motivated by the official README's note that overconfident instruction-tuned models may need a larger $\delta$. Everything else is identical (official commit \texttt{8292251}, $\gamma{=}0.25$, \texttt{selfhash}, \texttt{ignore\_\allowbreak repeated\_\allowbreak ngrams=\allowbreak True}, same $50\times16$ sources, prompt, sampling, seed; a fresh \texttt{none} arm regenerated with the same seeding reproduces the primary null exactly: $800/800$ sentence texts and $50/50$ null $z$ per condition). Results are in \texttt{paper/\allowbreak results/\allowbreak same\_\allowbreak text\_\allowbreak official\_\allowbreak kgw\_\allowbreak delta4/}; Table~\ref{tab:officialkgw_delta4} reports them, and they are exploratory only: the pre-registered verdict of App.~\ref{app:officialkgw} is unchanged.
+
+The arm does not reach the sanity bar either: clean TPR@$1\%$ $0.140$ $[0.070,0.262]$ (AUC $0.757$, TPR@$5\%$ $0.360$, mean $z$ $0.870$ vs.\ $0.236$ null, max $z$ $3.03$, no document above $z{=}4.0$), and the translation conditions remain at chance (mean TPR@$1\%$ $0.032$, max $0.080$; AUC $0.404$--$0.535$; $z>4$ $0/50$). The gain over $\delta{=}2.0$ is small: mean $z$ $0.683\to0.870$, clean TPR@$1\%$ $0.060\to0.140$, clean green fraction $0.273\to0.279$, and $486$ vs.\ $612$ of $800$ pairs are still byte-identical to the null arm. A synthetic diagnostic of the same processor object (\texttt{code/\allowbreak scripts/\allowbreak diag\_\allowbreak selfhash\_\allowbreak delta.py}; $V{=}2000$, $300$ steps, $T{=}0.7$) confirms the bias is active: on flat logits the green fraction is $0.232$ ($\delta{=}0$), $0.626$ ($\delta{=}2.0$) and $0.963$ ($\delta{=}4.0$), and with one dominant logit ($+10$) it stays at $0.266$/$0.313$---the weak clean signal is the low spike entropy of these short templated rewrites (the README states watermark strength is proportional to spike entropy and $\exp(\delta)$), not an inactive processor. Both official arms therefore leave post-translation detection at the calibrated chance level; no setting tested here produces a strong clean-text watermark on this protocol.
+
+\begin{table*}[t]
+\centering
+\caption{Exploratory post-hoc official KGW arm at $\delta{=}4.0$ (\texttt{paper/\allowbreak results/\allowbreak same\_\allowbreak text\_\allowbreak official\_\allowbreak kgw\_\allowbreak delta4/}). Same protocol, official commit and detector as Table~\ref{tab:officialkgw}, only $\delta$ changed ($2.0\to4.0$): $\gamma{=}0.25$, \texttt{selfhash} ($h{=}4$), \texttt{ignore\_\allowbreak repeated\_\allowbreak ngrams=\allowbreak True}, \texttt{normalizers=[]}; the $50$ unwatermarked null documents reproduce the primary null exactly. Report format as in Table~\ref{tab:officialkgw}. Exploratory only: not the pre-registered endpoint; the clean sanity bar ($\ge0.80$) is again not met (clean $0.140$) and the mean translation TPR@$1\%$ is $0.032$.}
+\label{tab:officialkgw_delta4}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}lcccccc@{}}
+\toprule
+Condition & $z$ mean (pos / null) & TPR@$1\%$ [95\% CI] & joint 95\% CI & TPR@$5\%$ & AUC & $z{>}4$ (pos / null) \\
+\midrule
+clean & 0.870 / 0.236 & 0.140 [0.070,0.262] & [0.060,0.460] & 0.360 & 0.757 & 0.000 / 0.000 \\
+KO & $-1.473$ / $-1.233$ & 0.000 [0.000,0.071] & [0.000,0.000] & 0.000 & 0.404 & 0.000 / 0.000 \\
+AR & $-1.236$ / $-1.329$ & 0.080 [0.032,0.188] & [0.000,0.160] & 0.080 & 0.530 & 0.000 / 0.000 \\
+DE & 0.391 / 0.359 & 0.020 [0.004,0.105] & [0.000,0.140] & 0.060 & 0.523 & 0.000 / 0.000 \\
+ZH & $-0.170$ / $-0.241$ & 0.000 [0.000,0.071] & [0.000,0.040] & 0.020 & 0.535 & 0.000 / 0.000 \\
+HI & $-0.509$ / $-0.441$ & 0.060 [0.021,0.162] & [0.000,0.120] & 0.060 & 0.471 & 0.000 / 0.000 \\
+\midrule
+Mean translation & $-0.599$ / $-0.577$ & 0.032 & --- & 0.044 & 0.493 & 0.000 / 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+\subsection{Official KGW on High-Entropy Natural Documents (W6-A)}
+\label{app:officialkgw_natural}
+The templated same-text arm (App.~\ref{app:officialkgw}) misses its own clean-text sanity bar because the short, repetitive rewrites have low spike entropy ($612/800$ sentence pairs are byte-identical to the null arm). To test the official implementation on text where a token watermark can work, we ran the same official KGW (commit \texttt{8292251}, $\gamma{=}0.25$, $\delta{=}2.0$, \texttt{selfhash} ($h{=}4$), \texttt{ignore\_repeated\_ngrams=True}, \texttt{normalizers=[]}) on $50$ high-entropy Wikipedia documents (RD001--RD050, the first $50$ of a pre-registered $120$-document corpus; $500$ sentences, CC BY-SA 4.0), with continuations written by \texttt{Qwen/Qwen2.5-7B-Instruct} (temperature $0.7$, up to $256$ new tokens; mean $122.9$ words watermarked, $119.6$ unwatermarked) and translated by NLLB-200-distilled-600M into ko, ar, de, zh and hi. The design is the pre-registered ladder (locked before the run): arm A ($\delta{=}2.0$, $T{=}0.7$) is the confirmatory arm when its clean document TPR@$1\%$ passes the $\ge0.80$ sanity bar; the criterion is clean TPR@$1\%\ge0.80$ and mean translation TPR@$1\%\le0.20$. Thresholds are the order statistics of the $50$ unwatermarked null documents of the same condition. Results are in \texttt{paper/results/w6\_kgw\_natural/} (\texttt{eval\_official\_kgw\_natural.py}); Table~\ref{tab:officialkgw_natural} reports all six conditions.
+
+\paragraph{Verdict (\textsc{pass\_\allowbreak translation\_\allowbreak collapse\_\allowbreak reproduced}).}
+On these natural documents the official KGW reaches clean document TPR@$1\%$ $0.980$ [Wilson $0.895,0.997$], TPR@$5\%$ $1.000$, AUC $0.999$, mean $z$ $4.176$ vs.\ $-0.783$ null, and $0/50$ documents identical to the null arm; the translation conditions fall to TPR@$1\%$ $0.040$ (ko), $0.000$ (ar), $0.020$ (de, zh, hi), mean $0.020$ (AUC $0.450$--$0.561$). The pre-registered bar is met and the translation collapse is reproduced: the ladder stopped at arm A, so arms B ($\delta{=}4.0$, $T{=}0.7$) and C ($\delta{=}2.0$, $T{=}1.0$) were not run. This is a baseline arm on Wikipedia text, not a head-to-head with Truthprint; the official KGW is keyless and outside our threat model.
+
+\paragraph{Protocol details.}
+The corpus is the committed $50$-document slice (RD001--RD050) of a pre-registered $120$-document English Wikipedia set (CC BY-SA 4.0); each document is prompted by its title and first three sentences and the model writes about $200$ words of continuation (at most $256$ new tokens; mean $122.9$ words watermarked, $119.6$ unwatermarked, a realistic paragraph length). The null arm uses the same generator, prompts, seeding and decoding; the $50$ null documents per condition set the thresholds. A document is watermarked if its continuation was generated with the official processor; each continuation is then translated sentence by sentence (batch $16$, max length $160$) by NLLB-200-distilled-600M into the five languages and scored as one document. Because the pre-registered ladder runs arm A first and stops at the first arm that clears the clean sanity bar, arms B ($\delta{=}4.0$) and C ($\delta{=}2.0$, $T{=}1.0$) were not executed and are not reported. The run cost \$0 on a free Kaggle T4$\times2$ session; v1 stopped on a scoring bug before writing results, v2 fixed one line and completed (\texttt{DEVIATIONS.md}).
+
+\begin{table*}[t]
+\centering
+\caption{Official KGW on high-entropy natural documents (W6-A arm A; $50$ Wikipedia documents RD001--RD050, $500$ sentences; \texttt{Qwen2.5-7B-Instruct} continuations, temperature $0.7$, up to $256$ new tokens; NLLB-200-distilled-600M translation). Official \texttt{jwkirchenbauer/\allowbreak lm-watermarking} at \texttt{8292251}: $\gamma{=}0.25$, $\delta{=}2.0$, \texttt{selfhash} ($h{=}4$), \texttt{ignore\_repeated\_ngrams=True}, \texttt{normalizers=[]}. Document-level official $z$-score; threshold at matched $1\%$ FPR on the $50$ unwatermarked documents of the same condition (order statistic; the $1\%$ cut is the maximum null $z$). Per condition: mean $z$ (positive / null), TPR@$1\%$ [Wilson $95\%$ CI], joint bootstrap $95\%$ CI, TPR@$5\%$, ROC-AUC, and fraction with $z>4$ (positive / null). Pre-registered criterion: clean TPR@$1\%\ge0.80$ and mean translation TPR@$1\%\le0.20$; measured clean $0.980$, mean translation $0.020$, verdict \textsc{pass\_translation\_collapse\_reproduced}.}
+\label{tab:officialkgw_natural}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{}lcccccc@{}}
+\toprule
+Condition & $z$ mean (pos / null) & TPR@$1\%$ [95\% CI] & joint 95\% CI & TPR@$5\%$ & AUC & $z{>}4$ (pos / null) \\
+\midrule
+clean & 4.176 / $-0.783$ & 0.980 [0.895,0.997] & [0.940,1.000] & 1.000 & 0.999 & 0.560 / 0.000 \\
+KO & 0.599 / 0.381 & 0.040 [0.011,0.135] & [0.000,0.140] & 0.100 & 0.561 & 0.000 / 0.000 \\
+AR & $-0.566$ / $-0.566$ & 0.000 [0.000,0.071] & [0.000,0.000] & 0.000 & 0.513 & 0.000 / 0.000 \\
+DE & $-0.139$ / $-0.250$ & 0.020 [0.004,0.105] & [0.000,0.100] & 0.040 & 0.511 & 0.000 / 0.000 \\
+ZH & $-0.110$ / $-0.061$ & 0.020 [0.004,0.105] & [0.000,0.060] & 0.020 & 0.487 & 0.000 / 0.000 \\
+HI & $-1.391$ / $-1.238$ & 0.020 [0.004,0.105] & [0.000,0.100] & 0.040 & 0.450 & 0.000 / 0.000 \\
+\midrule
+Mean translation & --- & 0.020 & --- & --- & --- & 0.000 / 0.000 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Official SemStamp Attempt: Environment Blocked (W6-B)}
+\label{app:semstamp_blocked}
+The pre-registered SemStamp protocol (W6-B) builds an isolated Python $3.11$ environment with \texttt{torch==2.3.0} (cu121), \texttt{transformers==4.35.2} and \texttt{sentence-transformers==3.0.1} from \texttt{abehou/SemStamp} at \texttt{97db73d}, because the Kaggle image runs Python $3.13$ with \texttt{torch 2.11.0+cu130} and \texttt{transformers 5.20.2}. In the Kaggle image \texttt{conda} is not available (\texttt{semstamp\_env\_build.json} in \texttt{paper/results/w6\_kgw\_natural/}: \texttt{ENVIRONMENT\_BLOCKED}, ``conda not found in the Kaggle image''), so the isolated environment, its smoke test and the SemStamp run did not execute. Official SemStamp therefore remains untested, and we did not substitute our SemStamp-style re-implementation (App.~\ref{app:baselinefidelity}) for the official system.
+
+\paragraph{What was attempted.}
+The protocol fixed the isolated environment (Python $3.11$; \texttt{torch==2.3.0} from the cu121 index; \texttt{transformers==4.35.2}, \texttt{tokenizers==0.15.2}, \texttt{sentence-transformers==3.0.1}, \texttt{accelerate==0.30.1}) and a smoke test (official module import, the \texttt{AbeHou/SemStamp-c4-sbert} LSH model, the \texttt{AbeHou/opt-1.3b-semstamp} tokenizer and model, and one $195$--$205$-token rejection-sampled continuation on one Wikipedia prompt) to run only if the smoke test returned OK. On the Kaggle image conda is absent, so the conda-based environment could not be created, the smoke test was skipped and no SemStamp generation or detection was run; the main Python $3.13$/torch $2.11$ image is incompatible with the pinned \texttt{torch==2.3.0} wheels.

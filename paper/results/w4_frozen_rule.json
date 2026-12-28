@@ -1,0 +1,637 @@
+{
+ "config": {
+  "run": "paper/results/w4_kaggle_gpu (doc ids D0000--D0049)",
+  "n_docs": 50,
+  "n_sentences": 800,
+  "n_translations": 4800,
+  "thresholds": [
+   0.375,
+   0.4375,
+   0.5,
+   0.5625,
+   0.625
+  ],
+  "conditions": [
+   "rt",
+   "ko",
+   "hi",
+   "zh",
+   "ar",
+   "de"
+  ],
+  "rule": "admissible iff L_max(C) <= 1 bit on dev and analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair; objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: 5 contracts x 6/16..10/16",
+  "caveat": "W4 is an independent draw of the same synthetic template generator, not a new domain; the W4 run (2026-12-19) predates the rule commit (2026-12-24) and the primary corpus predates it (2026-11-02), so this is a frozen-rule forward application, not a pre-registration."
+ },
+ "contracts": {
+  "cat4": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "distinct": 48,
+   "H2_bits": 5.481364,
+   "collision_prob": 0.021161,
+   "empirical_collision_prob": 0.022384
+  },
+  "cat6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "modality",
+    "causation"
+   ],
+   "distinct": 360,
+   "H2_bits": 8.139236,
+   "collision_prob": 0.0023,
+   "empirical_collision_prob": 0.003547
+  },
+  "core6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "predicate",
+    "agent"
+   ],
+   "distinct": 191,
+   "H2_bits": 7.289122,
+   "collision_prob": 0.00515,
+   "empirical_collision_prob": 0.006394
+  },
+  "robust7": {
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "distinct": 436,
+   "H2_bits": 8.392895,
+   "collision_prob": 0.001727,
+   "empirical_collision_prob": 0.002975
+  },
+  "full9": {
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution",
+    "causation"
+   ],
+   "distinct": 748,
+   "H2_bits": 9.454822,
+   "collision_prob": 0.000175,
+   "empirical_collision_prob": 0.001425
+  }
+ },
+ "w4_stats": {
+  "cat4": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "sentence_tpr": {
+    "rt": 0.965,
+    "ko": 0.945,
+    "hi": 0.9975,
+    "zh": 0.82,
+    "ar": 0.69625,
+    "de": 0.99375
+   },
+   "mean_sentence_tpr": 0.902917,
+   "loss_mean": 0.147335,
+   "loss_max": 0.522323,
+   "H2_bits": 5.481364,
+   "collision_prob": 0.021161,
+   "doc_null_bound_by_threshold": {
+    "0.375": 5.989436241715269e-07,
+    "0.4375": 1.837459901155864e-08,
+    "0.5": 4.4458005676431474e-10,
+    "0.5625": 8.50806005526132e-12,
+    "0.625": 1.2831890941522613e-13
+   },
+   "doc_attribution": {
+    "0.375": {
+     "pooled": 1.0,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 1.0,
+      "de": 1.0
+     }
+    },
+    "0.4375": {
+     "pooled": 1.0,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 1.0,
+      "de": 1.0
+     }
+    },
+    "0.5": {
+     "pooled": 0.993333,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 0.96,
+      "de": 1.0
+     }
+    },
+    "0.5625": {
+     "pooled": 0.99,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 0.94,
+      "de": 1.0
+     }
+    },
+    "0.625": {
+     "pooled": 0.98,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 0.88,
+      "de": 1.0
+     }
+    }
+   }
+  },
+  "cat6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "modality",
+    "causation"
+   ],
+   "sentence_tpr": {
+    "rt": 0.775,
+    "ko": 0.8275,
+    "hi": 0.9925,
+    "zh": 0.68875,
+    "ar": 0.6825,
+    "de": 0.83375
+   },
+   "mean_sentence_tpr": 0.8,
+   "loss_mean": 0.321928,
+   "loss_max": 0.551099,
+   "H2_bits": 8.139236,
+   "collision_prob": 0.0023,
+   "doc_null_bound_by_threshold": {
+    "0.375": 1.1623118806507733e-12,
+    "0.4375": 3.825146809336289e-15,
+    "0.5": 9.914979604309172e-18,
+    "0.5625": 2.0308502001623848e-20,
+    "0.625": 3.27603833774319e-23
+   },
+   "doc_attribution": {
+    "0.375": {
+     "pooled": 1.0,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 1.0,
+      "de": 1.0
+     }
+    },
+    "0.4375": {
+     "pooled": 1.0,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 1.0,
+      "ar": 1.0,
+      "de": 1.0
+     }
+    },
+    "0.5": {
+     "pooled": 0.986667,
+     "per_condition": {
+      "rt": 0.98,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.98,
+      "ar": 0.96,
+      "de": 1.0
+     }
+    },
+    "0.5625": {
+     "pooled": 0.976667,
+     "per_condition": {
+      "rt": 0.98,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.94,
+      "ar": 0.94,
+      "de": 1.0
+     }
+    },
+    "0.625": {
+     "pooled": 0.92,
+     "per_condition": {
+      "rt": 0.9,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.76,
+      "ar": 0.86,
+      "de": 1.0
+     }
+    }
+   }
+  },
+  "core6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "predicate",
+    "agent"
+   ],
+   "sentence_tpr": {
+    "rt": 0.79125,
+    "ko": 0.7475,
+    "hi": 0.955,
+    "zh": 0.615,
+    "ar": 0.54125,
+    "de": 0.82625
+   },
+   "mean_sentence_tpr": 0.746042,
+   "loss_mean": 0.422672,
+   "loss_max": 0.885633,
+   "H2_bits": 7.289122,
+   "collision_prob": 0.00515,
+   "doc_null_bound_by_threshold": {
+    "0.375": 1.4294275212237562e-10,
+    "0.4375": 1.0554282091803657e-12,
+    "0.5": 6.1390109686147754e-15,
+    "0.5625": 2.822083242907175e-17,
+    "0.625": 1.0218081849007591e-19
+   },
+   "doc_attribution": {
+    "0.375": {
+     "pooled": 0.986667,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.98,
+      "ar": 0.94,
+      "de": 1.0
+     }
+    },
+    "0.4375": {
+     "pooled": 0.973333,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.96,
+      "ar": 0.88,
+      "de": 1.0
+     }
+    },
+    "0.5": {
+     "pooled": 0.923333,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.88,
+      "ar": 0.66,
+      "de": 1.0
+     }
+    },
+    "0.5625": {
+     "pooled": 0.88,
+     "per_condition": {
+      "rt": 1.0,
+      "ko": 0.98,
+      "hi": 1.0,
+      "zh": 0.76,
+      "ar": 0.54,
+      "de": 1.0
+     }
+    },
+    "0.625": {
+     "pooled": 0.8,
+     "per_condition": {
+      "rt": 0.98,
+      "ko": 0.92,
+      "hi": 1.0,
+      "zh": 0.58,
+      "ar": 0.32,
+      "de": 1.0
+     }
+    }
+   }
+  },
+  "robust7": {
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "sentence_tpr": {
+    "rt": 0.64,
+    "ko": 0.64,
+    "hi": 0.95375,
+    "zh": 0.53125,
+    "ar": 0.53625,
+    "de": 0.6975
+   },
+   "mean_sentence_tpr": 0.666458,
+   "loss_mean": 0.585413,
+   "loss_max": 0.912537,
+   "H2_bits": 8.392895,
+   "collision_prob": 0.001727,
+   "doc_null_bound_by_threshold": {
+    "0.375": 2.0933689253617606e-13,
+    "0.4375": 5.170855935141881e-16,
+    "0.5": 1.0059594008927958e-18,
+    "0.5625": 1.5464253771637233e-21,
+    "0.625": 1.8722071069322582e-24
+   },
+   "doc_attribution": {
+    "0.375": {
+     "pooled": 0.973333,
+     "per_condition": {
+      "rt": 0.98,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.92,
+      "ar": 0.94,
+      "de": 1.0
+     }
+    },
+    "0.4375": {
+     "pooled": 0.943333,
+     "per_condition": {
+      "rt": 0.96,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.82,
+      "ar": 0.88,
+      "de": 1.0
+     }
+    },
+    "0.5": {
+     "pooled": 0.876667,
+     "per_condition": {
+      "rt": 0.96,
+      "ko": 0.96,
+      "hi": 1.0,
+      "zh": 0.7,
+      "ar": 0.66,
+      "de": 0.98
+     }
+    },
+    "0.5625": {
+     "pooled": 0.763333,
+     "per_condition": {
+      "rt": 0.84,
+      "ko": 0.84,
+      "hi": 1.0,
+      "zh": 0.52,
+      "ar": 0.5,
+      "de": 0.88
+     }
+    },
+    "0.625": {
+     "pooled": 0.63,
+     "per_condition": {
+      "rt": 0.68,
+      "ko": 0.7,
+      "hi": 1.0,
+      "zh": 0.34,
+      "ar": 0.32,
+      "de": 0.74
+     }
+    }
+   }
+  },
+  "full9": {
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution",
+    "causation"
+   ],
+   "sentence_tpr": {
+    "rt": 0.52625,
+    "ko": 0.6175,
+    "hi": 0.78875,
+    "zh": 0.46125,
+    "ar": 0.2175,
+    "de": 0.69375
+   },
+   "mean_sentence_tpr": 0.550833,
+   "loss_mean": 0.860312,
+   "loss_max": 2.200913,
+   "H2_bits": 9.454822,
+   "collision_prob": 0.000175,
+   "doc_null_bound_by_threshold": {
+    "0.375": 2.2967003710424117e-19,
+    "0.4375": 5.742458381764341e-23,
+    "0.5": 1.1306991446698872e-26,
+    "0.5625": 1.7591173672852068e-30,
+    "0.625": 2.155240514874886e-34
+   },
+   "doc_attribution": {
+    "0.375": {
+     "pooled": 0.816667,
+     "per_condition": {
+      "rt": 0.94,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.84,
+      "ar": 0.12,
+      "de": 1.0
+     }
+    },
+    "0.4375": {
+     "pooled": 0.766667,
+     "per_condition": {
+      "rt": 0.84,
+      "ko": 1.0,
+      "hi": 1.0,
+      "zh": 0.7,
+      "ar": 0.06,
+      "de": 1.0
+     }
+    },
+    "0.5": {
+     "pooled": 0.676667,
+     "per_condition": {
+      "rt": 0.72,
+      "ko": 0.88,
+      "hi": 1.0,
+      "zh": 0.46,
+      "ar": 0.02,
+      "de": 0.98
+     }
+    },
+    "0.5625": {
+     "pooled": 0.573333,
+     "per_condition": {
+      "rt": 0.48,
+      "ko": 0.82,
+      "hi": 1.0,
+      "zh": 0.26,
+      "ar": 0.0,
+      "de": 0.88
+     }
+    },
+    "0.625": {
+     "pooled": 0.456667,
+     "per_condition": {
+      "rt": 0.28,
+      "ko": 0.66,
+      "hi": 0.92,
+      "zh": 0.16,
+      "ar": 0.0,
+      "de": 0.72
+     }
+    }
+   }
+  }
+ },
+ "selection_on_w4": {
+  "contract": "cat6",
+  "threshold": 0.4375,
+  "dev_doc_attribution": 1.0,
+  "dev_loss_max": 0.551099,
+  "H2_bits": 8.139236,
+  "doc_null_bound": 3.825146809336289e-15,
+  "w4_doc_attribution": {
+   "hits": 300,
+   "n": 300,
+   "pooled": 1.0,
+   "per_condition": {
+    "rt": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ko": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ar": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "de": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "frozen_primary_rule": {
+  "contract": "cat4",
+  "threshold": 0.5,
+  "w4_doc_attribution": {
+   "hits": 298,
+   "n": 300,
+   "pooled": 0.993333,
+   "per_condition": {
+    "rt": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ko": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ar": {
+     "hits": 48,
+     "n": 50,
+     "rate": 0.96
+    },
+    "de": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    }
+   }
+  },
+  "w4_sentence_tpr": {
+   "rt": 0.965,
+   "ko": 0.945,
+   "hi": 0.9975,
+   "zh": 0.82,
+   "ar": 0.69625,
+   "de": 0.99375
+  }
+ },
+ "verification": {
+  "reference": "paper/results/corpus_reconciliation.json secondary_w4 (8/16)",
+  "max_abs_diff_doc_attribution_8_16": 0.0,
+  "matches": true
+ }
+}

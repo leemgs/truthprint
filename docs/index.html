@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truthprint — AI-text provenance watermarking that survives translation and paraphrasing</title>
+<meta name="description" content="Truthprint: AI-generated text provenance watermarking carved into meaning, not tokens. Explains the invariant contract and authenticated (MAC) provenance marking.">
+<style>
+  :root{
+    --navy:#0f4c81; --teal:#12a48b; --ink:#243342; --muted:#5b6b78;
+    --bg:#ffffff; --soft:#f4f8fa; --line:#e3ebf0; --lock:#fdf1f0; --free:#eefaf6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.7}
+  a{color:var(--navy)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:linear-gradient(135deg,#0f4c81 0%,#0d6a86 55%,#12a48b 100%);
+              color:#fff;padding:64px 0 56px;text-align:center}
+  .hero img{width:min(480px,88%);background:#fff;border-radius:14px;padding:14px 20px}
+  .hero h1{font-size:1.9rem;margin-top:26px;font-weight:800}
+  .hero p.tag{margin-top:12px;font-size:1.08rem;opacity:.94}
+  .hero .btns{margin-top:26px}
+  .hero .btns a{display:inline-block;margin:6px 8px;padding:11px 22px;border-radius:999px;
+                text-decoration:none;font-weight:700}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.75);color:#fff}
+
+  nav.toc{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+          border-bottom:1px solid var(--line);z-index:10;overflow:hidden}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;
+                width:100%;max-width:none;margin:0;padding:7px 16px}
+  nav.toc a{text-decoration:none;color:var(--muted);font-size:.84rem;padding:4px 9px;
+            border-radius:8px;white-space:nowrap}
+  nav.toc a:hover{background:var(--soft);color:var(--navy)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:nth-of-type(even){background:var(--soft)}
+  h2{font-size:1.5rem;color:var(--navy);margin-bottom:8px}
+  h2 .no{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;
+         font-size:1rem;padding:2px 11px;margin-right:10px;vertical-align:3px}
+  .lead{color:var(--muted);margin-bottom:26px}
+  h3{font-size:1.08rem;color:var(--navy);margin-bottom:6px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+        box-shadow:0 1px 3px rgba(15,76,129,.06)}
+  .card .k{font-size:.8rem;font-weight:800;color:var(--teal);letter-spacing:.06em;margin-bottom:6px}
+  .card p{font-size:.95rem;color:var(--ink)}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.twocol{grid-template-columns:1fr}}
+  .panel{border-radius:14px;padding:22px 24px;border:1px solid var(--line)}
+  .panel.lock{background:var(--lock);border-color:#f2d9d6}
+  .panel.free{background:var(--free);border-color:#cdeee4}
+  .panel h3 .badge{font-size:.75rem;border-radius:6px;padding:2px 8px;color:#fff;margin-left:8px;vertical-align:2px}
+  .lock .badge{background:#c0564a}
+  .free .badge{background:var(--teal)}
+  .panel ul{margin:10px 0 0 20px;font-size:.95rem}
+  .panel li{margin:4px 0}
+
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+  .step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:12px;
+        padding:14px;text-align:center;font-size:.88rem;position:relative}
+  .step b{display:block;color:var(--navy);margin-bottom:4px}
+  .step .n{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;
+           background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;margin-bottom:8px}
+  .flow.detect .step .n{background:var(--teal)}
+  .arrow{align-self:center;color:var(--muted);font-weight:700}
+
+  .callout{background:#fff;border-left:5px solid var(--teal);border-radius:0 12px 12px 0;
+           padding:16px 20px;margin-top:18px;font-size:.97rem;border-top:1px solid var(--line);
+           border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .callout b{color:var(--navy)}
+
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:.93rem}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.ok{color:var(--teal);font-weight:700}
+
+  .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .chart .bars{display:flex;align-items:flex-end;gap:4%;height:180px;padding:0 4px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bar i{display:block;width:100%;background:linear-gradient(180deg,var(--teal),#0d8672);
+         border-radius:6px 6px 0 0;min-height:2px}
+  .bar.cliff i{background:linear-gradient(180deg,#e0897e,#c0564a)}
+  .bar b{font-size:.8rem;color:var(--ink);margin-bottom:4px}
+  .bar span{font-size:.78rem;color:var(--muted);margin-top:6px}
+  .chart .cap{font-size:.85rem;color:var(--muted);margin-top:14px;text-align:center}
+
+  .term{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;
+        font-size:.9rem;color:var(--muted);margin-top:20px}
+  .term b{color:var(--navy)}
+
+  pre.shell{background:#132433;color:#d7e7e2;border-radius:12px;padding:18px 20px;
+            overflow-x:auto;font-size:.88rem;line-height:1.6;margin-top:16px}
+  pre.shell .p{color:#7fd4c1}
+  pre.shell .ok{color:#8be09f}
+
+  ol.roadmap{margin:12px 0 0 22px;font-size:.96rem}
+  ol.roadmap li{margin:6px 0}
+
+  footer{background:#132433;color:#b9c8d4;padding:40px 0;text-align:center;font-size:.9rem}
+  footer a{color:#8fd8c6}
+  .quote{font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="truthprint-logo.svg" alt="Truthprint logo">
+    <h1>AI-generated text provenance watermarking<br>that cannot be erased by translation or rewriting</h1>
+    <p class="tag">A provenance watermark carved into <b>meaning</b>, not tokens —
+       a meaning-invariant contract plus authenticated (MAC) provenance marking</p>
+    <div class="btns">
+      <a class="btn-light" href="https://github.com/leemgs/truthprint">GitHub repository</a>
+      <a class="btn-ghost" href="https://github.com/leemgs/truthprint/blob/main/paper/main.pdf">View paper PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#glance">At a glance</a>
+  <a href="#why">Why it matters</a>
+  <a href="#idea">Core idea</a>
+  <a href="#how">How it works</a>
+  <a href="#robust">Why it is robust</a>
+  <a href="#formal">Formal guarantees</a>
+  <a href="#impl">Implementation and verification</a>
+  <a href="#compare">Comparison with prior methods</a>
+  <a href="#deploy">Practical deployment</a>
+  <a href="#limits">Limitations and roadmap</a>
+</div></nav>
+
+<section id="glance">
+  <div class="wrap">
+    <h2><span class="no">★</span>Truthprint at a Glance</h2>
+    <p class="lead">The infographic below summarizes Truthprint's core —
+      it separates <b>meaning that must never change (invariant elements)</b> from
+      <b>expression that may change (choices)</b>, embeds a secret payload only in the
+      expression choices, and detects and authenticates provenance even after translation
+      or paraphrasing. (Click to view at full size.)</p>
+    <p style="text-align:center">
+      <a href="truthprint-overview-ko.webp" target="_blank" rel="noopener">
+        <img src="truthprint-overview-ko.webp" alt="Truthprint one-page infographic — problem, core idea (invariant elements vs. expression variables), workflow (generation, transformation, detection), guarantees, and scope"
+             style="max-width:min(760px,100%);border-radius:14px;border:1px solid var(--line);
+                    box-shadow:0 4px 18px rgba(15,76,129,.15)">
+      </a>
+    </p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2><span class="no">1</span>Why It Matters</h2>
+    <p class="lead">Marking AI-generated writing is no longer only a research topic — it is a
+      <b>legal obligation and a question of trust</b>.</p>
+    <div class="cards">
+      <div class="card"><div class="k">Regulation</div>
+        <p><b>EU AI Act Article 50</b> requires synthetic outputs (including text) to be marked
+        in a <b>machine-readable, detectable</b> format (effective August 2026).</p></div>
+      <div class="card"><div class="k">Trust and data</div>
+        <p>Retraining models on synthetic text of unknown origin causes <b>model quality to
+        collapse</b> across generations (<i>Nature</i>, 2024).</p></div>
+      <div class="card"><div class="k">Limits of existing technology</div>
+        <p>Token-based watermarks (word choice) lose their signal easily because tokens are
+        replaced wholesale during <b>translation and paraphrasing</b>.</p></div>
+    </div>
+    <div class="callout"><b>Core problem:</b> A mark that machines can read but that is easily erased
+      falls short of the regulation's intent. <b>Robustness to transformation is itself a compliance requirement.</b></div>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <h2><span class="no">2</span>Core Idea — Carve into Meaning, Not Tokens</h2>
+    <p class="lead">Split a sentence's content into two parts: lock the <b>meaning that must never
+      change</b>, and carry the watermark only in the <b>freedom of expression that does not change
+      meaning</b>.</p>
+    <div class="twocol">
+      <div class="panel lock">
+        <h3>Locked <span class="badge">Locked — truth-conditional invariants</span></h3>
+        <ul>
+          <li>Entities · predicates · semantic roles (who did what)</li>
+          <li>Negation · quantification · quantity</li>
+          <li>Temporal order · modality · causation</li>
+          <li>Attribution and citation</li>
+        </ul>
+      </div>
+      <div class="panel free">
+        <h3>Free <span class="badge">Realization — watermark carriers</span></h3>
+        <ul>
+          <li>Voice: active/passive</li>
+          <li>Word order · adverbial phrase position</li>
+          <li>Clause packaging · connective style</li>
+          <li>Lexical expression variation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">The watermark rides only on transformations that do not change meaning, so
+      <b>when translation or paraphrasing alters the expression, the signal survives with the meaning.</b></div>
+    <div class="term"><b>Example:</b> In "The developer fixed the server error yesterday," the
+      <b>fact that the developer fixed the error</b> (agent, predicate, time, positive polarity) is locked;
+      whether to write it in active or passive voice, or put the time phrase at the front or end, is free —
+      each choice becomes a <b>carrier</b> carrying a 0/1 bit under the secret key.</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2><span class="no">3</span>How It Works — Encoding and Detection</h2>
+    <p class="lead">Encoding locks the meaning, then embeds an authenticated payload in expression
+      choices; detection recovers that payload from transformed text and verifies it cryptographically.</p>
+    <h3>Encoding (at text generation)</h3>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><b>Extract invariants</b>Lock the meaning contract</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">2</span><b>Authenticate payload</b>p = m ‖ HMAC (MAC tag)</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">3</span><b>ECC encoding</b>Spread across sentences</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">4</span><b>Keyed carrier realization</b>Validate candidates, output text y</div>
+    </div>
+    <h3>Detection (at verification)</h3>
+    <div class="flow detect">
+      <div class="step"><span class="n">1</span><b>Re-parse</b>Recover invariants I′</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">2</span><b>Recompute digest</b>h<sub>I′</sub></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">3</span><b>Reverse keyed mapping</b>Uncertain → erasure</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">4</span><b>ECC decoding</b>Recover payload p̂</div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">5</span><b>MAC verification</b>Attribute only on pass</div>
+    </div>
+    <div class="callout"><b>The invariant digest h<sub>I</sub> binds the payload.</b>
+      Changing locked meaning (e.g., negation) changes h<sub>I</sub> and fails MAC verification,
+      blocking false attribution and forgery; changing only expression lets the surviving carriers
+      recover the payload unchanged.</div>
+  </div>
+</section>
+
+<section id="robust">
+  <div class="wrap">
+    <h2><span class="no">4</span>Why It Is Robust to Translation and Paraphrasing</h2>
+    <div class="cards">
+      <div class="card"><div class="k">Distribution + error correction (ECC)</div>
+        <p>Because the payload is spread across multiple sentences, even if translation erases
+        some carriers, <b>the surviving carriers recover the whole payload</b>.</p></div>
+      <div class="card"><div class="k">Erasure model</div>
+        <p>Carriers made uncertain by translation are treated as <b>erasures</b>, not wrong values.
+        Errors do not propagate, so recovery stays stable.</p></div>
+      <div class="card"><div class="k">Automatic blocking of meaning tampering</div>
+        <p>When a locked invariant changes, h<sub>I</sub> changes and <b>MAC verification fails</b>.
+        An attack that destroys meaning while stripping only the watermark is not counted as a successful removal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formal">
+  <div class="wrap">
+    <h2><span class="no">5</span>Formal Guarantees — Mathematically Proven Properties</h2>
+    <div class="cards">
+      <div class="card"><div class="k">I. Meaning preservation by construction</div>
+        <p>Watermarking <b>never changes locked meaning</b>. If no valid realization exists, the
+        system records an erasure instead of forcing an awkward sentence.</p></div>
+      <div class="card"><div class="k">II. Unforgeability</div>
+        <p>Forging attribution requires <b>forging the MAC (HMAC-SHA256)</b> — security that reduces
+        to standard cryptographic assumptions (EUF-CMA).</p></div>
+      <div class="card"><div class="k">III. False-positive bound</div>
+        <p>The cryptographic false-positive rate is <b>≤ 2<sup>−τ</sup></b>. At τ=32, checking
+        20,000 independent documents observed <b>0 false positives</b>.</p></div>
+      <div class="card"><div class="k">IV. Recovery cliff (capacity model)</div>
+        <p>Erasures are tolerated up to the code rate and collapse sharply beyond it —
+        which lets us <b>predict the minimum reliable length</b> a document needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="impl">
+  <div class="wrap">
+    <h2><span class="no">6</span>Implementation and Verification — It Really Reproduces</h2>
+    <p class="lead">A reference implementation using only the Python standard library is public, and
+      every number in the paper reproduces with this code. <b>No numbers were manipulated; only
+      what can be verified was measured.</b></p>
+    <div class="twocol">
+      <div>
+        <div class="tblwrap"><table>
+          <tr><th>Check</th><th>Description</th><th>Result</th></tr>
+          <tr><td>P1</td><td>Full payload recovery with 28/96 carriers erased</td><td class="ok">PASS</td></tr>
+          <tr><td>P2</td><td>Attribution rejected when a locked meaning (polarity) is tampered</td><td class="ok">PASS</td></tr>
+          <tr><td>P3</td><td>0 false positives in 20,000 independent documents (τ=32)</td><td class="ok">PASS</td></tr>
+          <tr><td>P4</td><td>Keyed map differs per document — no global rule</td><td class="ok">PASS</td></tr>
+          <tr><td>L1–L3</td><td>Real-sentence round trip: meaning preservation, recovery, tamper detection</td><td class="ok">PASS</td></tr>
+          <tr><td>Tests</td><td>15 unit tests (also act as a reproduction harness)</td><td class="ok">15/15</td></tr>
+        </table></div>
+      </div>
+      <div class="chart">
+        <h3 style="text-align:center">Recovery vs. erasure rate (rate-½ code, 500 trials/point)</h3>
+        <div class="bars">
+          <div class="bar"><b>100%</b><i style="height:100%"></i><span>10%</span></div>
+          <div class="bar"><b>100%</b><i style="height:100%"></i><span>20%</span></div>
+          <div class="bar"><b>100%</b><i style="height:100%"></i><span>30%</span></div>
+          <div class="bar"><b>100%</b><i style="height:100%"></i><span>40%</span></div>
+          <div class="bar cliff"><b>25.8%</b><i style="height:26%"></i><span>50%</span></div>
+          <div class="bar cliff"><b>0%</b><i style="height:2%"></i><span>55%</span></div>
+          <div class="bar cliff"><b>0%</b><i style="height:2%"></i><span>60%</span></div>
+        </div>
+        <p class="cap">100% recovery up to 40% erasure, collapsing near the code-rate limit (50%) —
+          the theory-predicted "recovery cliff" is confirmed by measurement.</p>
+      </div>
+    </div>
+    <pre class="shell"><span class="p">$</span> git clone https://github.com/leemgs/truthprint
+<span class="p">$</span> cd truthprint/code
+<span class="p">$</span> pip install -e ".[dev]"
+<span class="p">$</span> truthprint selftest
+  <span class="ok">SELFTEST: PASS</span>
+<span class="p">$</span> python -m pytest -q
+  <span class="ok">15 passed</span></pre>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2><span class="no">7</span>How It Differs from Existing Approaches</h2>
+    <div class="tblwrap"><table>
+      <tr><th>Family</th><th>Representative methods</th><th>Limitation / Truthprint's difference</th></tr>
+      <tr><td>Token statistics</td><td>SynthID-Text, KGW</td>
+        <td>The signal disappears once token decisions are replaced by translation or paraphrasing.</td></tr>
+      <tr><td>Meaning embeddings</td><td>SIR, SemaMark</td>
+        <td>Embedding similarity cannot state <b>which core facts (negation, quantity, causation, attribution) must be preserved</b>.</td></tr>
+      <tr><td>Structured meaning</td><td>SWAN (AMR)</td>
+        <td>Adopts an existing meaning representation as-is; it is not a watermark-specific mutability contract.</td></tr>
+      <tr><td><b>This work</b></td><td><b>Truthprint</b></td>
+        <td><b>Typed invariant contract + authenticated payload</b> — machines verify "what must be preserved" field by field.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="wrap">
+    <h2><span class="no">8</span>Practicality and Deployment</h2>
+    <div class="cards">
+      <div class="card"><div class="k">Integration</div>
+        <p>Can be attached to an existing generation stack as an <b>inline meaning-realization pass</b>
+        or an <b>asynchronous post-processing service</b> without modifying the sampler.</p></div>
+      <div class="card"><div class="k">Graceful degradation</div>
+        <p>Segments with little expressive freedom (code, quotations, formulas) are treated as erasures,
+        with an optional <b>tiered fallback to token watermarks (such as SynthID)</b>.</p></div>
+      <div class="card"><div class="k">Compliance layer</div>
+        <p>Can serve as the <b>robustness layer</b> for the machine-readable, robust marking
+        required by EU AI Act Article 50.</p></div>
+      <div class="card"><div class="k">Size-independent, bounded latency</div>
+        <p>The cryptographic and coding layers are <b>independent of LLM size</b> and linear in
+        document length — added latency remains bounded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2><span class="no">9</span>Limitations and Future Work</h2>
+    <div class="twocol">
+      <div class="panel lock">
+        <h3>Current limitations</h3>
+        <ul>
+          <li>The linguistic layer is a closed-domain Stage-1 demo (two carriers) — a <b>wide-coverage semantic parser</b> is the key challenge</li>
+          <li>Currently binary carriers — extensible to higher-arity carriers</li>
+          <li>Undetectability is not a goal — the goal is <b>authenticated, transformation-robust attribution</b></li>
+          <li>TBD entries in the paper's result tables must be filled by real multilingual experiments</li>
+        </ul>
+      </div>
+      <div class="panel free">
+        <h3>Roadmap</h3>
+        <ol class="roadmap">
+          <li>Integrate a wide-coverage semantic parser</li>
+          <li>Run multilingual evaluation (translation and back-translation)</li>
+          <li>Build an adversarial-attack benchmark</li>
+          <li>Real-service pilot · combine with a SynthID layer</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="quote">“Preserve the meaning, prove the provenance.”</p>
+    <p>Truthprint — robust to translation and paraphrasing + unforgeable + low false positives.<br>
+       Released open source (MIT) so anyone can reproduce, verify, and extend it — in the spirit of Hongik Ingan (benefit all humankind).</p>
+    <p style="margin-top:14px">
+      <a href="https://github.com/leemgs/truthprint">github.com/leemgs/truthprint</a> ·
+      <a href="https://github.com/leemgs/truthprint/blob/main/paper/main.pdf">Paper PDF</a> ·
+      <a href="https://github.com/leemgs/truthprint/tree/main/code">Reference implementation</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
