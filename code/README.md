@@ -82,7 +82,7 @@ truthprint/
 
 ```bash
 git clone https://github.com/leemgs/truthprint
-cd truthprint
+cd truthprint/code
 python -m pip install -e ".[dev]"     # editable install + pytest
 ```
 
@@ -92,8 +92,9 @@ The core has **no runtime dependencies** (Python ≥ 3.9, standard library only)
 ### 60-second check
 
 ```bash
-truthprint selftest          # runs properties P1–P4 and L1–L3, prints PASS
+truthprint selftest          # runs both demos, prints PASS/FAIL
 pytest -q                    # full test suite
+python -m unittest discover -s tests -p test_cli.py # offline CLI tests
 truthprint repro-table       # regenerate the erasure-cliff table
 ```
 

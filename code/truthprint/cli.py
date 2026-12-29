@@ -164,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="truthprint",
                                      description="Truthprint reference CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("selftest", help="run all reproducible properties (P1-P4, L1-L3)")
+    sub.add_parser("selftest", help="run both core and linguistic demos")
     sub.add_parser("demo-core", help="crypto/coding core demo")
     sub.add_parser("demo-linguistic", help="sentence-level round-trip demo")
     sub.add_parser("repro-table", help="regenerate the erasure-cliff table")
@@ -183,7 +183,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "paraphrase":
         return 0 if _paraphrase() else 1
     if args.cmd == "selftest":
-        ok = _demo_core() and _demo_linguistic()
+        core_ok = _demo_core()
+        linguistic_ok = _demo_linguistic()
+        ok = core_ok and linguistic_ok
         print("SELFTEST:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
     return 2
