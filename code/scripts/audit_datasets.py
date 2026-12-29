@@ -175,6 +175,8 @@ REGISTRY = [
      "7,070 cached open-weight extractor outputs: X1' clean 1,200 / para 1,200 / t1_ko 900 / t1_zh 1,010 / t1_de 1,100 / t1_ar 750 + X2' clean 240 / para 240 / t1_ko 190 / t1_zh 240; rows absent for translation abstentions"),
     ("paper/results/realdoc_2b/runs/raw_responses.jsonl", "realdoc_2b", "realdoc_2b_raw_responses", "primary", "Qwen/Qwen2.5-3B-Instruct (1,027), Qwen/Qwen2.5-7B-Instruct (645)",
      "1,672 raw model replies (ts/task/key/model/content) from the text and extraction stages"),
+    ("paper/results/nllb_roundtrip_realdoc_outputs.jsonl", "nllb_roundtrip_realdoc", "r30_backtranslation_outputs", "derived", "Helsinki-NLP/opus-mt-{ko,zh,de,ar}-en (1,330 rows) + committed facebook/nllb-200-distilled-600M en->ko->en round trips (800 rows)",
+     "R30 T1-3 back-translation round-trip outputs (2,130 rows: wiki 400, od 480, closed 400, tph 50, closed_rt 800): dataset, lang, id, source, translation, back_translation; pre-registered sample seed 20261229; NLLB-200-distilled-600M could not be run in the sandbox (single 2.46 GB file above the 512 MiB cap), so the new back-translations are Opus-MT"),
     ("human_eval_packet/truthprint_human_validation_sheet.csv", "human_eval_packet", "human_eval_packet_blind_sheet", "annotation", "none (built deterministically by human_eval_packet/build_blind_packet.py)",
      "Pre-registered blind sheet TPH-001..050, 27 columns, ALL response columns empty; human responses = 0"),
     ("human_eval_packet/annotator_A_sheet.csv", "human_eval_packet", "human_eval_packet_blind_sheet", "annotation", "none (same rows as master sheet)",

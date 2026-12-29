@@ -1,7 +1,7 @@
 # Truthprint — Data Card
 
 **Dataset name:** Truthprint semantic-provenance benchmark and result corpora
-**Version:** 1.3 (2026-12-28: added the pre-registered Wikipedia stress test `realdoc_2b` — 120 documents x 10 sentences, Qwen2.5-3B/7B-Instruct open-weight runs — six files; version 1.2 (2026-12-25) added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` and `same_text_official_kgw_delta4`; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
+**Version:** 1.4 (2026-12-29: R30 added `nllb_roundtrip_realdoc` — back-translation round-trip outputs, 2,130 rows, one file; version 1.3 (2026-12-28) added the pre-registered Wikipedia stress test `realdoc_2b` — 120 documents x 10 sentences, Qwen2.5-3B/7B-Instruct open-weight runs — six files; version 1.2 (2026-12-25) added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` and `same_text_official_kgw_delta4`; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
 **Paper:** *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* (anonymous ACL 2027 submission; source in `paper/`)
 **Language of documentation:** English.
 
@@ -16,9 +16,9 @@ responses); nothing here is imputed, simulated or invented.
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Dataset files (JSONL/CSV) | **59** | `data/MANIFEST_SHA256.csv` |
-| Total rows across files | **131,538** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | 37,344,618 (≈37.3 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Dataset files (JSONL/CSV) | **60** | `data/MANIFEST_SHA256.csv` |
+| Total rows across files | **133,668** | `data/dataset_audit.json` → `summary.total_rows` |
+| Total bytes | 38,206,206 (≈38.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / NaN / Infinity tokens / ragged CSV rows | **0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Independent human responses collected | **100 annotated rows (2 independent non-author volunteers, TPH-001–050, 50 each)** | `paper/results/human_validation_tph/`; `data/dataset_audit.json` → `human_responses.summary` |
 | Archival blind packet response cells | **0 filled cells** (pre-registration preserved blank) | `human_eval_packet/` |
@@ -60,10 +60,11 @@ Corpus totals from `data/dataset_audit.json` (`summary.corpora`):
 | `neural_defense` | 2 | 900 | Cached neural-frontend extractions: GPT-4o-mini (240), Llama-3.3-70B (60), local Qwen2.5-1.5B (600) |
 | `neural_parser` | 1 | 96 | LLM-assisted parser outputs: 60 template + 36 open-domain rows over 6 conditions |
 | `realdoc_2b` | 6 | 16,062 | Pre-registered Wikipedia stress test (2B v2, open-weight, $0): 120 Wikipedia articles (metadata) + 1,200 human-written sentences + 1,200 paraphrases + 4,800 translations (ko, zh, de, ar) + 7,070 cached extractions (X1' 3B, X2' 7B; rows absent for 104 whole-document translation abstentions) + 1,672 raw replies |
+| `nllb_roundtrip_realdoc` | 1 | 2,130 | R30 T1-3 back-translation round trips (source EN, translation, back-translated EN): Wikipedia 400 (100/lang), open-domain 480, closed template 400 (100/lang), TPH 50, and the committed 800 NLLB en->ko->en round trips; new back-translations are Opus-MT (`Helsinki-NLP/opus-mt-{ko,zh,de,ar}-en`), NLLB-200-distilled-600M itself could not be run in the sandbox |
 | `human_eval_packet` | 3 | 150 | Blind TPH-050 sheet + annotator A/B copies (50 rows × 27 columns, response cells empty) |
 | `human_validation_tph` | 4 | 200 | Returned independent human TPH-001–050 sheets for Annotators A and B (50 rows each, originals preserved verbatim), sealed mapping key, and A1 LLM-assistant reference labels (NOT human) |
 
-`data/MANIFEST_SHA256.csv` lists every one of these 59 files with path,
+`data/MANIFEST_SHA256.csv` lists every one of these 60 files with path,
 dataset, split, tier, format, row count, byte size, SHA-256, column list,
 generator and a note. Rows are file rows (for nested JSONL, e.g. a document
 object holding 16 facts, one row = one document).

@@ -1,0 +1,1533 @@
+{
+  "experiment": "R30 T1-3 back-translation round trip (Opus-MT en2xx-xx2en; NLLB-200-distilled-600M blocked in sandbox)",
+  "protocol": "paper/results/SEMANTIC_PRESERVATION_PREREGISTRATION.md §6 + §0",
+  "nllb_attempt": {
+    "model": "facebook/nllb-200-distilled-600M",
+    "licence": "CC-BY-NC-4.0",
+    "status": "blocked_file_size_512MiB_and_2GiB_memory_cap",
+    "detail": "only weight file pytorch_model.bin = 2,460,457,927 B: a direct fetch aborted with OSError 27 'File too large' at the 512 MiB RLIMIT_FSIZE; quantized Hub exports checked also have a single file >512 MiB (ct2-int8 model.bin 622,596,105 B in keisuke-miyako/nllb-200-distilled-600M-ct2-int8; GGUF q4_k_m 789,315,200 B in keisuke-miyako/nllb-200-distilled-600M-gguf-q4_k_m); the 2,460 MB fp32 weights also exceed the 2 GiB RLIMIT_DATA. Not used; round trip run with Opus-MT (below)."
+  },
+  "mt_models": {
+    "ko": {
+      "repo": "Helsinki-NLP/opus-mt-ko-en",
+      "licence": "Apache-2.0",
+      "decoding": "greedy num_beams=1 max_new_tokens=120"
+    },
+    "zh": {
+      "repo": "Helsinki-NLP/opus-mt-zh-en",
+      "licence": "Apache-2.0 / CC-BY-4.0",
+      "decoding": "greedy num_beams=1 max_new_tokens=120"
+    },
+    "de": {
+      "repo": "Helsinki-NLP/opus-mt-de-en",
+      "licence": "Apache-2.0",
+      "decoding": "greedy num_beams=1 max_new_tokens=120"
+    },
+    "ar": {
+      "repo": "Helsinki-NLP/opus-mt-ar-en",
+      "licence": "Apache-2.0",
+      "decoding": "greedy num_beams=1 max_new_tokens=120"
+    }
+  },
+  "nli_models": {
+    "deberta": {
+      "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "licence": "MIT",
+      "precision": "fp32 loaded, bfloat16 CPU run",
+      "max_length": 128
+    },
+    "minilm": {
+      "name": "cross-encoder/nli-MiniLM2-L6-H768",
+      "licence": "Apache-2.0",
+      "precision": "fp32 loaded, bfloat16 CPU run",
+      "max_length": 128
+    }
+  },
+  "sampling": {
+    "wiki_per_lang": 100,
+    "od": "all 120 x 4",
+    "closed_per_lang": 100,
+    "tph": "all 50",
+    "seed": 20261229,
+    "closed_rt": "existing 800 NLLB en->ko->en round trips"
+  },
+  "definitions": {
+    "preserved": "English NLI P(entail) >= 0.5 in both directions (source EN, back-translated EN)"
+  },
+  "roundtrip_preservation": {
+    "wiki": {
+      "ko": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 46,
+            "n": 100,
+            "rate": 0.46,
+            "wilson_lo": 0.365608,
+            "wilson_hi": 0.557351
+          },
+          "rt_to_ref_entail": {
+            "hits": 35,
+            "n": 100,
+            "rate": 0.35,
+            "wilson_lo": 0.263642,
+            "wilson_hi": 0.447456
+          },
+          "both_direction_preserved": {
+            "hits": 28,
+            "n": 100,
+            "rate": 0.28,
+            "wilson_lo": 0.201397,
+            "wilson_hi": 0.37488
+          },
+          "mean_entail_ref_to_rt": 0.4733,
+          "mean_entail_rt_to_ref": 0.3686
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 55,
+            "n": 100,
+            "rate": 0.55,
+            "wilson_lo": 0.452446,
+            "wilson_hi": 0.643855
+          },
+          "rt_to_ref_entail": {
+            "hits": 40,
+            "n": 100,
+            "rate": 0.4,
+            "wilson_lo": 0.309401,
+            "wilson_hi": 0.497997
+          },
+          "both_direction_preserved": {
+            "hits": 31,
+            "n": 100,
+            "rate": 0.31,
+            "wilson_lo": 0.227797,
+            "wilson_hi": 0.406261
+          },
+          "mean_entail_ref_to_rt": 0.5334,
+          "mean_entail_rt_to_ref": 0.4002
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.7196,
+          "median": 0.7428,
+          "ge_0.80": {
+            "hits": 31,
+            "n": 100,
+            "rate": 0.31,
+            "wilson_lo": 0.227797,
+            "wilson_hi": 0.406261
+          }
+        }
+      },
+      "zh": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 70,
+            "n": 100,
+            "rate": 0.7,
+            "wilson_lo": 0.604151,
+            "wilson_hi": 0.781051
+          },
+          "rt_to_ref_entail": {
+            "hits": 72,
+            "n": 100,
+            "rate": 0.72,
+            "wilson_lo": 0.62512,
+            "wilson_hi": 0.798603
+          },
+          "both_direction_preserved": {
+            "hits": 62,
+            "n": 100,
+            "rate": 0.62,
+            "wilson_lo": 0.522098,
+            "wilson_hi": 0.709024
+          },
+          "mean_entail_ref_to_rt": 0.68,
+          "mean_entail_rt_to_ref": 0.6685
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 68,
+            "n": 100,
+            "rate": 0.68,
+            "wilson_lo": 0.583374,
+            "wilson_hi": 0.763309
+          },
+          "rt_to_ref_entail": {
+            "hits": 66,
+            "n": 100,
+            "rate": 0.66,
+            "wilson_lo": 0.562777,
+            "wilson_hi": 0.745385
+          },
+          "both_direction_preserved": {
+            "hits": 53,
+            "n": 100,
+            "rate": 0.53,
+            "wilson_lo": 0.432889,
+            "wilson_hi": 0.624892
+          },
+          "mean_entail_ref_to_rt": 0.6623,
+          "mean_entail_rt_to_ref": 0.6476
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.8218,
+          "median": 0.8502,
+          "ge_0.80": {
+            "hits": 66,
+            "n": 100,
+            "rate": 0.66,
+            "wilson_lo": 0.562777,
+            "wilson_hi": 0.745385
+          }
+        }
+      },
+      "de": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 79,
+            "n": 100,
+            "rate": 0.79,
+            "wilson_lo": 0.7002,
+            "wilson_hi": 0.858343
+          },
+          "rt_to_ref_entail": {
+            "hits": 80,
+            "n": 100,
+            "rate": 0.8,
+            "wilson_lo": 0.711171,
+            "wilson_hi": 0.866633
+          },
+          "both_direction_preserved": {
+            "hits": 71,
+            "n": 100,
+            "rate": 0.71,
+            "wilson_lo": 0.614611,
+            "wilson_hi": 0.789852
+          },
+          "mean_entail_ref_to_rt": 0.7853,
+          "mean_entail_rt_to_ref": 0.7746
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 81,
+            "n": 100,
+            "rate": 0.81,
+            "wilson_lo": 0.722212,
+            "wilson_hi": 0.874852
+          },
+          "rt_to_ref_entail": {
+            "hits": 76,
+            "n": 100,
+            "rate": 0.76,
+            "wilson_lo": 0.667677,
+            "wilson_hi": 0.833087
+          },
+          "both_direction_preserved": {
+            "hits": 71,
+            "n": 100,
+            "rate": 0.71,
+            "wilson_lo": 0.614611,
+            "wilson_hi": 0.789852
+          },
+          "mean_entail_ref_to_rt": 0.8029,
+          "mean_entail_rt_to_ref": 0.7525
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.8856,
+          "median": 0.9058,
+          "ge_0.80": {
+            "hits": 82,
+            "n": 100,
+            "rate": 0.82,
+            "wilson_lo": 0.733326,
+            "wilson_hi": 0.882998
+          }
+        }
+      },
+      "ar": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 55,
+            "n": 100,
+            "rate": 0.55,
+            "wilson_lo": 0.452446,
+            "wilson_hi": 0.643855
+          },
+          "rt_to_ref_entail": {
+            "hits": 49,
+            "n": 100,
+            "rate": 0.49,
+            "wilson_lo": 0.39422,
+            "wilson_hi": 0.58652
+          },
+          "both_direction_preserved": {
+            "hits": 41,
+            "n": 100,
+            "rate": 0.41,
+            "wilson_lo": 0.318673,
+            "wilson_hi": 0.507986
+          },
+          "mean_entail_ref_to_rt": 0.5464,
+          "mean_entail_rt_to_ref": 0.5062
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 55,
+            "n": 100,
+            "rate": 0.55,
+            "wilson_lo": 0.452446,
+            "wilson_hi": 0.643855
+          },
+          "rt_to_ref_entail": {
+            "hits": 50,
+            "n": 100,
+            "rate": 0.5,
+            "wilson_lo": 0.403832,
+            "wilson_hi": 0.596168
+          },
+          "both_direction_preserved": {
+            "hits": 43,
+            "n": 100,
+            "rate": 0.43,
+            "wilson_lo": 0.337333,
+            "wilson_hi": 0.527846
+          },
+          "mean_entail_ref_to_rt": 0.577,
+          "mean_entail_rt_to_ref": 0.5091
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.7836,
+          "median": 0.8066,
+          "ge_0.80": {
+            "hits": 53,
+            "n": 100,
+            "rate": 0.53,
+            "wilson_lo": 0.432889,
+            "wilson_hi": 0.624892
+          }
+        }
+      },
+      "pooled": {
+        "n": 400,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 250,
+            "n": 400,
+            "rate": 0.625,
+            "wilson_lo": 0.576579,
+            "wilson_hi": 0.671043
+          },
+          "rt_to_ref_entail": {
+            "hits": 236,
+            "n": 400,
+            "rate": 0.59,
+            "wilson_lo": 0.541167,
+            "wilson_hi": 0.637121
+          },
+          "both_direction_preserved": {
+            "hits": 202,
+            "n": 400,
+            "rate": 0.505,
+            "wilson_lo": 0.456189,
+            "wilson_hi": 0.553716
+          },
+          "mean_entail_ref_to_rt": 0.6212,
+          "mean_entail_rt_to_ref": 0.5795
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 259,
+            "n": 400,
+            "rate": 0.6475,
+            "wilson_lo": 0.599481,
+            "wilson_hi": 0.692713
+          },
+          "rt_to_ref_entail": {
+            "hits": 232,
+            "n": 400,
+            "rate": 0.58,
+            "wilson_lo": 0.531096,
+            "wilson_hi": 0.627382
+          },
+          "both_direction_preserved": {
+            "hits": 198,
+            "n": 400,
+            "rate": 0.495,
+            "wilson_lo": 0.446284,
+            "wilson_hi": 0.543811
+          },
+          "mean_entail_ref_to_rt": 0.6439,
+          "mean_entail_rt_to_ref": 0.5773
+        },
+        "potion_cosine": {
+          "n": 400,
+          "mean": 0.8027,
+          "median": 0.8222,
+          "ge_0.80": {
+            "hits": 232,
+            "n": 400,
+            "rate": 0.58,
+            "wilson_lo": 0.531096,
+            "wilson_hi": 0.627382
+          }
+        }
+      }
+    },
+    "od": {
+      "ko": {
+        "n": 120,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 92,
+            "n": 120,
+            "rate": 0.766667,
+            "wilson_lo": 0.683446,
+            "wilson_hi": 0.833344
+          },
+          "rt_to_ref_entail": {
+            "hits": 87,
+            "n": 120,
+            "rate": 0.725,
+            "wilson_lo": 0.63907,
+            "wilson_hi": 0.796971
+          },
+          "both_direction_preserved": {
+            "hits": 77,
+            "n": 120,
+            "rate": 0.641667,
+            "wilson_lo": 0.552705,
+            "wilson_hi": 0.721839
+          },
+          "mean_entail_ref_to_rt": 0.7624,
+          "mean_entail_rt_to_ref": 0.7049
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 93,
+            "n": 120,
+            "rate": 0.775,
+            "wilson_lo": 0.692431,
+            "wilson_hi": 0.840508
+          },
+          "rt_to_ref_entail": {
+            "hits": 84,
+            "n": 120,
+            "rate": 0.7,
+            "wilson_lo": 0.612849,
+            "wilson_hi": 0.774744
+          },
+          "both_direction_preserved": {
+            "hits": 74,
+            "n": 120,
+            "rate": 0.616667,
+            "wilson_lo": 0.527341,
+            "wilson_hi": 0.698755
+          },
+          "mean_entail_ref_to_rt": 0.747,
+          "mean_entail_rt_to_ref": 0.6856
+        },
+        "potion_cosine": {
+          "n": 120,
+          "mean": 0.8175,
+          "median": 0.8319,
+          "ge_0.80": {
+            "hits": 73,
+            "n": 120,
+            "rate": 0.608333,
+            "wilson_lo": 0.518938,
+            "wilson_hi": 0.691008
+          }
+        }
+      },
+      "zh": {
+        "n": 120,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 104,
+            "n": 120,
+            "rate": 0.866667,
+            "wilson_lo": 0.794352,
+            "wilson_hi": 0.916234
+          },
+          "rt_to_ref_entail": {
+            "hits": 105,
+            "n": 120,
+            "rate": 0.875,
+            "wilson_lo": 0.803971,
+            "wilson_hi": 0.922765
+          },
+          "both_direction_preserved": {
+            "hits": 98,
+            "n": 120,
+            "rate": 0.816667,
+            "wilson_lo": 0.737991,
+            "wilson_hi": 0.875697
+          },
+          "mean_entail_ref_to_rt": 0.8741,
+          "mean_entail_rt_to_ref": 0.8635
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 105,
+            "n": 120,
+            "rate": 0.875,
+            "wilson_lo": 0.803971,
+            "wilson_hi": 0.922765
+          },
+          "rt_to_ref_entail": {
+            "hits": 103,
+            "n": 120,
+            "rate": 0.858333,
+            "wilson_lo": 0.784805,
+            "wilson_hi": 0.909631
+          },
+          "both_direction_preserved": {
+            "hits": 96,
+            "n": 120,
+            "rate": 0.8,
+            "wilson_lo": 0.719633,
+            "wilson_hi": 0.861755
+          },
+          "mean_entail_ref_to_rt": 0.8525,
+          "mean_entail_rt_to_ref": 0.8498
+        },
+        "potion_cosine": {
+          "n": 120,
+          "mean": 0.8865,
+          "median": 0.8982,
+          "ge_0.80": {
+            "hits": 108,
+            "n": 120,
+            "rate": 0.9,
+            "wilson_lo": 0.833318,
+            "wilson_hi": 0.941866
+          }
+        }
+      },
+      "de": {
+        "n": 120,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 110,
+            "n": 120,
+            "rate": 0.916667,
+            "wilson_lo": 0.853378,
+            "wilson_hi": 0.954106
+          },
+          "rt_to_ref_entail": {
+            "hits": 109,
+            "n": 120,
+            "rate": 0.908333,
+            "wilson_lo": 0.843292,
+            "wilson_hi": 0.948043
+          },
+          "both_direction_preserved": {
+            "hits": 102,
+            "n": 120,
+            "rate": 0.85,
+            "wilson_lo": 0.775325,
+            "wilson_hi": 0.902962
+          },
+          "mean_entail_ref_to_rt": 0.8943,
+          "mean_entail_rt_to_ref": 0.8876
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 109,
+            "n": 120,
+            "rate": 0.908333,
+            "wilson_lo": 0.843292,
+            "wilson_hi": 0.948043
+          },
+          "rt_to_ref_entail": {
+            "hits": 109,
+            "n": 120,
+            "rate": 0.908333,
+            "wilson_lo": 0.843292,
+            "wilson_hi": 0.948043
+          },
+          "both_direction_preserved": {
+            "hits": 102,
+            "n": 120,
+            "rate": 0.85,
+            "wilson_lo": 0.775325,
+            "wilson_hi": 0.902962
+          },
+          "mean_entail_ref_to_rt": 0.8914,
+          "mean_entail_rt_to_ref": 0.885
+        },
+        "potion_cosine": {
+          "n": 120,
+          "mean": 0.9006,
+          "median": 0.9104,
+          "ge_0.80": {
+            "hits": 116,
+            "n": 120,
+            "rate": 0.966667,
+            "wilson_lo": 0.91742,
+            "wilson_hi": 0.986962
+          }
+        }
+      },
+      "ar": {
+        "n": 120,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 101,
+            "n": 120,
+            "rate": 0.841667,
+            "wilson_lo": 0.765907,
+            "wilson_hi": 0.89623
+          },
+          "rt_to_ref_entail": {
+            "hits": 94,
+            "n": 120,
+            "rate": 0.783333,
+            "wilson_lo": 0.701456,
+            "wilson_hi": 0.847633
+          },
+          "both_direction_preserved": {
+            "hits": 84,
+            "n": 120,
+            "rate": 0.7,
+            "wilson_lo": 0.612849,
+            "wilson_hi": 0.774744
+          },
+          "mean_entail_ref_to_rt": 0.8286,
+          "mean_entail_rt_to_ref": 0.7689
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 96,
+            "n": 120,
+            "rate": 0.8,
+            "wilson_lo": 0.719633,
+            "wilson_hi": 0.861755
+          },
+          "rt_to_ref_entail": {
+            "hits": 95,
+            "n": 120,
+            "rate": 0.791667,
+            "wilson_lo": 0.710523,
+            "wilson_hi": 0.854716
+          },
+          "both_direction_preserved": {
+            "hits": 84,
+            "n": 120,
+            "rate": 0.7,
+            "wilson_lo": 0.612849,
+            "wilson_hi": 0.774744
+          },
+          "mean_entail_ref_to_rt": 0.7944,
+          "mean_entail_rt_to_ref": 0.7746
+        },
+        "potion_cosine": {
+          "n": 120,
+          "mean": 0.8681,
+          "median": 0.891,
+          "ge_0.80": {
+            "hits": 99,
+            "n": 120,
+            "rate": 0.825,
+            "wilson_lo": 0.747243,
+            "wilson_hi": 0.882595
+          }
+        }
+      },
+      "pooled": {
+        "n": 480,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 407,
+            "n": 480,
+            "rate": 0.847917,
+            "wilson_lo": 0.813038,
+            "wilson_hi": 0.877271
+          },
+          "rt_to_ref_entail": {
+            "hits": 395,
+            "n": 480,
+            "rate": 0.822917,
+            "wilson_lo": 0.786242,
+            "wilson_hi": 0.854464
+          },
+          "both_direction_preserved": {
+            "hits": 361,
+            "n": 480,
+            "rate": 0.752083,
+            "wilson_lo": 0.711555,
+            "wilson_hi": 0.788609
+          },
+          "mean_entail_ref_to_rt": 0.8398,
+          "mean_entail_rt_to_ref": 0.8062
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 403,
+            "n": 480,
+            "rate": 0.839583,
+            "wilson_lo": 0.804076,
+            "wilson_hi": 0.869699
+          },
+          "rt_to_ref_entail": {
+            "hits": 391,
+            "n": 480,
+            "rate": 0.814583,
+            "wilson_lo": 0.777367,
+            "wilson_hi": 0.846805
+          },
+          "both_direction_preserved": {
+            "hits": 356,
+            "n": 480,
+            "rate": 0.741667,
+            "wilson_lo": 0.700698,
+            "wilson_hi": 0.778798
+          },
+          "mean_entail_ref_to_rt": 0.8213,
+          "mean_entail_rt_to_ref": 0.7987
+        },
+        "potion_cosine": {
+          "n": 480,
+          "mean": 0.8682,
+          "median": 0.8861,
+          "ge_0.80": {
+            "hits": 396,
+            "n": 480,
+            "rate": 0.825,
+            "wilson_lo": 0.788465,
+            "wilson_hi": 0.856374
+          }
+        }
+      }
+    },
+    "closed": {
+      "ko": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 61,
+            "n": 100,
+            "rate": 0.61,
+            "wilson_lo": 0.51203,
+            "wilson_hi": 0.699831
+          },
+          "rt_to_ref_entail": {
+            "hits": 62,
+            "n": 100,
+            "rate": 0.62,
+            "wilson_lo": 0.522098,
+            "wilson_hi": 0.709024
+          },
+          "both_direction_preserved": {
+            "hits": 43,
+            "n": 100,
+            "rate": 0.43,
+            "wilson_lo": 0.337333,
+            "wilson_hi": 0.527846
+          },
+          "mean_entail_ref_to_rt": 0.5928,
+          "mean_entail_rt_to_ref": 0.5993
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 67,
+            "n": 100,
+            "rate": 0.67,
+            "wilson_lo": 0.573053,
+            "wilson_hi": 0.754369
+          },
+          "rt_to_ref_entail": {
+            "hits": 52,
+            "n": 100,
+            "rate": 0.52,
+            "wilson_lo": 0.423166,
+            "wilson_hi": 0.615354
+          },
+          "both_direction_preserved": {
+            "hits": 44,
+            "n": 100,
+            "rate": 0.44,
+            "wilson_lo": 0.34672,
+            "wilson_hi": 0.537719
+          },
+          "mean_entail_ref_to_rt": 0.6526,
+          "mean_entail_rt_to_ref": 0.5502
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.712,
+          "median": 0.7276,
+          "ge_0.80": {
+            "hits": 25,
+            "n": 100,
+            "rate": 0.25,
+            "wilson_lo": 0.175452,
+            "wilson_hi": 0.343045
+          }
+        }
+      },
+      "zh": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 91,
+            "n": 100,
+            "rate": 0.91,
+            "wilson_lo": 0.837738,
+            "wilson_hi": 0.951927
+          },
+          "rt_to_ref_entail": {
+            "hits": 68,
+            "n": 100,
+            "rate": 0.68,
+            "wilson_lo": 0.583374,
+            "wilson_hi": 0.763309
+          },
+          "both_direction_preserved": {
+            "hits": 62,
+            "n": 100,
+            "rate": 0.62,
+            "wilson_lo": 0.522098,
+            "wilson_hi": 0.709024
+          },
+          "mean_entail_ref_to_rt": 0.8877,
+          "mean_entail_rt_to_ref": 0.6698
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 86,
+            "n": 100,
+            "rate": 0.86,
+            "wilson_lo": 0.778628,
+            "wilson_hi": 0.914737
+          },
+          "rt_to_ref_entail": {
+            "hits": 67,
+            "n": 100,
+            "rate": 0.67,
+            "wilson_lo": 0.573053,
+            "wilson_hi": 0.754369
+          },
+          "both_direction_preserved": {
+            "hits": 59,
+            "n": 100,
+            "rate": 0.59,
+            "wilson_lo": 0.492014,
+            "wilson_hi": 0.681327
+          },
+          "mean_entail_ref_to_rt": 0.8598,
+          "mean_entail_rt_to_ref": 0.6648
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.798,
+          "median": 0.8008,
+          "ge_0.80": {
+            "hits": 50,
+            "n": 100,
+            "rate": 0.5,
+            "wilson_lo": 0.403832,
+            "wilson_hi": 0.596168
+          }
+        }
+      },
+      "de": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 98,
+            "n": 100,
+            "rate": 0.98,
+            "wilson_lo": 0.929988,
+            "wilson_hi": 0.994498
+          },
+          "rt_to_ref_entail": {
+            "hits": 59,
+            "n": 100,
+            "rate": 0.59,
+            "wilson_lo": 0.492014,
+            "wilson_hi": 0.681327
+          },
+          "both_direction_preserved": {
+            "hits": 58,
+            "n": 100,
+            "rate": 0.58,
+            "wilson_lo": 0.482065,
+            "wilson_hi": 0.672016
+          },
+          "mean_entail_ref_to_rt": 0.9525,
+          "mean_entail_rt_to_ref": 0.6166
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 100,
+            "n": 100,
+            "rate": 1.0,
+            "wilson_lo": 0.963007,
+            "wilson_hi": 1.0
+          },
+          "rt_to_ref_entail": {
+            "hits": 98,
+            "n": 100,
+            "rate": 0.98,
+            "wilson_lo": 0.929988,
+            "wilson_hi": 0.994498
+          },
+          "both_direction_preserved": {
+            "hits": 98,
+            "n": 100,
+            "rate": 0.98,
+            "wilson_lo": 0.929988,
+            "wilson_hi": 0.994498
+          },
+          "mean_entail_ref_to_rt": 0.9775,
+          "mean_entail_rt_to_ref": 0.96
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.8584,
+          "median": 0.86,
+          "ge_0.80": {
+            "hits": 87,
+            "n": 100,
+            "rate": 0.87,
+            "wilson_lo": 0.790196,
+            "wilson_hi": 0.922428
+          }
+        }
+      },
+      "ar": {
+        "n": 100,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 94,
+            "n": 100,
+            "rate": 0.94,
+            "wilson_lo": 0.875232,
+            "wilson_hi": 0.972214
+          },
+          "rt_to_ref_entail": {
+            "hits": 66,
+            "n": 100,
+            "rate": 0.66,
+            "wilson_lo": 0.562777,
+            "wilson_hi": 0.745385
+          },
+          "both_direction_preserved": {
+            "hits": 64,
+            "n": 100,
+            "rate": 0.64,
+            "wilson_lo": 0.542354,
+            "wilson_hi": 0.727288
+          },
+          "mean_entail_ref_to_rt": 0.9197,
+          "mean_entail_rt_to_ref": 0.6253
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 95,
+            "n": 100,
+            "rate": 0.95,
+            "wilson_lo": 0.88825,
+            "wilson_hi": 0.978456
+          },
+          "rt_to_ref_entail": {
+            "hits": 84,
+            "n": 100,
+            "rate": 0.84,
+            "wilson_lo": 0.755797,
+            "wilson_hi": 0.899047
+          },
+          "both_direction_preserved": {
+            "hits": 83,
+            "n": 100,
+            "rate": 0.83,
+            "wilson_lo": 0.74452,
+            "wilson_hi": 0.891064
+          },
+          "mean_entail_ref_to_rt": 0.9259,
+          "mean_entail_rt_to_ref": 0.7797
+        },
+        "potion_cosine": {
+          "n": 100,
+          "mean": 0.7546,
+          "median": 0.753,
+          "ge_0.80": {
+            "hits": 29,
+            "n": 100,
+            "rate": 0.29,
+            "wilson_lo": 0.210148,
+            "wilson_hi": 0.385389
+          }
+        }
+      },
+      "pooled": {
+        "n": 400,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 344,
+            "n": 400,
+            "rate": 0.86,
+            "wilson_lo": 0.822561,
+            "wilson_hi": 0.89059
+          },
+          "rt_to_ref_entail": {
+            "hits": 255,
+            "n": 400,
+            "rate": 0.6375,
+            "wilson_lo": 0.589289,
+            "wilson_hi": 0.683096
+          },
+          "both_direction_preserved": {
+            "hits": 227,
+            "n": 400,
+            "rate": 0.5675,
+            "wilson_lo": 0.518535,
+            "wilson_hi": 0.615181
+          },
+          "mean_entail_ref_to_rt": 0.8382,
+          "mean_entail_rt_to_ref": 0.6278
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 348,
+            "n": 400,
+            "rate": 0.87,
+            "wilson_lo": 0.833492,
+            "wilson_hi": 0.899469
+          },
+          "rt_to_ref_entail": {
+            "hits": 301,
+            "n": 400,
+            "rate": 0.7525,
+            "wilson_lo": 0.707939,
+            "wilson_hi": 0.792257
+          },
+          "both_direction_preserved": {
+            "hits": 284,
+            "n": 400,
+            "rate": 0.71,
+            "wilson_lo": 0.663701,
+            "wilson_hi": 0.752303
+          },
+          "mean_entail_ref_to_rt": 0.8539,
+          "mean_entail_rt_to_ref": 0.7387
+        },
+        "potion_cosine": {
+          "n": 400,
+          "mean": 0.7808,
+          "median": 0.7937,
+          "ge_0.80": {
+            "hits": 191,
+            "n": 400,
+            "rate": 0.4775,
+            "wilson_lo": 0.428997,
+            "wilson_hi": 0.526431
+          }
+        }
+      }
+    },
+    "tph": {
+      "zh": {
+        "n": 13,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 10,
+            "n": 13,
+            "rate": 0.769231,
+            "wilson_lo": 0.497436,
+            "wilson_hi": 0.918205
+          },
+          "rt_to_ref_entail": {
+            "hits": 12,
+            "n": 13,
+            "rate": 0.923077,
+            "wilson_lo": 0.66686,
+            "wilson_hi": 0.98629
+          },
+          "both_direction_preserved": {
+            "hits": 10,
+            "n": 13,
+            "rate": 0.769231,
+            "wilson_lo": 0.497436,
+            "wilson_hi": 0.918205
+          },
+          "mean_entail_ref_to_rt": 0.7982,
+          "mean_entail_rt_to_ref": 0.8943
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 9,
+            "n": 13,
+            "rate": 0.692308,
+            "wilson_lo": 0.423693,
+            "wilson_hi": 0.873193
+          },
+          "rt_to_ref_entail": {
+            "hits": 10,
+            "n": 13,
+            "rate": 0.769231,
+            "wilson_lo": 0.497436,
+            "wilson_hi": 0.918205
+          },
+          "both_direction_preserved": {
+            "hits": 8,
+            "n": 13,
+            "rate": 0.615385,
+            "wilson_lo": 0.355229,
+            "wilson_hi": 0.822903
+          },
+          "mean_entail_ref_to_rt": 0.7419,
+          "mean_entail_rt_to_ref": 0.8477
+        },
+        "potion_cosine": {
+          "n": 13,
+          "mean": 0.8762,
+          "median": 0.8824,
+          "ge_0.80": {
+            "hits": 11,
+            "n": 13,
+            "rate": 0.846154,
+            "wilson_lo": 0.577654,
+            "wilson_hi": 0.956742
+          }
+        }
+      },
+      "de": {
+        "n": 12,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 10,
+            "n": 12,
+            "rate": 0.833333,
+            "wilson_lo": 0.551969,
+            "wilson_hi": 0.953035
+          },
+          "rt_to_ref_entail": {
+            "hits": 11,
+            "n": 12,
+            "rate": 0.916667,
+            "wilson_lo": 0.64612,
+            "wilson_hi": 0.985135
+          },
+          "both_direction_preserved": {
+            "hits": 10,
+            "n": 12,
+            "rate": 0.833333,
+            "wilson_lo": 0.551969,
+            "wilson_hi": 0.953035
+          },
+          "mean_entail_ref_to_rt": 0.7722,
+          "mean_entail_rt_to_ref": 0.8821
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 9,
+            "n": 12,
+            "rate": 0.75,
+            "wilson_lo": 0.467695,
+            "wilson_hi": 0.911058
+          },
+          "rt_to_ref_entail": {
+            "hits": 10,
+            "n": 12,
+            "rate": 0.833333,
+            "wilson_lo": 0.551969,
+            "wilson_hi": 0.953035
+          },
+          "both_direction_preserved": {
+            "hits": 8,
+            "n": 12,
+            "rate": 0.666667,
+            "wilson_lo": 0.390622,
+            "wilson_hi": 0.86188
+          },
+          "mean_entail_ref_to_rt": 0.7291,
+          "mean_entail_rt_to_ref": 0.7877
+        },
+        "potion_cosine": {
+          "n": 12,
+          "mean": 0.8886,
+          "median": 0.8897,
+          "ge_0.80": {
+            "hits": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_lo": 0.757506,
+            "wilson_hi": 1.0
+          }
+        }
+      },
+      "ko": {
+        "n": 12,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 8,
+            "n": 12,
+            "rate": 0.666667,
+            "wilson_lo": 0.390622,
+            "wilson_hi": 0.86188
+          },
+          "rt_to_ref_entail": {
+            "hits": 6,
+            "n": 12,
+            "rate": 0.5,
+            "wilson_lo": 0.253782,
+            "wilson_hi": 0.746218
+          },
+          "both_direction_preserved": {
+            "hits": 4,
+            "n": 12,
+            "rate": 0.333333,
+            "wilson_lo": 0.13812,
+            "wilson_hi": 0.609378
+          },
+          "mean_entail_ref_to_rt": 0.6521,
+          "mean_entail_rt_to_ref": 0.5315
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 9,
+            "n": 12,
+            "rate": 0.75,
+            "wilson_lo": 0.467695,
+            "wilson_hi": 0.911058
+          },
+          "rt_to_ref_entail": {
+            "hits": 8,
+            "n": 12,
+            "rate": 0.666667,
+            "wilson_lo": 0.390622,
+            "wilson_hi": 0.86188
+          },
+          "both_direction_preserved": {
+            "hits": 7,
+            "n": 12,
+            "rate": 0.583333,
+            "wilson_lo": 0.319511,
+            "wilson_hi": 0.80674
+          },
+          "mean_entail_ref_to_rt": 0.691,
+          "mean_entail_rt_to_ref": 0.675
+        },
+        "potion_cosine": {
+          "n": 12,
+          "mean": 0.7906,
+          "median": 0.7809,
+          "ge_0.80": {
+            "hits": 5,
+            "n": 12,
+            "rate": 0.416667,
+            "wilson_lo": 0.19326,
+            "wilson_hi": 0.680489
+          }
+        }
+      },
+      "ar": {
+        "n": 13,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 10,
+            "n": 13,
+            "rate": 0.769231,
+            "wilson_lo": 0.497436,
+            "wilson_hi": 0.918205
+          },
+          "rt_to_ref_entail": {
+            "hits": 12,
+            "n": 13,
+            "rate": 0.923077,
+            "wilson_lo": 0.66686,
+            "wilson_hi": 0.98629
+          },
+          "both_direction_preserved": {
+            "hits": 10,
+            "n": 13,
+            "rate": 0.769231,
+            "wilson_lo": 0.497436,
+            "wilson_hi": 0.918205
+          },
+          "mean_entail_ref_to_rt": 0.8055,
+          "mean_entail_rt_to_ref": 0.9125
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 9,
+            "n": 13,
+            "rate": 0.692308,
+            "wilson_lo": 0.423693,
+            "wilson_hi": 0.873193
+          },
+          "rt_to_ref_entail": {
+            "hits": 12,
+            "n": 13,
+            "rate": 0.923077,
+            "wilson_lo": 0.66686,
+            "wilson_hi": 0.98629
+          },
+          "both_direction_preserved": {
+            "hits": 9,
+            "n": 13,
+            "rate": 0.692308,
+            "wilson_lo": 0.423693,
+            "wilson_hi": 0.873193
+          },
+          "mean_entail_ref_to_rt": 0.7088,
+          "mean_entail_rt_to_ref": 0.8325
+        },
+        "potion_cosine": {
+          "n": 13,
+          "mean": 0.8837,
+          "median": 0.8941,
+          "ge_0.80": {
+            "hits": 12,
+            "n": 13,
+            "rate": 0.923077,
+            "wilson_lo": 0.66686,
+            "wilson_hi": 0.98629
+          }
+        }
+      },
+      "pooled": {
+        "n": 50,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 38,
+            "n": 50,
+            "rate": 0.76,
+            "wilson_lo": 0.625873,
+            "wilson_hi": 0.857026
+          },
+          "rt_to_ref_entail": {
+            "hits": 41,
+            "n": 50,
+            "rate": 0.82,
+            "wilson_lo": 0.692039,
+            "wilson_hi": 0.902298
+          },
+          "both_direction_preserved": {
+            "hits": 34,
+            "n": 50,
+            "rate": 0.68,
+            "wilson_lo": 0.541897,
+            "wilson_hi": 0.792418
+          },
+          "mean_entail_ref_to_rt": 0.7588,
+          "mean_entail_rt_to_ref": 0.809
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 36,
+            "n": 50,
+            "rate": 0.72,
+            "wilson_lo": 0.583349,
+            "wilson_hi": 0.825258
+          },
+          "rt_to_ref_entail": {
+            "hits": 40,
+            "n": 50,
+            "rate": 0.8,
+            "wilson_lo": 0.669629,
+            "wilson_hi": 0.887562
+          },
+          "both_direction_preserved": {
+            "hits": 32,
+            "n": 50,
+            "rate": 0.64,
+            "wilson_lo": 0.50141,
+            "wilson_hi": 0.758613
+          },
+          "mean_entail_ref_to_rt": 0.718,
+          "mean_entail_rt_to_ref": 0.7879
+        },
+        "potion_cosine": {
+          "n": 50,
+          "mean": 0.8606,
+          "median": 0.8746,
+          "ge_0.80": {
+            "hits": 40,
+            "n": 50,
+            "rate": 0.8,
+            "wilson_lo": 0.669629,
+            "wilson_hi": 0.887562
+          }
+        }
+      }
+    },
+    "closed_rt": {
+      "ko": {
+        "n": 800,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 555,
+            "n": 800,
+            "rate": 0.69375,
+            "wilson_lo": 0.660946,
+            "wilson_hi": 0.724702
+          },
+          "rt_to_ref_entail": {
+            "hits": 535,
+            "n": 800,
+            "rate": 0.66875,
+            "wilson_lo": 0.635397,
+            "wilson_hi": 0.70049
+          },
+          "both_direction_preserved": {
+            "hits": 354,
+            "n": 800,
+            "rate": 0.4425,
+            "wilson_lo": 0.408438,
+            "wilson_hi": 0.477111
+          },
+          "mean_entail_ref_to_rt": 0.6822,
+          "mean_entail_rt_to_ref": 0.6628
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 575,
+            "n": 800,
+            "rate": 0.71875,
+            "wilson_lo": 0.686606,
+            "wilson_hi": 0.748803
+          },
+          "rt_to_ref_entail": {
+            "hits": 554,
+            "n": 800,
+            "rate": 0.6925,
+            "wilson_lo": 0.659666,
+            "wilson_hi": 0.723494
+          },
+          "both_direction_preserved": {
+            "hits": 383,
+            "n": 800,
+            "rate": 0.47875,
+            "wilson_lo": 0.444318,
+            "wilson_hi": 0.513385
+          },
+          "mean_entail_ref_to_rt": 0.7144,
+          "mean_entail_rt_to_ref": 0.6791
+        },
+        "potion_cosine": {
+          "n": 800,
+          "mean": 0.7937,
+          "median": 0.8025,
+          "ge_0.80": {
+            "hits": 414,
+            "n": 800,
+            "rate": 0.5175,
+            "wilson_lo": 0.482873,
+            "wilson_hi": 0.55196
+          }
+        }
+      },
+      "pooled": {
+        "n": 800,
+        "deberta": {
+          "ref_to_rt_entail": {
+            "hits": 555,
+            "n": 800,
+            "rate": 0.69375,
+            "wilson_lo": 0.660946,
+            "wilson_hi": 0.724702
+          },
+          "rt_to_ref_entail": {
+            "hits": 535,
+            "n": 800,
+            "rate": 0.66875,
+            "wilson_lo": 0.635397,
+            "wilson_hi": 0.70049
+          },
+          "both_direction_preserved": {
+            "hits": 354,
+            "n": 800,
+            "rate": 0.4425,
+            "wilson_lo": 0.408438,
+            "wilson_hi": 0.477111
+          },
+          "mean_entail_ref_to_rt": 0.6822,
+          "mean_entail_rt_to_ref": 0.6628
+        },
+        "minilm": {
+          "ref_to_rt_entail": {
+            "hits": 575,
+            "n": 800,
+            "rate": 0.71875,
+            "wilson_lo": 0.686606,
+            "wilson_hi": 0.748803
+          },
+          "rt_to_ref_entail": {
+            "hits": 554,
+            "n": 800,
+            "rate": 0.6925,
+            "wilson_lo": 0.659666,
+            "wilson_hi": 0.723494
+          },
+          "both_direction_preserved": {
+            "hits": 383,
+            "n": 800,
+            "rate": 0.47875,
+            "wilson_lo": 0.444318,
+            "wilson_hi": 0.513385
+          },
+          "mean_entail_ref_to_rt": 0.7144,
+          "mean_entail_rt_to_ref": 0.6791
+        },
+        "potion_cosine": {
+          "n": 800,
+          "mean": 0.7937,
+          "median": 0.8025,
+          "ge_0.80": {
+            "hits": 414,
+            "n": 800,
+            "rate": 0.5175,
+            "wilson_lo": 0.482873,
+            "wilson_hi": 0.55196
+          }
+        }
+      }
+    }
+  },
+  "closed_domain_lexicon_recovery": {
+    "n": 400,
+    "direct_translation_core6": {
+      "hits": 264,
+      "n": 400,
+      "rate": 0.66,
+      "wilson_lo": 0.612252,
+      "wilson_hi": 0.704704
+    },
+    "direct_translation_cat4": {
+      "hits": 358,
+      "n": 400,
+      "rate": 0.895,
+      "wilson_lo": 0.861109,
+      "wilson_hi": 0.921376
+    },
+    "back_translation_core6": {
+      "hits": 236,
+      "n": 400,
+      "rate": 0.59,
+      "wilson_lo": 0.541167,
+      "wilson_hi": 0.637121
+    },
+    "back_translation_cat4": {
+      "hits": 304,
+      "n": 400,
+      "rate": 0.76,
+      "wilson_lo": 0.7158,
+      "wilson_hi": 0.799254
+    },
+    "note": "closed-domain frozen Stage-2 English lexicon; direct translation read in its target language, back-translation read in English; reference = source-sentence record"
+  },
+  "raw_outputs_file": "nllb_roundtrip_realdoc_outputs.jsonl",
+  "raw_outputs_lines": 2130
+}

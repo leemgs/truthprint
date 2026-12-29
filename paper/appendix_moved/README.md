@@ -2,7 +2,7 @@
 
 Slim submission. The appendices below are stored verbatim, one file per appendix, and are
 printed with the same appendix letters and table numbers as the full-length appendix (Tables 1--92).
-The compiled file is `appendix_moved.pdf` (48 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--92).
+The compiled file is `appendix_moved.pdf` (48 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--97).
 
 | App. | File | Contents | Tables |
 |---|---|---|---|
@@ -11,7 +11,7 @@ The compiled file is `appendix_moved.pdf` (48 pp.; sections G, N, Q, T, U, Z; Ta
 | Q | `S3_typed_predicate_and_contract_frontier.tex` | Derived comparison (no new run) of metric proximity with the typed predicate: acceptance geometry, the contract frontier priced in specificity and robustness bits, and the open-domain failure dissection by field class. | 21--23 |
 | T | `S4_open_domain_benchmark.tex` | 120-sentence open-domain benchmark: corpus, attack families and extractors; full result tables, including the independent open-weight extractor X5 (W4-B), contract entropy and the blinded 50-sentence verification sheet. | 28--36 |
 | U | `S5_evaluation_coverage.tex` | Baselines, languages/domains, attacks and metrics; claim--evidence maps; positioning; same-stack baseline fidelity and comparator roles; official KGW arms (same-text, post-hoc delta=4.0, W6-A Wikipedia text) and the blocked official SemStamp record; full matched-FPR, same-text and paraphrase tables. | 37--57 |
-| Z | `S6_lexical_audit.tex` | Offline lexical-overlap audit; held-out/out-of-vocabulary protocol; scope clarifications; lexicon-dependence, dependence-validation, threshold and sentence-drop sweeps; estimator audit; primary-vs-W4 reconciliation; deterministic robust-hash baselines; MAC-ledger bounds; open-domain failure taxonomy; out-of-lexicon stress curves; artifact manifest and reproduction commands; pre-registered Wikipedia stress test: document-level null, block stress and contract ladder (Tables 87--89); open-domain reliability audit, TPH-001--050 human-validation returns and local verification-cost benchmark (Tables 90--92). | 70--92 |
+| Z | `S6_lexical_audit.tex` | Offline lexical-overlap audit; held-out/out-of-vocabulary protocol; scope clarifications; lexicon-dependence, dependence-validation, threshold and sentence-drop sweeps; estimator audit; primary-vs-W4 reconciliation; deterministic robust-hash baselines; MAC-ledger bounds; open-domain failure taxonomy; out-of-lexicon stress curves; artifact manifest and reproduction commands; pre-registered Wikipedia stress test: document-level null, block stress and contract ladder (Tables 87--89); open-domain reliability audit, TPH-001--050 human-validation returns and local verification-cost benchmark (Tables 90--92); independent semantic-preservation checks, natural-text error taxonomy, threshold sweep and back-translation round trip (Tables 93--97). | 70--92 |
 
 ## Files
 

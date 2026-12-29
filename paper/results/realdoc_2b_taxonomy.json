@@ -1,0 +1,1138 @@
+{
+  "experiment": "R30 T1-1 natural-text error taxonomy (Wikipedia realdoc_2b, X1')",
+  "protocol": "paper/results/SEMANTIC_PRESERVATION_PREREGISTRATION.md §2",
+  "inputs": {
+    "02_sentences.jsonl": "87d4c5cb267ae598f7178f7fced62ad9a58a9f2908da6f241ecf15faa5a673da",
+    "05_extractions.jsonl": "9459fd35e99b36a7053d0b533c0e6df6d5aa11af1527628b9d235ad3db89cd8e"
+  },
+  "definitions": {
+    "gold": "clean-condition X1' record (canonical nine-field view; extracted-record gold, not human labels)",
+    "complete_clean": "clean X1' sentences with all six core6 raw fields non-null",
+    "match": "canonicalised pred field == canonicalised gold field (the scorer's comparison)",
+    "abstention": "raw pred field is None (gold non-null; complete-clean set)",
+    "misread": "raw pred field is non-None and canonicalised values differ",
+    "strict_raw_match": "raw equality sensitivity (no canonicalisation)",
+    "missing_rows": "absent extraction rows are whole-document translation abstentions (exclude convention)"
+  },
+  "gold": {
+    "n_sentences": 1200,
+    "n_clean_complete_core6": 816,
+    "n_incomplete_clean": 384,
+    "clean_core6_null_counts": {
+      "polarity": 0,
+      "quantity": 140,
+      "time_dir": 0,
+      "attribution": 0,
+      "predicate": 10,
+      "agent": 297
+    },
+    "clean_sentences_with_field_null": [
+      [
+        "agent",
+        297
+      ],
+      [
+        "quantity",
+        140
+      ],
+      [
+        "predicate",
+        10
+      ]
+    ]
+  },
+  "reported_core6_match_on_translated_pool": {
+    "rows_present": 3760,
+    "core6_matches": 120,
+    "core6_match_rate": {
+      "hits": 120,
+      "n": 3760,
+      "rate": 0.031915,
+      "wilson_lo": 0.026757,
+      "wilson_hi": 0.038028
+    },
+    "gold_none_match": 67,
+    "gold_none_match_share_of_matches": 0.558333,
+    "none_fields_in_matches": {
+      "agent": 66,
+      "quantity": 9,
+      "predicate": 5
+    },
+    "clean_complete_rows": 2542,
+    "clean_complete_core6_matches": 53,
+    "clean_complete_core6_match_rate": {
+      "hits": 53,
+      "n": 2542,
+      "rate": 0.02085,
+      "wilson_lo": 0.015976,
+      "wilson_hi": 0.02717
+    }
+  },
+  "per_condition_core6": {
+    "clean": {
+      "present_rows": 1200,
+      "core6_matches": 1200,
+      "core6_match_rate": {
+        "hits": 1200,
+        "n": 1200,
+        "rate": 1.0,
+        "wilson_lo": 0.996809,
+        "wilson_hi": 1.0
+      },
+      "clean_complete_rows": 816,
+      "clean_complete_core6_matches": 816,
+      "clean_complete_core6_match_rate": {
+        "hits": 816,
+        "n": 816,
+        "rate": 1.0,
+        "wilson_lo": 0.995314,
+        "wilson_hi": 1.0
+      },
+      "gold_none_matches": 384
+    },
+    "para": {
+      "present_rows": 1200,
+      "core6_matches": 25,
+      "core6_match_rate": {
+        "hits": 25,
+        "n": 1200,
+        "rate": 0.020833,
+        "wilson_lo": 0.014151,
+        "wilson_hi": 0.030574
+      },
+      "clean_complete_rows": 816,
+      "clean_complete_core6_matches": 16,
+      "clean_complete_core6_match_rate": {
+        "hits": 16,
+        "n": 816,
+        "rate": 0.019608,
+        "wilson_lo": 0.012105,
+        "wilson_hi": 0.031613
+      },
+      "gold_none_matches": 9
+    },
+    "t1_ko": {
+      "present_rows": 900,
+      "core6_matches": 29,
+      "core6_match_rate": {
+        "hits": 29,
+        "n": 900,
+        "rate": 0.032222,
+        "wilson_lo": 0.022527,
+        "wilson_hi": 0.045893
+      },
+      "clean_complete_rows": 601,
+      "clean_complete_core6_matches": 12,
+      "clean_complete_core6_match_rate": {
+        "hits": 12,
+        "n": 601,
+        "rate": 0.019967,
+        "wilson_lo": 0.011458,
+        "wilson_hi": 0.034573
+      },
+      "gold_none_matches": 17
+    },
+    "t1_zh": {
+      "present_rows": 1010,
+      "core6_matches": 39,
+      "core6_match_rate": {
+        "hits": 39,
+        "n": 1010,
+        "rate": 0.038614,
+        "wilson_lo": 0.028374,
+        "wilson_hi": 0.05235
+      },
+      "clean_complete_rows": 680,
+      "clean_complete_core6_matches": 9,
+      "clean_complete_core6_match_rate": {
+        "hits": 9,
+        "n": 680,
+        "rate": 0.013235,
+        "wilson_lo": 0.006978,
+        "wilson_hi": 0.024961
+      },
+      "gold_none_matches": 30
+    },
+    "t1_de": {
+      "present_rows": 1100,
+      "core6_matches": 40,
+      "core6_match_rate": {
+        "hits": 40,
+        "n": 1100,
+        "rate": 0.036364,
+        "wilson_lo": 0.026817,
+        "wilson_hi": 0.049137
+      },
+      "clean_complete_rows": 756,
+      "clean_complete_core6_matches": 22,
+      "clean_complete_core6_match_rate": {
+        "hits": 22,
+        "n": 756,
+        "rate": 0.029101,
+        "wilson_lo": 0.019295,
+        "wilson_hi": 0.043668
+      },
+      "gold_none_matches": 18
+    },
+    "t1_ar": {
+      "present_rows": 750,
+      "core6_matches": 12,
+      "core6_match_rate": {
+        "hits": 12,
+        "n": 750,
+        "rate": 0.016,
+        "wilson_lo": 0.009176,
+        "wilson_hi": 0.027757
+      },
+      "clean_complete_rows": 505,
+      "clean_complete_core6_matches": 10,
+      "clean_complete_core6_match_rate": {
+        "hits": 10,
+        "n": 505,
+        "rate": 0.019802,
+        "wilson_lo": 0.010791,
+        "wilson_hi": 0.036063
+      },
+      "gold_none_matches": 2
+    }
+  },
+  "core6_field_decomposition": {
+    "translated_pooled_clean_complete": {
+      "polarity": {
+        "n": 2542,
+        "match": 2354,
+        "abstention": 0,
+        "misread": 188,
+        "match_rate": {
+          "hits": 2354,
+          "n": 2542,
+          "rate": 0.926042,
+          "wilson_lo": 0.915214,
+          "wilson_hi": 0.935586
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.073958,
+        "strict_raw_match": 2354,
+        "strict_raw_match_rate": 0.926042
+      },
+      "quantity": {
+        "n": 2542,
+        "match": 2138,
+        "abstention": 183,
+        "misread": 221,
+        "match_rate": {
+          "hits": 2138,
+          "n": 2542,
+          "rate": 0.84107,
+          "wilson_lo": 0.826344,
+          "wilson_hi": 0.854767
+        },
+        "abstention_share": 0.071991,
+        "misread_share": 0.086939,
+        "strict_raw_match": 2138,
+        "strict_raw_match_rate": 0.84107
+      },
+      "time_dir": {
+        "n": 2542,
+        "match": 1882,
+        "abstention": 0,
+        "misread": 660,
+        "match_rate": {
+          "hits": 1882,
+          "n": 2542,
+          "rate": 0.740362,
+          "wilson_lo": 0.722964,
+          "wilson_hi": 0.757034
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.259638,
+        "strict_raw_match": 1882,
+        "strict_raw_match_rate": 0.740362
+      },
+      "attribution": {
+        "n": 2542,
+        "match": 2419,
+        "abstention": 0,
+        "misread": 123,
+        "match_rate": {
+          "hits": 2419,
+          "n": 2542,
+          "rate": 0.951613,
+          "wilson_lo": 0.942568,
+          "wilson_hi": 0.959295
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.048387,
+        "strict_raw_match": 2419,
+        "strict_raw_match_rate": 0.951613
+      },
+      "predicate": {
+        "n": 2542,
+        "match": 350,
+        "abstention": 559,
+        "misread": 1633,
+        "match_rate": {
+          "hits": 350,
+          "n": 2542,
+          "rate": 0.137687,
+          "wilson_lo": 0.124838,
+          "wilson_hi": 0.151629
+        },
+        "abstention_share": 0.219906,
+        "misread_share": 0.642408,
+        "strict_raw_match": 348,
+        "strict_raw_match_rate": 0.1369
+      },
+      "agent": {
+        "n": 2542,
+        "match": 407,
+        "abstention": 1157,
+        "misread": 978,
+        "match_rate": {
+          "hits": 407,
+          "n": 2542,
+          "rate": 0.16011,
+          "wilson_lo": 0.146369,
+          "wilson_hi": 0.174877
+        },
+        "abstention_share": 0.455153,
+        "misread_share": 0.384736,
+        "strict_raw_match": 407,
+        "strict_raw_match_rate": 0.16011
+      }
+    },
+    "para_clean_complete": {
+      "polarity": {
+        "n": 816,
+        "match": 778,
+        "abstention": 1,
+        "misread": 37,
+        "match_rate": {
+          "hits": 778,
+          "n": 816,
+          "rate": 0.953431,
+          "wilson_lo": 0.936728,
+          "wilson_hi": 0.965886
+        },
+        "abstention_share": 0.001225,
+        "misread_share": 0.045343,
+        "strict_raw_match": 775,
+        "strict_raw_match_rate": 0.949755
+      },
+      "quantity": {
+        "n": 816,
+        "match": 692,
+        "abstention": 49,
+        "misread": 75,
+        "match_rate": {
+          "hits": 692,
+          "n": 816,
+          "rate": 0.848039,
+          "wilson_lo": 0.821781,
+          "wilson_hi": 0.871035
+        },
+        "abstention_share": 0.060049,
+        "misread_share": 0.091912,
+        "strict_raw_match": 692,
+        "strict_raw_match_rate": 0.848039
+      },
+      "time_dir": {
+        "n": 816,
+        "match": 618,
+        "abstention": 1,
+        "misread": 197,
+        "match_rate": {
+          "hits": 618,
+          "n": 816,
+          "rate": 0.757353,
+          "wilson_lo": 0.726778,
+          "wilson_hi": 0.785516
+        },
+        "abstention_share": 0.001225,
+        "misread_share": 0.241422,
+        "strict_raw_match": 615,
+        "strict_raw_match_rate": 0.753676
+      },
+      "attribution": {
+        "n": 816,
+        "match": 784,
+        "abstention": 1,
+        "misread": 31,
+        "match_rate": {
+          "hits": 784,
+          "n": 816,
+          "rate": 0.960784,
+          "wilson_lo": 0.945164,
+          "wilson_hi": 0.972087
+        },
+        "abstention_share": 0.001225,
+        "misread_share": 0.03799,
+        "strict_raw_match": 781,
+        "strict_raw_match_rate": 0.957108
+      },
+      "predicate": {
+        "n": 816,
+        "match": 47,
+        "abstention": 4,
+        "misread": 765,
+        "match_rate": {
+          "hits": 47,
+          "n": 816,
+          "rate": 0.057598,
+          "wilson_lo": 0.043589,
+          "wilson_hi": 0.075753
+        },
+        "abstention_share": 0.004902,
+        "misread_share": 0.9375,
+        "strict_raw_match": 47,
+        "strict_raw_match_rate": 0.057598
+      },
+      "agent": {
+        "n": 816,
+        "match": 378,
+        "abstention": 76,
+        "misread": 362,
+        "match_rate": {
+          "hits": 378,
+          "n": 816,
+          "rate": 0.463235,
+          "wilson_lo": 0.429274,
+          "wilson_hi": 0.497541
+        },
+        "abstention_share": 0.093137,
+        "misread_share": 0.443627,
+        "strict_raw_match": 378,
+        "strict_raw_match_rate": 0.463235
+      }
+    },
+    "per_translated_condition_clean_complete": {
+      "t1_ko": {
+        "polarity": {
+          "n": 601,
+          "match": 562,
+          "abstention": 0,
+          "misread": 39,
+          "match_rate": {
+            "hits": 562,
+            "n": 601,
+            "rate": 0.935108,
+            "wilson_lo": 0.91252,
+            "wilson_hi": 0.95217
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.064892,
+          "strict_raw_match": 562,
+          "strict_raw_match_rate": 0.935108
+        },
+        "quantity": {
+          "n": 601,
+          "match": 489,
+          "abstention": 49,
+          "misread": 63,
+          "match_rate": {
+            "hits": 489,
+            "n": 601,
+            "rate": 0.813644,
+            "wilson_lo": 0.780556,
+            "wilson_hi": 0.842748
+          },
+          "abstention_share": 0.081531,
+          "misread_share": 0.104825,
+          "strict_raw_match": 489,
+          "strict_raw_match_rate": 0.813644
+        },
+        "time_dir": {
+          "n": 601,
+          "match": 435,
+          "abstention": 0,
+          "misread": 166,
+          "match_rate": {
+            "hits": 435,
+            "n": 601,
+            "rate": 0.723794,
+            "wilson_lo": 0.686711,
+            "wilson_hi": 0.758034
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.276206,
+          "strict_raw_match": 435,
+          "strict_raw_match_rate": 0.723794
+        },
+        "attribution": {
+          "n": 601,
+          "match": 576,
+          "abstention": 0,
+          "misread": 25,
+          "match_rate": {
+            "hits": 576,
+            "n": 601,
+            "rate": 0.958403,
+            "wilson_lo": 0.939315,
+            "wilson_hi": 0.971668
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.041597,
+          "strict_raw_match": 576,
+          "strict_raw_match_rate": 0.958403
+        },
+        "predicate": {
+          "n": 601,
+          "match": 91,
+          "abstention": 151,
+          "misread": 359,
+          "match_rate": {
+            "hits": 91,
+            "n": 601,
+            "rate": 0.151414,
+            "wilson_lo": 0.124976,
+            "wilson_hi": 0.182281
+          },
+          "abstention_share": 0.251248,
+          "misread_share": 0.597338,
+          "strict_raw_match": 91,
+          "strict_raw_match_rate": 0.151414
+        },
+        "agent": {
+          "n": 601,
+          "match": 68,
+          "abstention": 331,
+          "misread": 202,
+          "match_rate": {
+            "hits": 68,
+            "n": 601,
+            "rate": 0.113145,
+            "wilson_lo": 0.090238,
+            "wilson_hi": 0.140966
+          },
+          "abstention_share": 0.550749,
+          "misread_share": 0.336106,
+          "strict_raw_match": 68,
+          "strict_raw_match_rate": 0.113145
+        }
+      },
+      "t1_zh": {
+        "polarity": {
+          "n": 680,
+          "match": 622,
+          "abstention": 0,
+          "misread": 58,
+          "match_rate": {
+            "hits": 622,
+            "n": 680,
+            "rate": 0.914706,
+            "wilson_lo": 0.891312,
+            "wilson_hi": 0.93344
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.085294,
+          "strict_raw_match": 622,
+          "strict_raw_match_rate": 0.914706
+        },
+        "quantity": {
+          "n": 680,
+          "match": 576,
+          "abstention": 47,
+          "misread": 57,
+          "match_rate": {
+            "hits": 576,
+            "n": 680,
+            "rate": 0.847059,
+            "wilson_lo": 0.818062,
+            "wilson_hi": 0.872156
+          },
+          "abstention_share": 0.069118,
+          "misread_share": 0.083824,
+          "strict_raw_match": 576,
+          "strict_raw_match_rate": 0.847059
+        },
+        "time_dir": {
+          "n": 680,
+          "match": 505,
+          "abstention": 0,
+          "misread": 175,
+          "match_rate": {
+            "hits": 505,
+            "n": 680,
+            "rate": 0.742647,
+            "wilson_lo": 0.708489,
+            "wilson_hi": 0.774079
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.257353,
+          "strict_raw_match": 505,
+          "strict_raw_match_rate": 0.742647
+        },
+        "attribution": {
+          "n": 680,
+          "match": 651,
+          "abstention": 0,
+          "misread": 29,
+          "match_rate": {
+            "hits": 651,
+            "n": 680,
+            "rate": 0.957353,
+            "wilson_lo": 0.939423,
+            "wilson_hi": 0.970145
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.042647,
+          "strict_raw_match": 651,
+          "strict_raw_match_rate": 0.957353
+        },
+        "predicate": {
+          "n": 680,
+          "match": 86,
+          "abstention": 291,
+          "misread": 303,
+          "match_rate": {
+            "hits": 86,
+            "n": 680,
+            "rate": 0.126471,
+            "wilson_lo": 0.103569,
+            "wilson_hi": 0.153569
+          },
+          "abstention_share": 0.427941,
+          "misread_share": 0.445588,
+          "strict_raw_match": 85,
+          "strict_raw_match_rate": 0.125
+        },
+        "agent": {
+          "n": 680,
+          "match": 73,
+          "abstention": 481,
+          "misread": 126,
+          "match_rate": {
+            "hits": 73,
+            "n": 680,
+            "rate": 0.107353,
+            "wilson_lo": 0.086252,
+            "wilson_hi": 0.132865
+          },
+          "abstention_share": 0.707353,
+          "misread_share": 0.185294,
+          "strict_raw_match": 73,
+          "strict_raw_match_rate": 0.107353
+        }
+      },
+      "t1_de": {
+        "polarity": {
+          "n": 756,
+          "match": 705,
+          "abstention": 0,
+          "misread": 51,
+          "match_rate": {
+            "hits": 705,
+            "n": 756,
+            "rate": 0.93254,
+            "wilson_lo": 0.912386,
+            "wilson_hi": 0.94832
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.06746,
+          "strict_raw_match": 705,
+          "strict_raw_match_rate": 0.93254
+        },
+        "quantity": {
+          "n": 756,
+          "match": 640,
+          "abstention": 50,
+          "misread": 66,
+          "match_rate": {
+            "hits": 640,
+            "n": 756,
+            "rate": 0.846561,
+            "wilson_lo": 0.819123,
+            "wilson_hi": 0.870495
+          },
+          "abstention_share": 0.066138,
+          "misread_share": 0.087302,
+          "strict_raw_match": 640,
+          "strict_raw_match_rate": 0.846561
+        },
+        "time_dir": {
+          "n": 756,
+          "match": 562,
+          "abstention": 0,
+          "misread": 194,
+          "match_rate": {
+            "hits": 562,
+            "n": 756,
+            "rate": 0.743386,
+            "wilson_lo": 0.711076,
+            "wilson_hi": 0.773235
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.256614,
+          "strict_raw_match": 562,
+          "strict_raw_match_rate": 0.743386
+        },
+        "attribution": {
+          "n": 756,
+          "match": 719,
+          "abstention": 0,
+          "misread": 37,
+          "match_rate": {
+            "hits": 719,
+            "n": 756,
+            "rate": 0.951058,
+            "wilson_lo": 0.933269,
+            "wilson_hi": 0.964287
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.048942,
+          "strict_raw_match": 719,
+          "strict_raw_match_rate": 0.951058
+        },
+        "predicate": {
+          "n": 756,
+          "match": 90,
+          "abstention": 4,
+          "misread": 662,
+          "match_rate": {
+            "hits": 90,
+            "n": 756,
+            "rate": 0.119048,
+            "wilson_lo": 0.097867,
+            "wilson_hi": 0.14408
+          },
+          "abstention_share": 0.005291,
+          "misread_share": 0.875661,
+          "strict_raw_match": 89,
+          "strict_raw_match_rate": 0.117725
+        },
+        "agent": {
+          "n": 756,
+          "match": 204,
+          "abstention": 124,
+          "misread": 428,
+          "match_rate": {
+            "hits": 204,
+            "n": 756,
+            "rate": 0.269841,
+            "wilson_lo": 0.239423,
+            "wilson_hi": 0.302587
+          },
+          "abstention_share": 0.164021,
+          "misread_share": 0.566138,
+          "strict_raw_match": 204,
+          "strict_raw_match_rate": 0.269841
+        }
+      },
+      "t1_ar": {
+        "polarity": {
+          "n": 505,
+          "match": 465,
+          "abstention": 0,
+          "misread": 40,
+          "match_rate": {
+            "hits": 465,
+            "n": 505,
+            "rate": 0.920792,
+            "wilson_lo": 0.893936,
+            "wilson_hi": 0.941294
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.079208,
+          "strict_raw_match": 465,
+          "strict_raw_match_rate": 0.920792
+        },
+        "quantity": {
+          "n": 505,
+          "match": 433,
+          "abstention": 37,
+          "misread": 35,
+          "match_rate": {
+            "hits": 433,
+            "n": 505,
+            "rate": 0.857426,
+            "wilson_lo": 0.824229,
+            "wilson_hi": 0.885226
+          },
+          "abstention_share": 0.073267,
+          "misread_share": 0.069307,
+          "strict_raw_match": 433,
+          "strict_raw_match_rate": 0.857426
+        },
+        "time_dir": {
+          "n": 505,
+          "match": 380,
+          "abstention": 0,
+          "misread": 125,
+          "match_rate": {
+            "hits": 380,
+            "n": 505,
+            "rate": 0.752475,
+            "wilson_lo": 0.713022,
+            "wilson_hi": 0.788116
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.247525,
+          "strict_raw_match": 380,
+          "strict_raw_match_rate": 0.752475
+        },
+        "attribution": {
+          "n": 505,
+          "match": 473,
+          "abstention": 0,
+          "misread": 32,
+          "match_rate": {
+            "hits": 473,
+            "n": 505,
+            "rate": 0.936634,
+            "wilson_lo": 0.911915,
+            "wilson_hi": 0.95476
+          },
+          "abstention_share": 0.0,
+          "misread_share": 0.063366,
+          "strict_raw_match": 473,
+          "strict_raw_match_rate": 0.936634
+        },
+        "predicate": {
+          "n": 505,
+          "match": 83,
+          "abstention": 113,
+          "misread": 309,
+          "match_rate": {
+            "hits": 83,
+            "n": 505,
+            "rate": 0.164356,
+            "wilson_lo": 0.13459,
+            "wilson_hi": 0.19919
+          },
+          "abstention_share": 0.223762,
+          "misread_share": 0.611881,
+          "strict_raw_match": 83,
+          "strict_raw_match_rate": 0.164356
+        },
+        "agent": {
+          "n": 505,
+          "match": 62,
+          "abstention": 221,
+          "misread": 222,
+          "match_rate": {
+            "hits": 62,
+            "n": 505,
+            "rate": 0.122772,
+            "wilson_lo": 0.096964,
+            "wilson_hi": 0.154276
+          },
+          "abstention_share": 0.437624,
+          "misread_share": 0.439604,
+          "strict_raw_match": 62,
+          "strict_raw_match_rate": 0.122772
+        }
+      }
+    }
+  },
+  "cat4_field_decomposition": {
+    "translated_pooled_clean_complete": {
+      "polarity": {
+        "n": 2542,
+        "match": 2354,
+        "abstention": 0,
+        "misread": 188,
+        "match_rate": {
+          "hits": 2354,
+          "n": 2542,
+          "rate": 0.926042,
+          "wilson_lo": 0.915214,
+          "wilson_hi": 0.935586
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.073958,
+        "strict_raw_match": 2354,
+        "strict_raw_match_rate": 0.926042
+      },
+      "quantity": {
+        "n": 2542,
+        "match": 2138,
+        "abstention": 183,
+        "misread": 221,
+        "match_rate": {
+          "hits": 2138,
+          "n": 2542,
+          "rate": 0.84107,
+          "wilson_lo": 0.826344,
+          "wilson_hi": 0.854767
+        },
+        "abstention_share": 0.071991,
+        "misread_share": 0.086939,
+        "strict_raw_match": 2138,
+        "strict_raw_match_rate": 0.84107
+      },
+      "time_dir": {
+        "n": 2542,
+        "match": 1882,
+        "abstention": 0,
+        "misread": 660,
+        "match_rate": {
+          "hits": 1882,
+          "n": 2542,
+          "rate": 0.740362,
+          "wilson_lo": 0.722964,
+          "wilson_hi": 0.757034
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.259638,
+        "strict_raw_match": 1882,
+        "strict_raw_match_rate": 0.740362
+      },
+      "attribution": {
+        "n": 2542,
+        "match": 2419,
+        "abstention": 0,
+        "misread": 123,
+        "match_rate": {
+          "hits": 2419,
+          "n": 2542,
+          "rate": 0.951613,
+          "wilson_lo": 0.942568,
+          "wilson_hi": 0.959295
+        },
+        "abstention_share": 0.0,
+        "misread_share": 0.048387,
+        "strict_raw_match": 2419,
+        "strict_raw_match_rate": 0.951613
+      }
+    }
+  },
+  "sentence_flags_core6": {
+    "clean": {
+      "rows": 1200,
+      "any_abstention": {
+        "hits": 0,
+        "n": 1200,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.003191
+      },
+      "any_misread": {
+        "hits": 0,
+        "n": 1200,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.003191
+      },
+      "only_misread": {
+        "hits": 0,
+        "n": 1200,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.003191
+      },
+      "only_abstention": {
+        "hits": 0,
+        "n": 1200,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.003191
+      },
+      "neither": {
+        "hits": 1200,
+        "n": 1200,
+        "rate": 1.0,
+        "wilson_lo": 0.996809,
+        "wilson_hi": 1.0
+      }
+    },
+    "para": {
+      "rows": 1200,
+      "any_abstention": {
+        "hits": 144,
+        "n": 1200,
+        "rate": 0.12,
+        "wilson_lo": 0.102816,
+        "wilson_hi": 0.139609
+      },
+      "any_misread": {
+        "hits": 1167,
+        "n": 1200,
+        "rate": 0.9725,
+        "wilson_lo": 0.961632,
+        "wilson_hi": 0.980352
+      },
+      "only_misread": {
+        "hits": 1033,
+        "n": 1200,
+        "rate": 0.860833,
+        "wilson_lo": 0.840096,
+        "wilson_hi": 0.879268
+      },
+      "only_abstention": {
+        "hits": 10,
+        "n": 1200,
+        "rate": 0.008333,
+        "wilson_lo": 0.004533,
+        "wilson_hi": 0.015272
+      },
+      "neither": {
+        "hits": 23,
+        "n": 1200,
+        "rate": 0.019167,
+        "wilson_lo": 0.012805,
+        "wilson_hi": 0.028597
+      }
+    },
+    "t1_ko": {
+      "rows": 900,
+      "any_abstention": {
+        "hits": 474,
+        "n": 900,
+        "rate": 0.526667,
+        "wilson_lo": 0.494003,
+        "wilson_hi": 0.559104
+      },
+      "any_misread": {
+        "hits": 742,
+        "n": 900,
+        "rate": 0.824444,
+        "wilson_lo": 0.798225,
+        "wilson_hi": 0.847906
+      },
+      "only_misread": {
+        "hits": 397,
+        "n": 900,
+        "rate": 0.441111,
+        "wilson_lo": 0.408991,
+        "wilson_hi": 0.473732
+      },
+      "only_abstention": {
+        "hits": 129,
+        "n": 900,
+        "rate": 0.143333,
+        "wilson_lo": 0.121954,
+        "wilson_hi": 0.167744
+      },
+      "neither": {
+        "hits": 29,
+        "n": 900,
+        "rate": 0.032222,
+        "wilson_lo": 0.022527,
+        "wilson_hi": 0.045893
+      }
+    },
+    "t1_zh": {
+      "rows": 1010,
+      "any_abstention": {
+        "hits": 667,
+        "n": 1010,
+        "rate": 0.660396,
+        "wilson_lo": 0.630631,
+        "wilson_hi": 0.688946
+      },
+      "any_misread": {
+        "hits": 703,
+        "n": 1010,
+        "rate": 0.69604,
+        "wilson_lo": 0.666974,
+        "wilson_hi": 0.72362
+      },
+      "only_misread": {
+        "hits": 304,
+        "n": 1010,
+        "rate": 0.30099,
+        "wilson_lo": 0.2735,
+        "wilson_hi": 0.329989
+      },
+      "only_abstention": {
+        "hits": 268,
+        "n": 1010,
+        "rate": 0.265347,
+        "wilson_lo": 0.239044,
+        "wilson_hi": 0.293428
+      },
+      "neither": {
+        "hits": 39,
+        "n": 1010,
+        "rate": 0.038614,
+        "wilson_lo": 0.028374,
+        "wilson_hi": 0.05235
+      }
+    },
+    "t1_de": {
+      "rows": 1100,
+      "any_abstention": {
+        "hits": 192,
+        "n": 1100,
+        "rate": 0.174545,
+        "wilson_lo": 0.153257,
+        "wilson_hi": 0.198099
+      },
+      "any_misread": {
+        "hits": 1033,
+        "n": 1100,
+        "rate": 0.939091,
+        "wilson_lo": 0.923372,
+        "wilson_hi": 0.951754
+      },
+      "only_misread": {
+        "hits": 868,
+        "n": 1100,
+        "rate": 0.789091,
+        "wilson_lo": 0.763998,
+        "wilson_hi": 0.812172
+      },
+      "only_abstention": {
+        "hits": 27,
+        "n": 1100,
+        "rate": 0.024545,
+        "wilson_lo": 0.016923,
+        "wilson_hi": 0.035477
+      },
+      "neither": {
+        "hits": 40,
+        "n": 1100,
+        "rate": 0.036364,
+        "wilson_lo": 0.026817,
+        "wilson_hi": 0.049137
+      }
+    },
+    "t1_ar": {
+      "rows": 750,
+      "any_abstention": {
+        "hits": 339,
+        "n": 750,
+        "rate": 0.452,
+        "wilson_lo": 0.416716,
+        "wilson_hi": 0.487773
+      },
+      "any_misread": {
+        "hits": 620,
+        "n": 750,
+        "rate": 0.826667,
+        "wilson_lo": 0.797929,
+        "wilson_hi": 0.852075
+      },
+      "only_misread": {
+        "hits": 399,
+        "n": 750,
+        "rate": 0.532,
+        "wilson_lo": 0.496217,
+        "wilson_hi": 0.567457
+      },
+      "only_abstention": {
+        "hits": 118,
+        "n": 750,
+        "rate": 0.157333,
+        "wilson_lo": 0.133029,
+        "wilson_hi": 0.18513
+      },
+      "neither": {
+        "hits": 12,
+        "n": 750,
+        "rate": 0.016,
+        "wilson_lo": 0.009176,
+        "wilson_hi": 0.027757
+      }
+    }
+  },
+  "complete_clean_translated_row_flags": {
+    "rows": 15252,
+    "any_abstention_rows": 1304,
+    "any_misread_rows": 2086,
+    "both_abstention_and_misread": 901,
+    "misread_only": 1185,
+    "abstention_only": 403,
+    "fully_matching_rows": 1591
+  }
+}

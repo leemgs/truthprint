@@ -1,0 +1,2734 @@
+{
+  "experiment": "R30 T1-4 document-threshold sweep on the pre-registered Wikipedia test (realdoc_2b, X1')",
+  "protocol": "paper/results/SEMANTIC_PRESERVATION_PREREGISTRATION.md §3",
+  "inputs": {
+    "02_sentences.jsonl": "87d4c5cb267ae598f7178f7fced62ad9a58a9f2908da6f241ecf15faa5a673da",
+    "05_extractions.jsonl": "9459fd35e99b36a7053d0b533c0e6df6d5aa11af1527628b9d235ad3db89cd8e"
+  },
+  "definitions": {
+    "doc_rule": "document attributed iff >= t of its 10 sentences authenticate (digest equal)",
+    "false_pairs": "distinct-rule query-doc x wrong registered-doc pairs over the 6 conditions; exclude = present query docs (73,304 pairs), nomatch = all docs (85,680 pairs; absent rows never match)",
+    "doc_tpr": "id-addressed document verification: docs with any present extraction; translated_pooled over t1_ko, t1_zh, t1_de, t1_ar",
+    "t": "document threshold in [5, 10]"
+  },
+  "thresholds": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "contracts": {
+    "cat4": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution"
+      ],
+      "n_pairs_exclude": 73304,
+      "n_pairs_nomatch": 85680,
+      "max_distinct_matches_in_wrong_pair": 10,
+      "false_pairs_by_threshold": {
+        "5": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 57306,
+            "n": 73304,
+            "rate": 0.781758,
+            "wilson_lo": 0.778753,
+            "wilson_hi": 0.784733
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 57306,
+            "n": 85680,
+            "rate": 0.668838,
+            "wilson_lo": 0.665679,
+            "wilson_hi": 0.671981
+          }
+        },
+        "6": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 49117,
+            "n": 73304,
+            "rate": 0.670045,
+            "wilson_lo": 0.666633,
+            "wilson_hi": 0.67344
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 49117,
+            "n": 85680,
+            "rate": 0.573261,
+            "wilson_lo": 0.569946,
+            "wilson_hi": 0.576569
+          }
+        },
+        "7": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 39277,
+            "n": 73304,
+            "rate": 0.53581,
+            "wilson_lo": 0.532198,
+            "wilson_hi": 0.539418
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 39277,
+            "n": 85680,
+            "rate": 0.458415,
+            "wilson_lo": 0.455081,
+            "wilson_hi": 0.461753
+          }
+        },
+        "8": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 26689,
+            "n": 73304,
+            "rate": 0.364087,
+            "wilson_lo": 0.36061,
+            "wilson_hi": 0.367577
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 26689,
+            "n": 85680,
+            "rate": 0.311496,
+            "wilson_lo": 0.308404,
+            "wilson_hi": 0.314606
+          }
+        },
+        "9": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 14509,
+            "n": 73304,
+            "rate": 0.197929,
+            "wilson_lo": 0.195061,
+            "wilson_hi": 0.200829
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 14509,
+            "n": 85680,
+            "rate": 0.169339,
+            "wilson_lo": 0.166843,
+            "wilson_hi": 0.171866
+          }
+        },
+        "10": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 5833,
+            "n": 73304,
+            "rate": 0.079573,
+            "wilson_lo": 0.077636,
+            "wilson_hi": 0.081554
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 5833,
+            "n": 85680,
+            "rate": 0.068079,
+            "wilson_lo": 0.066412,
+            "wilson_hi": 0.069785
+          }
+        }
+      },
+      "doc_tpr_by_threshold": {
+        "5": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 88,
+            "n": 120,
+            "rate": 0.733333,
+            "wilson_lo": 0.647876,
+            "wilson_hi": 0.804315,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 57,
+            "n": 90,
+            "rate": 0.633333,
+            "wilson_lo": 0.530223,
+            "wilson_hi": 0.725527,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 72,
+            "n": 101,
+            "rate": 0.712871,
+            "wilson_lo": 0.61812,
+            "wilson_hi": 0.792024,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 75,
+            "n": 110,
+            "rate": 0.681818,
+            "wilson_lo": 0.589903,
+            "wilson_hi": 0.761462,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 49,
+            "n": 75,
+            "rate": 0.653333,
+            "wilson_lo": 0.540547,
+            "wilson_hi": 0.751177,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 253,
+            "n": 376,
+            "rate": 0.672872,
+            "wilson_lo": 0.62391,
+            "wilson_hi": 0.718338,
+            "docs_present": 376
+          }
+        },
+        "6": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 67,
+            "n": 120,
+            "rate": 0.558333,
+            "wilson_lo": 0.469045,
+            "wilson_hi": 0.644003,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 39,
+            "n": 90,
+            "rate": 0.433333,
+            "wilson_lo": 0.335766,
+            "wilson_hi": 0.536359,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 55,
+            "n": 101,
+            "rate": 0.544554,
+            "wilson_lo": 0.44758,
+            "wilson_hi": 0.638264,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 52,
+            "n": 110,
+            "rate": 0.472727,
+            "wilson_lo": 0.381932,
+            "wilson_hi": 0.565363,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 34,
+            "n": 75,
+            "rate": 0.453333,
+            "wilson_lo": 0.345698,
+            "wilson_hi": 0.565516,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 180,
+            "n": 376,
+            "rate": 0.478723,
+            "wilson_lo": 0.428701,
+            "wilson_hi": 0.529176,
+            "docs_present": 376
+          }
+        },
+        "7": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 42,
+            "n": 120,
+            "rate": 0.35,
+            "wilson_lo": 0.270519,
+            "wilson_hi": 0.438787,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 25,
+            "n": 90,
+            "rate": 0.277778,
+            "wilson_lo": 0.195797,
+            "wilson_hi": 0.377952,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 35,
+            "n": 101,
+            "rate": 0.346535,
+            "wilson_lo": 0.260895,
+            "wilson_hi": 0.44342,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 31,
+            "n": 110,
+            "rate": 0.281818,
+            "wilson_lo": 0.206211,
+            "wilson_hi": 0.37215,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 21,
+            "n": 75,
+            "rate": 0.28,
+            "wilson_lo": 0.191032,
+            "wilson_hi": 0.390407,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 112,
+            "n": 376,
+            "rate": 0.297872,
+            "wilson_lo": 0.25388,
+            "wilson_hi": 0.345953,
+            "docs_present": 376
+          }
+        },
+        "8": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 27,
+            "n": 120,
+            "rate": 0.225,
+            "wilson_lo": 0.159492,
+            "wilson_hi": 0.307569,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 14,
+            "n": 90,
+            "rate": 0.155556,
+            "wilson_lo": 0.094983,
+            "wilson_hi": 0.244328,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 22,
+            "n": 101,
+            "rate": 0.217822,
+            "wilson_lo": 0.148477,
+            "wilson_hi": 0.307845,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 20,
+            "n": 110,
+            "rate": 0.181818,
+            "wilson_lo": 0.120896,
+            "wilson_hi": 0.264214,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 15,
+            "n": 75,
+            "rate": 0.2,
+            "wilson_lo": 0.125121,
+            "wilson_hi": 0.304113,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 71,
+            "n": 376,
+            "rate": 0.18883,
+            "wilson_lo": 0.152493,
+            "wilson_hi": 0.231461,
+            "docs_present": 376
+          }
+        },
+        "9": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 15,
+            "n": 120,
+            "rate": 0.125,
+            "wilson_lo": 0.077235,
+            "wilson_hi": 0.196029,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 4,
+            "n": 90,
+            "rate": 0.044444,
+            "wilson_lo": 0.017417,
+            "wilson_hi": 0.108769,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 13,
+            "n": 101,
+            "rate": 0.128713,
+            "wilson_lo": 0.076787,
+            "wilson_hi": 0.207847,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 6,
+            "n": 110,
+            "rate": 0.054545,
+            "wilson_lo": 0.025236,
+            "wilson_hi": 0.113918,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 2,
+            "n": 75,
+            "rate": 0.026667,
+            "wilson_lo": 0.007344,
+            "wilson_hi": 0.092115,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 25,
+            "n": 376,
+            "rate": 0.066489,
+            "wilson_lo": 0.045439,
+            "wilson_hi": 0.096309,
+            "docs_present": 376
+          }
+        },
+        "10": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 4,
+            "n": 120,
+            "rate": 0.033333,
+            "wilson_lo": 0.013038,
+            "wilson_hi": 0.08258,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 2,
+            "n": 90,
+            "rate": 0.022222,
+            "wilson_lo": 0.006115,
+            "wilson_hi": 0.077445,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 2,
+            "n": 101,
+            "rate": 0.019802,
+            "wilson_lo": 0.005447,
+            "wilson_hi": 0.069346,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 2,
+            "n": 110,
+            "rate": 0.018182,
+            "wilson_lo": 0.005,
+            "wilson_hi": 0.06388,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 1,
+            "n": 75,
+            "rate": 0.013333,
+            "wilson_lo": 0.002358,
+            "wilson_hi": 0.071734,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 7,
+            "n": 376,
+            "rate": 0.018617,
+            "wilson_lo": 0.009047,
+            "wilson_hi": 0.037924,
+            "docs_present": 376
+          }
+        }
+      },
+      "sentence_tpr": {
+        "clean": {
+          "hits": 1200,
+          "n": 1200,
+          "rate": 1.0,
+          "wilson_lo": 0.996809,
+          "wilson_hi": 1.0
+        },
+        "para": {
+          "hits": 695,
+          "n": 1200,
+          "rate": 0.579167,
+          "wilson_lo": 0.551025,
+          "wilson_hi": 0.606803
+        },
+        "t1_ko": {
+          "hits": 460,
+          "n": 900,
+          "rate": 0.511111,
+          "wilson_lo": 0.478475,
+          "wilson_hi": 0.543652
+        },
+        "t1_zh": {
+          "hits": 576,
+          "n": 1010,
+          "rate": 0.570297,
+          "wilson_lo": 0.539558,
+          "wilson_hi": 0.600504
+        },
+        "t1_de": {
+          "hits": 596,
+          "n": 1100,
+          "rate": 0.541818,
+          "wilson_lo": 0.51228,
+          "wilson_hi": 0.571066
+        },
+        "t1_ar": {
+          "hits": 395,
+          "n": 750,
+          "rate": 0.526667,
+          "wilson_lo": 0.490889,
+          "wilson_hi": 0.562173
+        },
+        "translated_pooled": {
+          "hits": 2027,
+          "n": 3760,
+          "rate": 0.539096,
+          "wilson_lo": 0.523131,
+          "wilson_hi": 0.554981
+        }
+      }
+    },
+    "cat6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "modality",
+        "causation"
+      ],
+      "n_pairs_exclude": 73304,
+      "n_pairs_nomatch": 85680,
+      "max_distinct_matches_in_wrong_pair": 10,
+      "false_pairs_by_threshold": {
+        "5": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 48733,
+            "n": 73304,
+            "rate": 0.664807,
+            "wilson_lo": 0.661381,
+            "wilson_hi": 0.668215
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 48733,
+            "n": 85680,
+            "rate": 0.568779,
+            "wilson_lo": 0.56546,
+            "wilson_hi": 0.572092
+          }
+        },
+        "6": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 39178,
+            "n": 73304,
+            "rate": 0.534459,
+            "wilson_lo": 0.530847,
+            "wilson_hi": 0.538068
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 39178,
+            "n": 85680,
+            "rate": 0.45726,
+            "wilson_lo": 0.453926,
+            "wilson_hi": 0.460597
+          }
+        },
+        "7": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 27367,
+            "n": 73304,
+            "rate": 0.373336,
+            "wilson_lo": 0.369841,
+            "wilson_hi": 0.376844
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 27367,
+            "n": 85680,
+            "rate": 0.319409,
+            "wilson_lo": 0.316296,
+            "wilson_hi": 0.322539
+          }
+        },
+        "8": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 16851,
+            "n": 73304,
+            "rate": 0.229878,
+            "wilson_lo": 0.226847,
+            "wilson_hi": 0.232938
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 16851,
+            "n": 85680,
+            "rate": 0.196674,
+            "wilson_lo": 0.194026,
+            "wilson_hi": 0.199349
+          }
+        },
+        "9": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 7581,
+            "n": 73304,
+            "rate": 0.103419,
+            "wilson_lo": 0.101235,
+            "wilson_hi": 0.105644
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 7581,
+            "n": 85680,
+            "rate": 0.08848,
+            "wilson_lo": 0.086597,
+            "wilson_hi": 0.0904
+          }
+        },
+        "10": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 2381,
+            "n": 73304,
+            "rate": 0.032481,
+            "wilson_lo": 0.031222,
+            "wilson_hi": 0.033789
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 2381,
+            "n": 85680,
+            "rate": 0.027789,
+            "wilson_lo": 0.02671,
+            "wilson_hi": 0.028911
+          }
+        }
+      },
+      "doc_tpr_by_threshold": {
+        "5": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 76,
+            "n": 120,
+            "rate": 0.633333,
+            "wilson_lo": 0.544224,
+            "wilson_hi": 0.714171,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 43,
+            "n": 90,
+            "rate": 0.477778,
+            "wilson_lo": 0.377621,
+            "wilson_hi": 0.579754,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 54,
+            "n": 101,
+            "rate": 0.534653,
+            "wilson_lo": 0.437897,
+            "wilson_hi": 0.628871,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 60,
+            "n": 110,
+            "rate": 0.545455,
+            "wilson_lo": 0.452441,
+            "wilson_hi": 0.635401,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 37,
+            "n": 75,
+            "rate": 0.493333,
+            "wilson_lo": 0.3833,
+            "wilson_hi": 0.604016,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 194,
+            "n": 376,
+            "rate": 0.515957,
+            "wilson_lo": 0.465539,
+            "wilson_hi": 0.566053,
+            "docs_present": 376
+          }
+        },
+        "6": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 51,
+            "n": 120,
+            "rate": 0.425,
+            "wilson_lo": 0.34023,
+            "wilson_hi": 0.514422,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 29,
+            "n": 90,
+            "rate": 0.322222,
+            "wilson_lo": 0.234668,
+            "wilson_hi": 0.424332,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 41,
+            "n": 101,
+            "rate": 0.405941,
+            "wilson_lo": 0.315324,
+            "wilson_hi": 0.50345,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 34,
+            "n": 110,
+            "rate": 0.309091,
+            "wilson_lo": 0.2304,
+            "wilson_hi": 0.400666,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 27,
+            "n": 75,
+            "rate": 0.36,
+            "wilson_lo": 0.260649,
+            "wilson_hi": 0.472993,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 131,
+            "n": 376,
+            "rate": 0.348404,
+            "wilson_lo": 0.301997,
+            "wilson_hi": 0.397878,
+            "docs_present": 376
+          }
+        },
+        "7": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 33,
+            "n": 120,
+            "rate": 0.275,
+            "wilson_lo": 0.203029,
+            "wilson_hi": 0.36093,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 13,
+            "n": 90,
+            "rate": 0.144444,
+            "wilson_lo": 0.0864,
+            "wilson_hi": 0.231599,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 27,
+            "n": 101,
+            "rate": 0.267327,
+            "wilson_lo": 0.19071,
+            "wilson_hi": 0.360994,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 19,
+            "n": 110,
+            "rate": 0.172727,
+            "wilson_lo": 0.113459,
+            "wilson_hi": 0.254082,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 14,
+            "n": 75,
+            "rate": 0.186667,
+            "wilson_lo": 0.114581,
+            "wilson_hi": 0.289286,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 73,
+            "n": 376,
+            "rate": 0.194149,
+            "wilson_lo": 0.157344,
+            "wilson_hi": 0.23714,
+            "docs_present": 376
+          }
+        },
+        "8": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 20,
+            "n": 120,
+            "rate": 0.166667,
+            "wilson_lo": 0.11056,
+            "wilson_hi": 0.243453,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 6,
+            "n": 90,
+            "rate": 0.066667,
+            "wilson_lo": 0.03091,
+            "wilson_hi": 0.137901,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 18,
+            "n": 101,
+            "rate": 0.178218,
+            "wilson_lo": 0.115811,
+            "wilson_hi": 0.264206,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 10,
+            "n": 110,
+            "rate": 0.090909,
+            "wilson_lo": 0.05013,
+            "wilson_hi": 0.159297,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 6,
+            "n": 75,
+            "rate": 0.08,
+            "wilson_lo": 0.03718,
+            "wilson_hi": 0.163748,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 40,
+            "n": 376,
+            "rate": 0.106383,
+            "wilson_lo": 0.079102,
+            "wilson_hi": 0.141625,
+            "docs_present": 376
+          }
+        },
+        "9": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 10,
+            "n": 120,
+            "rate": 0.083333,
+            "wilson_lo": 0.045894,
+            "wilson_hi": 0.146622,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 1,
+            "n": 90,
+            "rate": 0.011111,
+            "wilson_lo": 0.001964,
+            "wilson_hi": 0.060284,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 7,
+            "n": 101,
+            "rate": 0.069307,
+            "wilson_lo": 0.033975,
+            "wilson_hi": 0.1362,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 3,
+            "n": 110,
+            "rate": 0.027273,
+            "wilson_lo": 0.009318,
+            "wilson_hi": 0.077131,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 11,
+            "n": 376,
+            "rate": 0.029255,
+            "wilson_lo": 0.016413,
+            "wilson_hi": 0.051619,
+            "docs_present": 376
+          }
+        },
+        "10": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 2,
+            "n": 120,
+            "rate": 0.016667,
+            "wilson_lo": 0.004583,
+            "wilson_hi": 0.058736,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 2,
+            "n": 101,
+            "rate": 0.019802,
+            "wilson_lo": 0.005447,
+            "wilson_hi": 0.069346,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 2,
+            "n": 376,
+            "rate": 0.005319,
+            "wilson_lo": 0.00146,
+            "wilson_hi": 0.019184,
+            "docs_present": 376
+          }
+        }
+      },
+      "sentence_tpr": {
+        "clean": {
+          "hits": 1200,
+          "n": 1200,
+          "rate": 1.0,
+          "wilson_lo": 0.996809,
+          "wilson_hi": 1.0
+        },
+        "para": {
+          "hits": 628,
+          "n": 1200,
+          "rate": 0.523333,
+          "wilson_lo": 0.495045,
+          "wilson_hi": 0.551473
+        },
+        "t1_ko": {
+          "hits": 386,
+          "n": 900,
+          "rate": 0.428889,
+          "wilson_lo": 0.396924,
+          "wilson_hi": 0.461458
+        },
+        "t1_zh": {
+          "hits": 509,
+          "n": 1010,
+          "rate": 0.50396,
+          "wilson_lo": 0.473169,
+          "wilson_hi": 0.534722
+        },
+        "t1_de": {
+          "hits": 513,
+          "n": 1100,
+          "rate": 0.466364,
+          "wilson_lo": 0.437051,
+          "wilson_hi": 0.49591
+        },
+        "t1_ar": {
+          "hits": 337,
+          "n": 750,
+          "rate": 0.449333,
+          "wilson_lo": 0.414082,
+          "wilson_hi": 0.485101
+        },
+        "translated_pooled": {
+          "hits": 1745,
+          "n": 3760,
+          "rate": 0.464096,
+          "wilson_lo": 0.4482,
+          "wilson_hi": 0.480065
+        }
+      }
+    },
+    "core6": {
+      "fields": [
+        "polarity",
+        "quantity",
+        "time_dir",
+        "attribution",
+        "predicate",
+        "agent"
+      ],
+      "n_pairs_exclude": 73304,
+      "n_pairs_nomatch": 85680,
+      "max_distinct_matches_in_wrong_pair": 8,
+      "false_pairs_by_threshold": {
+        "5": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 40,
+            "n": 73304,
+            "rate": 0.000546,
+            "wilson_lo": 0.000401,
+            "wilson_hi": 0.000743
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 40,
+            "n": 85680,
+            "rate": 0.000467,
+            "wilson_lo": 0.000343,
+            "wilson_hi": 0.000636
+          }
+        },
+        "6": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 12,
+            "n": 73304,
+            "rate": 0.000164,
+            "wilson_lo": 9.4e-05,
+            "wilson_hi": 0.000286
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 12,
+            "n": 85680,
+            "rate": 0.00014,
+            "wilson_lo": 8e-05,
+            "wilson_hi": 0.000245
+          }
+        },
+        "7": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 3,
+            "n": 73304,
+            "rate": 4.1e-05,
+            "wilson_lo": 1.4e-05,
+            "wilson_hi": 0.00012
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 3,
+            "n": 85680,
+            "rate": 3.5e-05,
+            "wilson_lo": 1.2e-05,
+            "wilson_hi": 0.000103
+          }
+        },
+        "8": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 1,
+            "n": 73304,
+            "rate": 1.4e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 7.7e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 1,
+            "n": 85680,
+            "rate": 1.2e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 6.6e-05
+          }
+        },
+        "9": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        },
+        "10": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        }
+      },
+      "doc_tpr_by_threshold": {
+        "5": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "6": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "7": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "8": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "9": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "10": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        }
+      },
+      "sentence_tpr": {
+        "clean": {
+          "hits": 1200,
+          "n": 1200,
+          "rate": 1.0,
+          "wilson_lo": 0.996809,
+          "wilson_hi": 1.0
+        },
+        "para": {
+          "hits": 25,
+          "n": 1200,
+          "rate": 0.020833,
+          "wilson_lo": 0.014151,
+          "wilson_hi": 0.030574
+        },
+        "t1_ko": {
+          "hits": 29,
+          "n": 900,
+          "rate": 0.032222,
+          "wilson_lo": 0.022527,
+          "wilson_hi": 0.045893
+        },
+        "t1_zh": {
+          "hits": 39,
+          "n": 1010,
+          "rate": 0.038614,
+          "wilson_lo": 0.028374,
+          "wilson_hi": 0.05235
+        },
+        "t1_de": {
+          "hits": 40,
+          "n": 1100,
+          "rate": 0.036364,
+          "wilson_lo": 0.026817,
+          "wilson_hi": 0.049137
+        },
+        "t1_ar": {
+          "hits": 12,
+          "n": 750,
+          "rate": 0.016,
+          "wilson_lo": 0.009176,
+          "wilson_hi": 0.027757
+        },
+        "translated_pooled": {
+          "hits": 120,
+          "n": 3760,
+          "rate": 0.031915,
+          "wilson_lo": 0.026757,
+          "wilson_hi": 0.038028
+        }
+      }
+    },
+    "robust7": {
+      "fields": [
+        "agent",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution"
+      ],
+      "n_pairs_exclude": 73304,
+      "n_pairs_nomatch": 85680,
+      "max_distinct_matches_in_wrong_pair": 8,
+      "false_pairs_by_threshold": {
+        "5": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 40,
+            "n": 73304,
+            "rate": 0.000546,
+            "wilson_lo": 0.000401,
+            "wilson_hi": 0.000743
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 40,
+            "n": 85680,
+            "rate": 0.000467,
+            "wilson_lo": 0.000343,
+            "wilson_hi": 0.000636
+          }
+        },
+        "6": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 12,
+            "n": 73304,
+            "rate": 0.000164,
+            "wilson_lo": 9.4e-05,
+            "wilson_hi": 0.000286
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 12,
+            "n": 85680,
+            "rate": 0.00014,
+            "wilson_lo": 8e-05,
+            "wilson_hi": 0.000245
+          }
+        },
+        "7": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 3,
+            "n": 73304,
+            "rate": 4.1e-05,
+            "wilson_lo": 1.4e-05,
+            "wilson_hi": 0.00012
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 3,
+            "n": 85680,
+            "rate": 3.5e-05,
+            "wilson_lo": 1.2e-05,
+            "wilson_hi": 0.000103
+          }
+        },
+        "8": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 1,
+            "n": 73304,
+            "rate": 1.4e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 7.7e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 1,
+            "n": 85680,
+            "rate": 1.2e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 6.6e-05
+          }
+        },
+        "9": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        },
+        "10": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        }
+      },
+      "doc_tpr_by_threshold": {
+        "5": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "6": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "7": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "8": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "9": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "10": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        }
+      },
+      "sentence_tpr": {
+        "clean": {
+          "hits": 1200,
+          "n": 1200,
+          "rate": 1.0,
+          "wilson_lo": 0.996809,
+          "wilson_hi": 1.0
+        },
+        "para": {
+          "hits": 25,
+          "n": 1200,
+          "rate": 0.020833,
+          "wilson_lo": 0.014151,
+          "wilson_hi": 0.030574
+        },
+        "t1_ko": {
+          "hits": 29,
+          "n": 900,
+          "rate": 0.032222,
+          "wilson_lo": 0.022527,
+          "wilson_hi": 0.045893
+        },
+        "t1_zh": {
+          "hits": 39,
+          "n": 1010,
+          "rate": 0.038614,
+          "wilson_lo": 0.028374,
+          "wilson_hi": 0.05235
+        },
+        "t1_de": {
+          "hits": 40,
+          "n": 1100,
+          "rate": 0.036364,
+          "wilson_lo": 0.026817,
+          "wilson_hi": 0.049137
+        },
+        "t1_ar": {
+          "hits": 12,
+          "n": 750,
+          "rate": 0.016,
+          "wilson_lo": 0.009176,
+          "wilson_hi": 0.027757
+        },
+        "translated_pooled": {
+          "hits": 120,
+          "n": 3760,
+          "rate": 0.031915,
+          "wilson_lo": 0.026757,
+          "wilson_hi": 0.038028
+        }
+      }
+    },
+    "full9": {
+      "fields": [
+        "agent",
+        "patient",
+        "predicate",
+        "polarity",
+        "quantity",
+        "time_dir",
+        "modality",
+        "attribution",
+        "causation"
+      ],
+      "n_pairs_exclude": 73304,
+      "n_pairs_nomatch": 85680,
+      "max_distinct_matches_in_wrong_pair": 8,
+      "false_pairs_by_threshold": {
+        "5": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 14,
+            "n": 73304,
+            "rate": 0.000191,
+            "wilson_lo": 0.000114,
+            "wilson_hi": 0.000321
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 14,
+            "n": 85680,
+            "rate": 0.000163,
+            "wilson_lo": 9.7e-05,
+            "wilson_hi": 0.000274
+          }
+        },
+        "6": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 8,
+            "n": 73304,
+            "rate": 0.000109,
+            "wilson_lo": 5.5e-05,
+            "wilson_hi": 0.000215
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 8,
+            "n": 85680,
+            "rate": 9.3e-05,
+            "wilson_lo": 4.7e-05,
+            "wilson_hi": 0.000184
+          }
+        },
+        "7": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 1,
+            "n": 73304,
+            "rate": 1.4e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 7.7e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 1,
+            "n": 85680,
+            "rate": 1.2e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 6.6e-05
+          }
+        },
+        "8": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 1,
+            "n": 73304,
+            "rate": 1.4e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 7.7e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 1,
+            "n": 85680,
+            "rate": 1.2e-05,
+            "wilson_lo": 2e-06,
+            "wilson_hi": 6.6e-05
+          }
+        },
+        "9": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        },
+        "10": {
+          "exclude": {
+            "pairs": 73304,
+            "hits": 0,
+            "n": 73304,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 5.2e-05
+          },
+          "nomatch": {
+            "pairs": 85680,
+            "hits": 0,
+            "n": 85680,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 4.5e-05
+          }
+        }
+      },
+      "doc_tpr_by_threshold": {
+        "5": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "6": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "7": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "8": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "9": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        },
+        "10": {
+          "clean": {
+            "hits": 120,
+            "n": 120,
+            "rate": 1.0,
+            "wilson_lo": 0.968981,
+            "wilson_hi": 1.0,
+            "docs_present": 120
+          },
+          "para": {
+            "hits": 0,
+            "n": 120,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.031019,
+            "docs_present": 120
+          },
+          "t1_ko": {
+            "hits": 0,
+            "n": 90,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.040936,
+            "docs_present": 90
+          },
+          "t1_zh": {
+            "hits": 0,
+            "n": 101,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.036641,
+            "docs_present": 101
+          },
+          "t1_de": {
+            "hits": 0,
+            "n": 110,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.033744,
+            "docs_present": 110
+          },
+          "t1_ar": {
+            "hits": 0,
+            "n": 75,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.048724,
+            "docs_present": 75
+          },
+          "translated_pooled": {
+            "hits": 0,
+            "n": 376,
+            "rate": 0.0,
+            "wilson_lo": 0.0,
+            "wilson_hi": 0.010113,
+            "docs_present": 376
+          }
+        }
+      },
+      "sentence_tpr": {
+        "clean": {
+          "hits": 1200,
+          "n": 1200,
+          "rate": 1.0,
+          "wilson_lo": 0.996809,
+          "wilson_hi": 1.0
+        },
+        "para": {
+          "hits": 14,
+          "n": 1200,
+          "rate": 0.011667,
+          "wilson_lo": 0.006962,
+          "wilson_hi": 0.019488
+        },
+        "t1_ko": {
+          "hits": 5,
+          "n": 900,
+          "rate": 0.005556,
+          "wilson_lo": 0.002375,
+          "wilson_hi": 0.012939
+        },
+        "t1_zh": {
+          "hits": 11,
+          "n": 1010,
+          "rate": 0.010891,
+          "wilson_lo": 0.006092,
+          "wilson_hi": 0.019397
+        },
+        "t1_de": {
+          "hits": 17,
+          "n": 1100,
+          "rate": 0.015455,
+          "wilson_lo": 0.009671,
+          "wilson_hi": 0.02461
+        },
+        "t1_ar": {
+          "hits": 5,
+          "n": 750,
+          "rate": 0.006667,
+          "wilson_lo": 0.002851,
+          "wilson_hi": 0.01551
+        },
+        "translated_pooled": {
+          "hits": 38,
+          "n": 3760,
+          "rate": 0.010106,
+          "wilson_lo": 0.007372,
+          "wilson_hi": 0.013841
+        }
+      }
+    }
+  },
+  "cross_check_t5_vs_committed": {
+    "cat4": {
+      "false_pairs_t5_exclude_match": true,
+      "false_pairs_t5_nomatch_match": true,
+      "doc_tpr_t5_pooled_hits_match": true,
+      "got": [
+        57306,
+        57306,
+        253,
+        376
+      ],
+      "committed": [
+        57306,
+        57306,
+        253,
+        376
+      ]
+    },
+    "cat6": {
+      "false_pairs_t5_exclude_match": true,
+      "false_pairs_t5_nomatch_match": true,
+      "doc_tpr_t5_pooled_hits_match": true,
+      "got": [
+        48733,
+        48733,
+        194,
+        376
+      ],
+      "committed": [
+        48733,
+        48733,
+        194,
+        376
+      ]
+    },
+    "core6": {
+      "false_pairs_t5_exclude_match": true,
+      "false_pairs_t5_nomatch_match": true,
+      "doc_tpr_t5_pooled_hits_match": true,
+      "got": [
+        40,
+        40,
+        0,
+        376
+      ],
+      "committed": [
+        40,
+        40,
+        0,
+        376
+      ]
+    },
+    "robust7": {
+      "false_pairs_t5_exclude_match": true,
+      "false_pairs_t5_nomatch_match": true,
+      "doc_tpr_t5_pooled_hits_match": true,
+      "got": [
+        40,
+        40,
+        0,
+        376
+      ],
+      "committed": [
+        40,
+        40,
+        0,
+        376
+      ]
+    },
+    "full9": {
+      "false_pairs_t5_exclude_match": true,
+      "false_pairs_t5_nomatch_match": true,
+      "doc_tpr_t5_pooled_hits_match": true,
+      "got": [
+        14,
+        14,
+        0,
+        376
+      ],
+      "committed": [
+        14,
+        14,
+        0,
+        376
+      ]
+    }
+  },
+  "cross_check_ok": true
+}

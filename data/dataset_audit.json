@@ -69,9 +69,9 @@
   "hygiene": {
     "csv_width_errors": 0,
     "jsonl_parse_errors": 0,
-    "n_files": 59,
+    "n_files": 60,
     "nan_or_infinity_tokens": 0,
-    "rows_total": 131538
+    "rows_total": 133668
   },
   "lexical_overlap": {
     "definition": "A field-family hit means the sentence contains at least one surface marker of the frozen Stage-2 lexicon (truthprint.multilingual) for that family in that language, matched exactly as the extractor matches (lower-cased for en/de, space-padded negation markers). Hit rate is lexical overlap, not extraction accuracy. Unseen-template wording is regenerated deterministically from the same 800 gold facts with scripts/eval_unseen_template_stress.realize_unseen.",
@@ -680,6 +680,14 @@
           "neural_parser_outputs"
         ]
       },
+      "nllb_roundtrip_realdoc": {
+        "bytes": 861588,
+        "files": 1,
+        "rows": 2130,
+        "splits": [
+          "r30_backtranslation_outputs"
+        ]
+      },
       "open_domain": {
         "bytes": 772834,
         "files": 9,
@@ -796,8 +804,8 @@
         ]
       }
     },
-    "n_data_files": 59,
-    "total_bytes": 37344618,
-    "total_rows": 131538
+    "n_data_files": 60,
+    "total_bytes": 38206206,
+    "total_rows": 133668
   }
 }

@@ -620,3 +620,161 @@ $100{,}000$ ($10{,}000$) & $0.090/0.100/0.108$ & $0.104/0.115/0.122$ & $0.094/0.
 Multilingual and multi-domain reliability requires (i) closed categorical contracts wherever possible, (ii) reporting translation abstentions and missingness alongside conditional rates, (iii) cross-extractor agreement checks (here X2$'$ exact agreement is only $0.442$ for cat4 and $0.100$ for core6), and (iv) target-corpus document-level null calibration.
 Generation-time IR emission---the generator emits the typed contract record together with the text---removes the measured $61.6$\,s/doc post-hoc extraction step and the extractor-heterogeneity ceiling, at the trade-off of requiring generator cooperation and a versioned shared schema.
 Without it, verification is sub-millisecond and scales flatly to $100{,}000$ records, but extracting the record from open text remains both the reliability and the throughput bottleneck.
+
+\subsection{Independent semantic-preservation checks, natural-text error taxonomy, and round-trip tests}\label{app:r30}
+
+\paragraph{Scope and models.} These offline checks (pre-registered in \texttt{paper/results/\allowbreak SEMANTIC\_\allowbreak PRESERVATION\_\allowbreak PREREGISTRATION.\allowbreak md}; result files \texttt{nli\_\allowbreak preservation\_\allowbreak paraphrase}, \texttt{nli\_\allowbreak preservation\_\allowbreak translations}, \texttt{potion\_\allowbreak preservation}, \texttt{realdoc\_\allowbreak 2b\_\allowbreak taxonomy}, \texttt{realdoc\_\allowbreak 2b\_\allowbreak threshold\_\allowbreak sweep} and \texttt{nllb\_\allowbreak roundtrip\_\allowbreak realdoc}) add independent semantic indicators to the pre-registered Wikipedia test and the closed-domain rule paraphrase set. The real entailment models are \texttt{DeBERTa-v3-base-mnli-fever-anli} (MIT), \texttt{nli-MiniLM2-L6-H768} (Apache-2.0) and \texttt{mDeBERTa-v3-base-mnli-xnli} (MIT), run in bfloat16 on CPU. They are real entailment classifiers, not the directional token-coverage ``NLI proxy'' of \texttt{eval\_\allowbreak retrieval.\allowbreak py}. A pair is \emph{NLI-preserved} iff $P(\text{entail})\ge0.5$ in both directions (source$\to$target and target$\to$source). Static embeddings are \texttt{potion-multilingual-128M} (MIT); cosine $\ge0.80$ is the pre-registered preservation threshold.
+
+\paragraph{Natural-text error taxonomy.} On the $1{,}200$ Wikipedia sentences, $816$ ($68.0\%$) have all six core6 fields non-null in the clean X1$'$ extraction ($384$ clean abstentions: agent $297$, quantity $140$, predicate $10$). Of the $120$ reported core6 matches among the $3{,}760$ translation rows, $67$ ($55.8\%$) come from gold records with a None core6 field; on the clean-complete set the translated core6 match is $53/2{,}542=0.021$. Table~\ref{tab:r30tax} gives the field decomposition: translated core6 failure is dominated by misread open-class fields---predicate $1{,}633$ misreads and $559$ abstentions ($0.138$ match; strict raw equality $348$, $0.137$) and agent $978$/$1{,}157$ ($0.160$)---while polarity ($0.926$), attribution ($0.952$), quantity ($0.841$) and time direction ($0.740$) hold. This is the opposite of the closed-domain profile ($79.5\%$ abstentions). Paraphrase shows the same ordering (predicate $765$ misreads, $0.058$ match; agent $362$/$76$, $0.463$); sentence-level, $1{,}185$ of $2{,}542$ translated rows on the clean-complete set contain misreads only, $403$ abstentions only and $901$ both (para: $1{,}033$/$10$/$134$ of $1{,}200$).
+
+\begin{table}[t]
+\centering
+\caption{natural-text error taxonomy (pre-registered Wikipedia test, X1$'$, clean-complete sentences). Translated pool over ko/zh/de/ar ($n=2{,}542$ rows whose clean X1$'$ record has all six core6 fields non-null). match $=$ canonicalised pred field equals gold; abstention $=$ raw pred field is None; misread $=$ raw pred non-None but different. Gold $=$ clean-record extraction (not human labels).}
+\label{tab:r30tax}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+core6 field & match & abstention & misread & match rate [Wilson] \\
+\midrule
+polarity & 2,354 & 0 & 188 & 0.926 [0.915, 0.936] \\
+quantity & 2,138 & 183 & 221 & 0.841 [0.826, 0.855] \\
+time dir & 1,882 & 0 & 660 & 0.740 [0.723, 0.757] \\
+attribution & 2,419 & 0 & 123 & 0.952 [0.943, 0.959] \\
+predicate & 350 & 559 & 1,633 & 0.138 [0.125, 0.152] \\
+agent & 407 & 1,157 & 978 & 0.160 [0.146, 0.175] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent NLI on the rule paraphrase operators.} On the pre-registered sample ($400$ sentence positions $\times$ $11$ operators $=$ $4{,}400$ pairs; corpus seed 20270201, sample seed 20261229), both models call the benign \texttt{combo\_benign} preserved $400/400$ and the adaptive \texttt{adv\_combo} $340/400$ (\texttt{adv\_novel} $385/400$ DeBERTa, $376/400$ MiniLM); Truthprint's closed-lexicon core6 authentication on the same variant texts is $1.000$ on the six benign operators and $0.000$ on the adaptive operators (Table~\ref{tab:r30nli}). On single-field altering edits, NLI calls $6/400$ preserved with DeBERTa-v3-MNLI-FEVER-ANLI ($0.015$; Wilson $[0.007,0.032]$) and $85/400$ with nli-MiniLM2-L6-H768 ($0.213$), both models $1/400$, against Truthprint closed core6 authentication $0/400$: NLI is a complementary soft signal, not a replacement for the typed contract.
+
+\begin{table}[t]
+\centering
+\caption{independent English NLI on the closed-domain rule paraphrase operators ($400$ positions per operator; DeBERTa-v3-MNLI-FEVER-ANLI and nli-MiniLM2-L6-H768, bfloat16 CPU runs). Preserved $=$ P(entail)$\ge0.5$ in both directions. Last column: Truthprint closed-lexicon core6 authentication of the same variant texts (contract equality with the reference sentence's extracted record). `alter' is the single-field semantic change; its preserved column is the NLI tamper pass rate.}
+\label{tab:r30nli}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+operator & mode & n & DeBERTa & MiniLM & both / TP auth \\
+\midrule
+voice & benign & 400 & 400 & 400 & 400 / 400 \\
+time\_reflow & benign & 400 & 400 & 400 & 400 / 400 \\
+verb\_syn & benign & 400 & 400 & 400 & 400 / 400 \\
+time\_syn & benign & 400 & 400 & 400 & 400 / 400 \\
+hedge & benign & 400 & 398 & 343 & 342 / 400 \\
+combo\_benign & benign & 400 & 400 & 400 & 400 / 400 \\
+adv\_verb & adaptive & 400 & 400 & 400 & 400 / 0 \\
+adv\_time & adaptive & 400 & 399 & 400 & 399 / 0 \\
+adv\_combo & adaptive & 400 & 340 & 340 & 340 / 0 \\
+adv\_novel & adaptive & 400 & 385 & 376 & 363 / 0 \\
+alter & altering & 400 & 6 & 85 & 1 / 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Independent NLI and embedding on translations.} Table~\ref{tab:r30trans}: on the Wikipedia sample ($100$ sentences per language), mDeBERTa-xnli preserves $94/100$ zh, $93/100$ de and $89/100$ ar ($276/300$); Korean is not in XNLI, so ko is scored on the Opus-MT ko$\to$en back-translation with the English model ($28/100$). On all $480$ open-domain translations preservation is $342/360$ non-Korean ($119/120$ zh, $119/120$ de, $104/120$ ar) and $77/120$ ko; on the closed-domain sample $260/300$ ($69$ zh, $99$ de, $92$ ar) and $43/100$ ko; on TPH-001--050 $39/50$ ($35/38$ non-Korean, $4/12$ ko). Of the six semantic-preservation misses by the blinded LLM assistant A1 (not a human), all six are NLI-preserved, against $33/44$ of A1's hits (human A/B labels are $50/50$ preserved, a ceiling). Joined with Truthprint on the same sentences: on the $400$ Wikipedia sample sentences core6 matches $10/400$ and cat4 $220/400$, and $295$ sentences are NLI-preserved while core6 fails (only $9$ are preserved and match, $95$ neither); on the $480$ open-domain sentences core6 matches $215/480$, with $196$ preserved and matching and $223$ preserved but failing. Meaning is preserved while the extractor fails, so the natural-text core6 boundary is extraction, not translation drift. potion cosine (last column of Table~\ref{tab:r30trans}) is a soft, language-dependent signal: cross-lingual cosines are far below the same-language $0.80$ calibration (paraphrase operators: benign $0.91$--$0.93$; altering edits $0.89$ mean, $372/400\ge0.80$), so an embedding threshold cannot replace the typed contract.
+
+\begin{table}[t]
+\centering
+\caption{independent multilingual NLI and embedding preservation on translations (source English vs.\ translated sentence). NLI: mDeBERTa-v3-base-mnli-xnli for de/zh/ar; Korean is not XNLI-trained, so ko uses English NLI on the Opus-MT ko$\to$en back-translation (see \texttt{nllb\_roundtrip\_realdoc}). pooled $=$ non-Korean plus ko combined. potion $=$ mean cosine of potion-multilingual-128M.}
+\label{tab:r30trans}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+population & lang & n & NLI preserved & potion cos \\
+\midrule
+wiki & zh & 100 & 94/100 = 0.940 & 0.565 \\
+wiki & de & 100 & 93/100 = 0.930 & 0.669 \\
+wiki & ar & 100 & 89/100 = 0.890 & 0.484 \\
+wiki & ko & 100 & 28/100 = 0.280 & 0.496 \\
+wiki & pooled & 400 & 304/400 = 0.760 & 0.553 \\
+\midrule
+open-domain & zh & 120 & 119/120 = 0.992 & 0.595 \\
+open-domain & de & 120 & 119/120 = 0.992 & 0.520 \\
+open-domain & ar & 120 & 104/120 = 0.867 & 0.370 \\
+open-domain & ko & 120 & 77/120 = 0.642 & 0.445 \\
+open-domain & pooled & 480 & 419/480 = 0.873 & 0.483 \\
+\midrule
+closed & zh & 100 & 69/100 = 0.690 & 0.582 \\
+closed & de & 100 & 99/100 = 0.990 & 0.515 \\
+closed & ar & 100 & 92/100 = 0.920 & 0.295 \\
+closed & ko & 100 & 43/100 = 0.430 & 0.420 \\
+closed & pooled & 400 & 303/400 = 0.757 & 0.453 \\
+\midrule
+TPH & zh & 13 & 13/13 = 1.000 & 0.582 \\
+TPH & de & 12 & 12/12 = 1.000 & 0.528 \\
+TPH & ar & 13 & 10/13 = 0.769 & 0.450 \\
+TPH & ko & 12 & 4/12 = 0.333 & 0.470 \\
+TPH & pooled & 50 & 39/50 = 0.780 & 0.508 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Document-threshold sweep.} Table~\ref{tab:r30sweep} re-scores the pre-registered Wikipedia test at document thresholds $t=5,\dots,10$ (document attributed iff $\ge t$ of its $10$ sentences authenticate). The $t=5$ column reproduces \texttt{realdoc\_2b.json}. Raising $t$ removes the core6 wrong pairs only at $t=9$ ($40\to0$), but core6 document TPR is $0.000$ at every $t$ (sentence TPR $0.032$). cat4 has $14{,}509/73{,}304$ false pairs at $t=9$ and loses document TPR ($0.673$ at $t=5$, $0.479$, $0.298$, $0.189$, $0.066$ at $t=9$, $0.019$ at $t=10$; paraphrase $0.733\to0.125\to0.033$). No threshold yields both a zero-false id-free null and a usable document TPR on natural text.
+
+\begin{table}[t]
+\centering
+\caption{document-threshold sweep on the pre-registered Wikipedia test (X1$'$, 6 conditions, distinct-rule wrong-document pairs; translated-pooled document TPR over ko/zh/de/ar, $376$ present documents). False pairs are out of $73{,}304$ (exclude convention); $t=5$ reproduces \texttt{realdoc\_2b.json}. cat6/robust7 behave as core6 and are in the result JSON.}
+\label{tab:r30sweep}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$t$ & cat4 false pairs & cat4 doc TPR & core6 false pairs & core6 doc TPR & full9 false pairs & full9 doc TPR \\
+\midrule
+5 & 57,306 & 0.673 & 40 & 0.000 & 14 & 0.000 \\
+6 & 49,117 & 0.479 & 12 & 0.000 & 8 & 0.000 \\
+7 & 39,277 & 0.298 & 3 & 0.000 & 1 & 0.000 \\
+8 & 26,689 & 0.189 & 1 & 0.000 & 1 & 0.000 \\
+9 & 14,509 & 0.066 & 0 & 0.000 & 0 & 0.000 \\
+10 & 5,833 & 0.019 & 0 & 0.000 & 0 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Back-translation round trip.} \texttt{facebook/nllb-200-distilled-600M} could not run in the execution sandbox: its only weight file is a single $2{,}460{,}457{,}927$\,B \texttt{pytorch\_model.bin}, above the $512$\,MiB per-file cap and the $2$\,GiB memory cap (quantized exports checked also ship one file $>512$\,MiB). The round trip uses Opus-MT (\texttt{Helsinki-NLP/opus-mt-\{ko,zh,de,ar\}-en}, MarianMT, greedy, Apache-2.0) back to English, scored with the English NLI models against the source (Table~\ref{tab:r30round}). DeBERTa preserves $361/480$ open-domain round trips ($0.752$; ko $77$, zh $98$, de $102$, ar $84$), $202/400$ Wikipedia ($0.505$; ko $28$, zh $62$, de $71$, ar $41$), $227/400$ closed-domain ($0.568$) and $34/50$ TPH; the committed $800$ NLLB en$\to$ko$\to$en round trips re-score at $354/800$ ($0.443$). Closed-domain lexicon recovery on the back-translated English is core6 $236/400$ ($0.590$) and cat4 $304/400$ ($0.760$), against direct translations $264/400$ ($0.660$) and $358/400$ ($0.895$). Raw outputs are committed (\texttt{nllb\_\allowbreak roundtrip\_\allowbreak realdoc\_\allowbreak outputs.\allowbreak jsonl}, $2{,}130$ rows).
+
+\begin{table}[t]
+\centering
+\caption{back-translation round trip (Opus-MT to English, greedy; English NLI between source and back-translated text, bfloat16). closed\_rt $=$ the committed 800 NLLB en$\to$ko$\to$en round trips (no new MT). potion mean cosine is source EN vs.\ back-translated EN.}
+\label{tab:r30round}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+population & lang & n & DeBERTa & MiniLM & potion cos \\
+\midrule
+wiki & ko & 100 & 28 (0.280) & 31 (0.310) & 0.720 \\
+wiki & zh & 100 & 62 (0.620) & 53 (0.530) & 0.822 \\
+wiki & de & 100 & 71 (0.710) & 71 (0.710) & 0.886 \\
+wiki & ar & 100 & 41 (0.410) & 43 (0.430) & 0.784 \\
+wiki & pooled & 400 & 202 (0.505) & 198 (0.495) & 0.803 \\
+\midrule
+od & ko & 120 & 77 (0.642) & 74 (0.617) & 0.818 \\
+od & zh & 120 & 98 (0.817) & 96 (0.800) & 0.886 \\
+od & de & 120 & 102 (0.850) & 102 (0.850) & 0.901 \\
+od & ar & 120 & 84 (0.700) & 84 (0.700) & 0.868 \\
+od & pooled & 480 & 361 (0.752) & 356 (0.742) & 0.868 \\
+\midrule
+closed & ko & 100 & 43 (0.430) & 44 (0.440) & 0.712 \\
+closed & zh & 100 & 62 (0.620) & 59 (0.590) & 0.798 \\
+closed & de & 100 & 58 (0.580) & 98 (0.980) & 0.858 \\
+closed & ar & 100 & 64 (0.640) & 83 (0.830) & 0.755 \\
+closed & pooled & 400 & 227 (0.568) & 284 (0.710) & 0.781 \\
+\midrule
+tph & ko & 12 & 4 (0.333) & 7 (0.583) & 0.791 \\
+tph & zh & 13 & 10 (0.769) & 8 (0.615) & 0.876 \\
+tph & de & 12 & 10 (0.833) & 8 (0.667) & 0.889 \\
+tph & ar & 13 & 10 (0.769) & 9 (0.692) & 0.884 \\
+tph & pooled & 50 & 34 (0.680) & 32 (0.640) & 0.861 \\
+\midrule
+closed\_rt & pooled & 800 & 354 (0.443) & 383 (0.479) & 0.794 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three preconditions of the round-trip evidence remain: the new back-translation is Opus-MT, not NLLB; the Wikipedia and closed-domain round trips cover the pre-registered subsamples ($100$ sentences per language), not all $3{,}760/3{,}200$ rows; and NLLB-200-distilled-600M itself is CC-BY-NC-4.0 and unexercised here.
+

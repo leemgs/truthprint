@@ -84,14 +84,14 @@ def test_appendix_guide_names_supplementary_folder_and_table_ranges():
     guide = (PAPER / "appendix_moved" / "guide.tex").read_text(encoding="utf-8")
     assert guide.count("Tables~1--92") == 1
     assert guide.count(r"\texttt{paper/\allowbreak appendix\_moved/}") == 3
-    assert "Tables~9--12, 21--23, 28--57 and 70--92 appear only in the supplementary archive" in guide
+    assert "Tables~9--12, 21--23, 28--57 and 70--97 appear only in the supplementary archive" in guide
     assert "every other numbered table is in this PDF" in guide
     # Table G2's Z row ends at Table 92
-    assert "& 70--92 \\\\" in guide
+    assert "& 70--97 \\\\" in guide
     # the supplementary appendix's own cover states the same partition
     am = (PAPER / "appendix_moved" / "appendix_moved.tex").read_text(encoding="utf-8")
     assert "Tables~1--92" in am
-    assert "this supplement contains Tables~9--12, 21--23, 28--57 and 70--92" in am
+    assert "this supplement contains Tables~9--12, 21--23, 28--57 and 70--97" in am
 
 
 def test_no_internal_round_tokens_in_paper_sources():

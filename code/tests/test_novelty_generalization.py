@@ -111,7 +111,7 @@ def test_cluster_bootstrap_and_independent_document_recheck():
 def test_cache_schema_audit_matches_files():
     d = _load("cache_schema_audit.json")
     # R21: 43 + six realdoc_2b JSONL files (2B Wikipedia stress test)
-    assert d["summary"]["files"] == 49 == d["config"]["n_jsonl_files"]
+    assert d["summary"]["files"] == 50 == d["config"]["n_jsonl_files"]
     assert d["summary"]["files_with_model_field"] == 10
     assert d["summary"]["files_with_any_identifier_field"] == 19
     assert d["summary"]["files_with_response_id"] == 0
@@ -121,7 +121,7 @@ def test_cache_schema_audit_matches_files():
     assert d["summary"]["files_with_revision_or_snapshot"] == 0
     assert d["summary"]["parse_error_files"] == []
     files = sorted(RESULTS.rglob("*.jsonl"))
-    assert len(files) == 49
+    assert len(files) == 50
     by_path = {r["path"]: r for r in d["files"]}
     for p in files:
         rel = p.relative_to(RESULTS).as_posix()
@@ -129,4 +129,4 @@ def test_cache_schema_audit_matches_files():
         assert by_path[rel]["sha256"] == hashlib.sha256(p.read_bytes()).hexdigest()
         assert by_path[rel]["rows"] == sum(1 for l in p.read_text(encoding="utf-8").splitlines() if l.strip())
     md = RESULTS.parent.parent / "CACHE_SCHEMA_AUDIT.md"
-    assert md.exists() and "49" in md.read_text(encoding="utf-8")[:400]
+    assert md.exists() and "50" in md.read_text(encoding="utf-8")[:400]

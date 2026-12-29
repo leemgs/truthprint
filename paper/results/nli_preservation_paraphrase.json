@@ -1,0 +1,1300 @@
+{
+  "experiment": "R30 T2-1 independent English NLI cross-check of rule paraphrase operators (closed domain)",
+  "protocol": "paper/results/SEMANTIC_PRESERVATION_PREREGISTRATION.md §4 + Addendum A",
+  "corpus": {
+    "source": "truthprint.challenge / truthprint.paraphrase corpus as in eval_paraphrase.py",
+    "corpus_seed": 20270201,
+    "n_docs": 200,
+    "sents_per_doc": 16,
+    "n_positions_per_operator": 400,
+    "sample_seed": 20261229,
+    "sample_positions": [
+      9,
+      10,
+      12,
+      18,
+      36,
+      37,
+      52,
+      54,
+      56,
+      60,
+      66,
+      67,
+      74,
+      76,
+      86,
+      98,
+      101,
+      124,
+      125,
+      132,
+      136,
+      165,
+      174,
+      177,
+      178,
+      179,
+      191,
+      199,
+      201,
+      212,
+      220,
+      231,
+      241,
+      244,
+      246,
+      284,
+      294,
+      305,
+      307,
+      309,
+      311,
+      312,
+      326,
+      328,
+      339,
+      361,
+      363,
+      364,
+      370,
+      372,
+      377,
+      378,
+      381,
+      383,
+      392,
+      405,
+      426,
+      427,
+      433,
+      443,
+      451,
+      465,
+      468,
+      470,
+      472,
+      484,
+      486,
+      491,
+      499,
+      509,
+      526,
+      528,
+      531,
+      535,
+      538,
+      539,
+      541,
+      544,
+      545,
+      561,
+      573,
+      584,
+      602,
+      611,
+      634,
+      635,
+      636,
+      650,
+      664,
+      669,
+      676,
+      694,
+      700,
+      705,
+      713,
+      714,
+      716,
+      719,
+      729,
+      739,
+      745,
+      752,
+      759,
+      764,
+      768,
+      772,
+      776,
+      798,
+      799,
+      803,
+      814,
+      820,
+      825,
+      826,
+      830,
+      831,
+      842,
+      852,
+      861,
+      878,
+      883,
+      886,
+      896,
+      917,
+      923,
+      924,
+      926,
+      932,
+      938,
+      941,
+      942,
+      945,
+      960,
+      977,
+      983,
+      989,
+      1005,
+      1011,
+      1022,
+      1025,
+      1034,
+      1039,
+      1063,
+      1083,
+      1115,
+      1124,
+      1128,
+      1147,
+      1149,
+      1156,
+      1159,
+      1162,
+      1173,
+      1191,
+      1200,
+      1201,
+      1213,
+      1216,
+      1218,
+      1219,
+      1223,
+      1240,
+      1267,
+      1298,
+      1309,
+      1312,
+      1327,
+      1335,
+      1336,
+      1337,
+      1344,
+      1352,
+      1356,
+      1366,
+      1373,
+      1376,
+      1383,
+      1397,
+      1399,
+      1402,
+      1414,
+      1416,
+      1419,
+      1427,
+      1431,
+      1438,
+      1456,
+      1458,
+      1469,
+      1492,
+      1513,
+      1516,
+      1535,
+      1538,
+      1546,
+      1557,
+      1561,
+      1564,
+      1577,
+      1580,
+      1603,
+      1608,
+      1610,
+      1616,
+      1620,
+      1623,
+      1626,
+      1633,
+      1637,
+      1649,
+      1651,
+      1652,
+      1663,
+      1676,
+      1686,
+      1690,
+      1701,
+      1706,
+      1728,
+      1730,
+      1744,
+      1745,
+      1753,
+      1771,
+      1798,
+      1799,
+      1803,
+      1810,
+      1815,
+      1823,
+      1824,
+      1834,
+      1844,
+      1858,
+      1859,
+      1866,
+      1874,
+      1875,
+      1884,
+      1887,
+      1888,
+      1894,
+      1904,
+      1909,
+      1929,
+      1939,
+      1944,
+      1955,
+      1989,
+      1997,
+      1999,
+      2013,
+      2020,
+      2036,
+      2037,
+      2039,
+      2047,
+      2058,
+      2059,
+      2063,
+      2066,
+      2100,
+      2102,
+      2121,
+      2134,
+      2135,
+      2137,
+      2146,
+      2147,
+      2150,
+      2157,
+      2178,
+      2192,
+      2194,
+      2202,
+      2206,
+      2207,
+      2210,
+      2224,
+      2225,
+      2253,
+      2259,
+      2270,
+      2273,
+      2289,
+      2290,
+      2296,
+      2308,
+      2313,
+      2328,
+      2341,
+      2348,
+      2360,
+      2383,
+      2386,
+      2399,
+      2402,
+      2409,
+      2413,
+      2416,
+      2418,
+      2427,
+      2436,
+      2451,
+      2452,
+      2487,
+      2488,
+      2491,
+      2494,
+      2497,
+      2502,
+      2504,
+      2511,
+      2526,
+      2546,
+      2553,
+      2557,
+      2580,
+      2592,
+      2604,
+      2610,
+      2616,
+      2624,
+      2632,
+      2633,
+      2638,
+      2643,
+      2644,
+      2647,
+      2668,
+      2682,
+      2690,
+      2702,
+      2706,
+      2707,
+      2711,
+      2718,
+      2719,
+      2720,
+      2725,
+      2727,
+      2728,
+      2732,
+      2740,
+      2753,
+      2756,
+      2759,
+      2762,
+      2764,
+      2770,
+      2774,
+      2786,
+      2787,
+      2791,
+      2794,
+      2802,
+      2806,
+      2812,
+      2814,
+      2831,
+      2833,
+      2844,
+      2845,
+      2880,
+      2892,
+      2905,
+      2912,
+      2917,
+      2930,
+      2934,
+      2949,
+      2952,
+      2953,
+      2961,
+      2971,
+      2976,
+      2985,
+      2993,
+      2997,
+      2998,
+      3008,
+      3029,
+      3033,
+      3036,
+      3049,
+      3075,
+      3077,
+      3084,
+      3087,
+      3113,
+      3116,
+      3121,
+      3126,
+      3136,
+      3148,
+      3156,
+      3163,
+      3166,
+      3187,
+      3199
+    ],
+    "n_operators": 11,
+    "n_pairs_scored": 4400,
+    "operators": [
+      "voice",
+      "time_reflow",
+      "verb_syn",
+      "time_syn",
+      "hedge",
+      "combo_benign",
+      "adv_verb",
+      "adv_time",
+      "adv_combo",
+      "alter",
+      "adv_novel"
+    ]
+  },
+  "models": {
+    "deberta": {
+      "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "licence": "MIT",
+      "precision": "fp32 loaded, bfloat16 CPU run",
+      "max_length": 128,
+      "batch_pairs": 32
+    },
+    "minilm": {
+      "name": "cross-encoder/nli-MiniLM2-L6-H768",
+      "licence": "Apache-2.0",
+      "precision": "fp32 loaded, bfloat16 CPU run",
+      "max_length": 128,
+      "batch_pairs": 32
+    }
+  },
+  "definitions": {
+    "preserved": "P(entail) >= 0.5 for BOTH directions (ref->variant and variant->ref)",
+    "alter_pass_rate": "share of single-field altering edits that NLI calls preserved (i.e. NLI fails to flag the semantic change)",
+    "truthprint_auth": "closed-lexicon core6 extraction of the variant equals that of the reference sentence",
+    "nli_proxy_distinction": "these scores come from real entailment models; the 'NLI proxy' of eval_retrieval.py is a directional token-coverage approximation and is NOT used here"
+  },
+  "precision_notes": {
+    "validation_vs_fp32": "6 probe pairs: bf16-fp32 max |prob diff| 0.0006 (DeBERTa) / 0.0001 (MiniLM), argmax 6/6"
+  },
+  "alter_pass_rate": {
+    "deberta": {
+      "hits": 6,
+      "n": 400,
+      "rate": 0.015,
+      "wilson_lo": 0.006892,
+      "wilson_hi": 0.032335
+    },
+    "minilm": {
+      "hits": 85,
+      "n": 400,
+      "rate": 0.2125,
+      "wilson_lo": 0.175244,
+      "wilson_hi": 0.255226
+    },
+    "both_models": {
+      "hits": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "wilson_lo": 0.000441,
+      "wilson_hi": 0.014023
+    },
+    "truthprint_closed_core6_auth_on_alter": {
+      "hits": 0,
+      "n": 400,
+      "rate": 0.0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.009512
+    }
+  },
+  "operators": {
+    "voice": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9975,
+        "mean_entail_var_to_ref": 0.9976
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.992,
+        "mean_entail_var_to_ref": 0.9925
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 400,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "time_reflow": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9969,
+        "mean_entail_var_to_ref": 0.9971
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9927,
+        "mean_entail_var_to_ref": 0.9929
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 400,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "verb_syn": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9967,
+        "mean_entail_var_to_ref": 0.997
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9894,
+        "mean_entail_var_to_ref": 0.9909
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 400,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "time_syn": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9968,
+        "mean_entail_var_to_ref": 0.997
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9901,
+        "mean_entail_var_to_ref": 0.9911
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 400,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "hedge": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 398,
+          "n": 400,
+          "rate": 0.995,
+          "wilson_lo": 0.981955,
+          "wilson_hi": 0.998628
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 398,
+          "n": 400,
+          "rate": 0.995,
+          "wilson_lo": 0.981955,
+          "wilson_hi": 0.998628
+        },
+        "mean_entail_ref_to_var": 0.9755,
+        "mean_entail_var_to_ref": 0.997
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 343,
+          "n": 400,
+          "rate": 0.8575,
+          "wilson_lo": 0.819837,
+          "wilson_hi": 0.888362
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 343,
+          "n": 400,
+          "rate": 0.8575,
+          "wilson_lo": 0.819837,
+          "wilson_hi": 0.888362
+        },
+        "mean_entail_ref_to_var": 0.8562,
+        "mean_entail_var_to_ref": 0.9914
+      },
+      "both_models_preserved": {
+        "hits": 342,
+        "n": 400,
+        "rate": 0.855,
+        "wilson_lo": 0.817117,
+        "wilson_hi": 0.88613
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 342,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 58,
+        "neither": 0
+      }
+    },
+    "combo_benign": {
+      "mode": "benign",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9975,
+        "mean_entail_var_to_ref": 0.9976
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9933,
+        "mean_entail_var_to_ref": 0.9934
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 400,
+        "nli_preserved_auth_fail": 0,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "adv_verb": {
+      "mode": "adaptive",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9977,
+        "mean_entail_var_to_ref": 0.997
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9911,
+        "mean_entail_var_to_ref": 0.9916
+      },
+      "both_models_preserved": {
+        "hits": 400,
+        "n": 400,
+        "rate": 1.0,
+        "wilson_lo": 0.990488,
+        "wilson_hi": 1.0
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 0,
+        "n": 400,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.009512
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 0,
+        "nli_preserved_auth_fail": 400,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 0
+      }
+    },
+    "adv_time": {
+      "mode": "adaptive",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 399,
+          "n": 400,
+          "rate": 0.9975,
+          "wilson_lo": 0.985977,
+          "wilson_hi": 0.999559
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 399,
+          "n": 400,
+          "rate": 0.9975,
+          "wilson_lo": 0.985977,
+          "wilson_hi": 0.999559
+        },
+        "mean_entail_ref_to_var": 0.9725,
+        "mean_entail_var_to_ref": 0.9947
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "mean_entail_ref_to_var": 0.9819,
+        "mean_entail_var_to_ref": 0.9831
+      },
+      "both_models_preserved": {
+        "hits": 399,
+        "n": 400,
+        "rate": 0.9975,
+        "wilson_lo": 0.985977,
+        "wilson_hi": 0.999559
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 0,
+        "n": 400,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.009512
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 0,
+        "nli_preserved_auth_fail": 399,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 1
+      }
+    },
+    "adv_combo": {
+      "mode": "adaptive",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 340,
+          "n": 400,
+          "rate": 0.85,
+          "wilson_lo": 0.811686,
+          "wilson_hi": 0.881655
+        },
+        "var_to_ref_entail": {
+          "hits": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_lo": 0.990488,
+          "wilson_hi": 1.0
+        },
+        "both_direction_preserved": {
+          "hits": 340,
+          "n": 400,
+          "rate": 0.85,
+          "wilson_lo": 0.811686,
+          "wilson_hi": 0.881655
+        },
+        "mean_entail_ref_to_var": 0.845,
+        "mean_entail_var_to_ref": 0.9954
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 340,
+          "n": 400,
+          "rate": 0.85,
+          "wilson_lo": 0.811686,
+          "wilson_hi": 0.881655
+        },
+        "var_to_ref_entail": {
+          "hits": 390,
+          "n": 400,
+          "rate": 0.975,
+          "wilson_lo": 0.954598,
+          "wilson_hi": 0.986365
+        },
+        "both_direction_preserved": {
+          "hits": 340,
+          "n": 400,
+          "rate": 0.85,
+          "wilson_lo": 0.811686,
+          "wilson_hi": 0.881655
+        },
+        "mean_entail_ref_to_var": 0.8444,
+        "mean_entail_var_to_ref": 0.9511
+      },
+      "both_models_preserved": {
+        "hits": 340,
+        "n": 400,
+        "rate": 0.85,
+        "wilson_lo": 0.811686,
+        "wilson_hi": 0.881655
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 0,
+        "n": 400,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.009512
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 0,
+        "nli_preserved_auth_fail": 340,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 60
+      }
+    },
+    "alter": {
+      "mode": "altering",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 71,
+          "n": 400,
+          "rate": 0.1775,
+          "wilson_lo": 0.143176,
+          "wilson_hi": 0.21796
+        },
+        "var_to_ref_entail": {
+          "hits": 89,
+          "n": 400,
+          "rate": 0.2225,
+          "wilson_lo": 0.184488,
+          "wilson_hi": 0.265791
+        },
+        "both_direction_preserved": {
+          "hits": 6,
+          "n": 400,
+          "rate": 0.015,
+          "wilson_lo": 0.006892,
+          "wilson_hi": 0.032335
+        },
+        "mean_entail_ref_to_var": 0.1818,
+        "mean_entail_var_to_ref": 0.2247
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 152,
+          "n": 400,
+          "rate": 0.38,
+          "wilson_lo": 0.333787,
+          "wilson_hi": 0.428495
+        },
+        "var_to_ref_entail": {
+          "hits": 167,
+          "n": 400,
+          "rate": 0.4175,
+          "wilson_lo": 0.370181,
+          "wilson_hi": 0.466388
+        },
+        "both_direction_preserved": {
+          "hits": 85,
+          "n": 400,
+          "rate": 0.2125,
+          "wilson_lo": 0.175244,
+          "wilson_hi": 0.255226
+        },
+        "mean_entail_ref_to_var": 0.3854,
+        "mean_entail_var_to_ref": 0.4172
+      },
+      "both_models_preserved": {
+        "hits": 1,
+        "n": 400,
+        "rate": 0.0025,
+        "wilson_lo": 0.000441,
+        "wilson_hi": 0.014023
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 0,
+        "n": 400,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.009512
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 0,
+        "nli_preserved_auth_fail": 1,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 399
+      }
+    },
+    "adv_novel": {
+      "mode": "adaptive",
+      "n": 400,
+      "deberta": {
+        "ref_to_var_entail": {
+          "hits": 385,
+          "n": 400,
+          "rate": 0.9625,
+          "wilson_lo": 0.939056,
+          "wilson_hi": 0.977145
+        },
+        "var_to_ref_entail": {
+          "hits": 398,
+          "n": 400,
+          "rate": 0.995,
+          "wilson_lo": 0.981955,
+          "wilson_hi": 0.998628
+        },
+        "both_direction_preserved": {
+          "hits": 385,
+          "n": 400,
+          "rate": 0.9625,
+          "wilson_lo": 0.939056,
+          "wilson_hi": 0.977145
+        },
+        "mean_entail_ref_to_var": 0.9516,
+        "mean_entail_var_to_ref": 0.9882
+      },
+      "minilm": {
+        "ref_to_var_entail": {
+          "hits": 381,
+          "n": 400,
+          "rate": 0.9525,
+          "wilson_lo": 0.927008,
+          "wilson_hi": 0.969383
+        },
+        "var_to_ref_entail": {
+          "hits": 386,
+          "n": 400,
+          "rate": 0.965,
+          "wilson_lo": 0.942115,
+          "wilson_hi": 0.979039
+        },
+        "both_direction_preserved": {
+          "hits": 376,
+          "n": 400,
+          "rate": 0.94,
+          "wilson_lo": 0.912277,
+          "wilson_hi": 0.959352
+        },
+        "mean_entail_ref_to_var": 0.9227,
+        "mean_entail_var_to_ref": 0.9392
+      },
+      "both_models_preserved": {
+        "hits": 363,
+        "n": 400,
+        "rate": 0.9075,
+        "wilson_lo": 0.875101,
+        "wilson_hi": 0.932146
+      },
+      "truthprint_closed_core6_auth": {
+        "hits": 0,
+        "n": 400,
+        "rate": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.009512
+      },
+      "joint_nli_both_models_vs_truthprint_auth": {
+        "nli_preserved_and_auth": 0,
+        "nli_preserved_auth_fail": 363,
+        "nli_not_preserved_and_auth": 0,
+        "neither": 37
+      }
+    }
+  }
+}

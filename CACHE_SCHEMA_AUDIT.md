@@ -1,7 +1,7 @@
-# Cache schema audit — 49 committed JSONL response caches (W9)
+# Cache schema audit — 50 committed JSONL response caches (W9)
 
-- Files audited: **49** `*.jsonl` under `paper/results/` (131,038 rows total)
-- Files with a per-row `model` field: **10 of 49** (the six the paper names plus the four 2B open-weight run files). Files with any identifier field (model/system/impl/extractor/translator/writer_model/writer): **19 of 49** (NLLB `system` on the translation caches, `impl` on baseline outputs, writer/extractor labels on the open-domain caches)
+- Files audited: **50** `*.jsonl` under `paper/results/` (133,168 rows total)
+- Files with a per-row `model` field: **10 of 50** (the six the paper names plus the four 2B open-weight run files). Files with any identifier field (model/system/impl/extractor/translator/writer_model/writer): **19 of 50** (NLLB `system` on the translation caches, `impl` on baseline outputs, writer/extractor labels on the open-domain caches)
 - Files carrying a response id / timestamp / revision or snapshot: (0/1/0 files; the one timestamp is the client-side UTC call time `ts` of the 2B raw-reply log, not a provider timestamp)
 - Files whose rows do not share one key set: `same_text/generations.jsonl`, `same_text_mistral7b/generations.jsonl`, `same_text_qwen3b/generations.jsonl`, `same_text_qwen7b/generations.jsonl` (each is a generation cache whose `variant = none` rows add `valid`, `tries`, `first_text`; the token-watermark variant rows carry only the four common columns — documented structure, not a defect)
 - Parse errors: none; NaN/Infinity lines: 0
@@ -19,6 +19,7 @@
 | `neural_defense_cache.jsonl` | 300 | 114517 | `851260ce7b55` | 4 | yes | model | — |
 | `neural_defense_cache_local.jsonl` | 600 | 237001 | `7390a33e5b7c` | 4 | yes | model | — |
 | `neural_parser_llmmt_outputs.jsonl` | 96 | 60206 | `cd334e50afe4` | 7 | yes | — | — |
+| `nllb_roundtrip_realdoc_outputs.jsonl` | 2130 | 861588 | `f91cb3becf59` | 6 | yes | — | — |
 | `open_domain/00_specs.jsonl` | 12 | 30949 | `0867ff6d6ded` | 4 | yes | writer | — |
 | `open_domain/01_documents.jsonl` | 120 | 59367 | `2df5a52d3ce6` | 7 | yes | writer_model | — |
 | `open_domain/02_paraphrases.jsonl` | 120 | 25264 | `8058af4c0505` | 4 | yes | model | — |
@@ -86,6 +87,7 @@
 - `neural_defense_cache.jsonl`: `model`, `lang`, `text`, `fields`
 - `neural_defense_cache_local.jsonl`: `model`, `lang`, `text`, `fields`
 - `neural_parser_llmmt_outputs.jsonl`: `sent_id`, `lang`, `condition`, `domain`, `text`, `gold`, `pred`
+- `nllb_roundtrip_realdoc_outputs.jsonl`: `dataset`, `lang`, `item_id`, `source`, `translation`, `back_translation`
 - `open_domain/00_specs.jsonl`: `doc_id`, `topic`, `writer`, `specs`
 - `open_domain/01_documents.jsonl`: `doc_id`, `sent_id`, `writer_role`, `writer_model`, `topic`, `gold`, `text`
 - `open_domain/02_paraphrases.jsonl`: `doc_id`, `sent_id`, `model`, `text`
