@@ -6,12 +6,16 @@ table references are to the anonymous ACL build (`acl_main.tex` / `main.pdf`).
 Items that depend on the portal form or on facts only the author can see are
 marked **[AUTHOR TO CONFIRM ON OPENREVIEW]**.
 
-**State of the current build (source state 2026-12-29; PDF last compiled from
-the pre-edit sources, so recompile with `cd paper && make acl && make check &&
-make audit` before uploading).** `paper/main.pdf` is **44 pages** (body ends on
-p.8 with the Conclusion; *Limitations* starts on p.8 and runs to p.10; *Ethical
-Considerations* and *Use of AI assistants* p.10–11; References pp.11–13;
-Appendix Guide + kept appendices pp.13–44). The supplementary appendix
+**State of the current build (source and PDFs of 2026-12-30; both PDFs rebuilt
+with Tectonic 0.15.0 from the post-edit sources).** `paper/main.pdf` is **45
+pages** (body ends on p.8 with the Conclusion; *Limitations* starts at the top
+of p.9 and runs to p.10; *Ethical Considerations* and *Use of AI assistants*
+p.10–11; References pp.11–13; Appendix Guide + kept appendices pp.13–45;
+abstract 195 words by the same rendered-text count as
+`tools/check_submission.py`). The earlier pdfTeX build of the pre-edit sources
+was 44 pages with *Limitations* on p.8; the one-page difference is
+Tectonic/XeTeX line breaking, not added content. Re-run `make check`/`make
+audit` (or the same gates under Tectonic) after any edit. The supplementary appendix
 `paper/appendix_moved/appendix_moved.pdf` is **52 pages** (moved App. G, N, Q,
 T, U, Z; Tables 9–12, 21–23, 28–57, 70–97). Public data: `DATA_CARD.md`,
 `data/MANIFEST_SHA256.csv` (**61 dataset files, 133,718 rows, 38,232,350 bytes**),
@@ -73,7 +77,8 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 - **A3. Do the abstract and introduction summarize the paper's claims?**
   **Yes** — the abstract and §1, with an explicit claim–evidence boundary in
   the evaluation-coverage appendix (App. U) separating demonstrated,
-  conditional, and hypothesized claims. The abstract is 198 words (gate: ≤ 200
+  conditional, and hypothesized claims. The abstract is 195 words in the
+  committed Tectonic build (198 in the earlier pdfTeX build; gate: ≤ 200
   in `tools/check_submission.py`).
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
   and/or writing?** **Yes** — AI assistants were used to prepare the code and
@@ -236,10 +241,11 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 3. C1: the CPU times are measured; the original Kaggle GPU and API runs were not
    timed, so answer "not recorded" for those if asked.
 4. The *Limitations* section is present and unnumbered; the 8-page body excludes
-   it, the references, and the appendices, per ACL policy. Last compiled build
-   (44 pages): Conclusion ends p.8, Limitations starts p.8. After the current
-   source edits, recompile and re-check: `cd paper && make acl && make check &&
-   make audit` (the 8-page body gate is enforced by `tools/check_submission.py`).
+   it, the references, and the appendices, per ACL policy. Committed build
+   (45 pages, Tectonic; the earlier pdfTeX build was 44 pages): Conclusion ends
+   p.8, *Limitations* starts at the top of p.9. Re-check after any edit with
+   `cd paper && make acl && make check && make audit` (the 8-page body gate is
+   enforced by `tools/check_submission.py`).
 5. Before submitting, re-run the data checks on the commit being submitted:
    `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
    && sha256sum -c checksums.sha256` (9/9 OK); `python3
@@ -258,7 +264,12 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
    (`ACL_REVIEW*_KO.md`, `REVIEW_RESPONSE_KO.md`, `REVIEWER_ACCEPT_TODO.md`).
    If this submission is a resubmission of a previously reviewed ARR paper,
    upload the response table/letter and mark it as a resubmission on
-   OpenReview. **[AUTHOR TO CONFIRM ON OPENREVIEW]**
+   OpenReview. Start from the author-fill stub
+   [`ARR_RESUBMISSION_RESPONSE_TEMPLATE.md`](ARR_RESUBMISSION_RESPONSE_TEMPLATE.md);
+   its prior-review rows are marked `[AUTHOR TO FILL]` and must be copied
+   verbatim from the previous cycle's OpenReview record (no prior review text
+   is stored in this repository and none is invented there).
+   **[AUTHOR TO CONFIRM ON OPENREVIEW]**
 
 ## F. Record of the 2026-12-29 consistency pass (review 098a44e → current)
 
@@ -305,10 +316,46 @@ results.
 9. **ACL_SUBMISSION.md** now carries an explicit ARR resubmission /
    response-letter requirement.
 
-**Verification after the pass:** `python3 make_acl_source.py --check` OK;
-`code` test suite: 343 passed, 3 skipped (2026-12-29); no raw data/CSV/JSON or
+**Verification after the pass (2026-12-29):** `python3 make_acl_source.py
+--check` OK; `code` test suite: 343 passed, 3 skipped; no raw data/CSV/JSON or
 hash manifest files modified. `pdflatex` was not available in the editing
-environment, so `paper/main.pdf` and `paper/appendix_moved/appendix_moved.pdf`
-still need recompiling (`make acl && make check && make audit`; for the
-supplementary appendix compile `appendix_moved/appendix_moved.tex` and confirm
-the `Sec. 8.7`/`Sec. 8.8` references at pp.17/23/37/38/41).
+environment at that time; the recompile was completed on 2026-12-30 (Section G).
+
+## G. Record of the 2026-12-30 recompile and consistency pass
+
+1. **Appendix Z.11 manifest metadata corrected.** `main.tex` (and its verbatim
+   copy `appendix_moved/S6_lexical_audit.tex`) previously said the manifest
+   indexed 43 files (24.2 MB) with stale SHA-256 prefixes. It now matches the
+   verified files: `data/MANIFEST_SHA256.csv` (prefix `e1952a7d3ac11850`):
+   61 dataset/annotation files, 133,718 rows, 38,232,350 bytes;
+   `DATA_CARD.md` prefix `91f8977e14d21511`. Verified with
+   `python3 code/scripts/audit_datasets.py --check` and direct SHA-256/sum
+   computation over the CSV (the eight result-file prefixes in Z.11 already
+   matched).
+2. **W4 wording unified.** Appendix occurrences of "independent draw"
+   (App. O `app:rule` and App. Z `app:holdout`/`app:recon`, in both `main.tex`
+   and `S6_lexical_audit.tex`) now read "second draw from the same
+   generator" / "same template generator", matching the main body and Table 1
+   caption; the test assertions that pinned the old wording were updated.
+3. **PDFs rebuilt with Tectonic 0.15.0.** `paper/main.pdf`: 45 pages, 405,460
+   bytes, SHA-256 `fde0c3401509997aa2ebc10cfe55bc74465bea06cf689d70695e1e9cd48a1b9b`.
+   `paper/appendix_moved/appendix_moved.pdf`: 52 pages, 392,063 bytes, SHA-256
+   `14d9b14b0573199076d4fcfe366bee81374991988982eaaf756b1c572cec93c5`.
+   `paper/ieee_main.pdf` untouched (backup only).
+4. **Gates verified on the rebuilt PDFs (PyMuPDF replication of
+   `tools/check_submission.py` + `tools/ink_audit.py`; poppler/pdflatex are not
+   installed in this environment):** A4; all fonts embedded, no Type 3, Times
+   (NimbusRomNo9L) body font; empty Title/Author metadata; abstract 195 words
+   (≤ 200); Conclusion ends p.8 and *Limitations* starts at the top of p.9
+   (8-page body gate); no `??`; anonymous header "Anonymous ACL submission" and
+   no author identifiers in either PDF; `appendix_moved.pdf` has zero
+   `Sec. 8.6`/`Section 8.6` references and its `Sec. 8.7`/`Sec. 8.8` references
+   resolve; ink audit: 0 pages outside the text block in both PDFs; logs have
+   no Overfull boxes, no "Float too large", no undefined references, no lineno
+   warnings. `check_submission.py` now tolerates the 0.01-pt A4 width rounding
+   of Tectonic/xdvipdfmx (595.28 vs 595.276 pt).
+5. **ARR resubmission stub added:**
+   `paper/ARR_RESUBMISSION_RESPONSE_TEMPLATE.md` (checklist + empty response
+   table; every prior-review entry marked `[AUTHOR TO FILL]`; no invented
+   review text), linked from `ACL_SUBMISSION.md` and item E7 above.
+

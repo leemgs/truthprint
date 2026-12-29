@@ -99,7 +99,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (198 words in the last compiled review build, measured from the PDF; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (195 words in the current 2026-12-30 Tectonic 0.15.0 build, measured from the PDF; 198 in the earlier pdfTeX build; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -197,12 +197,17 @@ is printed in the paper's Appendix Z / Table 71 (moved appendix, in
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the last compiled review build: 44 pages,
-abstract 198 words, body ends p.8; line numbers all in the outer margins, 0
-inside a text column; the supplementary `appendix_moved.pdf` is 52 pages).
-After the 2026-12-29 source edits, recompile both PDFs (`make acl && make check
-&& make audit`; compile `appendix_moved/appendix_moved.tex`). Regenerate or
-verify with `python3 code/scripts/audit_datasets.py --write|--check`.
+what was measured (`main.pdf` in the current 2026-12-30 Tectonic 0.15.0 build,
+rebuilt from the post-edit sources: 45 pages, abstract 195 words, body ends on
+p.8 with the Conclusion, *Limitations* starts at the top of p.9 and runs to
+p.10; line numbers in the outer margins; the supplementary `appendix_moved.pdf`
+is 52 pages with the `Sec. 8.7`/`Sec. 8.8` references resolved). The earlier
+pdfTeX build of the pre-edit sources was 44 pages with *Limitations* on p.8;
+the one-page difference comes from Tectonic/XeTeX line breaking, not added
+content. Rebuild and re-verify after any edit (`cd paper && make acl && make
+check && make audit` with pdflatex; or Tectonic 0.15.0 on `acl_main.tex` and on
+`appendix_moved/appendix_moved.tex`). Regenerate or verify with `python3
+code/scripts/audit_datasets.py --write|--check`.
 The pre-registered blind packet in `human_eval_packet/` (six blind files,
 `checksums.sha256`, `build_blind_packet.py`, and an English convenience
 rendering of the Korean one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that
@@ -222,6 +227,12 @@ resubmission to be marked as such on OpenReview and to include the **response
 to the previous cycle's reviews** (a point-by-point response table/letter with
 the changes made and their locations). Before resubmitting:
 
+- start from the author-fill stub
+  [`ARR_RESUBMISSION_RESPONSE_TEMPLATE.md`](ARR_RESUBMISSION_RESPONSE_TEMPLATE.md):
+  it is a checklist and empty response-table template only---every prior-review
+  item is marked `[AUTHOR TO FILL]` and must be copied verbatim from the
+  previous ARR cycle's OpenReview record (no prior review text is stored in
+  this repository and none is invented there);
 - build the response table from `REVIEW_RESPONSE_KO.md` / the latest review
   file and update its numbers to the current sources;
 - check every item is answered with a concrete change or an explicit

@@ -116,7 +116,7 @@ def test_paper_r22_text_and_limits():
     assert "Sec.~\\ref{sec:wikipedia}" in lim
     # W1 wording and frozen-rule check in Sec. 8.4
     assert "The corpus (2026-11-02) predates the rule (2026-12-24)" in tex
-    assert "Applying the same frozen rule to the independent W4 draw" in tex
+    assert "Applying the same frozen rule to the W4 draw (a second draw from the same generator)" in tex
     assert "selects cat6 at $7/16$ and attributes $300/300{=}1.000$ documents" in tex
     # 4.5 rounding errata (4.9% unrounded vs 5.2% rounded)
     assert "4.9\\%$ below the unrounded bias-corrected floor $f_{\\mathcal C}{=}0.02116$ ($5.2\\%$ below the rounded $2.12\\times10^{-2}$" in tex
@@ -136,8 +136,8 @@ def test_paper_r22_text_and_limits():
     assert "0.0505$ is the single-parser policy" in tex
     assert "a store-and-retrieve NLI proxy rejects only $0.061$ of edits" in tex
     # Q&A appendix answers
-    for s in ("Frozen rule applied to the independent W4 draw",
-              "Frozen rule on the independent W4 draw",
+    for s in ("Frozen rule applied to the W4 draw (second draw from the same generator)",
+              "Frozen rule on the W4 draw (second draw from the same generator)",
               "Natural-text operating point",
               "Collection plan and expected agreement",
               "Document-cluster interval and sample-size answer",

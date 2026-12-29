@@ -29,7 +29,11 @@ def main(pdf: str) -> int:
     errors = []
     info = run("pdfinfo", pdf)
     pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
-    if "595.276 x 841.89" not in info:
+    # Tectonic/xdvipdfmx reports A4 as 595.28 x 841.89 pt while pdfTeX reports
+    # 595.276 x 841.89 pt (ISO 216 A4 = 595.2756 x 841.8898 pt), so compare
+    # numerically with a 0.5 pt tolerance instead of a fixed width string.
+    size = re.search(r"Page size:\s+([0-9.]+)\s+x\s+([0-9.]+)", info)
+    if not size or abs(float(size.group(1)) - 595.276) > 0.5 or abs(float(size.group(2)) - 841.89) > 0.5:
         errors.append("paper size is not A4")
     for key in ("Author", "Title"):
         m = re.search(rf"^{key}:[ \t]*(.*)$", info, re.M)
