@@ -5,7 +5,7 @@
 # Truthprint
 
 > **Submission venue: ACL 2027** (final decision, 2026-10-19). The submission is the
-> anonymous ACL build [`paper/acl_main.pdf`](paper/) (`make acl`). The Nature-format
+> anonymous ACL build [`paper/main.pdf`](paper/main.pdf) (`make acl`). The Nature-format
 > manuscript in [`paper/nature/`](paper/nature/) is an archive and must **not** be
 > submitted in parallel (ARR forbids concurrent submission).
 
@@ -121,11 +121,12 @@ python3 scripts/audit_datasets.py --check    # verify the 59-file dataset manife
 
 ```bash
 cd paper
-make                         # runs pdflatex twice -> main.pdf (IEEEtran build)
-make acl                     # regenerates acl_main.tex and builds the anonymous ACL PDF (acl_main.pdf)
+make                         # = make acl: regenerates acl_main.tex and builds the anonymous ACL PDF at main.pdf
+make acl                     # regenerates acl_main.tex and builds the anonymous ACL PDF (main.pdf)
+make ieee                    # pdflatex twice (-jobname=ieee_main) -> ieee_main.pdf (IEEEtran build)
 python3 make_acl_source.py --check          # fails if acl_main.tex is stale
-python3 tools/check_submission.py acl_main.pdf  # A4, fonts, empty metadata, abstract, body <= 8 pages, no '??'
-python3 tools/ink_audit.py acl_main.pdf     # page-by-page ink audit (0 outside the text block)
+python3 tools/check_submission.py main.pdf  # A4, fonts, empty metadata, abstract, body <= 8 pages, no '??'
+python3 tools/ink_audit.py main.pdf     # page-by-page ink audit (0 outside the text block)
 ```
 
 `make check` bundles `make_acl_source.py --check`, the anonymity grep, the

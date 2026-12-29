@@ -12,8 +12,13 @@ source of truth in `main.tex`; the ACL source is generated from it.
 ## Build
 
 ```bash
-make acl        # make_acl_source.py + pdflatex + bibtex + pdflatex until acl_main.aux stops changing -> acl_main.pdf
+make acl        # make_acl_source.py + pdflatex + bibtex + pdflatex until acl_main.aux stops changing -> main.pdf
 ```
+
+The compiled PDF is written to `paper/main.pdf` (the `acl` target moves the
+freshly built `acl_main.pdf` to `main.pdf`; no `acl_main.pdf` is left behind).
+The IEEEtran journal preview is kept separately as `paper/ieee_main.pdf`
+(`make ieee`).
 
 `make acl` repeats `pdflatex` until `acl_main.aux` stops changing (at most
 `ACL_MAXPASS=8` passes after `bibtex`; the reference build uses the TeX Live
@@ -187,7 +192,7 @@ human-response count (0). The same audit is printed in the paper's Appendix Z
 ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
 paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
 official-baseline and `z_corr` claims are scoped to what was measured
-(`acl_main.pdf`: 65 pages, abstract 199 words, body ends p.8; line
+(`main.pdf`: 65 pages, abstract 199 words, body ends p.8; line
 numbers all in the outer margins, 0 inside a text column). Regenerate or verify with
 `python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
 blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,

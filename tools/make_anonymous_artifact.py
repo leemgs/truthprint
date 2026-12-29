@@ -93,7 +93,7 @@ Every number of the paper's Truthprint results recomputes on a CPU from the file
 | `data/` | `MANIFEST_SHA256.csv` (59 dataset files with rows, bytes and SHA-256) and `dataset_audit.json` (hygiene, lexical-overlap audit, two returned independent human TPH-001--050 sheets, blank archival packet) |
 | `DATA_CARD.md` | Datasheet-style card: provenance, schemas, licences, snapshot gaps, lexical-overlap audit, and a deployment preconditions checklist |
 | `human_eval_packet/` | Pre-registered blank blind packet (TPH-001...TPH-050; 6 archival blind files, `checksums.sha256`, deterministic builder, README, English convenience rendering of the Korean instructions); archival 0 filled cells; returned human sheets under `paper/results/human_validation_tph/` |
-| `paper/acl_main.tex` | Paper source (anonymous, slim appendix); `make -C paper` builds `acl_main.pdf` |
+| `paper/acl_main.tex` | Paper source (anonymous, slim appendix); `make -C paper` builds `main.pdf` |
 | `paper/appendix_moved/` | Appendices moved out of the ACL PDF: verbatim `S1`--`S6` sources, compiled `appendix_moved.pdf`, `guide.tex` (Appendix Guide) and `manifest.json` |
 | `handoff/` | GPU notebooks used to produce the translations, the token-watermark (KGW) baseline and the cached neural extractions; schemas and samples |
 
@@ -174,12 +174,13 @@ all:
 \tbibtex acl_main
 \tpdflatex -interaction=nonstopmode -halt-on-error acl_main.tex
 \tpdflatex -interaction=nonstopmode -halt-on-error acl_main.tex
+\tmv -f acl_main.pdf main.pdf
 
 audit: all
-\tpython3 tools/ink_audit.py acl_main.pdf
+\tpython3 tools/ink_audit.py main.pdf
 
 clean:
-\trm -f *.aux *.log *.out *.bbl *.blg acl_main.pdf
+\trm -f *.aux *.log *.out *.bbl *.blg acl_main.pdf main.pdf
 """
 
 
@@ -249,7 +250,7 @@ def self_test(dest: Path) -> None:
         raise SystemExit("tests failed in artifact:\n" + r.stdout[-2000:])
     print("[self-test] paper builds cleanly;", r.stdout.strip().splitlines()[-1])
     for junk in ("acl_main.aux", "acl_main.log", "acl_main.out", "acl_main.bbl",
-                 "acl_main.blg", "acl_main.pdf"):
+                 "acl_main.blg", "acl_main.pdf", "main.pdf"):
         (dest / "paper" / junk).unlink(missing_ok=True)
     for cache in dest.rglob("__pycache__"):
         shutil.rmtree(cache, ignore_errors=True)

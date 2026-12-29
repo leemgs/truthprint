@@ -2,9 +2,9 @@
 
 **Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation**
 
-The ACL/ARR submission is the anonymous `acl_main.tex` build (see `ACL_SUBMISSION.md`);
-the IEEE journal build (`main.tex`, `\documentclass[journal]{IEEEtran}`) is derived
-from the same body.
+The ACL/ARR submission is the anonymous `acl_main.tex` build (see `ACL_SUBMISSION.md`),
+built to `main.pdf`; the IEEE journal build (`main.tex`, `\documentclass[journal]{IEEEtran}`)
+is derived from the same body and built to `ieee_main.pdf`.
 
 ---
 
@@ -15,7 +15,8 @@ from the same body.
 | `main.tex` | Complete manuscript source |
 | `IEEEtran.cls` | Local IEEEtran class file for reproducible compilation |
 | `references.bib` | BibTeX database (kept in sync with the inline `thebibliography`) |
-| `main.pdf` | Previously compiled preview; rebuild it after source changes before submission |
+| `main.pdf` | Anonymous ACL/ARR submission PDF (built by `make acl` / `make` from `acl_main.tex`) |
+| `ieee_main.pdf` | IEEEtran journal build of `main.tex` (`make ieee`) |
 | `Makefile` | Build and cleanup commands |
 | `reference/truthprint_poc.py` | Self-contained Python reference core (stdlib only) |
 | `reference/truthprint_linguistic_demo.py` | Linguistic layer end-to-end demo |
@@ -25,15 +26,15 @@ from the same body.
 ## Build the paper
 
 ```bash
-make
+make          # = make acl: anonymous ACL/ARR submission -> main.pdf
+make ieee     # IEEEtran journal build -> ieee_main.pdf
 ```
 
-Equivalent:
-
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
+`make acl` regenerates `acl_main.tex` from `main.tex` with `make_acl_source.py`,
+compiles it with `pdflatex` + `bibtex` + `pdflatex` until `acl_main.aux` stops
+changing, and moves the resulting `acl_main.pdf` to `main.pdf`. `make ieee`
+runs `pdflatex` twice on `main.tex` with `-jobname=ieee_main` (output
+`ieee_main.pdf`).
 
 Two passes are required for cross-references and the bibliography.
 

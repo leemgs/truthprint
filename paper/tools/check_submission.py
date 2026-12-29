@@ -7,7 +7,7 @@
   no body text above it unless that page is <= 8;
 * no unresolved references (``??``) in the rendered text.
 
-Usage: python3 tools/check_submission.py acl_main.pdf
+Usage: python3 tools/check_submission.py main.pdf
 """
 import re
 import subprocess
@@ -73,4 +73,4 @@ def main(pdf: str) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "acl_main.pdf"))
+    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "main.pdf"))

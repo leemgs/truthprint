@@ -1,8 +1,13 @@
-.PHONY: all acl nature check audit refs artifact clean
+.PHONY: all acl ieee nature check audit refs artifact clean
 
-all:
-	pdflatex -interaction=nonstopmode -halt-on-error main.tex
-	pdflatex -interaction=nonstopmode -halt-on-error main.tex
+# Default output: the anonymous ACL/ARR submission PDF at paper/main.pdf.
+all: acl
+
+# IEEEtran journal build of main.tex -> ieee_main.pdf. -jobname keeps the
+# auxiliary files and the output PDF separate from the ACL build (main.pdf).
+ieee:
+	pdflatex -interaction=nonstopmode -halt-on-error -jobname=ieee_main main.tex
+	pdflatex -interaction=nonstopmode -halt-on-error -jobname=ieee_main main.tex
 
 # acl.sty loads lineno with [switch,mathlines]: the side of each line number
 # (column 1 -> left margin, column 2 -> right margin) is looked up in the
@@ -11,6 +16,7 @@ all:
 # fixed 3-pass build, lineno warns "Line number reference failed, re-run to
 # get it right" and 490 line numbers are still drawn on the wrong side,
 # inside the text column. Repeat pdflatex until acl_main.aux stops changing.
+# The compiled PDF is moved to main.pdf (the primary output of the repo).
 ACL_MAXPASS ?= 8
 acl:
 	python3 make_acl_source.py
@@ -25,7 +31,8 @@ acl:
 	  if [ "$$prev" = "$$now" ]; then break; fi; \
 	done; \
 	if [ "$$prev" != "$$now" ]; then echo "acl: acl_main.aux still changing after $(ACL_MAXPASS) passes"; exit 1; fi; \
-	echo "acl: acl_main.aux stable after $$pass pass(es) after bibtex"
+	mv -f acl_main.pdf main.pdf; \
+	echo "acl: acl_main.aux stable after $$pass pass(es) after bibtex; wrote main.pdf"
 
 nature:
 	cd nature && python3 make_nature_assets.py && python3 make_nature_refs.py
@@ -38,10 +45,10 @@ check:
 	python3 make_acl_source.py --check
 	@! grep -E 'Geunsik|leemgs@gmail|Independent researcher|IEEEtran|IEEEkeywords|markboth' acl_main.tex
 	@! grep -E 'Float too large|Overfull|undefined|Citation .* undefined|lineno Warning' acl_main.log
-	python3 tools/check_submission.py acl_main.pdf
+	python3 tools/check_submission.py main.pdf
 
 audit: check
-	python3 tools/ink_audit.py acl_main.pdf
+	python3 tools/ink_audit.py main.pdf
 
 refs:
 	python3 tools/check_refs.py

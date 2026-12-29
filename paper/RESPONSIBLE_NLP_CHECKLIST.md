@@ -2,9 +2,9 @@
 
 Draft answers for the submission portal. Transcribe into START/OpenReview at
 submission time; wording may need to match the venue's current form. Section and
-table references are to the anonymous ACL build (`acl_main.tex` / `acl_main.pdf`).
+table references are to the anonymous ACL build (`acl_main.tex` / `main.pdf`).
 
-**State of the current build (2026-12-23, post-SBPA hardening).** `paper/acl_main.pdf` is **58 pages**:
+**State of the current build (2026-12-23, post-SBPA hardening).** `paper/main.pdf` is **58 pages**:
 the body ends on p.8 (Conclusion), *Limitations* starts on p.9, *Ethical
 Considerations* and *Use of AI assistants* start on p.11; References and
 appendices run to p.58 (Table 52 analytical power on p.57; Table 53 closed

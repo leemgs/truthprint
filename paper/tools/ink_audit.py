@@ -63,4 +63,4 @@ if __name__ == "__main__":
     # --line-numbers: the manuscript prints line numbers in the left margin
     # (Nature), so allow ink from 15 mm instead of the 25 mm text edge.
     left = 15 if "--line-numbers" in sys.argv else 24
-    raise SystemExit(audit(args[0] if args else "acl_main.pdf", left))
+    raise SystemExit(audit(args[0] if args else "main.pdf", left))

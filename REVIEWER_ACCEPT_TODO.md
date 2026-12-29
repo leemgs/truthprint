@@ -128,7 +128,7 @@ Added a new benchmark run with real APIs (Gemini 3.1/3.5/3.6 Flash; via OpenRout
 2. **Responsible NLP Checklist A4**: Since AI assistants were used to prepare code and manuscript, disclose that truthfully.
 3. **Upload anonymized artifact**: `cd paper && python3 ../tools/make_anonymous_artifact.py` → `dist/truthprint-anonymous-artifact.zip` (verified: 0 identifying strings, 174+ files). `--self-test` requires local `make` and `pdflatex`.
 4. **Repository visibility**: Searching for "Truthprint" reveals the GitHub repository. Decide whether to make it private during review.
-5. **Re-run `aclpubcheck`**: `pip install aclpubcheck && aclpubcheck paper/acl_main.pdf` (fonts, page count, paper size). Font/Type3/page gates also pass this round.
+5. **Re-run `aclpubcheck`**: `pip install aclpubcheck && aclpubcheck paper/main.pdf` (fonts, page count, paper size). Font/Type3/page gates also pass this round.
 6. **ARR policy**: Check the preprint and concurrent-submission policies; do not submit the archived `paper/nature/` manuscript.
 7. **Final local build**: `cd paper && make acl && make check && make audit && make refs` (this environment lacks `make`/poppler, so equivalent commands were run instead).
 
@@ -144,8 +144,8 @@ python3 scripts/eval_contract_ablation.py                 # paper/results/contra
 python3 scripts/eval_semantic_fp.py                       # paper/results/semantic_fp.{json,md}
 python3 scripts/eval_doc_rule.py                          # paper/results/doc_rule_prediction.{json,md}
 python3 scripts/eval_field_errors.py ../paper/results/realmt_b2
-cd ../paper && python3 make_acl_source.py && pdflatex acl_main && bibtex acl_main && pdflatex acl_main && pdflatex acl_main
-python3 tools/check_submission.py acl_main.pdf && python3 tools/ink_audit.py acl_main.pdf
+cd ../paper && make acl
+python3 tools/check_submission.py main.pdf && python3 tools/ink_audit.py main.pdf
 ```
 
 ---
