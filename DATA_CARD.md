@@ -1,7 +1,7 @@
 # Truthprint — Data Card
 
 **Dataset name:** Truthprint semantic-provenance benchmark and result corpora
-**Version:** 1.4 (2026-12-29: R30 added `nllb_roundtrip_realdoc` — back-translation round-trip outputs, 2,130 rows, one file; version 1.3 (2026-12-28) added the pre-registered Wikipedia stress test `realdoc_2b` — 120 documents x 10 sentences, Qwen2.5-3B/7B-Instruct open-weight runs — six files; version 1.2 (2026-12-25) added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` and `same_text_official_kgw_delta4`; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
+**Version:** 1.5 (2026-12-29: explicitly registered the 50-row AI-assisted C reference, not a human return; version 1.4 (2026-12-29) added `nllb_roundtrip_realdoc` — back-translation round-trip outputs, 2,130 rows, one file; version 1.3 (2026-12-28) added the pre-registered Wikipedia stress test `realdoc_2b` — 120 documents x 10 sentences, Qwen2.5-3B/7B-Instruct open-weight runs — six files; version 1.2 (2026-12-25) added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` and `same_text_official_kgw_delta4`; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
 **Paper:** *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* (anonymous ACL 2027 submission; source in `paper/`)
 **Language of documentation:** English.
 
@@ -9,16 +9,15 @@ This card documents every committed dataset file of the Truthprint repository:
 what was generated, how, from which model, with which splits and schemas, how
 much of it shares vocabulary with the hand-built lexicon, and what the data may
 and may not be used to claim. It is a Datasheet-style record of the **actual
-committed files only**. Independent human annotations do not exist yet (0
-responses); nothing here is imputed, simulated or invented.
+committed files only**. The two reported independent human sheets A/B contain 100 annotated rows. A1 and the explicitly AI-assisted C sheet are separate non-human references; missing responses remain unfilled.
 
 ## 1. At a glance
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Dataset files (JSONL/CSV) | **60** | `data/MANIFEST_SHA256.csv` |
-| Total rows across files | **133,668** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | 38,206,206 (≈38.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Dataset files (JSONL/CSV) | **61** | `data/MANIFEST_SHA256.csv` |
+| Total rows across files | **133,718** | `data/dataset_audit.json` → `summary.total_rows` |
+| Total bytes | 38,232,350 (≈38.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / NaN / Infinity tokens / ragged CSV rows | **0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Independent human responses collected | **100 annotated rows (2 independent non-author volunteers, TPH-001–050, 50 each)** | `paper/results/human_validation_tph/`; `data/dataset_audit.json` → `human_responses.summary` |
 | Archival blind packet response cells | **0 filled cells** (pre-registration preserved blank) | `human_eval_packet/` |
@@ -27,7 +26,8 @@ responses); nothing here is imputed, simulated or invented.
 | Real NLLB translations of the closed domain | 4,800 = 800 × 6 conditions | `paper/results/realmt_b2/02_transformations.jsonl` |
 | Open-domain sentences | 120 (12 docs × 10) by 2 LLM writers | `paper/results/open_domain/01_documents.jsonl` |
 | Same-text generator runs | 6 runs (4 own-stack generators + 2 official-KGW arms), 800 sentences each | `paper/results/same_text*` |
-| Non-human reference labels (one LLM assistant, id A1) | 50 rows | `paper/results/open_domain/human_verification_50_annotations.csv` |
+| Non-human reference labels (LLM A1) | 50 unique rows | `paper/results/open_domain/human_verification_50_annotations.csv` |
+| Non-human reference labels (AI-assisted C, not a third human) | 50 rows (49 preservation, 47 field-total and 447 field-cell ratings filled) | `paper/results/human_validation_tph/Annotator_C_completed_AI-assisted.csv` |
 
 All counts regenerate with:
 
@@ -62,9 +62,9 @@ Corpus totals from `data/dataset_audit.json` (`summary.corpora`):
 | `realdoc_2b` | 6 | 16,062 | Pre-registered Wikipedia stress test (2B v2, open-weight, $0): 120 Wikipedia articles (metadata) + 1,200 human-written sentences + 1,200 paraphrases + 4,800 translations (ko, zh, de, ar) + 7,070 cached extractions (X1' 3B, X2' 7B; rows absent for 104 whole-document translation abstentions) + 1,672 raw replies |
 | `nllb_roundtrip_realdoc` | 1 | 2,130 | R30 T1-3 back-translation round trips (source EN, translation, back-translated EN): Wikipedia 400 (100/lang), open-domain 480, closed template 400 (100/lang), TPH 50, and the committed 800 NLLB en->ko->en round trips; new back-translations are Opus-MT (`Helsinki-NLP/opus-mt-{ko,zh,de,ar}-en`), NLLB-200-distilled-600M itself could not be run in the sandbox |
 | `human_eval_packet` | 3 | 150 | Blind TPH-050 sheet + annotator A/B copies (50 rows × 27 columns, response cells empty) |
-| `human_validation_tph` | 4 | 200 | Returned independent human TPH-001–050 sheets for Annotators A and B (50 rows each, originals preserved verbatim), sealed mapping key, and A1 LLM-assistant reference labels (NOT human) |
+| `human_validation_tph` | 5 | 250 | Returned human TPH-001–050 sheets A/B (50 rows each, originals preserved verbatim), sealed mapping key, A1 LLM-assistant reference labels, and explicitly non-human AI-assisted C reference (50 rows, missing fields unfilled) |
 
-`data/MANIFEST_SHA256.csv` lists every one of these 60 files with path,
+`data/MANIFEST_SHA256.csv` lists every one of these 61 files with path,
 dataset, split, tier, format, row count, byte size, SHA-256, column list,
 generator and a note. Rows are file rows (for nested JSONL, e.g. a document
 object holding 16 facts, one row = one document).
@@ -145,9 +145,13 @@ object holding 16 facts, one row = one document).
   `7b5730d1564324ef73f25da2859513d381b314ee945275267a12bed5e9c76f6c`) and
   `Annotator_B_completed-*.csv` (SHA-256
   `28be03553eb308c36fd24f4d91a0e39f3212c8f0206edbdc4ff24497bdcb7527`), 50/50
-  rows each (1,100 scoring cells), plus `scoring-20261228.json`, the sealed key
+  rows each (1,100 scoring cells), plus the historical `scoring-20261228.json` and corrected `scoring-20261229-corrected.json` (constant-marginal κ/α undefined), the sealed key
   and A1 labels under `KEY_DO_NOT_OPEN/`, and the reproducer
-  `code/scripts/score_tph_human.py`. The six archival blind files are committed byte-identical
+  `code/scripts/score_tph_human.py`. The later `Annotator_C_completed_AI-assisted.csv` is preserved verbatim (SHA-256
+  `8f33713999cb26ba4a42283e725b34cfaed35e1f79d4263a3ed2b91a5df90ebb`):
+  a non-human reference with 50 rows and 49 preservation, 50 fluency, 47 field-total and
+  447 field-cell ratings filled. The missing ratings are not imputed. It is not a third independent
+  human, human adjudicator, or source of human accuracy claims. The six archival blind files are committed byte-identical
   (`checksums.sha256`, SHA-256 = paper Table 53), and
   `human_eval_packet/build_blind_packet.py --check` regenerates the three CSV
   sheets byte-for-byte from `paper/results/open_domain/`.
@@ -388,8 +392,7 @@ python3 ../human_eval_packet/build_blind_packet.py --check
 
 ## 11. What this card does not claim
 
-* It does not claim any human annotation exists: **0 independent human
-  responses** have been collected.
+* It does not claim a third independent human response exists: only the two reported human returns A/B comprise the 100 human-annotated rows. A1 and AI-assisted C are non-human references.
 * It does not claim provider-level model reproducibility: no hosted snapshot
   ID or HF revision hash was recorded at collection time.
 * It does not relicense model-derived text: `LICENSE.md` records the component

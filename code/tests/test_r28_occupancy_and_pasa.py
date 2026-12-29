@@ -4,7 +4,7 @@
     N_max = 18 at 1% at the point estimate and 13 at the Wilson upper (the
     old "N_max <= 13" text is gone);
   * Table 1 (p.7) and the body label the 1.1e-5 core6 id-free pair null as
-    the analytic Proposition 4 binomial tail, and give the exact occupancy
+    the historical plug-in binomial approximation (not an exact bound), and give the exact occupancy
     value 1.28e-5 (Table 64); both numbers are recomputed here from the
     committed result JSONs and from the closed-form formulas;
   * PASA (Ai & He 2026) is cited as the published ICML 2026/PMLR 306 paper
@@ -73,14 +73,17 @@ def test_table1_and_body_distinguish_analytic_from_exact_occupancy():
     tex = _paper_tex()
     table = _table_one(tex)
     cap = table[:table.index("\\label{tab:holdout}")]
-    # the 1.1e-5 cell stays (pinned row), and the caption now names it analytic
+    # the 1.1e-5 cell stays (pinned row), and the caption now explicitly names it a plug-in approximation
     assert "Null/pair id-free $8/16$ & $0.0505^{\\dagger}$ & $1.1{\\times}10^{-5}$" in table
-    assert ("pair nulls are the analytic Proposition~\\ref{prop:floor} tail "
+    assert ("pair nulls are the analytic plug-in tail "
             "(exact occupancy $1.28\\times10^{-5}$, Table~\\ref{tab:blocknull})") in cap
     # body: p.5 and p.7 label 1.1e-5 as the analytic value
-    assert ("the analytic binomial tail predicts $1.1\\times10^{-5}$ false attributions per pair "
+    assert ("the plug-in binomial tail predicts $1.1\\times10^{-5}$ false attributions per pair "
             "(exact occupancy $1.28\\times10^{-5}$; Table~\\ref{tab:blocknull})") in tex
     assert "$1.1\\times10^{-5}$ analytic per pair" in tex
+    assert "The historical plug-in $B_n(1-(1-f)^n)$ is an approximation, not a bound" in tex
+    assert "The exact complete-record, semantic-only id-free pair null is $\\mathbb E_D[B_n(q_D)]$" in tex
+    assert "Averaging its binomial tail over $D$ preserves shared-ledger dependence" in tex
     # Table 64 keeps the exact occupancy enumeration caption
     assert "exact occupancy enumeration, no model" in tex
     # numbers from the committed results

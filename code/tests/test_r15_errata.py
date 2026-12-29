@@ -34,7 +34,8 @@ def test_o1_no_pre_registration_overclaim_for_the_nested_rule():
         assert old not in tex, old
     ab = _abstract(tex)
     assert "nested rule frozen after the corpus, evaluated by 10-fold CV on the same $50$ documents" in ab
-    assert "no id-free operating point exists" in ab
+    assert "no tested id-free point exists for cat4" in ab
+    assert "measured pair null $0.0505$" in ab
     assert "Nested-holdout headline: cat4." in tex
     assert "selection-stability check on seen data" in tex
     assert "not an independent corpus" in tex

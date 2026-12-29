@@ -55,7 +55,7 @@ def sha256(path: Path) -> str:
 def test_manifest_matches_committed_files_and_audit():
     files = audit.discover_data_files()
     manifest = audit.build_manifest()
-    assert len(files) == len(manifest) == 60
+    assert len(files) == len(manifest) == 61
     assert (REPO / "data" / "MANIFEST_SHA256.csv").read_text(encoding="utf-8") == audit.render_manifest(manifest)
     audit_doc = audit.build_audit(files, manifest)
     assert (REPO / "data" / "dataset_audit.json").read_text(encoding="utf-8") == audit.render_json(audit_doc)
@@ -73,7 +73,7 @@ def test_hygiene_zero_nan_or_broken_json():
     assert h["jsonl_parse_errors"] == 0
     assert h["nan_or_infinity_tokens"] == 0
     assert h["csv_width_errors"] == 0
-    assert h["rows_total"] == 133668
+    assert h["rows_total"] == 133718
 
 
 def test_audit_cli_check_passes():
@@ -82,6 +82,7 @@ def test_audit_cli_check_passes():
     assert r.returncode == 0, r.stderr
     assert "independent human responses = 100 (2 returned TPH-001..050 sheets)" in r.stdout
     assert "blind-packet filled cells = 0" in r.stdout
+    assert "AI-assisted C reference rows = 50 (NOT human)" in r.stdout
 
 
 # --------------------------------------------------------------------------- #
@@ -96,6 +97,39 @@ def test_human_responses_and_archival_blind_packet():
     assert summary["returned_human_annotators"] == ["Annotator_A", "Annotator_B"]
     assert summary["independent_human_response_rows"] == 100
     assert summary["llm_assistant_A1_annotation_rows"] == 50
+    assert summary["ai_assisted_C_reference_rows"] == 50
+
+
+def test_ai_assisted_c_is_separate_reference_with_frozen_inputs_and_missing_cells():
+    path = REPO / "paper/results/human_validation_tph/Annotator_C_completed_AI-assisted.csv"
+    rel = path.relative_to(REPO).as_posix()
+    assert sha256(path) == "8f33713999cb26ba4a42283e725b34cfaed35e1f79d4263a3ed2b91a5df90ebb"
+    info = audit.file_summary(rel)
+    assert info["tier"] == "reference"
+    assert info["split"] == "tph_ai_assisted_reference_C"
+    assert "non-human" in info["generator"]
+    with path.open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    with (PACKET / "annotator_A_sheet.csv").open(encoding="utf-8-sig", newline="") as fh:
+        blind = list(csv.DictReader(fh))
+    assert len(rows) == len(blind) == 50
+    protected = ["tph_id", "target_language", "source_sentence", "translated_sentence"]
+    protected.extend(k for k in rows[0] if k.startswith("ext_"))
+    assert all(all(r[k] == b[k] for k in protected) for r, b in zip(rows, blind))
+    assert all(r["annotator_id"] == "Annotator_C" for r in rows)
+    assert all("AI-assisted independent annotation (not human)" in r["notes"] for r in rows)
+    c = audit.response_audit()[rel]
+    assert c["provenance"] == "AI-assisted reference, NOT human"
+    assert c["ai_disclaimer_rows"] == 50
+    assert (c["semantic_preservation_filled"], c["fluency_filled"],
+            c["field_accuracy_filled"], c["acc_fields_filled"]) == (49, 50, 47, 447)
+    assert [r["tph_id"] for r in rows if not r["semantic_preservation"]] == ["TPH-040"]
+    sp = [int(r["semantic_preservation"]) for r in rows if r["semantic_preservation"]]
+    acc = [int(v) for r in rows for k, v in r.items() if k.startswith("acc_") and v]
+    assert (sum(sp), len(sp), sum(acc), len(acc)) == (38, 49, 432, 447)
+    from scripts.score_tph_human import parse_annotator_sheet
+    with pytest.raises(ValueError, match="AI-labelled"):
+        parse_annotator_sheet(path)
 
 
 @pytest.mark.parametrize("name", SHEET_FILES)

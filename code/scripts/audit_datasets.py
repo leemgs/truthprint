@@ -187,6 +187,8 @@ REGISTRY = [
      "Returned frozen TPH-001..050 sheet (50/50 rows); original preserved verbatim, sha256 7b5730d1...; 550 filled scoring cells"),
     ("paper/results/human_validation_tph/Annotator_B_completed-b581f43c4c7d46f4b66968acd1aafa93.csv", "human_validation_tph", "tph_human_annotations_B", "annotation", "independent non-author volunteer Annotator_B (unpaid in-kind contribution; KEY_DO_NOT_OPEN not provided)",
      "Returned frozen TPH-001..050 sheet (50/50 rows); original preserved verbatim, sha256 28be0355...; 550 filled scoring cells"),
+    ("paper/results/human_validation_tph/Annotator_C_completed_AI-assisted.csv", "human_validation_tph", "tph_ai_assisted_reference_C", "reference", "AI-assisted Annotator_C (explicitly non-human; never an independent human annotator or adjudicator)",
+     "50 rows; original preserved verbatim, sha256 8f337139...; preservation filled 49, field_accuracy filled 47, acc_* cells filled 447; no missing values imputed"),
     ("paper/results/human_validation_tph/KEY_DO_NOT_OPEN/KEY_TPH_blinded_mapping.csv", "human_validation_tph", "tph_blinding_key", "key", "none (frozen TPH packet key; sealed until scoring)",
      "Mapping TPH-001..050 to sentence/doc/topic/writer/language/gold and automatic match flags; not provided to annotators"),
     ("paper/results/human_validation_tph/KEY_DO_NOT_OPEN/A1_LLM_reference_labels.csv", "human_validation_tph", "tph_llm_reference", "reference", "one blinded LLM assistant (id A1; NOT a human annotator)",
@@ -318,42 +320,57 @@ def hygiene_audit(files: list[str]) -> dict:
 
 
 def response_audit() -> dict:
+    """Audit known human returns separately from explicit non-human references."""
     out = {}
+    human_returns = (
+        "paper/results/human_validation_tph/Annotator_A_completed-b76d239ddc5943b893483450f26c21e0.csv",
+        "paper/results/human_validation_tph/Annotator_B_completed-b581f43c4c7d46f4b66968acd1aafa93.csv",
+    )
+    ai_c = "paper/results/human_validation_tph/Annotator_C_completed_AI-assisted.csv"
+    a1_path = "paper/results/open_domain/human_verification_50_annotations.csv"
     for rel in ("human_eval_packet/truthprint_human_validation_sheet.csv",
                 "human_eval_packet/annotator_A_sheet.csv",
                 "human_eval_packet/annotator_B_sheet.csv",
                 "paper/results/open_domain/human_verification_50.csv",
-                "paper/results/open_domain/human_verification_50_annotations.csv",
-                "paper/results/human_validation_tph/Annotator_A_completed-b76d239ddc5943b893483450f26c21e0.csv",
-                "paper/results/human_validation_tph/Annotator_B_completed-b581f43c4c7d46f4b66968acd1aafa93.csv"):
+                a1_path, *human_returns, ai_c):
         rows, header, _ = read_csv_rows(REPO / rel)
         resp_cols = [c for c in header if c in RESPONSE_COLUMNS]
         filled = sum(1 for r in rows for c in resp_cols if (r.get(c) or "").strip())
         annotators = sorted({(r.get("annotator_id") or "").strip() for r in rows} - {""})
         out[rel] = {"rows": len(rows), "response_cells": len(rows) * len(resp_cols),
                     "filled_response_cells": filled, "annotator_ids": annotators}
-    a1 = out["paper/results/open_domain/human_verification_50_annotations.csv"]
-    returned = [k for k in out if k.startswith("paper/results/human_validation_tph/")]
-    returned_rows = sum(out[k]["rows"] for k in returned)
-    # A1 is an LLM-assistant identifier (normalised on release), not a human rater.
-    human_rows = 0 if set(a1["annotator_ids"]) <= {"A1"} else a1["filled_response_cells"]
-    human_rows += returned_rows
+        if rel == ai_c:
+            # C is an explicitly AI-labelled reference, not an additional human.
+            # Missing ratings are counted rather than imputed.
+            out[rel].update({
+                "provenance": "AI-assisted reference, NOT human",
+                "ai_disclaimer_rows": sum("AI-assisted independent annotation (not human)" in r.get("notes", "") for r in rows),
+                "semantic_preservation_filled": sum(bool(r.get("semantic_preservation", "").strip()) for r in rows),
+                "fluency_filled": sum(bool(r.get("fluency", "").strip()) for r in rows),
+                "field_accuracy_filled": sum(bool(r.get("field_accuracy", "").strip()) for r in rows),
+                "acc_fields_filled": sum(bool(r.get(c, "").strip()) for r in rows for c in resp_cols if c.startswith("acc_")),
+            })
+    a1 = out[a1_path]
+    returned_rows = sum(out[k]["rows"] for k in human_returns)
+    # Only the two explicitly registered human originals enter the human
+    # totals; the A1 and C references cannot be inferred human from filenames or counts.
     out["summary"] = {
         "blind_packet_filled_response_cells": sum(
             out[k]["filled_response_cells"] for k in out if k.startswith("human_eval_packet/")),
         "odh50_sheet_filled_response_cells": out["paper/results/open_domain/human_verification_50.csv"]["filled_response_cells"],
         "llm_assistant_A1_annotation_rows": a1["rows"] if a1["annotator_ids"] == ["A1"] else 0,
-        "independent_human_response_rows": human_rows,
+        "ai_assisted_C_reference_rows": out[ai_c]["rows"],
+        "independent_human_response_rows": returned_rows,
         "returned_human_sheet_rows": returned_rows,
-        "returned_human_sheets": len(returned),
-        "returned_human_annotators": sorted({a for k in returned for a in out[k]["annotator_ids"]}),
-        "note": ("A1 labels are one blinded LLM assistant's reference labels (not a human rater); "
+        "returned_human_sheets": len(human_returns),
+        "returned_human_annotators": sorted({a for k in human_returns for a in out[k]["annotator_ids"]}),
+        "note": ("A1 labels and the AI-assisted C sheet are non-human reference labels; "
                  "the archival TPH-001..050 blind packet remains blank (0 filled cells), and two "
                  "independent non-author volunteers returned completed TPH-001..050 sheets "
-                 "(100 annotated rows, preserved verbatim in paper/results/human_validation_tph/)."),
+                 "(100 annotated rows, preserved verbatim in paper/results/human_validation_tph/). "
+                 "C has 50 reference rows and missing values remain unfilled; it is not a third human annotator."),
     }
     return out
-
 
 # --------------------------------------------------------------------------- #
 # Lexical-overlap audit
@@ -657,15 +674,25 @@ def main() -> int:
         hr = audit["human_responses"]["summary"]
         if hr["blind_packet_filled_response_cells"] or hr["odh50_sheet_filled_response_cells"]:
             problems.append(f"unexpected filled cells in archival blank packet: {hr}")
-        if hr["independent_human_response_rows"] != 100 or hr["returned_human_sheets"] != 2:
+        if (hr["independent_human_response_rows"] != 100 or hr["returned_human_sheets"] != 2
+                or hr["returned_human_annotators"] != ["Annotator_A", "Annotator_B"]):
             problems.append(f"unexpected returned human sheets: {hr}")
+        c = audit["human_responses"]["paper/results/human_validation_tph/Annotator_C_completed_AI-assisted.csv"]
+        if (hr["llm_assistant_A1_annotation_rows"] != 50
+                or hr["ai_assisted_C_reference_rows"] != 50
+                or c["ai_disclaimer_rows"] != 50
+                or c["annotator_ids"] != ["Annotator_C"]
+                or (c["semantic_preservation_filled"], c["fluency_filled"],
+                    c["field_accuracy_filled"], c["acc_fields_filled"]) != (49, 50, 47, 447)):
+            problems.append(f"unexpected AI reference provenance or coverage: {c}")
         if problems:
             print("CHECK FAILED:\n  " + "\n  ".join(problems), file=sys.stderr)
             return 1
         print(f"OK: {len(manifest)} manifest files verified; hygiene clean; "
               f"independent human responses = {hr['independent_human_response_rows']} "
               f"({hr['returned_human_sheets']} returned TPH-001..050 sheets); "
-              f"blind-packet filled cells = {hr['blind_packet_filled_response_cells']}")
+              f"blind-packet filled cells = {hr['blind_packet_filled_response_cells']}; "
+              f"AI-assisted C reference rows = {hr['ai_assisted_C_reference_rows']} (NOT human)")
     return 0
 
 

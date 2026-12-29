@@ -43,7 +43,8 @@ def test_operating_point_table_separates_id_addressed_and_id_free():
               "False pairs; sent.\\ match & --- & 0/2,450 per cond.; 0.66--0.89",
               "Null/pair id-free $8/16$ & $0.0505^{\\dagger}$ & $1.1{\\times}10^{-5}$"):
         assert s in table, s
-    assert "no id-free operating point" in tex
+    assert "no tested id-free point exists for cat4" in tex
+    assert "measured pair null $0.0505$" in tex
 
 
 def test_floor_is_defined_conditional_on_a_complete_record():

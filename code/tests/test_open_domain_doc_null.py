@@ -62,6 +62,9 @@ def test_paper_states_the_open_domain_document_null_and_prop4_fix():
     # Proposition 4: id-addressed mode keeps a(tau), not only 2^-tau
     assert "In id-addressed mode only $2^{-\\tau}$ remains" not in tex
     assert "In id-addressed mode the search and union terms drop out" in tex
-    assert "the measured sentence FPR at $\\tau{=}32$ is $0.0041$" in tex
+    assert "core6 measured sentence FPR $0.0041$ is below $f_{\\mathcal C}{=}5.15\\times10^{-3}$" in tex
+    assert "because $22.3\\%$ of translations have an unread field" in tex
+    assert "The historical plug-in $B_n(1-(1-f)^n)$ is an approximation, not a bound" in tex
+    assert "The exact complete-record, semantic-only id-free pair null is $\\mathbb E_D[B_n(q_D)]$" in tex
     # notation moved to Sec. 1
     assert "\\paragraph{Notation.} A \\emph{contract} is a subset of the nine typed fields" in tex

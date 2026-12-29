@@ -119,7 +119,10 @@ def test_paper_r22_text_and_limits():
     assert "Applying the same frozen rule to the independent W4 draw" in tex
     assert "selects cat6 at $7/16$ and attributes $300/300{=}1.000$ documents" in tex
     # 4.5 rounding errata (4.9% unrounded vs 5.2% rounded)
-    assert "4.9\\%$ below the unrounded $f_{\\mathcal C}{=}0.02116$, $5.2\\%$ below the rounded $2.12\\times10^{-2}$" in tex
+    assert "4.9\\%$ below the unrounded bias-corrected floor $f_{\\mathcal C}{=}0.02116$ ($5.2\\%$ below the rounded $2.12\\times10^{-2}$" in tex
+    measured = 77160 / 3835200
+    assert round(100 * (1-measured/0.02116), 1) == 4.9
+    assert round(100 * (1-0.0201/0.0212), 1) == 5.2
     assert "4.9\\%$ below $f_{\\mathcal C}$" not in tex
     # contract-name mnemonic at first appearance
     assert "cat4 = 4 closed categoricals (polarity, quantity, time, attribution)" in tex

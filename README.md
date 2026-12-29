@@ -142,7 +142,7 @@ pages, A4, Times, 0 Type 3, metadata empty, abstract 200 words, body ends by
 page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
 on the review build reports only the expected line-number margin category, and
 on a `[final]` build of the same sources **All Clear**; `audit_datasets.py
---check` verifies all 49 manifest files (0 human responses);
+--check` verifies all 61 manifest files (100 reported human rows from A/B; C AI reference excluded);
 `human_eval_packet/build_blind_packet.py --check` reproduces the three blind
 CSV sheets byte-for-byte and `sha256sum -c human_eval_packet/checksums.sha256`
 passes. The paper's Appendix Z / Table 54 prints the offline lexical-overlap
@@ -175,15 +175,16 @@ bytes, SHA-256, columns, split, tier, generator). Both files and
 | `open_domain/` | 120 + 480 + 120 + 120 + 888 | Open-domain sentences (2 LLM writers), paraphrases, 4-language translations, edits, cached LLM extractions, ODH-050 verification sheet/key/A1 reference labels |
 | `w4_kaggle_gpu/`, `kgw_gpt2/`, `neural_defense*`, `neural_parser_*` | 96–7,650 | Baseline generations/translations/scores and cached neural parser extractions |
 | [`human_eval_packet/`](human_eval_packet/) | 50 × 3 sheets | Pre-registered blind packet `TPH-001`–`TPH-050`: 27 columns, archival response cells empty (0 filled cells; manifest dataset `human_eval_packet`) |
-| [`paper/results/human_validation_tph/`](paper/results/human_validation_tph/) | 50 × 2 returns | Returned independent human sheets from Annotators A and B (100 rows, 1,100 scoring cells, originals preserved verbatim), sealed key, A1 LLM-assistant reference labels, scoring output and reproducer (`manifest dataset human_validation_tph`) |
+| [`paper/results/human_validation_tph/`](paper/results/human_validation_tph/) | 50 × 2 human returns + 50 AI-assisted reference rows | Human sheets A/B (100 rows, 1,100 scoring cells, originals preserved verbatim), sealed key, A1 LLM reference and separately labelled non-human C AI-assisted reference, scoring output and reproducer (`manifest dataset human_validation_tph`) |
 
 **Data hygiene, measured** (`data/dataset_audit.json`): 0 JSONL parse
 errors, 0 NaN/Infinity tokens, 0 ragged CSV rows, **100 annotated rows from two
 independent non-author human volunteers** (TPH-001–TPH-050; 50 rows each,
 1,100 scoring cells, original returns preserved verbatim). The archival blind
 packet in `human_eval_packet/` remains blank (0 filled cells); the LLM-assistant
-reference sheet `human_verification_50_annotations.csv` (id `A1`) is not a human
-rater.
+reference sheet `human_verification_50_annotations.csv` (id `A1`) and C
+AI-assisted reference (50 rows, 49 preservation and 447 field-cell ratings
+filled) are not human raters.
 
 **Lexical overlap with the closed-domain lexicon, measured** (fraction of
 sentences with ≥1 lexicon marker of any field family; full per-family table in
@@ -367,11 +368,12 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   sentence–language pairs (`TPH-001`–`TPH-050`, row-shuffle seed 20261222) was
   returned after submission by two independent non-author volunteers
   (`paper/results/human_validation_tph/`): semantic preservation 50/50
-  (ceiling; kappa 1.000), field-cell inter-annotator agreement 449/450 (99.78%,
+  (ceiling; kappa undefined), field-cell inter-annotator agreement 449/450 (99.78%,
   kappa 0.908; cell-level Krippendorff alpha 0.908, while the sentence-pooled
   alpha 0.043 mixes nine fields), field-score QWK 0.898,
-  fluency QWK 0.9634, two disagreeing cells and notes on the same 7 rows; a
-  third independent annotator remains future work. The archival blank packet
+  fluency QWK 0.9634, one differing field-cell and one fluency rating, notes on the same 7 rows.
+  The AI-assisted C reference reports 38/49 preservation and 432/447 positively rated field cells,
+  and is never counted as human validation. A third independent human remains future work. The archival blank packet
   is **committed in [`human_eval_packet/`](human_eval_packet/)**: the six blind
   files with their `checksums.sha256` and a deterministic
   `build_blind_packet.py` that rebuilds the three CSV sheets byte-for-byte from
