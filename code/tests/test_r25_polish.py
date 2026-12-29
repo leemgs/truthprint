@@ -2,9 +2,9 @@
 
 Pins:
   * Limitations introduces no appendix-only number: every numeric token in
-    Limitations also appears in the body (``99.78%`` is the percentage form
-    of the body's ``449/450``); the removed appendix-only values
-    (``0.9634``, ``0.275/0.142``, ``$0.017/doc``) do not reappear there;
+    Limitations also appears in the body (the percentage form ``99.78%`` is
+    gone too; R29); the removed appendix-only values (``0.9634``,
+    ``0.275/0.142``, ``$0.017/doc``) do not reappear there;
   * Table 2's equal clean ``0.767`` for cat4 and core6 is a property of the
     committed extractions (same 92/120 sentences, zero discordant pairs) and
     the caption says so;
@@ -46,13 +46,19 @@ def test_limitations_has_no_body_absent_numbers():
     lim = tex[tex.index("\\section*{Limitations}"):tex.index("\\section*{Ethical Considerations}")]
     for gone in ("0.9634", "0.275", "0.142", "0.017/doc", "MAD", "notes overlap", "fluency QWK"):
         assert gone not in lim, gone
+    # R29: appendix-only details no longer appear in Limitations (they stay in
+    # Appendix Y / T): the raw/alpha 1.000 pair, the 99.78% form, the cell ids,
+    # the 50-unit pooling phrase, the extractor-subset count and T4x2.
+    for gone in ("99.78", "raw $1.000$", "\\alpha{=}1.000", "TPH-002", "TPH-042",
+                 "one of $50$ units", "Krippendorff", "six sentences", "T4$\\times2$"):
+        assert gone not in lim, gone
     toks = []
     for t in re.findall(r"\d+(?:[\.,{}]+\d+)*(?:\\%|%)?", lim):
         if t not in toks:
             toks.append(t)
     missing = [t for t in toks if t not in body]
-    # the percentage form of the body's 449/450 is the only non-literal token
-    assert missing == ["99.78\\%"], missing
+    # every numeric token in Limitations now also appears in the body
+    assert missing == [], missing
     assert "449/450" in body
 
 
