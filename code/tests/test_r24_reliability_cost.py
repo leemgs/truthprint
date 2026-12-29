@@ -8,7 +8,7 @@ Pins the committed R24 files:
     benchmark at 1K/10K/100K ledger records and measured GPU extraction
     throughput from the committed realdoc_2b run record;
   * ``paper/results/human_validation_tph/`` — the two returned independent
-    human sheets (originals, hashes), official scoring-20261228.json, key and
+    human sheets (originals, hashes), official scoring-20261229-corrected.json, key and
     A1 reference labels; the reproducer reproduces the official scoring.
 No model, no network.
 """
@@ -187,14 +187,15 @@ def test_human_validation_originals_preserved_verbatim():
 
 
 def test_human_validation_scoring_official_values_and_reproduction(tmp_path):
-    official = json.loads((HUM / "scoring-20261228.json").read_text(encoding="utf-8"))
+    official = json.loads((HUM / "scoring-20261229-corrected.json").read_text(encoding="utf-8"))
     assert official["status"] == "HUMAN_ANSWERS_PRESENT"
     assert official["human_answers"] is True
     assert official["n_human_annotators_with_data"] == 2
     assert official["human_annotation_cells_total"] == 1100
     pair = official["iaa"]["pairs"]["Annotator_A vs Annotator_B"]
-    assert pair["semantic_preservation"]["kappa"] == 1.0
+    assert pair["semantic_preservation"]["kappa"] is None
     assert pair["semantic_preservation"]["raw_agreement"] == 1.0
+    assert pair["semantic_preservation"]["paired_counts"] == {"00": 0, "01": 0, "10": 0, "11": 50}
     assert pair["acc_fields"]["pooled"]["kappa"] == 0.908
     assert pair["acc_fields"]["pooled"]["raw_agreement"] == 0.9978
     assert pair["acc_fields"]["pooled"]["n"] == 450
@@ -204,7 +205,7 @@ def test_human_validation_scoring_official_values_and_reproduction(tmp_path):
     assert pair["field_accuracy"]["mean_abs_diff"] == 0.02
     assert pair["fluency"]["quadratic_weighted_kappa"] == 0.9634
     assert pair["fluency"]["spearman"] == 0.9591
-    assert official["iaa"]["multi_rater"]["semantic_preservation"]["krippendorff_alpha_nominal"] == 1.0
+    assert official["iaa"]["multi_rater"]["semantic_preservation"]["krippendorff_alpha_nominal"] is None
     assert official["iaa"]["multi_rater"]["acc_pooled_krippendorff_alpha_nominal"] == 0.0428
     assert official["adjudication"]["adjudication_required"] is False
     pa = official["iaa"]["per_annotator"]["Annotator_A"]

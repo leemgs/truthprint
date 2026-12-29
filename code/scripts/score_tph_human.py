@@ -56,6 +56,7 @@ import hashlib
 import json
 import math
 import random
+import re
 import statistics
 import sys
 import tempfile
@@ -93,7 +94,7 @@ def cohen_kappa(a: list, b: list, labels: list | None = None) -> float | None:
     col = [sum(cm[i][j] for i in range(k)) / n for j in range(k)]
     pe = sum(row[i] * col[i] for i in range(k))
     if abs(1.0 - pe) < 1e-15:
-        return 1.0 if po >= 1 - 1e-15 else 0.0
+        return None  # chance agreement is 1: undefined, even with perfect raw agreement
     return (po - pe) / (1.0 - pe)
 
 
@@ -119,7 +120,7 @@ def quadratic_weighted_kappa(a: list, b: list, lo: int, hi: int) -> float | None
             num += w * cm[i][j]
             den += w * row[i] * col[j] / n
     if den == 0:
-        return 1.0 if num == 0 else 0.0
+        return None  # expected disagreement is zero
     return 1.0 - num / den
 
 
@@ -162,7 +163,7 @@ def krippendorff_alpha_nominal(ratings: list[list]) -> float | None:
     n = total_vals
     De = (n * n - sum(v * v for v in co.values())) / (n * (n - 1))
     if De == 0:
-        return 1.0 if Do == 0 else 0.0
+        return None  # expected disagreement is zero
     return 1.0 - Do / De
 
 
@@ -252,7 +253,15 @@ def _open_sheet(path: Path) -> list[dict]:
 
 
 def parse_annotator_sheet(path: Path) -> dict:
+    # Explicitly AI-labelled sheets are not human evidence. This guard does
+    # not prove human provenance; the coordinator must verify it independently.
+    if re.search(r"(?:^|[_-])(?:AI|LLM|A1)(?:[_\-.]|$)", path.name, re.I):
+        raise ValueError("AI-labelled sheet cannot be counted as a human return")
     rows = _open_sheet(path)
+    if any(re.search(r"(?:^|[_ -])(?:AI|LLM|A1)(?:[_ -]|$)", r.get("annotator_id", ""), re.I)
+           or re.search(r"\b(?:AI|LLM)\b", r.get("source_of_labels", ""), re.I)
+           for r in rows):
+        raise ValueError("AI-labelled annotator cannot be counted as a human return")
     responses = {}
     issues = []
     annotator_ids = Counter()
@@ -392,7 +401,7 @@ def pairwise_agreement(annotators: dict[str, dict], ids: list[str]) -> dict:
             k_sp = cohen_kappa(sp_a, sp_b, [0, 1])
             pair["semantic_preservation"] = {"kappa": _r(k_sp), "band": band(k_sp),
                                              "raw_agreement": _raw_agree(sp_a, sp_b),
-                                             "n": _nboth(sp_a, sp_b)}
+                                             "n": _nboth(sp_a, sp_b), "paired_counts": _binary_marginals(sp_a, sp_b)}
             fl_a = [get_value(a, t, "fluency") for t in ids]
             fl_b = [get_value(b, t, "fluency") for t in ids]
             qwk_fl = quadratic_weighted_kappa(fl_a, fl_b, 1, 5)
@@ -415,14 +424,14 @@ def pairwise_agreement(annotators: dict[str, dict], ids: list[str]) -> dict:
                 vb = [get_value(b, t, c) for t in ids]
                 k = cohen_kappa(va, vb, [0, 1])
                 per_field[c] = {"kappa": _r(k), "band": band(k),
-                                "raw_agreement": _raw_agree(va, vb), "n": _nboth(va, vb)}
+                                "raw_agreement": _raw_agree(va, vb), "n": _nboth(va, vb), "paired_counts": _binary_marginals(va, vb)}
                 pooled_a.extend(va)
                 pooled_b.extend(vb)
             k_pool = cohen_kappa(pooled_a, pooled_b, [0, 1])
             pair["acc_fields"] = {"per_field": per_field,
                                   "pooled": {"kappa": _r(k_pool), "band": band(k_pool),
                                              "raw_agreement": _raw_agree(pooled_a, pooled_b),
-                                             "n": _nboth(pooled_a, pooled_b)}}
+                                             "n": _nboth(pooled_a, pooled_b), "paired_counts": _binary_marginals(pooled_a, pooled_b)}}
             out["pairs"][f"{a} vs {b}"] = pair
 
     # multi-rater statistics (>=2 annotators with data)
@@ -573,6 +582,12 @@ def _raw_agree(a, b):
     return round(sum(1 for x, y in pairs if x == y) / len(pairs), 4)
 
 
+def _binary_marginals(a, b):
+    pairs = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
+    return {"00": pairs.count((0, 0)), "01": pairs.count((0, 1)),
+            "10": pairs.count((1, 0)), "11": pairs.count((1, 1))}
+
+
 def _mean_abs_diff(a, b):
     pairs = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
     if not pairs:
@@ -715,6 +730,11 @@ def self_test(kit_dir: Path) -> None:
     A = [0, 0, 0, 1, 1, 1, 0, 1]
     B = [0, 0, 1, 1, 1, 1, 0, 0]
     assert abs(cohen_kappa(A, B, [0, 1]) - 0.5) < 1e-12
+    assert cohen_kappa([1]*50, [1]*50, [0, 1]) is None
+    assert quadratic_weighted_kappa([4]*5, [4]*5, 1, 5) is None
+    assert krippendorff_alpha_nominal([[1, 1]]*50) is None
+    assert fleiss_kappa([[1, 1, 1]]*50) is None
+    assert _binary_marginals([0, 1, 1], [1, 1, 0]) == {"00": 0, "01": 1, "10": 1, "11": 1}
     assert abs(quadratic_weighted_kappa([1, 2, 3, 4, 5], [1, 2, 4, 4, 5], 1, 5) - 0.9523809523809523) < 1e-9
     assert abs(spearman([1, 2, 3, 4, 5], [1, 2, 4, 4, 5]) - 0.9746794344808964) < 1e-9
     assert abs(pearson([1, 2, 3, 4, 5], [1, 2, 4, 4, 5]) - 0.9622504486493764) < 1e-9
@@ -773,6 +793,14 @@ def self_test(kit_dir: Path) -> None:
                             "fluency": rows_a[i - 1]["fluency"],
                             "field_accuracy": rows_a[i - 1]["field_accuracy"],
                             **{f"acc_{f}": rows_a[i - 1][f"acc_{f}"] for f in FIELDS}})
+        ai = td / "synth_completed_AI.csv"
+        ai.write_bytes(pa.read_bytes())
+        try:
+            score(td, [pa, ai])
+        except ValueError as e:
+            assert "AI-labelled" in str(e)
+        else:
+            raise AssertionError("AI-labelled response must be rejected")
         res = score(td, [pa, pb])
         assert res["status"] == "HUMAN_ANSWERS_PRESENT"
         assert res["n_human_annotators_with_data"] == 2

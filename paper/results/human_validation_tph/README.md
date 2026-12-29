@@ -20,12 +20,10 @@ fields, automatic-match flags; never provided to the annotators), and
 reference labels (id A1; **not a human annotator**). The archival pre-registered
 packet under repository `human_eval_packet/` remains blank (0 filled cells).
 
-## Official scoring outputs
+## Historical and corrected scoring outputs
 
-- `scoring-20261228.json`, `scoring-20261228.md`, `scoring-20261228.txt` are the
-  official scoring output generated from the two original returns and the frozen
-  key/A1 files. Reproducing from the preserved files yields the identical JSON
-  (apart from the `kit_dir` path string):
+- The three `scoring-20261228.*` files are retained as historical output; their chance-corrected score of 1 on constant marginals is superseded.
+- `scoring-20261229-corrected.*` re-scores the exact same original returns and frozen key/A1. No raw label was changed. Degenerate chance-corrected agreement is null; observed agreement and paired counts are retained. Reproduce the corrected outputs as follows:
 
 ```bash
 python3 code/scripts/score_tph_human.py \
@@ -36,13 +34,13 @@ python3 code/scripts/score_tph_human.py \
   --out /tmp/tph_scoring
 ```
 
-Key results (see `scoring-20261228.json`; also Table 91 of the paper):
+Key results (see `scoring-20261229-corrected.json`; also Table 91 of the paper):
 
 - Status `HUMAN_ANSWERS_PRESENT`; **2 human annotators**, **1,100 scoring cells**
   (550 per annotator), 0 missing cells; pre-registered adjudication rule not
   triggered (`adjudication_required = false`).
-- `semantic_preservation`: 50/50 for both (raw 1.000, Cohen's κ 1.000,
-  Krippendorff α 1.000) — a ceiling/prevalence effect.
+- `semantic_preservation`: 50/50 for both (raw 1.000, Cohen's κ and
+  Krippendorff α undefined: both marginals contain only 1. This is a ceiling/prevalence effect.
 - Pooled `acc_*` field-cell inter-annotator agreement (450 field-cells × 2
   raters): 449/450 raw agreement (99.78%), κ 0.908; cell-level Krippendorff
   α 0.9081 (= κ). The sentence-pooled multi-rater **Krippendorff α 0.0428**
@@ -51,7 +49,7 @@ Key results (see `scoring-20261228.json`; also Table 91 of the paper):
   ratings per unit), so between-field heterogeneity enters the disagreement
   term; 444/450 (A) and 445/450 (B) cells are 1 (ceiling/base-rate skew).
   Per field: `acc_attribution` κ 0.0 (single 0 vs 1 cell); the other eight
-  fields agree 50/50 (κ 1.0).
+  fields agree 50/50. κ is 1.0 on three nonconstant fields (patient, predicate, time_dir); undefined on the five constant fields (agent, polarity, quantity, modality, causation).
 - `field_accuracy` (0–9): QWK 0.898, Pearson 0.9027, Spearman 0.9027,
   MAD 0.02; means A 8.88, B 8.90 (A: 9×44, 8×6; B: 9×45, 8×5).
 - `fluency` (1–5): QWK 0.9634, Spearman 0.9591, raw 0.98; means A 4.62,

@@ -1,8 +1,8 @@
 # Truthprint --- appendix_moved (appendices moved out of the ACL PDF)
 
 Slim submission. The appendices below are stored verbatim, one file per appendix, and are
-printed with the same appendix letters and table numbers as the full-length appendix (Tables 1--92).
-The compiled file is `appendix_moved.pdf` (48 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--97).
+printed with the same appendix letters and table numbers as the full-length appendix (Tables 1--97).
+The compiled file is `appendix_moved.pdf` (52 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--97).
 
 | App. | File | Contents | Tables |
 |---|---|---|---|
