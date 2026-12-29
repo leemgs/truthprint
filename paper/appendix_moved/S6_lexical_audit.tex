@@ -776,5 +776,4 @@ closed\_rt & pooled & 800 & 354 (0.443) & 383 (0.479) & 0.794 \\
 \end{tabular}
 \end{table}
 
-Three preconditions of the round-trip evidence remain: the new back-translation is Opus-MT, not NLLB; the Wikipedia and closed-domain round trips cover the pre-registered subsamples ($100$ sentences per language), not all $3{,}760/3{,}200$ rows; and NLLB-200-distilled-600M itself is CC-BY-NC-4.0 and unexercised here.
-
+Three preconditions of the round-trip evidence remain: the new back-translation is Opus-MT, not NLLB; the Wikipedia and closed-domain round trips cover the pre-registered subsamples ($100$ sentences per language), not all $3{,}760/3{,}200$ rows; and NLLB-200-distilled-600M itself is CC-BY-NC-4.0 and unexercised here. Independent checks (App.~\ref{app:r30}): on $816$ clean-complete sentences predicate/agent match $0.138$/$0.160$; bidirectional NLI preserves $276/300$ translations while core6 recovers $10/400$ and passes $6/400$ altering edits; $t{=}9$ zeroes the $40$ core6 wrong pairs only at core6 document TPR $0.000$.

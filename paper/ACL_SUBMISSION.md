@@ -99,7 +99,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (currently 190 words as rendered by `make check`, which fails above 200); paste the same text into the OpenReview abstract field.
+  (198 words in the last compiled review build, measured from the PDF; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -184,26 +184,58 @@ above chance; MarkLLM SynthID/SIR were not run.
 licences, recorded model identifiers, lexical-overlap audit, intended and
 prohibited uses, and a deployment preconditions checklist: nonce resolution,
 replay registry, corpus-specific `f_C`, hosted snapshot pinning, human
-adjudication); `data/MANIFEST_SHA256.csv` indexes all 43 dataset files (rows,
-bytes, SHA-256, columns, split, generator) and `data/dataset_audit.json` records
-hygiene (0 JSONL parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows) and the
-human-response count (0). The same audit is printed in the paper's Appendix Z
-/ Table 59; section 8.4 separates the dictionary-scope unseen
-ceiling (0/800) from the LLM open-lexeme canonicalization limit (core6
-paraphrase 0.042, full9 document 0.062), and all generalization, human-label,
-official-baseline and `z_corr` claims are scoped to what was measured
-(`main.pdf`: 65 pages, abstract 199 words, body ends p.8; line
-numbers all in the outer margins, 0 inside a text column). Regenerate or verify with
-`python3 code/scripts/audit_datasets.py --write|--check`. The pre-registered
-blind packet in `human_eval_packet/` (six blind files, `checksums.sha256`,
-`build_blind_packet.py`, and an English convenience rendering of the Korean
-one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that is not one of the six
-archival files) rebuilds its three CSV sheets byte-for-byte with
-`python3 human_eval_packet/build_blind_packet.py --check`; its six SHA-256
-digests are those of Table 57 of the ACL build. The repository-root `LICENSE.md`
-opens with a Component License Scope notice (code MIT; original docs/manuscript/
-data Apache-2.0; NLLB-derived text CC-BY-NC-4.0; hosted-LLM outputs under
-provider terms).
+adjudication); `data/MANIFEST_SHA256.csv` indexes all 61 dataset files (133,718
+rows, 38,232,350 bytes; rows, bytes, SHA-256, columns, split, generator) and
+`data/dataset_audit.json` records hygiene (0 JSONL parse errors, 0
+NaN/Infinity tokens, 0 ragged CSV rows) and the human-response status: the
+archival `human_eval_packet/` blind sheets stay blank (0 filled cells), two
+independent non-author volunteers (Annotators A/B) returned the frozen
+TPH-001–050 packet after submission (607/650 response cells filled each), and
+Annotator C is an AI-assisted reference (not human). The lexical-overlap audit
+is printed in the paper's Appendix Z / Table 71 (moved appendix, in
+`appendix_moved/appendix_moved.pdf`); the §8 Setup and §8.4 separate the
+dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
+canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
+generalization, human-label, official-baseline and `z_corr` claims are scoped to
+what was measured (`main.pdf` in the last compiled review build: 44 pages,
+abstract 198 words, body ends p.8; line numbers all in the outer margins, 0
+inside a text column; the supplementary `appendix_moved.pdf` is 52 pages).
+After the 2026-12-29 source edits, recompile both PDFs (`make acl && make check
+&& make audit`; compile `appendix_moved/appendix_moved.tex`). Regenerate or
+verify with `python3 code/scripts/audit_datasets.py --write|--check`.
+The pre-registered blind packet in `human_eval_packet/` (six blind files,
+`checksums.sha256`, `build_blind_packet.py`, and an English convenience
+rendering of the Korean one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that
+is not one of the six archival files) rebuilds its three CSV sheets
+byte-for-byte with `python3 human_eval_packet/build_blind_packet.py --check`;
+its six SHA-256 digests are those of Table 69 of the ACL build. The
+repository-root `LICENSE.md` opens with a Component License Scope notice (code
+MIT; original docs/manuscript/data Apache-2.0; NLLB-derived text CC-BY-NC-4.0;
+hosted-LLM outputs under provider terms).
+
+## ARR resubmission / response-letter requirement
+
+This repository contains earlier ACL/ARR review history and response notes
+(`ACL_REVIEW_KO.md`, `ACL_REVIEW_2_KO.md` … `ACL_REVIEW_7_KO.md`,
+`REVIEW_RESPONSE_KO.md`, `REVIEWER_ACCEPT_TODO.md`). ARR requires a
+resubmission to be marked as such on OpenReview and to include the **response
+to the previous cycle's reviews** (a point-by-point response table/letter with
+the changes made and their locations). Before resubmitting:
+
+- build the response table from `REVIEW_RESPONSE_KO.md` / the latest review
+  file and update its numbers to the current sources;
+- check every item is answered with a concrete change or an explicit
+  limitation (do not claim superiority over official SemStamp/KGW; the paper
+  now states official SemStamp was not run and official KGW missed its clean
+  template bar);
+- upload the response as the ARR resubmission response field/document and mark
+  the submission as a resubmission in the portal;
+- keep the anonymized main PDF and supplementary appendix unchanged by the
+  response letter (no author-identifying information in the response document
+  itself unless the venue explicitly allows it).
+
+**[AUTHOR TO CONFIRM ON OPENREVIEW]** The portal's exact resubmission fields,
+deadlines and whether a separate response PDF is required.
 
 ## Camera-ready
 
