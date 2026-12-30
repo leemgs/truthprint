@@ -99,7 +99,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (181 words in the current 2026-12-30 Tectonic 0.15.0 build after the readability rewrite, measured from the PDF; 195 in the previous build; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (190 words in the current 2026-12-30 Tectonic 0.15.0 build after the R2→R3 clarification of the first sentence, measured from the PDF; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -145,7 +145,7 @@ are never included.
   referenced only as scope caveats, not as new findings; body-only numbers in
   Limitations were removed so every numeric token also appears in the body.
 
-### Rebuilt PDFs (2026-12-30 hardening pass)
+### Rebuilt PDFs (2026-12-30 hardening pass; superseded by the R2→R3 build below)
 
 - `paper/main.pdf`: 45 pages, 406,345 bytes, SHA-256
   `5b55358784860d87f0a50ea073c938f1f8ded5eb98968e1d33269fab380e1e29`.
@@ -153,6 +153,63 @@ are never included.
   `aee2fb29beeeae6477cab1da48be6b48bd513b804a14ca58444a49cc9d7fe90d`.
 - Body ends on p.8; Limitations starts at the top of p.9; abstract 181 rendered
   words; 0 `??`; no Overfull/undefined warnings.
+
+## 2026-12-30 R2→R3 pass (mock-review round 2: sentence hardening and pointer cleanup)
+
+Scope: sentence-level hardening that needs no new experiment and introduces no
+number not already in the committed results. R2's remaining open items
+(independent domain/corpus, corpus-independent extractor, official SemStamp /
+KGW at matched FPR, human-validated open-domain gold) are **not** claimed
+fixed and no text was fabricated to mask them.
+
+- **Abstract first sentence clarified** (R2 §4.5): "in-text payloads fail under
+  real translation (only 1 of 4,800 translations keeps a parseable carrier)";
+  cat4/core6 stay defined inline; 190 rendered words (≤ 200 gate).
+- **W6 residual — bare moved-appendix table pointers removed.** 13 references
+  to tables that exist only in `appendix_moved.pdf` were dropped or converted
+  where the inline takeaway is already in prose: Table 71 ×4 (Intro, §8.2 and
+  Limitations removed; the §8 Setup now points to the App. Z section instead),
+  Table 43 ×3, Table 41, Table 40, Table 54, Table 80, Table 91, Table 33.
+  Two moved-table mentions remain by design: the Related Work sentence now
+  carries the inline takeaway first ("registry-, anchor- and signed-payload
+  schemes … carry or recover a signal from text, and C2PA credentials attest
+  asset origin, whereas Truthprint re-authenticates a typed record out of band
+  (Table 39, supplementary appendix)"), and "not the ≥8/16 rule of Table 43"
+  is kept verbatim because a test pins that sentence.
+- **§8.3** repeated closing sentence tightened: "id-addressed verification adds
+  integrity, not semantic accuracy (App. W)".
+- **Limitations** human-return detail trimmed to a scope caveat that points to
+  §8.5 and App. Y (the κ/α/QWK details stay in §8.5 and App. Y; no number was
+  removed from the 8-page body), addressing R2 §4.6.
+- **F1 human-vs-A1 audit (re-checked):** every mention of
+  `human_verification_50_annotations.csv` in the manuscript, the moved appendix
+  copies, `RESPONSIBLE_NLP_CHECKLIST.md`, `README.md` and `DATA_CARD.md` states
+  that it holds the Claude (LLM; id A1) labels and is never human annotation;
+  the only human returns are the two non-author volunteers' TPH-001–050
+  sheets (preservation 50/50; field-cell κ = 0.908) under
+  `paper/results/human_validation_tph/`.
+- **Title:** R2 §4.5 again suggests a shorter title; **not changed** because
+  OpenReview #394 already uses the registered title.
+- **ARR resubmission response table (R2 Desk h) — still open by design:**
+  `ARR_RESUBMISSION_RESPONSE_TEMPLATE.md` remains an empty author-fill stub
+  (13 `[AUTHOR TO FILL]` placeholders; no prior review text is stored in this
+  repository and none is invented here). Filling it requires the human
+  author's copy of the previous ARR cycle's official OpenReview reviews, and
+  whether the portal requires a response table for this submission cannot be
+  determined from the repository. This is the human author's action before
+  resubmission (`[AUTHOR TO CONFIRM ON OPENREVIEW]`).
+
+### Rebuilt PDFs (2026-12-30 R2→R3 pass)
+
+- `paper/main.pdf`: 45 pages, 404,928 bytes, SHA-256
+  `2ae487761582499257b059a0346e20ccce7eae6011e66b36dae11106537bac4e`.
+- `paper/appendix_moved/appendix_moved.pdf`: unchanged by this pass (52 pages,
+  392,101 bytes, SHA-256
+  `aee2fb29beeeae6477cab1da48be6b48bd513b804a14ca58444a49cc9d7fe90d`).
+- Conclusion ends p.8; Limitations starts at the top of p.9; abstract 190
+  rendered words; 0 `??`; 0 Overfull / undefined warnings; ink audit 0 pages
+  outside the text block; `make_acl_source.py --check` OK;
+  `audit_datasets.py --check` OK (61 files); `pytest -q` 343 passed, 3 skipped.
 
 ## What moved to the appendix to meet the 8-page limit
 
@@ -243,7 +300,7 @@ dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
 what was measured (`main.pdf` in the current 2026-12-30 Tectonic 0.15.0 build,
-rebuilt from the post-edit sources: 45 pages, abstract 181 words, body ends on
+rebuilt from the post-edit sources: 45 pages, abstract 190 words, body ends on
 p.8 with the Conclusion, *Limitations* starts at the top of p.9 and runs to
 p.10; line numbers in the outer margins; the supplementary `appendix_moved.pdf`
 is 52 pages with the `Sec. 8.7`/`Sec. 8.8` references resolved). The earlier

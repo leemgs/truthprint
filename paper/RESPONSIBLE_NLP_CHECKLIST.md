@@ -6,12 +6,14 @@ table references are to the anonymous ACL build (`acl_main.tex` / `main.pdf`).
 Items that depend on the portal form or on facts only the author can see are
 marked **[AUTHOR TO CONFIRM ON OPENREVIEW]**.
 
-**State of the current build (source and PDFs of 2026-12-30; both PDFs rebuilt
-with Tectonic 0.15.0 from the post-edit sources).** `paper/main.pdf` is **45
+**State of the current build (source and PDFs of 2026-12-30; `main.pdf` rebuilt
+with Tectonic 0.15.0 after the R2→R3 pass, `appendix_moved.pdf` unchanged).**
+`paper/main.pdf` is **45
 pages** (body ends on p.8 with the Conclusion; *Limitations* starts at the top
 of p.9 and runs to p.10; *Ethical Considerations* and *Use of AI assistants*
 p.10–11; References pp.11–13; Appendix Guide + kept appendices pp.13–45;
-abstract 181 words by the same rendered-text count as
+abstract 190 words after the R2→R3 first-sentence clarification, 181 after the
+earlier 12-30 rewrite, by the same rendered-text count as
 `tools/check_submission.py`). The earlier pdfTeX build of the pre-edit sources
 was 44 pages with *Limitations* on p.8; the one-page difference is
 Tectonic/XeTeX line breaking, not added content. Re-run `make check`/`make
@@ -77,8 +79,9 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 - **A3. Do the abstract and introduction summarize the paper's claims?**
   **Yes** — the abstract and §1, with an explicit claim–evidence boundary in
   the evaluation-coverage appendix (App. U) separating demonstrated,
-  conditional, and hypothesized claims. The abstract is 181 words in the
-  committed Tectonic build after the readability rewrite (195 in the previous build; gate: ≤ 200
+  conditional, and hypothesized claims. The abstract is 190 words in the
+  committed Tectonic build after the R2→R3 first-sentence clarification (181
+  after the earlier 12-30 readability rewrite; 195 before that; gate: ≤ 200
   in `tools/check_submission.py`).
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
   and/or writing?** **Yes** — AI assistants were used to prepare the code and
@@ -348,7 +351,7 @@ environment at that time; the recompile was completed on 2026-12-30 (Section G).
    `tools/check_submission.py` + `tools/ink_audit.py`; poppler/pdflatex are not
    installed in this environment):** A4; all fonts embedded, no Type 3, Times
    (NimbusRomNo9L) body font; empty Title/Author metadata; abstract 181 words
-   (≤ 200); Conclusion ends p.8 and *Limitations* starts at the top of p.9
+   (≤ 200; now 190 after the R2→R3 pass, Section H); Conclusion ends p.8 and *Limitations* starts at the top of p.9
    (8-page body gate); no `??`; anonymous header "Anonymous ACL submission" and
    no author identifiers in either PDF; `appendix_moved.pdf` has zero
    `Sec. 8.6`/`Section 8.6` references and its `Sec. 8.7`/`Sec. 8.8` references
@@ -386,3 +389,56 @@ environment at that time; the recompile was completed on 2026-12-30 (Section G).
   the supplementary rule-variant sentence to App. Z.1 and a compact
   model-to-role inset in §8 (p.6); no data file in `data/MANIFEST_SHA256.csv`
   was touched.
+
+## H. Record of the 2026-12-30 R2→R3 pass (mock-review round 2)
+
+Sentence-level hardening only; no new experiment, no invented number, no
+fabricated human evaluation or prior ARR review text. Full change list:
+`ACL_SUBMISSION.md` ("2026-12-30 R2→R3 pass").
+
+1. **Abstract first sentence clarified** ("only 1 of 4,800 translations keeps a
+   parseable carrier"); cat4/core6 stay defined inline; 190 rendered words
+   (≤ 200).
+2. **W6 residual — bare moved-appendix table pointers removed.** 13 references
+   to tables printed only in `appendix_moved.pdf` were dropped or converted
+   where the inline takeaway is already in prose (Table 71 ×4, Table 43 ×3,
+   Table 41, Table 40, Table 54, Table 80, Table 91, Table 33); the §8 Setup
+   now points to App. Z instead of Table 71. The Related Work sentence now
+   gives the inline positioning takeaway first (registry-/anchor-/signed-
+   payload schemes and C2PA vs. out-of-band typed-record re-authentication,
+   with the Table 39 pointer marked "supplementary appendix"); the pinned
+   sentence "not the ≥8/16 rule of Table 43" is unchanged.
+3. **§8.3** repeated sentence tightened ("id-addressed verification adds
+   integrity, not semantic accuracy (App. W)").
+4. **Limitations** human-return detail trimmed to a scope caveat pointing to
+   §8.5 and App. Y; the κ/α/QWK details remain in §8.5 and App. Y and every
+   number stays in the 8-page body.
+5. **F1 human-vs-A1 audit re-checked:** every mention of
+   `human_verification_50_annotations.csv` (manuscript, moved appendix copies,
+   this checklist, `README.md`, `DATA_CARD.md`) states it is the Claude (LLM;
+   id A1) sheet, never human annotation; the only human returns are Annotators
+   A/B for TPH-001–050 (preservation 50/50; field-cell κ = 0.908).
+6. **Title unchanged** (R2 §4.5 title-length suggestion logged in
+   `ACL_SUBMISSION.md` only; OpenReview #394 already uses the title).
+7. **ARR resubmission response table (R2 Desk h) remains the author's action:**
+   `ARR_RESUBMISSION_RESPONSE_TEMPLATE.md` is still an empty author-fill stub
+   (13 `[AUTHOR TO FILL]` placeholders) because it needs the human author's
+   previous-cycle official OpenReview review text; nothing was invented.
+
+**Verification after the R2→R3 pass:**
+
+- `python3 paper/make_acl_source.py --check` → OK (`main.tex` ↔ `acl_main.tex`).
+- `python3 code/scripts/audit_datasets.py --check` → 61 manifest files verified;
+  independent human responses = 100 (2 returned TPH-001–050 sheets);
+  blind-packet filled cells = 0; AI-assisted C reference rows = 50 (NOT human).
+- `python3 human_eval_packet/build_blind_packet.py --check` → OK.
+- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- Rebuilt with Tectonic 0.15.0: `paper/main.pdf`: 45 pages, 404,928 bytes,
+  SHA-256 `2ae487761582499257b059a0346e20ccce7eae6011e66b36dae11106537bac4e`.
+  `paper/appendix_moved/appendix_moved.pdf` unchanged (52 pages, 392,101 bytes,
+  SHA-256 `aee2fb29beeeae6477cab1da48be6b48bd513b804a14ca58444a49cc9d7fe90d`).
+- Gates verified on the rebuilt PDF (PyMuPDF replication; poppler/pdflatex
+  absent): A4; fonts embedded, Times body (NimbusRomNo9L); empty Title/Author
+  metadata; abstract 190 rendered words (≤ 200); Conclusion ends on p.8 and
+  Limitations starts at the top of p.9; 0 `??`; anonymous; log free of Overfull
+  boxes and undefined references; ink audit 0 pages outside the text block.
