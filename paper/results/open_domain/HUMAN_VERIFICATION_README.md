@@ -1,4 +1,4 @@
-# Open-domain 50-sentence human verification sheet
+# Open-domain 50-sentence verification sheet (blinded annotations; returned labels are an LLM evaluation, NOT human annotation)
 
 This folder contains a deterministic, stratified 50-sentence sample of the
 120-sentence open-domain benchmark (`paper/results/open_domain/`) prepared for
@@ -13,7 +13,7 @@ sentence, and whether the nine extracted fields correctly read that meaning.
 | `human_verification_50.csv` | **Blinded annotation sheet** handed to annotators (50 rows). |
 | `human_verification_50_key.csv` | Blinding key (do **not** give this to annotators): `blinded_id` to `sent_id`/`doc_id`/topic/writer/target language, the gold nine-field record, and per-field automatic extractor matches. |
 | `human_verification_50_meta.json` | Seed, stratum counts, and selection hash of the deterministic build. |
-| `human_verification_50_annotations.csv` | Returned blinded annotations (50/50 rows, one annotator; the returned annotator handle is normalized to `A1` in this released copy). |
+| `human_verification_50_annotations.csv` | Returned blinded annotations (50/50 rows, one annotator; the returned annotator handle is normalized to `A1` in this released copy). **LLM (Claude) evaluation, NOT human annotation**; human returns for the same sentences are under `paper/results/human_validation_tph/`. |
 | `human_verification_50_scores.json` / `.md` | Scorer output on the returned annotations (stats, agreement, strata). |
 | `scripts/make_open_domain_human_sheet.py` | Rebuilds the three files deterministically (`--check` verifies they are in sync). |
 | `scripts/score_open_domain_human.py` | Scores filled annotation CSV(s): preservation, fluency, field accuracy, inter-annotator agreement, and annotator-vs-automatic agreement. |
@@ -71,8 +71,14 @@ Annotate the source and translation independently of the key file.
 
 `human_verification_50_annotations.csv` is the returned blinded sheet (all 50
 rows, one annotator, `annotator_id` normalized to `A1`). The annotator is an
-LLM assistant, not a human rater: no human has scored the sheet, so no
-inter-annotator kappa is available (`inter_annotator_agreement` is empty).
+LLM assistant (Claude), **not a human rater**: these labels are an LLM
+evaluation, never human annotation, so no human inter-annotator kappa is
+available (`inter_annotator_agreement` is empty). Genuine independent human
+returns were collected after submission for the frozen TPH-001--050 packet over
+the same 50 sentence--language pairs and are stored separately under
+`paper/results/human_validation_tph/` (Annotators A/B; preservation 50/50,
+field-cell agreement 449/450, kappa 0.908). The A1 labels are never pooled with
+those human returns.
 
 Rescore it with:
 

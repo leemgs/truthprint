@@ -103,11 +103,11 @@ def test_paper_r22_text_and_limits():
         tex += "\n" + f.read_text(encoding="utf-8")
     ab = tex[tex.index("\\begin{abstract}"):tex.index("\\end{abstract}")]
     # W1 precision + W4 forward check + 2B failure in the abstract
-    assert "selection-stability check on seen data, not an independent corpus" in ab
+    assert "selection-stability check on the same $50$ documents, not independent generalization" in ab
     assert "id-addressed" in ab
-    assert "$40/73{,}304$" in ab and "$0.000546$" in ab
-    assert "cat4 stress $0.878$ at $s{=}2$" in ab
-    assert "in-text payloads fail under real MT" in ab
+    assert "$40/73{,}304$" in ab
+    assert "natural repetition breaks the majority rule" in ab
+    assert "in-text payloads fail under real translation" in ab
     # Sec. 8 carries the Wikipedia stress test; Limitations no longer reports the numbers
     assert "\\subsection{Natural-text stress test: pre-registered Wikipedia document null}" in tex
     assert "\\label{sec:wikipedia}" in tex

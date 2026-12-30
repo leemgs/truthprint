@@ -1,10 +1,10 @@
-# Open-domain human verification: 50-sentence sheet
+# Open-domain 50-sentence verification sheet (A1 = LLM assistant, not a human rater)
 
 - Key: `human_verification_50_key.csv` (50 items)
 - Annotation files: `human_verification_50_annotations.csv`
 - Annotated rows: 50 across 1 annotator(s)
 
-## Human preservation and quality statistics
+## Annotator preservation and quality statistics (A1 = LLM assistant, not human)
 
 | Annotator | n | Semantic preservation | Fluency (1-5, mean [95% CI]) | Field accuracy (0-9, mean) | All 9 correct |
 |---|---|---|---|---|---|
@@ -13,9 +13,9 @@
 
 Fluency is a 1-5 ordinal scale (5 = fully natural); field accuracy is the number of the nine extracted fields judged correct against the source sentence.
 
-## Human vs. automatic agreement
+## Annotator vs. automatic agreement
 
-Human `semantic_preservation` is compared with the automatic contract match of the extractor on the translation (cat4 = polarity, quantity, time, attribution; core6 adds predicate and agent; full9 adds patient, modality, causation).
+Annotator `semantic_preservation` is compared with the automatic contract match of the extractor on the translation (cat4 = polarity, quantity, time, attribution; core6 adds predicate and agent; full9 adds patient, modality, causation).
 
 | Annotator | Automatic criterion | n | Agreement | Cohen's kappa | Auto-positive rate |
 |---|---|---|---|---|---|
@@ -24,9 +24,9 @@ Human `semantic_preservation` is compared with the automatic contract match of t
 | A1 | trans_full9_match | 50 | 0.4 | 0.1007 | 0.28 |
 | A1 | all9_correct_vs_trans_full9_match | 50 | 0.42 | 0.1191 | --- |
 
-### Per-field human accuracy vs. automatic gold match
+### Per-field annotator accuracy vs. automatic gold match
 
-| Annotator | Field | n | Human accuracy | Auto gold match | Agreement | kappa |
+| Annotator | Field | n | Annotator accuracy | Auto gold match | Agreement | kappa |
 |---|---|---|---|---|---|---|
 | A1 | agent | 50 | 0.96 | 0.62 | 0.66 | 0.1273 |
 | A1 | patient | 50 | 1.0 | 0.68 | 0.68 | 0.0 |

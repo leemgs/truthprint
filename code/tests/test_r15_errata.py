@@ -33,9 +33,10 @@ def test_o1_no_pre_registration_overclaim_for_the_nested_rule():
                 "pre-registered id-free"):
         assert old not in tex, old
     ab = _abstract(tex)
-    assert "nested rule frozen after the corpus, evaluated by 10-fold CV on the same $50$ documents" in ab
-    assert "no tested id-free point exists for cat4" in ab
-    assert "measured pair null $0.0505$" in ab
+    assert "post-hoc selection-stability check on the same $50$ documents" in ab
+    assert "not independent generalization" in ab
+    assert "id-free cat4 has no usable point" in ab
+    assert "pair null $0.0505$" in ab
     assert "Nested-holdout headline: cat4." in tex
     assert "selection-stability check on seen data" in tex
     assert "not an independent corpus" in tex
@@ -47,8 +48,8 @@ def test_o1_no_pre_registration_overclaim_for_the_nested_rule():
 def test_o2_abstract_separates_condition_range_from_mean():
     tex = _paper_tex()
     ab = _abstract(tex)
-    assert "attributes $0.90$--$1.00$ documents in-sample and id-free ($0/14{,}700$ pairs)" in ab
-    assert "$298/300$ documents ($0.993$)" in ab
+    assert "attributes $0.90$--$1.00$ documents in-sample" in ab
+    assert "$298/300$ ($0.993$) id-addressed attribution of cat4" in ab
     # the mean is the committed in-sample pooled attribution of core6 at 8/16
     roles = json.loads((RESULTS / "contract_roles.json").read_text(encoding="utf-8"))
     c6 = roles["contracts"]["core6"]

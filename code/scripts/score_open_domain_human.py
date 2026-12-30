@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Score human annotations of the blinded 50-sentence open-domain sheet.
+"""Score annotations of the blinded 50-sentence open-domain sheet.
+
+NOTE: the committed returned sheet (``human_verification_50_annotations.csv``,
+``annotator_id`` A1) was filled by one LLM assistant (Claude); it is an LLM
+evaluation, NOT a human rater, and must never be reported as human annotation.
+Human returns exist separately for the frozen TPH-001--050 packet under
+``paper/results/human_validation_tph/``.
 
 Input is one or more filled copies of
 ``paper/results/open_domain/human_verification_50.csv`` (column semantics in
@@ -354,7 +360,7 @@ def _fmt_ci(c: list[float] | None) -> str:
 
 
 def render_md(res: dict) -> str:
-    lines = ["# Open-domain human verification: 50-sentence sheet", "",
+    lines = ["# Open-domain 50-sentence verification sheet (A1 = LLM assistant, not a human rater)", "",
              f"- Key: `{res['key']}` ({res['n_items_in_key']} items)",
              f"- Annotation files: {', '.join(f'`{p}`' for p in res['annotation_files'])}",
              f"- Annotated rows: {res['n_annotated_rows']} across {len(res['annotators'])} annotator(s)", ""]
@@ -364,7 +370,7 @@ def render_md(res: dict) -> str:
                   "`scripts/score_open_domain_human.py`.", ""]
         return "\n".join(lines)
 
-    lines += ["## Human preservation and quality statistics", "",
+    lines += ["## Annotator preservation and quality statistics (A1 = LLM assistant, not human)", "",
               "| Annotator | n | Semantic preservation | Fluency (1-5, mean [95% CI]) | "
               "Field accuracy (0-9, mean) | All 9 correct |", "|---|---|---|---|---|---|"]
     rows = [("pooled", res["pooled"])] + [(a, res["annotators"][a]) for a in sorted(res["annotators"])]
@@ -395,8 +401,8 @@ def render_md(res: dict) -> str:
                          f"{a9['kappa']:.3f} / {a9['agreement']:.3f} (n={a9['n']}) |")
         lines.append("")
 
-    lines += ["## Human vs. automatic agreement", "",
-              "Human `semantic_preservation` is compared with the automatic contract match of the "
+    lines += ["## Annotator vs. automatic agreement", "",
+              "Annotator `semantic_preservation` is compared with the automatic contract match of the "
               "extractor on the translation (cat4 = polarity, quantity, time, attribution; core6 adds "
               "predicate and agent; full9 adds patient, modality, causation).", "",
               "| Annotator | Automatic criterion | n | Agreement | Cohen's kappa | Auto-positive rate |",
@@ -407,8 +413,8 @@ def render_md(res: dict) -> str:
             m = block[col]
             lines.append(f"| {ann} | {col} | {m['n']} | {m['agreement']} | {m['kappa']} | "
                          f"{m.get('auto_positive_rate', '---')} |")
-    lines += ["", "### Per-field human accuracy vs. automatic gold match", "",
-              "| Annotator | Field | n | Human accuracy | Auto gold match | Agreement | kappa |",
+    lines += ["", "### Per-field annotator accuracy vs. automatic gold match", "",
+              "| Annotator | Field | n | Annotator accuracy | Auto gold match | Agreement | kappa |",
               "|---|---|---|---|---|---|---|"]
     for ann in sorted(res["human_automatic_agreement"]):
         for f in FIELDS:

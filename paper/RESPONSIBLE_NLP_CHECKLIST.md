@@ -11,7 +11,7 @@ with Tectonic 0.15.0 from the post-edit sources).** `paper/main.pdf` is **45
 pages** (body ends on p.8 with the Conclusion; *Limitations* starts at the top
 of p.9 and runs to p.10; *Ethical Considerations* and *Use of AI assistants*
 p.10–11; References pp.11–13; Appendix Guide + kept appendices pp.13–45;
-abstract 195 words by the same rendered-text count as
+abstract 181 words by the same rendered-text count as
 `tools/check_submission.py`). The earlier pdfTeX build of the pre-edit sources
 was 44 pages with *Limitations* on p.8; the one-page difference is
 Tectonic/XeTeX line breaking, not added content. Re-run `make check`/`make
@@ -77,15 +77,15 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 - **A3. Do the abstract and introduction summarize the paper's claims?**
   **Yes** — the abstract and §1, with an explicit claim–evidence boundary in
   the evaluation-coverage appendix (App. U) separating demonstrated,
-  conditional, and hypothesized claims. The abstract is 195 words in the
-  committed Tectonic build (198 in the earlier pdfTeX build; gate: ≤ 200
+  conditional, and hypothesized claims. The abstract is 181 words in the
+  committed Tectonic build after the readability rewrite (195 in the previous build; gate: ≤ 200
   in `tools/check_submission.py`).
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
   and/or writing?** **Yes** — AI assistants were used to prepare the code and
   the manuscript, including drafting and editing prose. The paper's *Ethical
   Considerations* carries a dedicated "Use of AI assistants" paragraph (p.10–11)
   that separates (i) research use of LLMs (generators, extractors, attacker,
-  neural frontends, blinded reference annotator A1, AI-assisted Annotator C —
+  neural frontends, blinded reference annotator A1 (Claude), AI-assisted Annotator C —
   all explicitly not human annotators) from (ii) writing/editing assistance.
   All claims, experiments, and numbers were verified by the author against the
   committed artifact; the author takes full responsibility for the content.
@@ -191,11 +191,10 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 - **C3. Did you report descriptive statistics (e.g., CIs, multiple runs)?**
   **Yes** — Wilson 95% confidence intervals for sentence rates, 50-document
   cluster-bootstrap intervals for document attribution (stated in the §8 Setup,
-  the Table 1 caption, and App. V/T), seeded determinism; the contract-collision
+  §8.4 and App. V/T), seeded determinism; the contract-collision
   false-positive floor is derived and matched to measured values; the
-  majority-boundary fragility (9/50 Arabic documents exactly at 8/16) and the
-  n = 50 human-study precision (±0.134) are stated in the Table 1 caption and
-  App. P/Y.
+  majority-boundary fragility (9/50 Arabic documents exactly at 8/16) is
+  stated in §8.4 and the n = 50 human-study precision (±0.134) in App. P/Y.
 - **C4. Did you use existing packages, and report versions/settings?**
   **Yes** — NLLB-200-distilled-600M, Qwen2.5-0.5B/3B/7B-Instruct, model2vec and
   sentence-transformers encoders, OpenAI-compatible API backends; the CPU
@@ -218,9 +217,10 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
   returns, key, A1 labels and the scoring script are released under
   `paper/results/human_validation_tph/`; the archival packet in
   `human_eval_packet/` remains blank (0 filled cells).
-- **Blinded LLM assistant A1** scored the same 50-sentence sheet (preservation
-  0.880, field accuracy 8.84/9); A1 is not human and is not pooled with the
-  human returns. **Annotator C** is a later AI-assisted sheet (643 filled cells;
+- **Blinded LLM assistant (Claude; id A1)** scored the same 50-sentence sheet
+  (preservation 0.880, field accuracy 8.84/9); that sheet
+  (`human_verification_50_annotations.csv`) is an LLM evaluation, never human
+  annotation; A1 is not human and is not pooled with the human returns. **Annotator C** is a later AI-assisted sheet (643 filled cells;
   preservation 38/49 = 0.776; every row's note begins "AI-assisted independent
   annotation (not human)"; fluency 4.30/5, field accuracy 8.70/9); it is
   reported only as an additional non-human reference, never as a human rater.
@@ -291,28 +291,30 @@ results.
    cloud-pricing statement is labelled a price assumption (App. Z.13); the
    appendix-only "independent checks" summary moved to App. Z.14 with a pointer
    from Sec. 8.6; W4 is described as a second draw from the same generator.
-4. **Headline framing.** Abstract, §1, §8.4 and the Table 1 caption state that
-   the nested 298/300 is a post-hoc selection-stability check on the same 50
-   documents (corpus 2026-11-02; rule 2026-12-24), not independent blind
-   generalization, and that W4 is a second draw from the same generator.
+4. **Headline framing.** Abstract, §1 and §8.4 state that the nested 298/300
+   is a post-hoc selection-stability check on the same 50 documents (corpus
+   2026-11-02; rule 2026-12-24), not independent blind generalization, and
+   that W4 is a second draw from the same generator; the Table 1 caption
+   repeats that the nested 298/300 is post-hoc on the same 50 documents, not
+   blind generalization.
 5. **Extractor/gold circularity.** The §8 Setup now states the hand-built
    six-language lexicon (396 markers), declared-spec gold, 99.6% vocabulary
    overlap and unseen-template exact 0/800 (Table 71); §8.5 keeps the ceiling
    human check and weak automatic agreement (r = 0.116/0.085).
-6. **Id-free ceiling / id-addressed equality.** Abstract, §1, §8.3 and the
-   Table 1 caption state that id-free collision rates preclude deployment
-   without the entry, and that id-addressed verification reduces to
-   canonical-record matching (the tag adds integrity, not semantic accuracy;
-   App. W).
-7. **Baseline honesty.** §8.7 and the Table 1 caption state that official
-   SemStamp was not run, official KGW failed its clean template bar (0.060;
-   0.980→0.020 on Wikipedia only), our arms are re-implementations at different
-   operating points, and no superiority is claimed.
+6. **Id-free ceiling / id-addressed equality.** Abstract, §1, §8.3 and §8.4
+   state that id-free collision rates preclude deployment without the entry,
+   and that id-addressed verification reduces to canonical-record matching
+   (the tag adds integrity, not semantic accuracy; App. W); §5 states what it
+   adds over a bare record comparison (commitment, ledger integrity,
+   non-repudiation).
+7. **Baseline honesty.** §8.7 states that official SemStamp was not run,
+   official KGW failed its clean template bar (0.060; 0.980→0.020 on Wikipedia
+   only), our arms are re-implementations at different operating points, and no
+   superiority is claimed.
 8. **Statistics and theory framing.** §7 states that Propositions 1–5 and
-   Lemma 3 are structural or definitional bounds, not deep theorems; the Table 1
-   caption states the cluster-bootstrap/Wilson basis (300 units not
-   independent), the Arabic 9/50 boundary cases and the n = 50 ±0.134
-   precision.
+   Lemma 3 are structural or definitional bounds, not deep theorems; §8.4
+   states the cluster-bootstrap/Wilson basis (300 units not independent) and
+   the Arabic 9/50 boundary cases; App. P/Y carry the n = 50 ±0.134 precision.
 9. **ACL_SUBMISSION.md** now carries an explicit ARR resubmission /
    response-letter requirement.
 
@@ -345,7 +347,7 @@ environment at that time; the recompile was completed on 2026-12-30 (Section G).
 4. **Gates verified on the rebuilt PDFs (PyMuPDF replication of
    `tools/check_submission.py` + `tools/ink_audit.py`; poppler/pdflatex are not
    installed in this environment):** A4; all fonts embedded, no Type 3, Times
-   (NimbusRomNo9L) body font; empty Title/Author metadata; abstract 195 words
+   (NimbusRomNo9L) body font; empty Title/Author metadata; abstract 181 words
    (≤ 200); Conclusion ends p.8 and *Limitations* starts at the top of p.9
    (8-page body gate); no `??`; anonymous header "Anonymous ACL submission" and
    no author identifiers in either PDF; `appendix_moved.pdf` has zero
@@ -359,3 +361,28 @@ environment at that time; the recompile was completed on 2026-12-30 (Section G).
    table; every prior-review entry marked `[AUTHOR TO FILL]`; no invented
    review text), linked from `ACL_SUBMISSION.md` and item E7 above.
 
+## Verification after the 2026-12-30 hardening pass (W1–W7 / F1)
+
+- `python3 paper/make_acl_source.py --check` → SYNC_OK (`main.tex` ↔ `acl_main.tex`).
+- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- `python3 code/scripts/audit_datasets.py --check` → 61 manifest files verified;
+  independent human responses = 100 (2 returned TPH-001–050 sheets); blind-packet
+  filled cells = 0; AI-assisted C reference rows = 50 (NOT human).
+- `python3 human_eval_packet/build_blind_packet.py --check` → byte-for-byte
+  reproduction (README checksum line updated in `checksums.sha256`; the six
+  archival blind files and their Table 53 digests are unchanged).
+- Rebuilt with Tectonic 0.15.0:
+  `paper/main.pdf`: 45 pages, 406,345 bytes, SHA-256
+  `5b55358784860d87f0a50ea073c938f1f8ded5eb98968e1d33269fab380e1e29`.
+  `paper/appendix_moved/appendix_moved.pdf`: 52 pages, 392,101 bytes, SHA-256
+  `aee2fb29beeeae6477cab1da48be6b48bd513b804a14ca58444a49cc9d7fe90d`.
+- Gates verified on the rebuilt PDFs (PyMuPDF replication; poppler/pdflatex
+  absent): A4; fonts embedded, Times body (NimbusRomNo9L); empty Title/Author
+  metadata; abstract 181 rendered words (≤ 200); Conclusion ends on p.8 and
+  Limitations starts at the top of p.9; 0 `??`; anonymous; logs free of
+  Overfull boxes, undefined references and lineno warnings.
+- Main-text additions kept within the 8-page body by tightening prose and the
+  Table 1 caption, moving the tag-length note (`Why τ=32`) to App. I, moving
+  the supplementary rule-variant sentence to App. Z.1 and a compact
+  model-to-role inset in §8 (p.6); no data file in `data/MANIFEST_SHA256.csv`
+  was touched.

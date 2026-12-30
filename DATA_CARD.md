@@ -127,8 +127,9 @@ object holding 16 facts, one row = one document).
 * `paper/results/open_domain/human_verification_50.csv` — ODH-001…ODH-050,
   blinded 50-row sheet, 27 columns, **annotation columns empty**.
 * `human_verification_50_annotations.csv` — all 50 rows labelled by **one
-  blinded LLM assistant (id normalised to `A1`), not a human rater**; weak
-  agreement with the automatic contract match (κ 0.07/0.07/0.10).
+  blinded LLM assistant (Claude; id normalised to `A1`), not a human rater**;
+  these are an LLM evaluation, never human annotation; weak agreement with the
+  automatic contract match (κ 0.07/0.07/0.10).
 * `human_verification_50_key.csv` — blinding key with gold fields and automatic
   match flags; never handed to annotators.
 * `human_eval_packet/` — the pre-registered **TPH-001…TPH-050** two-annotator
@@ -329,8 +330,9 @@ disciplinary decisions (see Ethical Considerations of the paper).
 * **Hosted-API drift.** Identifiers are model-id strings only (§6). Re-running
   open-domain generation/extraction may not reproduce the cached outputs.
 * **LLM-assistant reference labels are not human labels.** One blinded LLM
-  assistant (A1) scored the 50-sentence verification sheet; agreement with the
-  automatic contract match is weak (κ ≤ 0.10).
+  assistant (Claude; A1) scored the 50-sentence verification sheet; this is an
+  LLM evaluation, never human annotation; agreement with the automatic contract
+  match is weak (κ ≤ 0.10).
 * **Human validation is collected but small and at ceiling.** Two independent
   non-author volunteers returned TPH-001…TPH-050 after submission (preservation
   50/50, field-cell inter-annotator agreement 449/450, κ=0.908; cell-level

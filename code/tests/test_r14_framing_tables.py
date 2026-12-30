@@ -25,9 +25,9 @@ def test_title_and_abstract_state_scope_and_id_addressed():
     i = tex.index("\\begin{abstract}")
     j = tex.index("\\end{abstract}")
     ab = tex[i:j]
-    for s in ("id-addressed", "selection-stability check on seen data, not an independent corpus",
-              "complete-record floor", "6.2\\times10^{-2}",
-              "$0/14{,}700$ pairs", "feasibility only"):
+    for s in ("id-addressed", "selection-stability check on the same $50$ documents, not independent generalization",
+              "complete-record floor", "pair null $0.0505$",
+              "unseen-template exact $0/800$", "declared-spec gold"):
         assert s in ab, s
     assert "keyless detectors" in tex
 
@@ -43,8 +43,8 @@ def test_operating_point_table_separates_id_addressed_and_id_free():
               "False pairs; sent.\\ match & --- & 0/2,450 per cond.; 0.66--0.89",
               "Null/pair id-free $8/16$ & $0.0505^{\\dagger}$ & $1.1{\\times}10^{-5}$"):
         assert s in table, s
-    assert "no tested id-free point exists for cat4" in tex
-    assert "measured pair null $0.0505$" in tex
+    assert "id-free cat4 has no usable point" in tex
+    assert "pair null $0.0505$" in tex
 
 
 def test_floor_is_defined_conditional_on_a_complete_record():

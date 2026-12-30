@@ -4,13 +4,17 @@ This directory is the **pre-registered, blank** two-annotator blind packet for t
 50-sentence open-domain verification set described in Appendix Y of the paper
 (*Independent Human-Evaluation Protocol*).
 
-**Status: zero independent human responses have been collected.** Every response
-column (`semantic_preservation`, `fluency`, `field_accuracy`, `acc_*`, `notes`)
-is empty in all files. The `annotator_id` cells of the A/B copies are pre-filled
-labels (`Annotator_A`, `Annotator_B`), not responses. No human accuracy,
-agreement or inter-annotator κ is reported anywhere in the paper. The A1 labels
-in `paper/results/open_domain/` are labels of one LLM assistant, not a human
-rater, and are never substituted for human validation.
+**Status of this archival packet: blank (0 filled response cells).** Every
+response column (`semantic_preservation`, `fluency`, `field_accuracy`, `acc_*`,
+`notes`) is empty in all files here; the `annotator_id` cells of the A/B copies
+are pre-filled labels (`Annotator_A`, `Annotator_B`), not responses. Two
+independent non-author volunteers later returned completed copies of the frozen
+TPH-001–050 packet after submission; those returns are preserved verbatim under
+`paper/results/human_validation_tph/` (preservation 50/50; field-cell
+inter-annotator agreement 449/450, κ = 0.908; App. Y / Sec. 8.5 of the paper).
+The A1 labels in `paper/results/open_domain/human_verification_50_annotations.csv`
+were produced by one LLM assistant (Claude), are an LLM evaluation and **never**
+human annotation, and are never substituted for human validation.
 
 ## Files
 

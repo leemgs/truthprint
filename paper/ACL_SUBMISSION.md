@@ -99,7 +99,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (195 words in the current 2026-12-30 Tectonic 0.15.0 build, measured from the PDF; 198 in the earlier pdfTeX build; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (181 words in the current 2026-12-30 Tectonic 0.15.0 build after the readability rewrite, measured from the PDF; 195 in the previous build; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -108,6 +108,51 @@ are never included.
 - **Responsible NLP checklist:** draft answers in
   [`RESPONSIBLE_NLP_CHECKLIST.md`](RESPONSIBLE_NLP_CHECKLIST.md); transcribe
   into the portal at submission time.
+
+## 2026-12-30 hardening pass (W1–W7 / F1 audit)
+
+- **Abstract** rewritten as a three-part narrative (problem → method → three
+  findings) that defines cat4/core6 inline; 181 rendered words. Only essential
+  numbers are kept; all other tables and appendix figures are unchanged.
+- **Table 1 caption** trimmed to the table-reading essentials; the CI and
+  boundary details it used to carry live in §8.4 (and App. P).
+- **§4.2 Typed Mutability** is kept unbroken by `\Needspace`; it now fits in one
+  column on p.3.
+- **Model-to-role inset** added in the main text (§8, p.6): every hosted/local
+  model identifier → role → snapshot/run status, explicitly noting that no
+  hosted snapshot ID or Hugging Face revision was recorded. Claude is listed as
+  the blinded 50-sentence sheet annotator (id A1; not human).
+- **W1** every 298/300 mention is scoped as a post-hoc selection-stability check
+  on seen data; **W2** "meaning survival" is framed as closed-lexicon matching
+  (99.6% overlap, 0/800 unseen templates); **W3** the id-addressed use case and
+  what Truthprint adds over bare canonical-record comparison (cryptographic
+  commitment, tamper-evident ledger integrity, non-repudiation) are stated in
+  §5 and the conclusion is scoped; **W4** Proposition 4 is described as a
+  conditional bound under A1 that breaks under natural repetition; **W5**
+  baseline operating points (official SemStamp not run; official KGW 0.060
+  clean template bar; no superiority claimed) are kept in the body; **W7**
+  open-domain gold is declared specs (not human) and LLM-reworded edits are
+  noted as not human-checked.
+- **F1 cross-audit of `truthprint-opendomain-human-50.csv`**: the file
+  corresponds to `paper/results/open_domain/human_verification_50_annotations.csv`
+  (blinded sheet `human_verification_50.csv`, ODH-001--050), filled by one LLM
+  assistant (Claude; handle normalized to A1). The paper, appendix, Use of AI,
+  Limitations, READMEs and scorer now state explicitly that this is an LLM
+  (Claude) evaluation and never human annotation; the genuine independent human
+  returns (Annotators A/B for the frozen TPH-001--050 packet,
+  `paper/results/human_validation_tph/`) remain separate and unchanged.
+- **Limitations** tightened; appendix-only analyses (`App. Z.4`, `Table 40`) are
+  referenced only as scope caveats, not as new findings; body-only numbers in
+  Limitations were removed so every numeric token also appears in the body.
+
+### Rebuilt PDFs (2026-12-30 hardening pass)
+
+- `paper/main.pdf`: 45 pages, 406,345 bytes, SHA-256
+  `5b55358784860d87f0a50ea073c938f1f8ded5eb98968e1d33269fab380e1e29`.
+- `paper/appendix_moved/appendix_moved.pdf`: 52 pages, 392,101 bytes, SHA-256
+  `aee2fb29beeeae6477cab1da48be6b48bd513b804a14ca58444a49cc9d7fe90d`.
+- Body ends on p.8; Limitations starts at the top of p.9; abstract 181 rendered
+  words; 0 `??`; no Overfull/undefined warnings.
 
 ## What moved to the appendix to meet the 8-page limit
 
@@ -198,7 +243,7 @@ dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
 what was measured (`main.pdf` in the current 2026-12-30 Tectonic 0.15.0 build,
-rebuilt from the post-edit sources: 45 pages, abstract 195 words, body ends on
+rebuilt from the post-edit sources: 45 pages, abstract 181 words, body ends on
 p.8 with the Conclusion, *Limitations* starts at the top of p.9 and runs to
 p.10; line numbers in the outer margins; the supplementary `appendix_moved.pdf`
 is 52 pages with the `Sec. 8.7`/`Sec. 8.8` references resolved). The earlier

@@ -358,8 +358,9 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   (blinded, 50 rows), `human_verification_50_key.csv` (key), scoring
   `code/scripts/score_open_domain_human.py`, and instructions
   `paper/results/open_domain/HUMAN_VERIFICATION_README.md`. One blinded
-  annotator (an LLM assistant whose returned identifier is normalized to `A1`)
-  labeled all 50 rows (`human_verification_50_annotations.csv`,
+  annotator (an LLM assistant, Claude, whose returned identifier is normalized
+  to `A1`) labeled all 50 rows (`human_verification_50_annotations.csv`) — an
+  LLM evaluation, never human annotation —
   `human_verification_50_scores.json`/`.md`): semantic preservation 0.880
   [Wilson 0.762, 0.944], fluency 4.62/5 [4.46, 4.76], field accuracy 8.84/9
   (all nine correct 0.860 [0.738, 0.930]). Agreement with the automatic

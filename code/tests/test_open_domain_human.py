@@ -137,8 +137,8 @@ def test_scorer_reads_empty_template_and_computes_filled_stats(tmp_path):
     assert pair["all9_correct"]["kappa"] == 1.0
 
     md = scor.render_md(res_ab)
-    for heading in ("Inter-annotator agreement", "Human vs. automatic agreement",
-                    "Per-field human accuracy", "Preservation by stratum"):
+    for heading in ("Inter-annotator agreement", "Annotator vs. automatic agreement",
+                    "Per-field annotator accuracy", "Preservation by stratum"):
         assert heading in md
 
     # validation: out-of-range values are rejected
