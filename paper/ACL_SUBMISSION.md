@@ -48,11 +48,12 @@ make audit      # make check + page-by-page ink audit (tools/ink_audit.py)
 make refs       # every references.bib entry vs arXiv / Crossref / ACL Anthology (network)
 ```
 
-`make refs` checks 42 of the 48 entries automatically (arXiv, Crossref, ACL
-Anthology); the six without an arXiv id, DOI or Anthology record --- the EU AI
+`make refs` checks 40 of the 49 entries automatically (arXiv, Crossref, ACL
+Anthology); the nine without an arXiv id, DOI or Anthology record --- the EU AI
 Act on EUR-Lex, the SynthID-Text GitHub repository, the Google SynthID page,
-Pratihar & Mukhopadhyay (ICML, PMLR page), and the two IETF RFCs (8032 Ed25519,
-6962 Certificate Transparency) --- are checked by opening their URLs.
+the USENIX Security 2025 multi-bit ECC watermark, PASA (PMLR), Pratihar &
+Mukhopadhyay (PMLR), and the two IETF RFCs (8032 Ed25519, 6962 Certificate
+Transparency), plus the C2PA specification --- are checked by opening their URLs.
 
 ## Anonymized supplementary artifact
 
@@ -322,6 +323,41 @@ gold) are not claimed fixed.
     metadata empty; Times (NimbusRomNo9L) body, all fonts embedded, no Type 3;
     abstract 167 words unchanged; title unchanged; `make_acl_source.py --check`
     OK; `pytest -q` 343 passed, 3 skipped, 4 subtests passed.
+
+## 2026-12-31 R4→R5 pass (mock-review round 4: leftover-text hygiene, wording, docs counts)
+
+- **Leftover meta-text removed.** `requested in Q2` (App. Z, `main.tex` and the
+  mirrored `appendix_moved/S6_lexical_audit.tex`) is deleted: the sentence now
+  reads “the exact independent-parser attribution is not measured here”.
+  Source sweep: no other prior-round meta-text (standalone `Q1`–`Q5`,
+  `reviewer`, `rebuttal`, `response to review`); the only `Q2` tokens left are
+  the math term `Q2^{-τ}` and `RQ2`.
+- **Lexicon corpus/rule dates made explicit in §8.4** (p.7): the sentence now
+  states that the lexicon (2026-09-26) predates the corpus (2026-11-02), which
+  predates the rule (2026-12-24) (App. O; Table 17).
+- **Arabic boundary sentence clarified in §8.4** (p.7): “9/50 Arabic documents
+  sit exactly at 8/16: one more error in all nine gives 0.90→0.72” (App. P).
+- **Table 18 caption (p.32)**: adds the pooled definition of the full9
+  false-accept rate quoted in §8.3 (0.009, n=4,800 = the eight edited-field
+  rows, 600 edits each).
+- **Docs counts synced** (`README.md`): pytest 269→343 passed (3 skipped,
+  4 subtests), check_submission page count 76→94, rendered abstract 200→167
+  words, manifest file count 59/49→61, table pointers 54→71, 14→15, 53→69,
+  52→68; `ACL_SUBMISSION.md` `make refs` count 42/48→40/49.
+- **Rebuilt PDFs (Tectonic 0.15.0).**
+  - `paper/main.pdf`: **94 pages**, **729,044 bytes**, SHA-256
+    `4161320d5c0d0cb74ea6bc5a74e93f43a8f7dc3c4f8462743dd28729b96a9a3b`.
+  - `paper/appendix_moved/appendix_moved.pdf`: **52 pages**, **391,888 bytes**,
+    SHA-256
+    `3f58e0353abc3e03b57dba8c71bf7a4ea087a681aa3842d006445e2e886c6403`.
+  - Verified: Conclusion ends p.8 (line 680); Limitations starts at the top of
+    p.9; Tables 1–97 all present, max 97; 0 `??`; 0 Overfull / undefined /
+    multiply-defined / Float-too-large / lineno warnings; PDF Title/Author
+    metadata empty; Times (NimbusRomNo9L) body, no Type 3; abstract 167
+    rendered words and title **unchanged**; `make_acl_source.py --check` OK;
+    `pytest -q` 343 passed, 3 skipped, 4 subtests passed;
+    `audit_datasets.py --check` OK (61 files); `check_refs.py` 49 entries,
+    0 mismatches. Full checklist: `docs/review_fix_2026-12-31.md`.
 
 ## What moved to the appendix to meet the 8-page limit
 

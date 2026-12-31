@@ -74,7 +74,7 @@ truthprint/
 | Directory | Contents | Start here |
 |---|---|---|
 | [`code/`](code/) | The `truthprint` package, CLI, examples, tests, and CI. No runtime dependencies. | [`code/README.md`](code/README.md) |
-| [`data/`](data/) | Machine-readable dataset manifest `MANIFEST_SHA256.csv` (59 files: rows, bytes, SHA-256, schema, split, generator) and `dataset_audit.json` (hygiene, human-response count, lexical-overlap audit, model inventory). | [`DATA_CARD.md`](DATA_CARD.md) |
+| [`data/`](data/) | Machine-readable dataset manifest `MANIFEST_SHA256.csv` (61 files: rows, bytes, SHA-256, schema, split, generator) and `dataset_audit.json` (hygiene, human-response count, lexical-overlap audit, model inventory). | [`DATA_CARD.md`](DATA_CARD.md) |
 | [`human_eval_packet/`](human_eval_packet/) | Pre-registered two-annotator blind packet `TPH-001`–`TPH-050` (archival blank sheets, 0 filled cells), its `checksums.sha256` and the deterministic `build_blind_packet.py`; the two returned independent human sheets are under `paper/results/human_validation_tph/`. | [`human_eval_packet/README.md`](human_eval_packet/README.md) |
 | [`docs/`](docs/) | English-language explainer homepage — an English-language explainer of the research idea, built from the project slides. Enable GitHub Pages on `/docs` to publish it. | [`docs/index.html`](docs/index.html) |
 | [`paper/`](paper/) | *Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study* — LaTeX source (`main.tex`), `references.bib`, and ACL submission source (`acl_main.tex`). | [`paper/README.md`](paper/README.md) |
@@ -114,7 +114,7 @@ python3 scripts/eval_open_domain.py --stage score --work ../paper/results/open_d
 python3 scripts/eval_pvsa.py    # public verification: MAC-ledger equivalence, selective disclosure, forgery probes
 python3 scripts/eval_tradeoff.py     # contract knapsack frontier and translation-channel MI (Figure 2)
 python3 scripts/eval_normalization.py # extractor error decomposition across the four normalization levels
-python3 scripts/audit_datasets.py --check    # verify the 59-file dataset manifest, hygiene, 2 returned human sheets and the blank archival packet
+python3 scripts/audit_datasets.py --check    # verify the 61-file dataset manifest, hygiene, 2 returned human sheets and the blank archival packet
 ```
 
 ### Build the paper and run the submission checks
@@ -137,16 +137,16 @@ long` in review mode reports only the expected margin errors from line numbers
 Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
-**Latest verification:** `pytest -q` 269 passed, 3 skipped; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 76
-pages, A4, Times, 0 Type 3, metadata empty, abstract 200 words, body ends by
+**Latest verification:** `pytest -q` 343 passed, 3 skipped, 4 subtests passed; `truthprint
+selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 94
+pages, A4, Times, 0 Type 3, metadata empty, abstract 167 words, body ends by
 page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
 on the review build reports only the expected line-number margin category, and
 on a `[final]` build of the same sources **All Clear**; `audit_datasets.py
 --check` verifies all 61 manifest files (100 reported human rows from A/B; C AI reference excluded);
 `human_eval_packet/build_blind_packet.py --check` reproduces the three blind
 CSV sheets byte-for-byte and `sha256sum -c human_eval_packet/checksums.sha256`
-passes. The paper's Appendix Z / Table 54 prints the offline lexical-overlap
+passes. The paper's Appendix Z / Table 71 prints the offline lexical-overlap
 audit (1.000 sources / 0.996 NLLB / 0.000 unseen template / 0.063 open-domain
 open-class overlap) and scopes all generalization, human-label, official-baseline
 and `z_corr` claims to what was measured.
@@ -162,7 +162,7 @@ formal analysis and reproducibility notes.
 Every committed dataset is documented in [`DATA_CARD.md`](DATA_CARD.md)
 (provenance, splits, schemas, lexical-overlap audit, licences, model
 snapshots, intended and prohibited uses) and indexed file by file in
-[`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv) (49 files, row count,
+[`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv) (61 files, row count,
 bytes, SHA-256, columns, split, tier, generator). Both files and
 `data/dataset_audit.json` are regenerated deterministically by
 `code/scripts/audit_datasets.py` from committed files only.
@@ -244,7 +244,7 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   run is committed in‑repo under `paper/results/realmt_b2/`, so every number
   below reproduces from the raw data with no GPU): the Stage‑2 extractor recovers
   the invariant fields at **0.407–1.000** over the 54 field×condition cells
-  (Table 14: the four closed categorical fields — polarity, quantity, time,
+  (Table 15: the four closed categorical fields — polarity, quantity, time,
   attribution — at **0.851–1.000**; modality and causation at **0.700–0.999**;
   the open entity/relational fields agent/patient/predicate at
   **0.407–1.000**, with patient 0.407 Arabic and 0.825 Hindi; field means over
@@ -379,11 +379,11 @@ Every number below regenerates from a fixed seed (see `paper/results/`).
   is **committed in [`human_eval_packet/`](human_eval_packet/)**: the six blind
   files with their `checksums.sha256` and a deterministic
   `build_blind_packet.py` that rebuilds the three CSV sheets byte-for-byte from
-  the committed benchmark (SHA-256 = Table 53 of the ACL build), plus an English
+  the committed benchmark (SHA-256 = Table 69 of the ACL build), plus an English
   convenience rendering of the one-page instructions
   (`INSTRUCTIONS_1PAGE_EN.md`; not one of the six archival files); its schema/return-sheet validator and the analytical
   precision/power numbers quoted in the appendix human-protocol section
-  (Appendix Y, Table 52 of the ACL build) are in
+  (Appendix Y, Table 68 of the ACL build) are in
   `code/scripts/human_eval_protocol.py`, with unit tests in
   `code/tests/test_human_eval_protocol.py`.
 - **Id‑free ledger search.** With no document id, sentence‑level search is not
