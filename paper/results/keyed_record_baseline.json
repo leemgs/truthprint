@@ -1,0 +1,172 @@
+{
+ "config": {
+  "key_bits": 256,
+  "tag_bits": 32,
+  "nonce": "prov-nonce-01",
+  "contracts": [
+   "cat4",
+   "cat6",
+   "core6",
+   "robust7",
+   "full9"
+  ],
+  "note": "re-scored offline from committed JSONL; no model, no API, no new label"
+ },
+ "closed_domain_authentication": {
+  "sentences": 4800,
+  "contracts": {
+   "cat4": {
+    "tt_accept": 4406,
+    "kre_accept": 4406,
+    "agree": 4800,
+    "n": 4800,
+    "tt_rate": 0.917917,
+    "kre_rate": 0.917917,
+    "agreement": 1.0
+   },
+   "cat6": {
+    "tt_accept": 3256,
+    "kre_accept": 3256,
+    "agree": 4800,
+    "n": 4800,
+    "tt_rate": 0.678333,
+    "kre_rate": 0.678333,
+    "agreement": 1.0
+   },
+   "core6": {
+    "tt_accept": 3552,
+    "kre_accept": 3552,
+    "agree": 4800,
+    "n": 4800,
+    "tt_rate": 0.74,
+    "kre_rate": 0.74,
+    "agreement": 1.0
+   },
+   "robust7": {
+    "tt_accept": 3052,
+    "kre_accept": 3052,
+    "agree": 4800,
+    "n": 4800,
+    "tt_rate": 0.635833,
+    "kre_rate": 0.635833,
+    "agreement": 1.0
+   },
+   "full9": {
+    "tt_accept": 2186,
+    "kre_accept": 2186,
+    "agree": 4800,
+    "n": 4800,
+    "tt_rate": 0.455417,
+    "kre_rate": 0.455417,
+    "agreement": 1.0
+   }
+  },
+  "surface_exact_baseline": {
+   "k": 1,
+   "n": 4800,
+   "rate": 0.000208
+  }
+ },
+ "edited_tamper_false_accept": {
+  "sentences": 800,
+  "translations": 4800,
+  "contracts": {
+   "cat4": {
+    "tt_accept": 2227,
+    "kre_accept": 2227,
+    "agree": 4800,
+    "n": 4800,
+    "in_contract": {
+     "tt_accept": 13,
+     "kre_accept": 13,
+     "agree": 2400,
+     "n": 2400,
+     "tt_accept_rate": 0.005417,
+     "kre_accept_rate": 0.005417,
+     "agreement": 1.0
+    },
+    "tt_accept_rate": 0.463958,
+    "kre_accept_rate": 0.463958,
+    "agreement": 1.0
+   },
+   "cat6": {
+    "tt_accept": 894,
+    "kre_accept": 894,
+    "agree": 4800,
+    "n": 4800,
+    "in_contract": {
+     "tt_accept": 76,
+     "kre_accept": 76,
+     "agree": 3600,
+     "n": 3600,
+     "tt_accept_rate": 0.021111,
+     "kre_accept_rate": 0.021111,
+     "agreement": 1.0
+    },
+    "tt_accept_rate": 0.18625,
+    "kre_accept_rate": 0.18625,
+    "agreement": 1.0
+   },
+   "core6": {
+    "tt_accept": 1358,
+    "kre_accept": 1358,
+    "agree": 4800,
+    "n": 4800,
+    "in_contract": {
+     "tt_accept": 7,
+     "kre_accept": 7,
+     "agree": 3000,
+     "n": 3000,
+     "tt_accept_rate": 0.002333,
+     "kre_accept_rate": 0.002333,
+     "agreement": 1.0
+    },
+    "tt_accept_rate": 0.282917,
+    "kre_accept_rate": 0.282917,
+    "agreement": 1.0
+   },
+   "robust7": {
+    "tt_accept": 815,
+    "kre_accept": 815,
+    "agree": 4800,
+    "n": 4800,
+    "in_contract": {
+     "tt_accept": 27,
+     "kre_accept": 27,
+     "agree": 3600,
+     "n": 3600,
+     "tt_accept_rate": 0.0075,
+     "kre_accept_rate": 0.0075,
+     "agreement": 1.0
+    },
+    "tt_accept_rate": 0.169792,
+    "kre_accept_rate": 0.169792,
+    "agreement": 1.0
+   },
+   "full9": {
+    "tt_accept": 45,
+    "kre_accept": 45,
+    "agree": 4800,
+    "n": 4800,
+    "in_contract": {
+     "tt_accept": 45,
+     "kre_accept": 45,
+     "agree": 4800,
+     "n": 4800,
+     "tt_accept_rate": 0.009375,
+     "kre_accept_rate": 0.009375,
+     "agreement": 1.0
+    },
+    "tt_accept_rate": 0.009375,
+    "kre_accept_rate": 0.009375,
+    "agreement": 1.0
+   }
+  }
+ },
+ "summary": {
+  "decision_pairs": 48000,
+  "disagreements": 0,
+  "agreement": 1.0,
+  "margin_tt_minus_fair_keyed_baseline": 0.0
+ }
+}

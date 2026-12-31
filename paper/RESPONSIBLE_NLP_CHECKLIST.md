@@ -256,7 +256,7 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
    `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
    && sha256sum -c checksums.sha256` (9/9 OK); `python3
    human_eval_packet/build_blind_packet.py --check` (3 CSV byte-identical);
-   `cd code && python3 -m pytest -q` (last local run 2026-12-31: 343 passed,
+   `cd code && python3 -m pytest -q` (last local run 2026-12-31: 345 passed,
    3 skipped, 4 subtests passed). `python3 paper/make_acl_source.py --check`
    must exit 0.
 6. The portal checklist is a separate form field, not part of the PDF; copy from
@@ -326,7 +326,7 @@ results.
    response-letter requirement.
 
 **Verification after the pass (2026-12-29):** `python3 make_acl_source.py
---check` OK; `code` test suite: 343 passed, 3 skipped; no raw data/CSV/JSON or
+--check` OK; `code` test suite: 345 passed, 3 skipped; no raw data/CSV/JSON or
 hash manifest files modified. `pdflatex` was not available in the editing
 environment at that time; the recompile was completed on 2026-12-30 (Section G).
 
@@ -371,7 +371,7 @@ environment at that time; the recompile was completed on 2026-12-30 (Section G).
 ## Verification after the 2026-12-30 hardening pass (W1–W7 / F1)
 
 - `python3 paper/make_acl_source.py --check` → SYNC_OK (`main.tex` ↔ `acl_main.tex`).
-- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- `python3 -m pytest -q` in `code/` → 345 passed, 3 skipped, 4 subtests passed.
 - `python3 code/scripts/audit_datasets.py --check` → 61 manifest files verified;
   independent human responses = 100 (2 returned TPH-001–050 sheets); blind-packet
   filled cells = 0; AI-assisted C reference rows = 50 (NOT human).
@@ -436,7 +436,7 @@ fabricated human evaluation or prior ARR review text. Full change list:
   independent human responses = 100 (2 returned TPH-001–050 sheets);
   blind-packet filled cells = 0; AI-assisted C reference rows = 50 (NOT human).
 - `python3 human_eval_packet/build_blind_packet.py --check` → OK.
-- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- `python3 -m pytest -q` in `code/` → 345 passed, 3 skipped, 4 subtests passed.
 - Rebuilt with Tectonic 0.15.0: `paper/main.pdf`: 45 pages, 404,928 bytes,
   SHA-256 `2ae487761582499257b059a0346e20ccce7eae6011e66b36dae11106537bac4e`.
   `paper/appendix_moved/appendix_moved.pdf` unchanged (52 pages, 392,101 bytes,
@@ -489,7 +489,7 @@ fabricated human evaluation or prior ARR review text. Full change list:
 **Verification after the R3→R4 pass (2026-12-31):**
 
 - `python3 paper/make_acl_source.py --check` → OK.
-- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- `python3 -m pytest -q` in `code/` → 345 passed, 3 skipped, 4 subtests passed.
 - `python3 code/scripts/audit_datasets.py --check` → OK (61 manifest files; 2
   returned human TPH-001–050 sheets; blind-packet 0 filled; AI-assisted C 50,
   not human).

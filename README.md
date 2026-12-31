@@ -137,8 +137,8 @@ long` in review mode reports only the expected margin errors from line numbers
 Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
-**Latest verification:** `pytest -q` 343 passed, 3 skipped, 4 subtests passed; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 94
+**Latest verification:** `pytest -q` 345 passed, 3 skipped, 4 subtests passed; `truthprint
+selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 95
 pages, A4, Times, 0 Type 3, metadata empty, abstract 167 words, body ends by
 page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
 on the review build reports only the expected line-number margin category, and
