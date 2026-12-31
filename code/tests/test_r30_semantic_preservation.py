@@ -174,13 +174,12 @@ def test_paper_body_and_appendix_carry_r30_results():
     assert "R30" not in tex  # no internal round token in the paper source
 
 
-def test_guide_bridge_and_archive_cover_carry_r30_labels():
+def test_guide_lists_all_appendices_and_archive_cover_states_range():
     guide = (PAPER / "appendix_moved" / "guide.tex").read_text(encoding="utf-8")
-    assert "\\def\\@currentlabel{Z.14}\\label{app:r30}%" in guide
-    for num, lab in ((93, "tab:r30tax"), (94, "tab:r30nli"), (95, "tab:r30trans"),
-                     (96, "tab:r30sweep"), (97, "tab:r30round")):
-        assert "\\def\\@currentlabel{%d}\\label{%s}%%" % (num, lab) in guide
+    assert "Tables~1--97" in guide
+    assert "\\@currentlabel" not in guide  # all appendix labels live in the sections
     cover = (PAPER / "appendix_moved" / "appendix_moved.tex").read_text(encoding="utf-8")
+    assert "Tables~1--97" in cover
     assert "Tables~9--12, 21--23, 28--57 and 70--97" in cover
 
 

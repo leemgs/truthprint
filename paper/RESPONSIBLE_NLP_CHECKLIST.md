@@ -6,22 +6,23 @@ table references are to the anonymous ACL build (`acl_main.tex` / `main.pdf`).
 Items that depend on the portal form or on facts only the author can see are
 marked **[AUTHOR TO CONFIRM ON OPENREVIEW]**.
 
-**State of the current build (source and PDFs of 2026-12-31; both PDFs rebuilt
-with Tectonic 0.15.0 after the R3→R4 pass).**
-`paper/main.pdf` is **45
+**State of the current build (source and PDFs of 2026-12-31; appendix-integrated
+build, both PDFs rebuilt with Tectonic 0.15.0).**
+`paper/main.pdf` is **94
 pages** (body ends on p.8 with the Conclusion; *Limitations* starts at the top
 of p.9 and runs to p.10; *Ethical Considerations* and *Use of AI assistants*
-p.10–11; References pp.11–13; Appendix Guide + kept appendices pp.13–45;
-abstract 167 words after the R3→R4 tightening, 190 after the R2→R3
+p.10–11; References pp.11–13; Appendix Guide Tables G1–G2 and **all appendices
+A–Z** printed directly in this single PDF, pp.13–94, with continuous Tables
+1–97; abstract 167 words after the R3→R4 tightening, 190 after the R2→R3
 first-sentence clarification, 181 after the earlier 12-30 rewrite, by the same
-rendered-text count as `tools/check_submission.py`); title is now *Truthprint:
+rendered-text count as `tools/check_submission.py`); title is unchanged *Truthprint:
 Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance
-Under Translation—A Closed-Domain Feasibility Study*. The earlier pdfTeX build of the pre-edit sources
-was 44 pages with *Limitations* on p.8; the one-page difference is
-Tectonic/XeTeX line breaking, not added content. Re-run `make check`/`make
-audit` (or the same gates under Tectonic) after any edit. The supplementary appendix
-`paper/appendix_moved/appendix_moved.pdf` is **52 pages** (moved App. G, N, Q,
-T, U, Z; Tables 9–12, 21–23, 28–57, 70–97). Public data: `DATA_CARD.md`,
+Under Translation—A Closed-Domain Feasibility Study*. Tectonic/XeTeX line
+breaking differs slightly from the earlier pdfTeX build, not the content.
+Re-run `make check`/`make audit` (or the same gates under Tectonic) after any
+edit. `paper/appendix_moved/appendix_moved.pdf` is a standalone **52-page**
+supplementary copy of Apps. G, N, Q, T, U, Z (Tables 9–12, 21–23, 28–57,
+70–97); those same appendices are now also printed in `paper/main.pdf`. Public data: `DATA_CARD.md`,
 `data/MANIFEST_SHA256.csv` (**61 dataset files, 133,718 rows, 38,232,350 bytes**),
 `data/dataset_audit.json` (hygiene 0 errors), `code/scripts/audit_datasets.py
 --check`, and `human_eval_packet/` (six archival blind files; `checksums.sha256`

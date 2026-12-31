@@ -8,9 +8,10 @@ Pins:
     0 of 1,800 Stage-1 tamper probes (C1) and 7/3,000 = 0.002 after real
     NLLB re-translation (Sec. 8.3), recomputed from the committed result
     JSON (challenge_results.json, edited_tamper_eval.json);
-  * the appendix guide names the supplementary folder as
-    paper/appendix_moved/ and states which numbered tables live only in
-    the supplementary archive;
+  * the appendix guide states that all appendices A--Z are printed in the
+    single PDF and that the continuous table range is Tables 1--97 (no
+    supplementary-archive claim remains; paper/appendix_moved/ holds the
+    source copies and a standalone supplement);
   * no internal round tokens (R10--R29, Round n, (Qn), rebuttal) leak into
     the paper sources.
 No model, no network.
@@ -80,19 +81,24 @@ def test_h2_scope_matches_c1_and_real_translation_numbers():
     assert "not tested on open text" in line
 
 
-def test_appendix_guide_names_supplementary_folder_and_table_ranges():
+def test_appendix_guide_lists_all_appendices_and_table_range_1_97():
     guide = (PAPER / "appendix_moved" / "guide.tex").read_text(encoding="utf-8")
-    assert guide.count("Tables~1--92") == 1
-    assert guide.count(r"\texttt{paper/\allowbreak appendix\_moved/}") == 3
-    assert "Tables~9--12, 21--23, 28--57 and 70--97 appear only in the supplementary archive" in guide
-    assert "every other numbered table is in this PDF" in guide
-    # Table G2's Z row ends at Table 92
-    assert "& 70--97 \\\\" in guide
-    # the supplementary appendix's own cover states the same partition
+    assert guide.count("Tables~1--97") == 3  # opening note + Table G1 + Table G2 captions
+    assert "All appendices (Apps.~A--Z, including Apps.~G, N, Q, T, U, and Z) are printed directly in this PDF" in guide
+    assert ("Tables~1--" + "92") not in guide
+    assert "appear only in the supplementary archive" not in guide
+    assert "every other numbered table is in this PDF" not in guide
+    assert "appendix_moved.pdf" not in guide
+    assert "\\@currentlabel" not in guide  # all labels are defined in main.tex; no bridge
+    # Table G1 + G2 list every appendix letter A--Z exactly once
+    assert re.findall(r"^([A-Z]) & ", guide, re.M) == [chr(c) for c in range(ord("A"), ord("Z") + 1)]
+    # the standalone supplementary cover states the unified range and that it is a copy
     am = (PAPER / "appendix_moved" / "appendix_moved.tex").read_text(encoding="utf-8")
-    assert "Tables~1--92" in am
-    assert "this supplement contains Tables~9--12, 21--23, 28--57 and 70--97" in am
-
+    assert "Tables~1--97" in am
+    assert ("Tables~1--" + "92") not in am
+    assert "standalone supplementary copy" in am
+    assert "also printed directly in the main PDF" in am
+    assert "Tables~9--12, 21--23, 28--57 and 70--97" in am
 
 def test_no_internal_round_tokens_in_paper_sources():
     tex = _all_tex()

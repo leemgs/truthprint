@@ -157,26 +157,26 @@ The items below were checked directly in the repository on 2026-12-31. The
 author may cite them in the response only for the commit that is actually
 submitted (fill that commit SHA in section 5).
 
-- **Anonymous PDFs rebuilt (Tectonic 0.15.0, same sources):**
-  - `paper/main.pdf` — **45 pages**, **405,137 bytes**, SHA-256
-    `c24e97f74407ee9b73297f96ffdd8ae6e5f25d3200c7241af3f38828fc2c2382`;
-    abstract **167 rendered words**; **Conclusion ends on p.8**;
+- **Anonymous PDFs rebuilt (Tectonic 0.15.0, appendix-integrated build):**
+  - `paper/main.pdf` — **94 pages**, **728,126 bytes**, SHA-256
+    `d66ceb81318e683d50ee48fab838f762caba5c72300bf46794e5b3e57a233598`;
+    abstract **167 rendered words** (unchanged); **Conclusion ends on p.8**;
     ***Limitations* starts at the top of p.9** (p.9–10); *Ethical
     Considerations*/*Use of AI assistants* p.10–11; References p.11–13;
-    Appendix Guide and kept appendices p.13–45; 0 `??`; 0 Overfull/undefined
-    warnings; empty Title/Author metadata; anonymous header; Times
-    (NimbusRomNo9L) body, all fonts embedded, no Type 3; ink audit: 0 pages
-    outside the text block.
-  - `paper/appendix_moved/appendix_moved.pdf` — **52 pages**, **391,893
+    Appendix Guide Tables G1–G2 and **all appendices A–Z** printed directly in
+    this single PDF, pp.13–94, Tables **1–97**; 0 `??`; 0
+    Overfull/undefined/multiply-defined warnings; empty Title/Author metadata;
+    anonymous header; Times (NimbusRomNo9L) body, all fonts embedded, no Type
+    3; title unchanged.
+  - `paper/appendix_moved/appendix_moved.pdf` — **52 pages**, **391,969
     bytes**, SHA-256
-    `e68b321304ea94bac7d9e025b8938be77fd38c14f517c0e9c3c268a94f343ec6`
-    (cover title updated; `Sec. 8.7`/`Sec. 8.8` references resolve, no stale
+    `fda161d393d83e7c5ece6d8fe159ab86828b243a970d39ca832daa8fa02ddc2b`
+    (standalone supplementary copy of Apps. G, N, Q, T, U, Z, now also printed
+    in `paper/main.pdf`; `Sec. 8.7`/`Sec. 8.8` references resolve, no stale
     `Sec. 8.6`).
-  - Page-count note: the mock-review pdfLaTeX (TeX Live 2023) build was 44
-    pages with *Limitations* on p.8; the committed Tectonic 0.15.0 build is
-    45 pages with *Limitations* at the top of p.9. The one-page difference is
-    Tectonic/XeTeX line breaking, not added content. pdfLaTeX is not installed
-    in the editing environment; the Tectonic build is the committed PDF.
+  - Page-count note: Tectonic 0.15.0 is the committed build; pdfLaTeX/XeTeX
+    line-breaking differences do not change the body boundary (Conclusion
+    p.8, Limitations p.9 top).
 - **Source sync and gates (2026-12-31):**
   `python3 paper/make_acl_source.py --check` → OK; `code` pytest suite →
   **343 passed, 3 skipped, 4 subtests passed**; `python3

@@ -93,8 +93,8 @@ Every number of the paper's Truthprint results recomputes on a CPU from the file
 | `data/` | `MANIFEST_SHA256.csv` (59 dataset files with rows, bytes and SHA-256) and `dataset_audit.json` (hygiene, lexical-overlap audit, two returned independent human TPH-001--050 sheets, blank archival packet) |
 | `DATA_CARD.md` | Datasheet-style card: provenance, schemas, licences, snapshot gaps, lexical-overlap audit, and a deployment preconditions checklist |
 | `human_eval_packet/` | Pre-registered blank blind packet (TPH-001...TPH-050; 6 archival blind files, `checksums.sha256`, deterministic builder, README, English convenience rendering of the Korean instructions); archival 0 filled cells; returned human sheets under `paper/results/human_validation_tph/` |
-| `paper/acl_main.tex` | Paper source (anonymous, slim appendix); `make -C paper` builds `main.pdf` |
-| `paper/appendix_moved/` | Appendices moved out of the ACL PDF: verbatim `S1`--`S6` sources, compiled `appendix_moved.pdf`, `guide.tex` (Appendix Guide) and `manifest.json` |
+| `paper/acl_main.tex` | Paper source (anonymous, all appendices A--Z in the single PDF); `make -C paper` builds `main.pdf` |
+| `paper/appendix_moved/` | Supplementary copies of Apps. G, N, Q, T, U, Z (also printed in `main.pdf`): verbatim `S1`--`S6` sources, standalone `appendix_moved.pdf`, `guide.tex` (unified Appendix Guide) and `manifest.json` |
 | `handoff/` | GPU notebooks used to produce the translations, the token-watermark (KGW) baseline and the cached neural extractions; schemas and samples |
 
 Repository URLs in the notebooks were replaced by `<ANONYMIZED-REPOSITORY-URL>`;

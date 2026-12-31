@@ -22,6 +22,7 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,multirow,array,tabularx,graphicx,xcolor,url,listings,enumitem,microtype,tikz,pgfplots}
 \usepackage{needspace}
+\extrafloats{256}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \definecolor{codegray}{gray}{0.95}
 \lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{codegray},frame=single,framesep=3pt,framerule=0.4pt,xleftmargin=3.4pt,xrightmargin=3.4pt,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=2}
@@ -54,50 +55,24 @@ Intermediate representation, authenticated provenance, LLM watermarking, paraphr
 ACL_KEYWORDS = ""
 
 # --------------------------------------------------------------------------- #
-# R19 appendix slimming (number-preserving split).
+# Unified appendix (all appendices A--Z in the single ACL PDF).
 #
-# The canonical manuscript (main.tex) keeps the full appendix. The ACL build
-# keeps in the PDF only the appendices NOT listed in appendix_moved/manifest.json;
-# the moved appendices are stored verbatim in appendix_moved/S*.tex and are
-# compiled as the supplementary appendix (appendix_moved/appendix_moved.pdf)
-# with the same appendix letters and table numbers. appendix_moved/guide.tex is
-# the Appendix Guide inserted after \appendix (kept/moved map + a label bridge
-# that re-declares the moved labels with their full-length values). Before each
-# kept section the LaTeX counters are restored to their full-length values, so
-# every number printed or cross-referenced in the paper is unchanged.
+# The canonical manuscript (main.tex) carries the full appendix. The ACL build
+# keeps every appendix section verbatim (so appendix letters and continuous
+# table numbers 1--97 match the full-length appendix) and inserts
+# appendix_moved/guide.tex after \appendix in place of the short
+# "Table numbering." note: the guide is the Appendix Guide (Tables G1--G2)
+# listing every appendix A--Z. No label bridge or counter reset is needed or
+# applied: each appendix label is defined once, in its own section.
 # --------------------------------------------------------------------------- #
 SLIM_DIR = ROOT / "appendix_moved"
-SLIM_MANIFEST = SLIM_DIR / "manifest.json"
 SLIM_GUIDE = SLIM_DIR / "guide.tex"
 
 
-def _section_title(line: str) -> str:
-    """Return the brace-balanced argument of a top-level \\section{...} line."""
-    i = line.index("{") + 1
-    depth, j = 1, i
-    while j < len(line):
-        if line[j] == "\\":
-            j += 2
-            continue
-        if line[j] == "{":
-            depth += 1
-        elif line[j] == "}":
-            depth -= 1
-            if depth == 0:
-                return line[i:j]
-        j += 1
-    raise ValueError("unbalanced section title: " + line[:120])
-
-
-def _slim_appendix(body: str) -> str:
-    """Replace the full appendix by the Appendix Guide + kept appendices (R19)."""
-    import json
-
-    if not SLIM_MANIFEST.exists() or not SLIM_GUIDE.exists():
+def _with_appendix_guide(body: str) -> str:
+    """Insert the Appendix Guide after \\appendix, keeping every appendix section."""
+    if not SLIM_GUIDE.exists():
         return body
-    manifest = json.loads(SLIM_MANIFEST.read_text(encoding="utf-8"))
-    moved = {m["title"] for m in manifest["moved"]}
-    resets = manifest.get("kept_resets", {})
     lines = body.split("\n")
     app_i = next((i for i, l in enumerate(lines) if l.strip() == r"\appendix"), None)
     if app_i is None:
@@ -115,11 +90,6 @@ def _slim_appendix(body: str) -> str:
         if doc_end is not None:
             tail = block[doc_end:]
             block = block[:doc_end]
-        title = _section_title(block[0])
-        if title in moved:
-            continue
-        if title in resets:
-            out.append(resets[title].rstrip("\n"))
         out.extend(block)
     out.extend(tail)
     return "\n".join(out)
@@ -136,7 +106,7 @@ def render() -> str:
     start = body.index(r"\begin{thebibliography}")
     end = body.index(r"\end{thebibliography}") + len(r"\end{thebibliography}")
     body = body[:start] + r"\bibliography{references}" + body[end:]
-    body = _slim_appendix(body)
+    body = _with_appendix_guide(body)
     return PREAMBLE + body
 
 

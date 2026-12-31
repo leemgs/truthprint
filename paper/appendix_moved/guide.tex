@@ -1,13 +1,13 @@
-\noindent\emph{Table numbering and the supplementary archive.} Appendix letters and table numbers follow the full-length appendix (Tables~1--92), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{paper/\allowbreak appendix\_moved/} of the anonymous supplementary software ZIP and compiled there as \texttt{paper/\allowbreak appendix\_moved/\allowbreak appendix\_moved.pdf} under the same letters and table numbers (Table~G2). Accordingly, Tables~9--12, 21--23, 28--57 and 70--97 appear only in the supplementary archive, and every other numbered table is in this PDF.
+\noindent\emph{Table numbering and appendix guide.} Appendix letters and table numbers follow the full-length appendix (Tables~1--97), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper resolves in this single PDF. All appendices (Apps.~A--Z, including Apps.~G, N, Q, T, U, and Z) are printed directly in this PDF and listed in Tables~G1--G2. The anonymous supplementary software ZIP contains the code, data and reference artifacts; the appendix source copies under \texttt{paper/\allowbreak appendix\_moved/} mirror the same sections.
 
-\section*{Appendix Guide: this PDF and the supplementary archive}
+\section*{Appendix Guide: all appendices in this single PDF}
 \nocite{krawczyk1997hmac,nllb2024,omidi2026synthidanalysis,pan2024markllm}
 
 \begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\parbox{\textwidth}{\textbf{Table G1.} Appendices kept in this PDF (summary evidence, protocol, statistics and the human-evaluation protocol). Letters follow the full-length appendix; a letter missing here is listed in Table~G2.}\\[2pt]
+\parbox{\textwidth}{\textbf{Table G1.} Appendix guide, part 1 (Apps.~A--M): every appendix is printed directly in this PDF. Letters and table numbers follow the full-length appendix (Tables~1--97).}\\[2pt]
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}X@{}}
 \toprule
 App. & Title & Contents \\
@@ -18,20 +18,13 @@ C & Falsifiable Hypotheses & Falsifiable hypotheses and their decision criteria.
 D & Security and Deployment Considerations & Threat models (Table 6); deployment path and graceful degradation. \\
 E & Worked Example & End-to-end worked example: contract, carrier, re-extraction and verification. \\
 F & Diagnostic Simulation: Full Protocol and Outputs & Diagnostic (not end-to-end) clean- and transformed-channel simulation protocol and Tables 7--8. \\
+G & Reproducibility and Notation & Primitive instantiation (SHA-256 digest, HMAC tag, keyed carrier map, $[96,48]$ GF(2) code, detector decision); notation-to-code map; pinned environment and model inventory; run-status and response-cache record; generator plural fix (Tables 9--12). \\
 H & Invariant Equivalence and Validator Fidelity & Validator-fidelity assumption (Assumption 1) and Proposition 1. \\
 I & Floor Refinements: Additivity, Tag Length, and Estimator Bias & Lemmas 1--3 and Corollary 2; measured collision floor, entropy crossover and analytic scaling (Tables 13--14). \\
 J & Carrier Capacity and Minimum Reliable Length & Erasure-channel capacity bound and minimum reliable carrier length (Proposition 6, Eq. 6). \\
 K & Computational Complexity & Computational complexity of encoding and detection. \\
 L & In-Text Carrier Encoding and Detection & In-text carrier encoding and detection rule with its decision statistic (Eq. 7). \\
 M & Encoding and Detection Pseudocode & Pseudocode of the encoding and detection loop. \\
-O & Field-Level Error Taxonomy & Per-field recovery, failure split, tamper-field false accepts and fix history (Tables 15--18). \\
-P & Contract-Width Ablation and Field Dependence & Contract-width ablation and per-condition sentence/document rates (Tables 19--20). \\
-R & Publicly Verifiable Semantic Attestation: Protocol, Floor, and Measurements & PVSA protocol, acceptance floor, measured sizes and timings (Tables 24--25). \\
-S & Reliability--Specificity Trade-off: Knapsack Frontier and Measured Curve & Knapsack optimum under the one-bit budget, contract design guide and measured curve (Tables 26--27, Fig. 3). \\
-V & Paired Significance Tests and Effect Sizes & Paired significance tests and effect sizes on the committed runs (Table 58). \\
-W & End-to-End False-Positive Calibration & End-to-end false-positive budget: semantic floor, tag-guess null, fallback null, measured cat4 FPR, ledger envelope, correlated null and open-domain null (Tables 59--65). \\
-X & Same-Text Deterministic Robust-Hash Baselines and Unseen-Template Stress Check & Deterministic robust-hash baselines and unseen-template stress check (Tables 66--67). \\
-Y & Independent Human-Evaluation Protocol and Collected TPH-001--050 Responses & Frozen blind protocol; returns from two independent non-author volunteers ($n{=}50$; preservation $50/50$, field-cell inter-annotator agreement $449/450$; $\kappa{=}0.908$, cell-level $\alpha{=}0.908$ (sentence-pooled $\alpha{=}0.043$)), design precision and SHA-256 checksums (Tables 68--69). \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -40,76 +33,25 @@ Y & Independent Human-Evaluation Protocol and Collected TPH-001--050 Responses &
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\parbox{\textwidth}{\textbf{Table G2.} Appendix material moved to the supplementary archive (folder \texttt{paper/\allowbreak appendix\_moved/} in the anonymous supplementary software ZIP, compiled as \texttt{paper/\allowbreak appendix\_moved/\allowbreak appendix\_moved.pdf}). Letters and table numbers are those of the full-length appendix.}\\[2pt]
-\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.1cm}Xc@{}}
+\parbox{\textwidth}{\textbf{Table G2.} Appendix guide, part 2 (Apps.~N--Z): every appendix is printed directly in this PDF. Letters and table numbers follow the full-length appendix (Tables~1--97).}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}X@{}}
 \toprule
-App. & File in \texttt{paper/\allowbreak appendix\_moved/} & Contents & Tables \\
+App. & Title & Contents \\
 \midrule
-G & \texttt{S1\_\allowbreak reproducibility\_\allowbreak and\_\allowbreak notation.tex} & Primitive instantiation (SHA-256 digest, HMAC tag, keyed carrier map, [96,48] GF(2) code, detector decision); notation-to-code map; pinned environment and model inventory; run-status and response-cache record; generator plural fix. & 9--12 \\
-N & \texttt{S2\_\allowbreak practical\_\allowbreak software\_\allowbreak architecture.tex} & Prototype module layout plus an illustrative Python core data model and keyed-mapping skeleton (no measurements). & -- \\
-Q & \texttt{S3\_\allowbreak typed\_\allowbreak predicate\_\allowbreak and\_\allowbreak contract\_\allowbreak frontier.tex} & Derived comparison (no new run) of metric proximity with the typed predicate: acceptance geometry, the contract frontier priced in specificity and robustness bits, and the open-domain failure dissection by field class. & 21--23 \\
-T & \texttt{S4\_\allowbreak open\_\allowbreak domain\_\allowbreak benchmark.tex} & 120-sentence open-domain benchmark: corpus, attack families and extractors; full result tables, including the independent open-weight extractor X5 (W4-B), contract entropy and the blinded 50-sentence verification sheet. & 28--36 \\
-U & \texttt{S5\_\allowbreak evaluation\_\allowbreak coverage.tex} & Baselines, languages/domains, attacks and metrics; claim--evidence maps; positioning; same-stack baseline fidelity and comparator roles; official KGW arms (same-text, post-hoc delta=4.0, W6-A Wikipedia text) and the blocked official SemStamp record; full matched-FPR, same-text and paraphrase tables. & 37--57 \\
-Z & \texttt{S6\_\allowbreak lexical\_\allowbreak audit.tex} & Offline lexical-overlap audit; held-out/out-of-vocabulary protocol; scope clarifications; lexicon-dependence, dependence-validation, threshold and sentence-drop sweeps; estimator audit; primary-vs-W4 reconciliation; deterministic robust-hash baselines; MAC-ledger bounds; open-domain failure taxonomy; out-of-lexicon stress curves; artifact manifest and reproduction commands; pre-registered Wikipedia stress test: document-level null, block stress and contract ladder (Tables 87--89); open-domain reliability audit, TPH-001--050 human-validation returns and local verification-cost benchmark (Tables 90--92); independent semantic-preservation checks, natural-text error taxonomy, threshold sweep and back-translation round trip (Tables 93--97). & 70--97 \\
+N & Practical Software Architecture & Prototype module layout plus an illustrative Python core data model and keyed-mapping skeleton (no numbered table). \\
+O & Field-Level Error Taxonomy & Per-field recovery, failure split, tamper-field false accepts and fix history (Tables 15--18). \\
+P & Contract-Width Ablation and Field Dependence & Contract-width ablation and per-condition sentence/document rates (Tables 19--20). \\
+Q & Typed Predicate vs.\ Metric Proximity and the Contract Frontier & Derived comparison (no new run) of metric proximity with the typed predicate: acceptance geometry, the contract frontier priced in specificity and robustness bits, and the open-domain failure dissection by field class (Tables 21--23). \\
+R & Publicly Verifiable Semantic Attestation: Protocol, Floor, and Measurements & PVSA protocol, acceptance floor, measured sizes and timings (Tables 24--25). \\
+S & Reliability--Specificity Trade-off: Knapsack Frontier and Measured Curve & Knapsack optimum under the one-bit budget, contract design guide and measured curve (Tables 26--27, Fig. 3). \\
+T & Open-Domain Benchmark: Construction, Models, and Full Results & 120-sentence open-domain benchmark: corpus, attack families and extractors; full result tables, including the independent open-weight extractor X5 (W4-B), contract entropy and the blinded 50-sentence verification sheet (Tables 28--36). \\
+U & Evaluation Coverage & Baselines, languages/domains, attacks and metrics; claim--evidence maps; positioning; same-stack baseline fidelity and comparator roles; official KGW arms (same-text, post-hoc delta=4.0, W6-A Wikipedia text) and the blocked official SemStamp record; full matched-FPR, same-text and paraphrase tables (Tables 37--57). \\
+V & Paired Significance Tests and Effect Sizes & Paired significance tests and effect sizes on the committed runs (Table 58). \\
+W & End-to-End False-Positive Calibration & End-to-end false-positive budget: semantic floor, tag-guess null, fallback null, measured cat4 FPR, ledger envelope, correlated null and open-domain null (Tables 59--65). \\
+X & Same-Text Deterministic Robust-Hash Baselines and Unseen-Template Stress Check & Deterministic robust-hash baselines and unseen-template stress check (Tables 66--67). \\
+Y & Independent Human-Evaluation Protocol and Collected TPH-001--050 Responses & Frozen blind protocol; returns from two independent non-author volunteers ($n{=}50$; preservation $50/50$, field-cell inter-annotator agreement $449/450$; $\kappa{=}0.908$, cell-level $\alpha{=}0.908$ (sentence-pooled $\alpha{=}0.043$)), design precision and SHA-256 checksums (Tables 68--69). \\
+Z & Lexical-Overlap Audit and Failure Attribution & Offline lexical-overlap audit (Tables 70--97): held-out/out-of-vocabulary protocol; scope clarifications; lexicon-dependence, dependence-validation, threshold and sentence-drop sweeps; estimator audit; primary-vs-W4 reconciliation; deterministic robust-hash baselines; MAC-ledger bounds; open-domain failure taxonomy; out-of-lexicon stress curves; artifact manifest and reproduction commands; pre-registered Wikipedia stress test: document-level null, block stress and contract ladder (Tables 87--89); open-domain reliability audit, TPH-001--050 human-validation returns and local verification-cost benchmark (Tables 90--92); independent semantic-preservation checks, natural-text error taxonomy, threshold sweep and back-translation round trip (Tables 93--97). \\
 \bottomrule
 \end{tabularx}
 \end{table*}
-
-% Cross-reference bridge (prints nothing): labels of the appendices moved to
-% appendix_moved/, with their full-length values, so that every \ref in the kept
-% text resolves to the same number as in the full-length appendix.
-\makeatletter
-\begingroup
-\phantomsection\def\@currentlabel{N.1}\label{app:datamodel}%
-\phantomsection\def\@currentlabel{Z.5}\label{app:estimator}%
-\phantomsection\def\@currentlabel{G.5}\label{app:modelsnapshot}%
-\phantomsection\def\@currentlabel{Z.1}\label{app:holdout}%
-\phantomsection\def\@currentlabel{Z}\label{app:lexaudit}%
-\phantomsection\def\@currentlabel{U}\label{app:neuraldefense}%
-\phantomsection\def\@currentlabel{U}\label{app:norm}%
-\phantomsection\def\@currentlabel{U.6}\label{app:officialkgw}%
-\phantomsection\def\@currentlabel{U.8}\label{app:officialkgw_natural}%
-\phantomsection\def\@currentlabel{T}\label{app:opendomain}%
-\phantomsection\def\@currentlabel{G.3}\label{app:plural}%
-\phantomsection\def\@currentlabel{Z.2}\label{app:qa}%
-\phantomsection\def\@currentlabel{Z.6}\label{app:recon}%
-\phantomsection\def\@currentlabel{Z.4}\label{app:robust}%
-\phantomsection\def\@currentlabel{Z.3}\label{app:scope}%
-\phantomsection\def\@currentlabel{U.9}\label{app:semstamp_blocked}%
-\phantomsection\def\@currentlabel{T.1}\label{app:w4b}%
-\phantomsection\def\@currentlabel{Z.12}\label{app:realdoc2b}%
-\phantomsection\def\@currentlabel{87}\label{tab:realdocnull}%
-\phantomsection\def\@currentlabel{88}\label{tab:realdocblock}%
-\phantomsection\def\@currentlabel{89}\label{tab:realdocladder}%
-\phantomsection\def\@currentlabel{Z.13}\label{app:r24}%
-\phantomsection\def\@currentlabel{90}\label{tab:r24reliability}%
-\phantomsection\def\@currentlabel{91}\label{tab:r24human}%
-\phantomsection\def\@currentlabel{92}\label{tab:r24cost}%
-\phantomsection\def\@currentlabel{Z.14}\label{app:r30}%
-\phantomsection\def\@currentlabel{93}\label{tab:r30tax}%
-\phantomsection\def\@currentlabel{94}\label{tab:r30nli}%
-\phantomsection\def\@currentlabel{95}\label{tab:r30trans}%
-\phantomsection\def\@currentlabel{96}\label{tab:r30sweep}%
-\phantomsection\def\@currentlabel{97}\label{tab:r30round}%
-\phantomsection\def\@currentlabel{43}\label{tab:baselines}%
-\phantomsection\def\@currentlabel{54}\label{tab:comparatormodels}%
-\phantomsection\def\@currentlabel{77}\label{tab:estimator}%
-\phantomsection\def\@currentlabel{34}\label{tab:fidelitytargets}%
-\phantomsection\def\@currentlabel{81}\label{tab:fprsummary}%
-\phantomsection\def\@currentlabel{71}\label{tab:lexaudit}%
-\phantomsection\def\@currentlabel{41}\label{tab:matched}%
-\phantomsection\def\@currentlabel{40}\label{tab:neuraldefense}%
-\phantomsection\def\@currentlabel{32}\label{tab:openentropy}%
-\phantomsection\def\@currentlabel{33}\label{tab:openhuman}%
-\phantomsection\def\@currentlabel{21}\label{tab:pareto}%
-\phantomsection\def\@currentlabel{39}\label{tab:positioning}%
-\phantomsection\def\@currentlabel{44}\label{tab:sametext}%
-\phantomsection\def\@currentlabel{46}\label{tab:sametext3b}%
-\phantomsection\def\@currentlabel{47}\label{tab:sametext7b}%
-\phantomsection\def\@currentlabel{50}\label{tab:sametext_mistral_tp}%
-\phantomsection\def\@currentlabel{80}\label{tab:stbhash}%
-\phantomsection\def\@currentlabel{51}\label{tab:retrieval}%
-\phantomsection\def\@currentlabel{75}\label{tab:threshold}%
-\endgroup
-\makeatother
 

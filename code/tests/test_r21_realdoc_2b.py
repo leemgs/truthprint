@@ -186,15 +186,14 @@ def test_paper_text_reports_2b_results_honestly():
     ):
         assert row in s6, row
     guide = _moved("guide.tex")
-    for needle in ("\\@currentlabel{Z.12}\\label{app:realdoc2b}",
-                   "\\@currentlabel{87}\\label{tab:realdocnull}",
-                   "\\@currentlabel{88}\\label{tab:realdocblock}",
-                   "\\@currentlabel{89}\\label{tab:realdocladder}",
-                       "\\@currentlabel{90}\\label{tab:r24reliability}",
-                       "\\@currentlabel{91}\\label{tab:r24human}",
-                       "\\@currentlabel{92}\\label{tab:r24cost}",
-                       "\\@currentlabel{Z.13}\\label{app:r24}", "Tables~1--92"):
-        assert needle in guide, needle
+    assert "Tables~1--97" in guide
+    assert ("Tables~1--" + "92") not in guide
+    # all appendices are printed in the single main PDF: no label bridge in the guide
+    assert "\\@currentlabel" not in guide
+    for lab in ("app:realdoc2b", "tab:realdocnull", "tab:realdocblock",
+                "tab:realdocladder", "tab:r24reliability", "tab:r24human",
+                "tab:r24cost", "app:r24"):
+        assert ("\\label{%s}" % lab) in tex, lab
     # the full source keeps the moved appendix copies in sync with main.tex
     if (PAPER / "main.tex").exists():
         for name, start in (

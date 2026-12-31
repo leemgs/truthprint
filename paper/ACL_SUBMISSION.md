@@ -291,6 +291,38 @@ gold) are not claimed fixed.
   (Conclusion p.8, Limitations p.9 top) — the one-page difference is
   Tectonic/XeTeX line breaking.
 
+## 2026-12-31 appendix integration pass (all appendices in the single PDF, Tables 1–97)
+
+- **All appendices integrated.** Apps. G, N, Q, T, U, Z (previously compiled only
+  in `appendix_moved/appendix_moved.pdf`) are now printed directly in
+  `paper/main.pdf` after References, in their original A–Z letter order, with
+  continuous table numbers Tables 1–97. No appendix section, `\label` or table
+  number is duplicated; the label bridge and counter resets are removed from
+  `make_acl_source.py` (the guide is now the only inserted appendix front
+  matter). Title and abstract are **unchanged** from the R3→R4 pass.
+- **Table range updated from the old 92-table claim to Tables 1–97.** The p.13 “Table numbering and appendix
+  guide” paragraph, the Appendix Guide (Tables G1–G2), the standalone
+  `appendix_moved.tex` cover, `appendix_moved/README.md` and `manifest.json`
+  now state the unified range; the wording that said Apps. G, N, Q, T, U, Z
+  “appear only in the supplementary archive” is gone (the guide states all
+  appendices are printed directly in this PDF, while code/data/reference
+  artifacts remain in the anonymous supplementary software ZIP).
+- **LaTeX float registers.** `\extrafloats{256}` added to the ACL preamble so
+  the full appendix's 98 table floats compile without “Too many unprocessed
+  floats”.
+- **Rebuilt PDFs (Tectonic 0.15.0).**
+  - `paper/main.pdf`: **94 pages**, **728,126 bytes**, SHA-256
+    `d66ceb81318e683d50ee48fab838f762caba5c72300bf46794e5b3e57a233598`.
+  - `paper/appendix_moved/appendix_moved.pdf`: **52 pages**, **391,969 bytes**,
+    SHA-256
+    `fda161d393d83e7c5ece6d8fe159ab86828b243a970d39ca832daa8fa02ddc2b`.
+  - Verified: Conclusion ends p.8; Limitations starts at the top of p.9;
+    tables 1–97 all present with max 97; 0 `??`; 0 Overfull / undefined /
+    multiply-defined / Float-too-large / lineno warnings; PDF Title/Author
+    metadata empty; Times (NimbusRomNo9L) body, all fonts embedded, no Type 3;
+    abstract 167 words unchanged; title unchanged; `make_acl_source.py --check`
+    OK; `pytest -q` 343 passed, 3 skipped, 4 subtests passed.
+
 ## What moved to the appendix to meet the 8-page limit
 
 Content was relocated (not deleted; recoverable in git): the reference
@@ -374,22 +406,23 @@ archival `human_eval_packet/` blind sheets stay blank (0 filled cells), two
 independent non-author volunteers (Annotators A/B) returned the frozen
 TPH-001–050 packet after submission (607/650 response cells filled each), and
 Annotator C is an AI-assisted reference (not human). The lexical-overlap audit
-is printed in the paper's Appendix Z / Table 71 (moved appendix, in
-`appendix_moved/appendix_moved.pdf`); the §8 Setup and §8.4 separate the
+is printed in the paper's Appendix Z / Table 71 (in this single PDF); the §8 Setup and §8.4 separate the
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2026-12-31 Tectonic 0.15.0 build,
-rebuilt from the post-edit sources: 45 pages, abstract 167 words, body ends on
-p.8 with the Conclusion, *Limitations* starts at the top of p.9 and runs to
-p.10; line numbers in the outer margins; the supplementary `appendix_moved.pdf`
-is 52 pages with the `Sec. 8.7`/`Sec. 8.8` references resolved). The earlier
-pdfTeX build of the pre-edit sources was 44 pages with *Limitations* on p.8;
-the one-page difference comes from Tectonic/XeTeX line breaking, not added
-content. Rebuild and re-verify after any edit (`cd paper && make acl && make
-check && make audit` with pdflatex; or Tectonic 0.15.0 on `acl_main.tex` and on
-`appendix_moved/appendix_moved.tex`). Regenerate or verify with `python3
-code/scripts/audit_datasets.py --write|--check`.
+what was measured (`main.pdf` in the current 2026-12-31 Tectonic 0.15.0
+appendix-integrated build: 94 pages, abstract 167 words, body ends on p.8 with
+the Conclusion, *Limitations* starts at the top of p.9 and runs to p.10; line
+numbers in the outer margins; all appendices A–Z are printed directly in this
+single PDF, with the Appendix Guide on pp.13–15 and continuous Tables 1–97
+through p.94; `appendix_moved/appendix_moved.pdf` is a 52-page standalone
+supplementary copy of Apps. G, N, Q, T, U, Z with the `Sec. 8.7`/`Sec. 8.8`
+references resolved). Tectonic/XeTeX line breaking differs slightly from the
+earlier pdfTeX build, not the content. Rebuild and re-verify after any edit
+(`cd paper && make acl && make check && make audit` with pdflatex; or Tectonic
+0.15.0 on `acl_main.tex` and on `appendix_moved/appendix_moved.tex`).
+Regenerate or verify with `python3 code/scripts/audit_datasets.py
+--write|--check`.
 The pre-registered blind packet in `human_eval_packet/` (six blind files,
 `checksums.sha256`, `build_blind_packet.py`, and an English convenience
 rendering of the Korean one-page instructions, `INSTRUCTIONS_1PAGE_EN.md`, that
