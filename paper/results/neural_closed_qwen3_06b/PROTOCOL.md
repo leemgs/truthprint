@@ -19,14 +19,14 @@ No hosted API was used; no existing result was changed.
 
 ## Records run
 
-* **Sentence sample**: seeded random sample of 1,200 of the 4,800 `realmt_b2`
-  translations (Python `random.Random(20270101).shuffle`, first 1,200), ~200 per
-  condition (RT 187, KO 202, HI 211, ZH 194, AR 206, DE 200), marked
-  `in_random_sample: true` in `extractions.json`.
-* **Document subset**: all 16 sentences x 6 conditions of the first 12 source
-  documents `D0001`--`D0012` (72 complete 16-sentence document-condition units;
-  a contiguous id slice completed after the sentence sample, **not** a random
-  document sample). 2,072 unique sentence extractions in total.
+* **All 4,800 `realmt_b2` translations** (50 documents x 6 conditions: RT, KO, HI,
+  ZH, AR, DE; 800 per condition), giving **300 complete 16-sentence
+  document-condition units**.
+* Run order: a seeded random 1,200-sentence sample (Python
+  `random.Random(20270101).shuffle`) plus all complete units of D0001--D0012 was
+  run first (iter1), then the remaining 2,728 sentences completed the full
+  4,800 in iter2; the `in_random_sample` flag in `extractions.json` marks the
+  first 1,200. Each record carries `gold`, `raw`, `pred`, `sec`.
 
 ## Scoring (offline, deterministic)
 
@@ -39,24 +39,22 @@ rule for document attribution. Wilson 95% CIs.
 
 ## Results (see `results.md` / `results.json`)
 
-* Field recovery on the 1,200-sentence sample: agent 0.037, patient 0.154,
-  predicate 0.569, polarity 0.713, quantity 0.799, time_dir 0.839,
-  modality 0.384, attribution 0.348, causation 0.303; all-9 exact **0/1,200**.
-* Sentence TPR: cat4 **0.178** [0.157, 0.200], cat6 0.024, core6 0.004,
-  robust7 0.003, full9 0.000.
-* Document attribution (72 complete units, D0001--D0012 x 6): **0/72** for every
-  contract (Wilson upper 0.0507).
+* Field recovery over all 4,800 translations: agent 0.037, patient 0.130,
+  predicate 0.559, polarity 0.715, quantity 0.825, time_dir 0.845,
+  modality 0.391, attribution 0.343, causation 0.342; all-9 exact **0/4,800**.
+* Sentence TPR: cat4 **0.187** [0.176, 0.198], cat6 0.029, core6 0.003,
+  robust7 0.002, full9 0.000.
+* Document attribution (300 complete units): cat4 **6/300** [0.009, 0.043]
+  (all six in round-trip English; 0/50 in each of ko/hi/zh/ar/de); cat6,
+  core6, robust7 and full9 **0/300** (Wilson upper 0.013).
 
 ## Scope and honesty notes
 
 * This is a **small local model** (0.6B, 4-bit) and is **not** the hosted X1
   extractor; hosted X1 on the 4,800 translations remains unmeasured (no API key
   was available, and no hosted call was made).
-* The document subset is a contiguous id slice, not a random document sample;
-  the upper CI bound 0.0507 on 0/72 is compatible with the `cat4` sentence TPR
-  of 0.178 (the probability that a 16-sentence document reaches 8/16 at an
-  independent per-sentence rate of 0.178 is about 0.002).
 * Nothing in the committed corpus, extraction reference, or earlier results was
   modified. The extraction cache is stored as `extractions.json` (not `.jsonl`)
   so the documented JSONL dataset manifest pattern is unchanged; its SHA-256 is
-  `e35bc63acba284e72c6b862e8490f5a20252e3fdcc0626e6ee65d4577da6378e`.
+  `ee2a4d0336ad1699ff504308531dd01a7d8192a0969b42b8b0aad8d1a28e5be6`
+  (4,728,378 bytes).

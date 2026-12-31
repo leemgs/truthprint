@@ -21,12 +21,13 @@ def test_local_neural_frontend_scores_match_committed_results():
     res = ncp.score(recs)
     stored = json.loads((RES / "neural_closed_qwen3_06b/results.json").read_text(encoding="utf-8"))
     assert res == stored
-    assert res["sentence"]["sample_n"] == 1200
-    assert res["document"]["complete_units"] == 72
+    assert res["sentence"]["n"] == 4800
+    assert res["document"]["complete_units"] == 300
     assert res["sentence"]["all_exact"]["k"] == 0
-    assert res["document"]["attribution"]["cat4"]["k"] == 0
-    assert abs(res["sentence"]["authentication"]["cat4"]["rate_ci"][0] - 0.1775) < 1e-4
-    assert abs(res["sentence"]["field_recovery"]["polarity"]["rate_ci"][0] - 0.7133) < 1e-4
+    assert res["document"]["attribution"]["cat4"]["k"] == 6
+    assert res["document"]["attribution"]["core6"]["k"] == 0
+    assert abs(res["sentence"]["authentication"]["cat4"]["rate_ci"][0] - 0.1869) < 1e-4
+    assert abs(res["sentence"]["field_recovery"]["polarity"]["rate_ci"][0] - 0.7154) < 1e-4
 
 
 def test_fair_keyed_baseline_is_decision_equivalent():
