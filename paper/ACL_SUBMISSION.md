@@ -99,7 +99,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (190 words in the current 2026-12-30 Tectonic 0.15.0 build after the R2→R3 clarification of the first sentence, measured from the PDF; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (167 words in the current 2026-12-31 Tectonic 0.15.0 build after the R3→R4 tightening, measured from the PDF; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -211,6 +211,86 @@ fixed and no text was fabricated to mask them.
   outside the text block; `make_acl_source.py --check` OK;
   `audit_datasets.py --check` OK (61 files); `pytest -q` 343 passed, 3 skipped.
 
+## 2026-12-31 R3→R4 pass (mock-review round 3: title/claim calibration, coverage curve, edit-rejection axis, layout, ARR stub factual fill)
+
+Scope: strict ethical hardening that needs **no new experiment and no invented
+result**. Every number below already existed in the committed results; the
+remaining empirical gaps (independent domain/corpus, corpus-independent
+extractor, official SemStamp/KGW at matched FPR, human-validated open-domain
+gold) are not claimed fixed.
+
+- **Title + W4 conditional claim (R3 W4 and §4.5 length comment).** Title is now
+  *Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic
+  Provenance Under Translation—A Closed-Domain Feasibility Study* (was *Meaning
+  Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under
+  Translation—A Closed-Domain Template Feasibility Study*). The claim is stated
+  as a conditional floor (already proved conditionally under (A1)–(A2) in §7);
+  the running header in the IEEE build was shortened to match. **Portal action:
+  update the OpenReview #394 title and abstract fields to match the PDF.**
+- **Abstract tightened (R3 W6 residual).** 167 rendered words (≤ 200 gate);
+  keeps cat4/core6 defined inline and every required honesty qualifier
+  (post-hoc selection-stability check on the same 50 documents; not independent
+  generalization; pair null 0.0505; complete-record floor; unseen-template
+  exact 0/800; 40/73,304; natural repetition breaks the majority rule; 449/450
+  field cells κ = 0.908; official SemStamp not run). The ceiling preservation
+  50/50 remains in §8.5.
+- **§2 Related Work C2PA/registry/signed-payload contrast (R3 §4.5).** The
+  contrast is now stated inline (no in-text recovery; the protected contract
+  itself is the payload) and points to supplementary Table 39 for the family
+  comparison; the duplicate C2PA sentence in the next paragraph was removed.
+- **Table 1 caption trimmed (R3 §4.5: caption > 10 lines).** The caption was
+  reduced from 12 to 9 rendered lines; the fold sentence moved to the body
+  (§8.4, same counts: 9/10 folds, 269/270, remaining core6 fold 29/30 at 6/16,
+  core6 a priori 6/16); the single-parser-policy note moved to §8.3. All
+  caption-pinned facts stay in the caption (exact occupancy 1.28e-5; 3,835,200
+  trials; bias-corrected f_C; †14,700 pairs). `test_contract_roles.py` updated
+  accordingly.
+- **§4.2 Typed Mutability layout (R3 §4.5).** `\Needspace` raised to 11
+  baselineskip so the paragraph stays in one column in both pdfTeX and Tectonic.
+- **§8.4 coverage curve surfaced in the body (R3 W2).** Exact over all 256
+  entity-vocabulary subsets: cat4 flat at 0.918; core6 0.000/0.370/0.740 at
+  coverage 0/0.5/1; full9 0.000/0.098/0.455 (source
+  `paper/results/holdout_generalization.md`; also App. Z.1).
+- **§8.7 comparative claim restricted to edit rejection (R3 W5).** Typed
+  contract rejects 0.998 of re-translated single-field edits, seven similarity
+  baselines accept 0.82–1.00, paraphrase-tuned SimHash rejects 0.005 (App. Z.1);
+  official SemStamp not run, official KGW 0.060 clean bar missed, arms are
+  re-implementations at other operating points, no superiority claimed
+  (unchanged).
+- **Limitations and body budget.** To keep Conclusion on p.8 with Limitations
+  at the top of p.9 a `\Needspace{7\baselineskip}` guards the Limitations
+  heading; prose was tightened only where redundant (no number removed from
+  the body).
+- **ARR resubmission template (R3 Desk h).** The repository-verifiable parts
+  of `ARR_RESUBMISSION_RESPONSE_TEMPLATE.md` are now filled (summary of
+  changes with locations, verified state of the 2026-12-31 revision, honest
+  answers, repo-checkable checklist items). All prior-review text and
+  previous-cycle/portal identifiers remain explicitly **[AUTHOR TO FILL]**
+  (section 5 of that file lists the remaining author-only slots); no official
+  reviewer quote is invented or paraphrased.
+- **Also carried from 2026-12-31 commit 67dec1c.** All 49 references verified
+  (`docs/reference_audit_2026-12-31.md`, 0 mismatches via `tools/check_refs.py`);
+  metadata/DOI/pages fixed.
+
+### Rebuilt PDFs (2026-12-31 R3→R4 pass, Tectonic 0.15.0)
+
+- `paper/main.pdf`: 45 pages, 405,137 bytes, SHA-256
+  `c24e97f74407ee9b73297f96ffdd8ae6e5f25d3200c7241af3f38828fc2c2382`.
+- `paper/appendix_moved/appendix_moved.pdf`: 52 pages, 391,893 bytes, SHA-256
+  `e68b321304ea94bac7d9e025b8938be77fd38c14f517c0e9c3c268a94f343ec6`
+  (cover title updated).
+- Conclusion ends p.8; Limitations starts at the top of p.9; abstract 167
+  rendered words; 0 `??`; 0 Overfull / undefined / lineno warnings; ink audit 0
+  pages outside the text block; `make_acl_source.py --check` OK;
+  `audit_datasets.py --check` OK (61 files); `build_blind_packet.py --check` OK;
+  `pytest -q` 343 passed, 3 skipped, 4 subtests passed; `check_refs.py` 49
+  entries, 0 mismatches. `pdflatex`/poppler are not installed in the editing
+  environment, so the PyMuPDF replication of `check_submission.py`/`ink_audit.py`
+  was used; the mock-review pdfLaTeX build was 44 pages (Conclusion p.8,
+  Limitations starts p.8 bottom) vs the committed Tectonic 45-page build
+  (Conclusion p.8, Limitations p.9 top) — the one-page difference is
+  Tectonic/XeTeX line breaking.
+
 ## What moved to the appendix to meet the 8-page limit
 
 Content was relocated (not deleted; recoverable in git): the reference
@@ -299,8 +379,8 @@ is printed in the paper's Appendix Z / Table 71 (moved appendix, in
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2026-12-30 Tectonic 0.15.0 build,
-rebuilt from the post-edit sources: 45 pages, abstract 190 words, body ends on
+what was measured (`main.pdf` in the current 2026-12-31 Tectonic 0.15.0 build,
+rebuilt from the post-edit sources: 45 pages, abstract 167 words, body ends on
 p.8 with the Conclusion, *Limitations* starts at the top of p.9 and runs to
 p.10; line numbers in the outer margins; the supplementary `appendix_moved.pdf`
 is 52 pages with the `Sec. 8.7`/`Sec. 8.8` references resolved). The earlier

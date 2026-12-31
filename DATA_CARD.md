@@ -2,7 +2,7 @@
 
 **Dataset name:** Truthprint semantic-provenance benchmark and result corpora
 **Version:** 1.5 (2026-12-29: explicitly registered the 50-row AI-assisted C reference, not a human return; version 1.4 (2026-12-29) added `nllb_roundtrip_realdoc` — back-translation round-trip outputs, 2,130 rows, one file; version 1.3 (2026-12-28) added the pre-registered Wikipedia stress test `realdoc_2b` — 120 documents x 10 sentences, Qwen2.5-3B/7B-Instruct open-weight runs — six files; version 1.2 (2026-12-25) added the two official-KGW same-text arms on Qwen2.5-7B-Instruct, `same_text_official_kgw` and `same_text_official_kgw_delta4`; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv))
-**Paper:** *Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation* (anonymous ACL 2027 submission; source in `paper/`)
+**Paper:** *Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study* (anonymous ACL 2027 submission; source in `paper/`)
 **Language of documentation:** English.
 
 This card documents every committed dataset file of the Truthprint repository:

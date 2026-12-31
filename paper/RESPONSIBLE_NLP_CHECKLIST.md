@@ -6,15 +6,17 @@ table references are to the anonymous ACL build (`acl_main.tex` / `main.pdf`).
 Items that depend on the portal form or on facts only the author can see are
 marked **[AUTHOR TO CONFIRM ON OPENREVIEW]**.
 
-**State of the current build (source and PDFs of 2026-12-30; `main.pdf` rebuilt
-with Tectonic 0.15.0 after the R2→R3 pass, `appendix_moved.pdf` unchanged).**
+**State of the current build (source and PDFs of 2026-12-31; both PDFs rebuilt
+with Tectonic 0.15.0 after the R3→R4 pass).**
 `paper/main.pdf` is **45
 pages** (body ends on p.8 with the Conclusion; *Limitations* starts at the top
 of p.9 and runs to p.10; *Ethical Considerations* and *Use of AI assistants*
 p.10–11; References pp.11–13; Appendix Guide + kept appendices pp.13–45;
-abstract 190 words after the R2→R3 first-sentence clarification, 181 after the
-earlier 12-30 rewrite, by the same rendered-text count as
-`tools/check_submission.py`). The earlier pdfTeX build of the pre-edit sources
+abstract 167 words after the R3→R4 tightening, 190 after the R2→R3
+first-sentence clarification, 181 after the earlier 12-30 rewrite, by the same
+rendered-text count as `tools/check_submission.py`); title is now *Truthprint:
+Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance
+Under Translation—A Closed-Domain Feasibility Study*. The earlier pdfTeX build of the pre-edit sources
 was 44 pages with *Limitations* on p.8; the one-page difference is
 Tectonic/XeTeX line breaking, not added content. Re-run `make check`/`make
 audit` (or the same gates under Tectonic) after any edit. The supplementary appendix
@@ -79,10 +81,10 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
 - **A3. Do the abstract and introduction summarize the paper's claims?**
   **Yes** — the abstract and §1, with an explicit claim–evidence boundary in
   the evaluation-coverage appendix (App. U) separating demonstrated,
-  conditional, and hypothesized claims. The abstract is 190 words in the
-  committed Tectonic build after the R2→R3 first-sentence clarification (181
-  after the earlier 12-30 readability rewrite; 195 before that; gate: ≤ 200
-  in `tools/check_submission.py`).
+  conditional, and hypothesized claims. The abstract is 167 words in the
+  committed 2026-12-31 Tectonic build after the R3→R4 tightening (190 after the
+  R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability
+  rewrite; 195 before that; gate: ≤ 200 in `tools/check_submission.py`).
 - **A4. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research
   and/or writing?** **Yes** — AI assistants were used to prepare the code and
   the manuscript, including drafting and editing prose. The paper's *Ethical
@@ -253,8 +255,9 @@ scope: `LICENSE.md` opens with a *Component License Scope* notice (also
    `cd code && python3 scripts/audit_datasets.py --check`; `cd human_eval_packet
    && sha256sum -c checksums.sha256` (9/9 OK); `python3
    human_eval_packet/build_blind_packet.py --check` (3 CSV byte-identical);
-   `cd code && python3 -m pytest -q` (last local run 2026-12-29: 343 passed,
-   3 skipped). `python3 paper/make_acl_source.py --check` must exit 0.
+   `cd code && python3 -m pytest -q` (last local run 2026-12-31: 343 passed,
+   3 skipped, 4 subtests passed). `python3 paper/make_acl_source.py --check`
+   must exit 0.
 6. The portal checklist is a separate form field, not part of the PDF; copy from
    this draft. **[AUTHOR TO CONFIRM ON OPENREVIEW]** Portal-only items that are
    not in the PDF and cannot be confirmed from the repository: the exact portal
@@ -442,3 +445,61 @@ fabricated human evaluation or prior ARR review text. Full change list:
   metadata; abstract 190 rendered words (≤ 200); Conclusion ends on p.8 and
   Limitations starts at the top of p.9; 0 `??`; anonymous; log free of Overfull
   boxes and undefined references; ink audit 0 pages outside the text block.
+
+## I. Record of the 2026-12-31 R3→R4 pass (mock-review round 3)
+
+Strict ethical hardening only: no new experiment, no invented number, no
+fabricated human evaluation or prior ARR review text. Full change list:
+`ACL_SUBMISSION.md` ("2026-12-31 R3→R4 pass").
+
+1. **Title + W4 conditional claim.** Title is now *Truthprint:
+   Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance
+   Under Translation—A Closed-Domain Feasibility Study*; it is shorter, states
+   one claim and lowers it to a conditional floor (matching §7 (A1)–(A2)).
+   OpenReview #394 title/abstract fields must be updated by the author to
+   match the PDF (portal-only action; logged in the ARR template §5).
+2. **Abstract tightened.** 167 rendered words; keeps cat4/core6 inline and the
+   post-hoc-selection wording, 298/300 (0.993), pair null 0.0505,
+   complete-record floor, 0/800, 40/73,304, natural-repetition caveat, 449/450
+   field cells (κ = 0.908); official KGW 0.060 / SemStamp not run / no
+   superiority sentence kept. Ceiling preservation 50/50 stays in §8.5.
+3. **Table 1 caption trimmed** from 12 to 9 rendered lines; the fold sentence
+   moved to the §8.4 body; the single-parser-policy note moved to §8.3; all
+   caption-pinned facts (1.28e-5 exact occupancy; 3,835,200 trials;
+   bias-corrected f_C; †14,700 pairs) remain. `test_contract_roles.py` updated.
+4. **§4.2 Typed Mutability** guarded with `\Needspace{11\baselineskip}`.
+5. **§2 Related Work** states the C2PA/registry/signed-payload contrast inline
+   (no in-text recovery) and points to supplementary Table 39; duplicate
+   sentence removed.
+6. **§8.4 coverage curve in the body**: exact over all 256 entity-vocabulary
+   subsets — cat4 flat 0.918; core6 0.000/0.370/0.740 at coverage 0/0.5/1;
+   full9 0.000/0.098/0.455 (existing `holdout_generalization.md`, no new run).
+7. **§8.7 claim limited to edit rejection**: typed rejects 0.998 of
+   re-translated edits; seven similarity baselines accept 0.82–1.00;
+   paraphrase-tuned SimHash rejects 0.005; official SemStamp not run and
+   official KGW 0.060 clean bar missed (unchanged).
+8. **ARR resubmission template factual fill:** summary of verified changes with
+   locations, verified 2026-12-31 revision state, honest answers, repo-checkable
+   checklist items filled; all prior-review text / previous-cycle / portal
+   identifiers remain **[AUTHOR TO FILL]** and are listed in section 5 of that
+   file. Nothing was invented.
+9. **Reference audit (commit 67dec1c)** carried: 49 entries, 0 mismatches.
+
+**Verification after the R3→R4 pass (2026-12-31):**
+
+- `python3 paper/make_acl_source.py --check` → OK.
+- `python3 -m pytest -q` in `code/` → 343 passed, 3 skipped, 4 subtests passed.
+- `python3 code/scripts/audit_datasets.py --check` → OK (61 manifest files; 2
+  returned human TPH-001–050 sheets; blind-packet 0 filled; AI-assisted C 50,
+  not human).
+- `python3 human_eval_packet/build_blind_packet.py --check` → byte-identical.
+- `python3 paper/tools/check_refs.py` → 49 entries, 0 mismatches.
+- Rebuilt with Tectonic 0.15.0: `paper/main.pdf` 45 pages, 405,137 bytes,
+  SHA-256 `c24e97f74407ee9b73297f96ffdd8ae6e5f25d3200c7241af3f38828fc2c2382`;
+  `paper/appendix_moved/appendix_moved.pdf` 52 pages, 391,893 bytes, SHA-256
+  `e68b321304ea94bac7d9e025b8938be77fd38c14f517c0e9c3c268a94f343ec6`.
+- Gates (PyMuPDF replication; pdflatex/poppler absent): A4; fonts embedded,
+  Times body; empty Title/Author metadata; abstract 167 rendered words;
+  Conclusion ends p.8; *Limitations* heading is the first line of p.9; 0 `??`;
+  0 Overfull/undefined/lineno warnings; anonymous; ink audit 0 pages outside
+  the text block.

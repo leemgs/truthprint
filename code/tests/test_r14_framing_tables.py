@@ -21,7 +21,7 @@ def _paper_tex():
 
 def test_title_and_abstract_state_scope_and_id_addressed():
     tex = _paper_tex()
-    assert "Under Translation---A Closed-Domain Template Feasibility Study" in tex
+    assert "Under Translation---A Closed-Domain Feasibility Study" in tex
     i = tex.index("\\begin{abstract}")
     j = tex.index("\\end{abstract}")
     ab = tex[i:j]

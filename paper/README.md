@@ -1,6 +1,6 @@
 # Paper — Truthprint
 
-**Truthprint: Meaning Entropy, Not Tag Length, Bounds Authenticated Semantic Provenance Under Translation**
+**Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study**
 
 The ACL/ARR submission is the anonymous `acl_main.tex` build (see `ACL_SUBMISSION.md`),
 built to `main.pdf`; the IEEE journal build (`main.tex`, `\documentclass[journal]{IEEEtran}`)

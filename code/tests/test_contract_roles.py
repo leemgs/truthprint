@@ -95,7 +95,12 @@ def test_contract_roles_table_and_abstract_quote_the_roles():
         "Null/pair id-free $8/16$ & $0.0505^{\\dagger}$ & $1.1{\\times}10^{-5}$",
         "Nested-holdout headline: cat4.",
         "Post-hoc exploratory: core6",
-        "Nested rule selects cat4 in $9/10$ folds and core6 in $1/10$ ($29/30$ at $6/16$; cat4 folds $269/270$); core6 a priori fixes $6/16$; core6 is post-hoc exploratory",
+        # R4: the fold sentence moved out of the trimmed Table 1 caption; the
+        # same counts remain in the Sec. 8.4 body (nested 9/10, 269/270,
+        # remaining core6 fold 29/30 at 6/16, core6 a priori 6/16).
+        "It selects cat4 in $9/10$ document folds ($269/270$)",
+        "the remaining core6 fold: $29/30$ at $6/16$",
+        "fixed a priori, the rule picks $6/16$ and holds $299/300{=}0.997$",
     ):
         assert s in tex, s
 
