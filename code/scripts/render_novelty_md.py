@@ -53,6 +53,23 @@ def render_holdout(d):
     for f in n["folds"]:
         L.append(f"| {f['fold']} | {f['chosen']['contract']} | {f['chosen']['threshold']} | "
                  f"{f['heldout_doc_attribution']} | {f['heldout_sentence_tpr']} |")
+    ss = d.get("nested_doc_cv_split_sensitivity")
+    if ss:
+        ref, rs = ss["reference_systematic_split"], ss["random_splits"]
+        lodo = ss["leave_one_document_out"]
+        L += ["", "### Sensitivity of the nested estimate to the fold assignment (2027-01-01)", "",
+              f"- design: {ss['design']}",
+              f"- reference systematic split (the paper's): {ref['hits']}/{ss['n_units_per_split']} "
+              f"({ref['pooled']}), selections {ref['selection_counts']}",
+              f"- {ss['n_splits']} random 10-fold partitions: pooled held-out document attribution mean "
+              f"{rs['pooled_mean']}, SD {rs['pooled_sd']}, range {rs['pooled_min']}--{rs['pooled_max']} "
+              f"(p2.5 {rs['pooled_p2_5']}, p97.5 {rs['pooled_p97_5']}); splits below 0.9933: "
+              f"{rs['splits_below_0.9933']}/{ss['n_splits']}; selection patterns over the 2,000 fold fits: "
+              f"{rs['selection_pattern_counts']}",
+              f"- leave-one-document-out ({lodo['n_folds']} folds): pooled held-out attribution "
+              f"{lodo['heldout_doc_attribution']['pooled']} "
+              f"({lodo['heldout_doc_attribution']['hits']}/{lodo['heldout_doc_attribution']['n']}), "
+              f"selections {lodo['selection_counts']}"]
     lo = d["nested_lolo"]
     L += ["", "### Leave-one-language-out nested selection", "",
           f"- selections: {lo['selection_counts']}; held-out doc attribution mean {lo['heldout_doc_attribution_mean_over_languages']} "

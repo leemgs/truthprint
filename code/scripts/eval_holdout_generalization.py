@@ -421,6 +421,163 @@ def nested_doc_cv(facts, docs, flags_by_contract, fact_h2, n_folds=10):
     }
 
 
+# --------------------------------------------------------------------------- #
+# Sensitivity of the nested-selection estimate to the fold assignment
+# --------------------------------------------------------------------------- #
+def _hits_table(flags_by_contract, docs, conds=CONDS):
+    """hits[contract][doc_id][cond] = number of sentences of that document that pass."""
+    out = {}
+    for c in CONTRACT_ORDER:
+        out[c] = {d: {cond: int(sum(1 for s in sids if flags_by_contract[c][cond].get(s) is True))
+                      for cond in conds}
+                  for d, sids in docs.items()}
+    return out
+
+
+def _select_from_hits(hits, dev_ids, docs, fact_h2):
+    """Re-apply ``select_rule`` to a development split from precomputed hit counts.
+
+    Same lattice, admissibility tests (L_max <= 1 bit; analytic id-addressed
+    document-null bound <= 1e-9), objective, tie-breaks and rounding as
+    ``dev_stats_from`` + ``select_rule``.  Used only by the fold-assignment
+    sensitivity and leave-one-document-out repeats, and verified against
+    ``nested_doc_cv`` on the paper's systematic split.
+    """
+    n_sent = sum(len(docs[d]) for d in dev_ids)  # sentences per condition in the dev split
+    n_units = len(dev_ids) * len(CONDS)
+    best = None
+    for c in CONTRACT_ORDER:
+        tpr = {cond: q(sum(hits[c][d][cond] for d in dev_ids) / n_sent) for cond in CONDS}
+        loss_max = max(loss_from_tpr(v) for v in tpr.values())
+        if loss_max > BUDGET:
+            continue
+        f_c = fact_h2[c]["collision_prob"] or (2.0 ** -fact_h2[c]["H2_bits"])
+        for t in THRESHOLDS:
+            if doc_null_bound(f_c, t) > NULL_BOUND_MAX:
+                continue
+            da = q(sum(1 for d in dev_ids for cond in CONDS
+                       if hits[c][d][cond] / len(docs[d]) >= t) / n_units)
+            key = (da, fact_h2[c]["H2_bits"], t)
+            if best is None or key > best[0]:
+                best = (key, c, t)
+    if best is None:
+        return None
+    return {"contract": best[1], "threshold": best[2]}
+
+
+def _percentile(sorted_vals, pct):
+    """Linear-interpolation percentile of an already sorted list."""
+    if not sorted_vals:
+        return 0.0
+    k = (len(sorted_vals) - 1) * pct / 100.0
+    lo_i = int(math.floor(k))
+    hi_i = min(lo_i + 1, len(sorted_vals) - 1)
+    if lo_i == hi_i:
+        return sorted_vals[lo_i]
+    return sorted_vals[lo_i] + (sorted_vals[hi_i] - sorted_vals[lo_i]) * (k - lo_i)
+
+
+def nested_doc_cv_split_sensitivity(facts, docs, flags_by_contract, fact_h2,
+                                    n_splits=200, seed=20270101, n_folds=10):
+    """How much does the held-out estimate depend on which documents share a fold?
+
+    The paper's nested 10-fold split is one systematic assignment (documents k,
+    k+10, ...).  This repeats the identical pre-registered rule on random
+    partitions of the same 50 documents (offline; committed extractions only)
+    and on a leave-one-document-out refit.  No new data, no new model call, no
+    change to the rule.
+    """
+    doc_ids = sorted(docs)
+    hits = _hits_table(flags_by_contract, docs)
+    n_units = len(doc_ids) * len(CONDS)
+
+    def run_partition(folds):
+        selected = []
+        attributed = 0
+        for test_docs in folds:
+            test_set = set(test_docs)
+            dev_ids = [d for d in doc_ids if d not in test_set]
+            sel = _select_from_hits(hits, dev_ids, docs, fact_h2)
+            c, t = sel["contract"], sel["threshold"]
+            selected.append(c)
+            for d in test_docs:
+                for cond in CONDS:
+                    if hits[c][d][cond] / len(docs[d]) >= t:
+                        attributed += 1
+        return attributed, q(attributed / n_units), dict(Counter(selected))
+
+    # Reference: the paper's systematic split must reproduce nested_doc_cv().
+    ref_folds = [doc_ids[k::n_folds] for k in range(n_folds)]
+    ref_hits, ref_pooled, ref_counts = run_partition(ref_folds)
+
+    rng = random.Random(seed)
+    pooled_values = []
+    sel_total = Counter()
+    all_cat4 = 0
+    pattern_counts = Counter()
+    for _ in range(n_splits):
+        shuffled = doc_ids[:]
+        rng.shuffle(shuffled)
+        folds = [shuffled[i::n_folds] for i in range(n_folds)]
+        _, p, counts = run_partition(folds)
+        pooled_values.append(p)
+        sel_total.update(counts)
+        pattern_counts[",".join(f"{k}:{v}" for k, v in sorted(counts.items()))] += 1
+        if set(counts) == {"cat4"}:
+            all_cat4 += 1
+
+    vals = sorted(pooled_values)
+    mean = sum(vals) / len(vals)
+    sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / (len(vals) - 1)) if len(vals) > 1 else 0.0
+    return {
+        "design": ("identical nested rule as nested_doc_cv, refitted on random %d-fold partitions of the "
+                   "same 50 documents (%d splits, seed %d); plus leave-one-document-out. Offline, committed "
+                   "extractions only; post-hoc sensitivity check, no new data.") % (n_folds, n_splits, seed),
+        "n_splits": n_splits, "seed": seed, "n_folds": n_folds,
+        "n_units_per_split": n_units,
+        "reference_systematic_split": {"hits": ref_hits, "pooled": ref_pooled,
+                                        "selection_counts": ref_counts},
+        "random_splits": {
+            "pooled_mean": q(mean), "pooled_sd": q(sd),
+            "pooled_min": q(vals[0]), "pooled_p2_5": q(_percentile(vals, 2.5)),
+            "pooled_p97_5": q(_percentile(vals, 97.5)), "pooled_max": q(vals[-1]),
+            "splits_below_0.9933": int(sum(1 for v in vals if v < 0.993333)),
+            "splits_below_0.99": int(sum(1 for v in vals if v < 0.99)),
+            "splits_below_0.98": int(sum(1 for v in vals if v < 0.98)),
+            "splits_all_cat4": all_cat4,
+            "selection_pattern_counts": dict(pattern_counts),
+            "fold_selection_counts_total": dict(sel_total),
+            "fold_fits_total": n_splits * n_folds,
+            "pooled_values": [q(v) for v in pooled_values],
+        },
+        "leave_one_document_out": nested_doc_cv_leave_one_document_out(
+            facts, docs, flags_by_contract, fact_h2, hits=hits),
+    }
+
+
+def nested_doc_cv_leave_one_document_out(facts, docs, flags_by_contract, fact_h2, hits=None):
+    """Leave-one-document-out refit of the identical nested rule (50 folds)."""
+    doc_ids = sorted(docs)
+    hits = hits or _hits_table(flags_by_contract, docs)
+    n_units = len(doc_ids) * len(CONDS)
+    selected = []
+    attributed = 0
+    rows = []
+    for test_doc in doc_ids:
+        dev_ids = [d for d in doc_ids if d != test_doc]
+        sel = _select_from_hits(hits, dev_ids, docs, fact_h2)
+        c, t = sel["contract"], sel["threshold"]
+        a = sum(1 for cond in CONDS if hits[c][test_doc][cond] / len(docs[test_doc]) >= t)
+        attributed += a
+        selected.append(c)
+        rows.append({"heldout_doc": test_doc, "chosen_contract": c, "threshold": t,
+                     "attributed_units": a})
+    return {"n_folds": len(doc_ids), "selection_counts": dict(Counter(selected)),
+            "heldout_doc_attribution": {"pooled": q(attributed / n_units), "hits": attributed,
+                                        "n": n_units},
+            "rows": rows}
+
+
 def nested_lolo(facts, docs, flags_by_contract, fact_h2):
     rows = []
     for held in CONDS:
@@ -747,6 +904,8 @@ def main() -> int:
         "in_sample": full_stats,
     }
     out["nested_doc_cv"] = nested_doc_cv(facts, docs, flags_by_contract, fact_h2)
+    out["nested_doc_cv_split_sensitivity"] = nested_doc_cv_split_sensitivity(
+        facts, docs, flags_by_contract, fact_h2)
     out["nested_lolo"] = nested_lolo(facts, docs, flags_by_contract, fact_h2)
     out["nested_fixed_core6_threshold"] = nested_fixed_contract_threshold(facts, docs, flags_by_contract, fact_h2)
     out["vocab_holdout"] = vocab_holdout(facts, docs, texts)
@@ -760,6 +919,12 @@ def main() -> int:
     print("nested_doc_cv heldout:", out["nested_doc_cv"]["heldout_doc_attribution"],
           out["nested_doc_cv"]["selection_counts"], "oracle", out["nested_doc_cv"]["in_sample_oracle_same_rule"],
           "optimism", out["nested_doc_cv"]["selection_optimism"])
+    ss = out["nested_doc_cv_split_sensitivity"]
+    print("split sensitivity:", ss["reference_systematic_split"]["hits"], ss["reference_systematic_split"]["pooled"],
+          ss["random_splits"]["pooled_mean"], [ss["random_splits"][k] for k in
+          ("pooled_min", "pooled_p2_5", "pooled_p97_5", "pooled_max")],
+          "LODO", ss["leave_one_document_out"]["heldout_doc_attribution"],
+          ss["leave_one_document_out"]["selection_counts"])
     print("nested_lolo:", out["nested_lolo"]["selection_counts"],
           out["nested_lolo"]["heldout_doc_attribution_mean_over_languages"],
           out["nested_lolo"]["heldout_doc_attribution_min"], out["nested_lolo"]["heldout_doc_attribution_max"])

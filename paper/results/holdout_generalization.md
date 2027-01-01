@@ -24,7 +24,7 @@ Offline re-extraction from `paper/results/realmt_b2` (800 facts, 4,800 NLLB tran
 
 ## Nested selection (pre-registered rule)
 
-Rule: admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4, ledger entry supplied); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}; the id-free majority tail (q=1-(1-f)^16) is reported separately in contract_roles.md
+Rule: admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair with a=f_C+(1-f_C)2^-32 (Prop.4, entry supplied); objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: contracts {cat4,cat6,core6,robust7,full9} x thresholds {6/16..10/16}; the id-free majority tail (q=1-(1-f)^16) is reported separately in eval_contract_roles.py
 
 - selections over 10 document folds: {'cat4': 9, 'core6': 1}
 - held-out document attribution: **0.993333** (298/300), cluster-bootstrap 95% CI [0.993333, 0.983333, 1.0]
@@ -43,6 +43,13 @@ Rule: admissible: L_max(C) <= 1 bit on dev (Cor.1 budget) AND analytic id-addres
 | 7 | cat4 | 0.5 | 1.0 | 0.93125 |
 | 8 | cat4 | 0.5 | 1.0 | 0.914583 |
 | 9 | cat4 | 0.5 | 1.0 | 0.925 |
+
+### Sensitivity of the nested estimate to the fold assignment (2027-01-01)
+
+- design: identical nested rule as nested_doc_cv, refitted on random 10-fold partitions of the same 50 documents (200 splits, seed 20270101); plus leave-one-document-out. Offline, committed extractions only; post-hoc sensitivity check, no new data.
+- reference systematic split (the paper's): 298/300 (0.993333), selections {'cat4': 9, 'core6': 1}
+- 200 random 10-fold partitions: pooled held-out document attribution mean 0.993633, SD 0.000957, range 0.993333--0.996667 (p2.5 0.993333, p97.5 0.996667); splits below 0.9933: 0/200; selection patterns over the 2,000 fold fits: {'cat4:9,core6:1': 200}
+- leave-one-document-out (50 folds): pooled held-out attribution 0.993333 (298/300), selections {'cat4': 49, 'core6': 1}
 
 ### Leave-one-language-out nested selection
 

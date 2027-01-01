@@ -148,6 +148,40 @@ are never included.
   environment, so the submission-gate conditions were checked equivalently on
   the rendered PDF with PyMuPDF.)
 
+## 2027-01-01 iter4 pass (fold-assignment sensitivity of the nested estimate)
+
+Scope discipline: one new **offline** sensitivity measurement from committed
+files (no new data, no model call, no change to the rule or to any earlier
+number); one appendix sentence; 4 new tests.
+
+- **Question** (protocol fixed before running, `docs/loop_20270101_iter4_protocol.md`):
+  the nested 10-fold split of Sec. 8.4 is one systematic assignment
+  (documents k, k+10, ...). Does the 298/300 estimate depend on it?
+- **Result** (`paper/results/holdout_generalization.json`, key
+  `nested_doc_cv_split_sensitivity`; `scripts/eval_holdout_generalization.py`):
+  the identical rule refitted on 200 random 10-fold partitions of the same
+  50 documents (seed 20270101) gives held-out document attribution mean
+  0.993633 (SD 0.000957, range 0.993333–0.996667 = 298–299 of 300); the
+  cat4×9 + core6×1 selection pattern recurred in 200/200 partitions; a
+  leave-one-document-out refit (50 folds) gives 298/300 with cat4 in 49/50
+  folds; the reference systematic split reproduces `nested_doc_cv` exactly.
+- **Paper edit**: App. Z.1 (`\paragraph{Nested-selection rule.}`) in
+  `main.tex` and the mirrored `appendix_moved/S6_lexical_audit.tex`; body
+  untouched (a body sentence was tried and reverted: it pushed 3–5 lines of
+  the Conclusion onto p.9). No new table, no Limitations change.
+- **Tests**: `code/tests/test_fold_assignment_sensitivity.py` (4 tests);
+  `pytest -q` 350 passed, 3 skipped, 4 subtests passed; `make_acl_source.py
+  --check` OK. (A CI job running `make_acl_source.py --check` was proposed
+  but the GitHub App lacks `workflows` permission to edit `ci.yml`; the
+  check stays in `make check`.)
+- **Rebuilt PDF (Tectonic 0.15.0)**: `paper/main.pdf` 96 pages, 744,337
+  bytes, SHA-256
+  `6af1f33f0d8f88f220d1f12cf5f49697a5a8fbdf89f0c6b58b0758ec92646715`;
+  0 Overfull / Float-too-large / undefined / lineno warnings; abstract 186
+  words; body ends p.8; Limitations p.9; anonymity grep 0.
+  `paper/appendix_moved/appendix_moved.pdf` 53 pages, SHA-256
+  `851aa8f6e6acdfd0de2b2f8485d6df3eb9c74dc31a9d7c6308041dbd87f54fe1`.
+
 ## 2026-12-30 hardening pass (W1–W7 / F1 audit)
 
 - **Abstract** rewritten as a three-part narrative (problem → method → three

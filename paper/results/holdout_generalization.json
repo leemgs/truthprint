@@ -940,6 +940,557 @@
    }
   }
  },
+ "nested_doc_cv_split_sensitivity": {
+  "design": "identical nested rule as nested_doc_cv, refitted on random 10-fold partitions of the same 50 documents (200 splits, seed 20270101); plus leave-one-document-out. Offline, committed extractions only; post-hoc sensitivity check, no new data.",
+  "n_splits": 200,
+  "seed": 20270101,
+  "n_folds": 10,
+  "n_units_per_split": 300,
+  "reference_systematic_split": {
+   "hits": 298,
+   "pooled": 0.993333,
+   "selection_counts": {
+    "cat4": 9,
+    "core6": 1
+   }
+  },
+  "random_splits": {
+   "pooled_mean": 0.993633,
+   "pooled_sd": 0.000957,
+   "pooled_min": 0.993333,
+   "pooled_p2_5": 0.993333,
+   "pooled_p97_5": 0.996667,
+   "pooled_max": 0.996667,
+   "splits_below_0.9933": 0,
+   "splits_below_0.99": 0,
+   "splits_below_0.98": 0,
+   "splits_all_cat4": 0,
+   "selection_pattern_counts": {
+    "cat4:9,core6:1": 200
+   },
+   "fold_selection_counts_total": {
+    "cat4": 1800,
+    "core6": 200
+   },
+   "fold_fits_total": 2000,
+   "pooled_values": [
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.996667,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333,
+    0.993333
+   ]
+  },
+  "leave_one_document_out": {
+   "n_folds": 50,
+   "selection_counts": {
+    "cat4": 49,
+    "core6": 1
+   },
+   "heldout_doc_attribution": {
+    "pooled": 0.993333,
+    "hits": 298,
+    "n": 300
+   },
+   "rows": [
+    {
+     "heldout_doc": "D0001",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0002",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0003",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0004",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0005",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0006",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0007",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0008",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0009",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0010",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0011",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0012",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0013",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0014",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0015",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0016",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0017",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0018",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0019",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0020",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0021",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0022",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0023",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0024",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0025",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0026",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0027",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0028",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0029",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0030",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0031",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0032",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0033",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0034",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0035",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0036",
+     "chosen_contract": "cat4",
+     "threshold": 0.5625,
+     "attributed_units": 5
+    },
+    {
+     "heldout_doc": "D0037",
+     "chosen_contract": "core6",
+     "threshold": 0.375,
+     "attributed_units": 5
+    },
+    {
+     "heldout_doc": "D0038",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0039",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0040",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0041",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0042",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0043",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0044",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0045",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0046",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0047",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0048",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0049",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    },
+    {
+     "heldout_doc": "D0050",
+     "chosen_contract": "cat4",
+     "threshold": 0.5,
+     "attributed_units": 6
+    }
+   ]
+  }
+ },
  "nested_lolo": {
   "rows": [
    {
