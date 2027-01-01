@@ -1,0 +1,1913 @@
+{
+ "analysis": "soft (k-of-m field agreement) contract matching; post-hoc exploratory, protocol docs/loop_20270101_iter3_protocol.md",
+ "seed": 20270101,
+ "unrelated_pair_sample": 200000,
+ "neural_closed_qwen3_06b": {
+  "n_units": 300,
+  "frontier": {
+   "cat4": {
+    "m_fields": 4,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution"
+    ],
+    "thresholds": {
+     "k=4": {
+      "sentence_tpr": [
+       0.186875,
+       0.176099,
+       0.198151
+      ],
+      "sentence_tpr_kn": [
+       897,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.019795,
+       0.019194,
+       0.020415
+      ],
+      "sentence_fpr_kn": [
+       3959,
+       200000
+      ],
+      "doc_tpr": [
+       0.02,
+       0.009198,
+       0.04294
+      ],
+      "doc_tpr_kn": [
+       6,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.156327,
+       0.153945,
+       0.158738
+      ],
+      "doc_false_pair_kn": [
+       13788,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=3": {
+      "sentence_tpr": [
+       0.678958,
+       0.665612,
+       0.692018
+      ],
+      "sentence_tpr_kn": [
+       3259,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.15931,
+       0.157713,
+       0.16092
+      ],
+      "sentence_fpr_kn": [
+       31862,
+       200000
+      ],
+      "doc_tpr": [
+       0.823333,
+       0.776168,
+       0.862323
+      ],
+      "doc_tpr_kn": [
+       247,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.987687,
+       0.986938,
+       0.988394
+      ],
+      "doc_false_pair_kn": [
+       87114,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.001224,
+       0.001014,
+       0.001478
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       108,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=2": {
+      "sentence_tpr": [
+       0.887708,
+       0.878465,
+       0.896332
+      ],
+      "sentence_tpr_kn": [
+       4261,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.508835,
+       0.506644,
+       0.511026
+      ],
+      "sentence_fpr_kn": [
+       101767,
+       200000
+      ],
+      "doc_tpr": [
+       0.986667,
+       0.966224,
+       0.994803
+      ],
+      "doc_tpr_kn": [
+       296,
+       300
+      ],
+      "doc_false_pair_rate": [
+       1.0,
+       0.999956,
+       1.0
+      ],
+      "doc_false_pair_kn": [
+       88200,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.624626,
+       0.621425,
+       0.627816
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       55092,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "cat6": {
+    "m_fields": 6,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution",
+     "modality",
+     "causation"
+    ],
+    "thresholds": {
+     "k=6": {
+      "sentence_tpr": [
+       0.028542,
+       0.024195,
+       0.033642
+      ],
+      "sentence_tpr_kn": [
+       137,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.001795,
+       0.001619,
+       0.00199
+      ],
+      "sentence_fpr_kn": [
+       359,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.00551,
+       0.005043,
+       0.006021
+      ],
+      "doc_false_pair_kn": [
+       486,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.19,
+       0.179152,
+       0.201344
+      ],
+      "sentence_tpr_kn": [
+       912,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.02633,
+       0.025637,
+       0.027041
+      ],
+      "sentence_fpr_kn": [
+       5266,
+       200000
+      ],
+      "doc_tpr": [
+       0.01,
+       0.003407,
+       0.028983
+      ],
+      "doc_tpr_kn": [
+       3,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.311973,
+       0.308923,
+       0.315038
+      ],
+      "doc_false_pair_kn": [
+       27516,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=4": {
+      "sentence_tpr": [
+       0.505625,
+       0.491482,
+       0.519759
+      ],
+      "sentence_tpr_kn": [
+       2427,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.134375,
+       0.132887,
+       0.135877
+      ],
+      "sentence_fpr_kn": [
+       26875,
+       200000
+      ],
+      "doc_tpr": [
+       0.626667,
+       0.570655,
+       0.679475
+      ],
+      "doc_tpr_kn": [
+       188,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.983878,
+       0.983025,
+       0.984688
+      ],
+      "doc_false_pair_kn": [
+       86778,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.000272,
+       0.000183,
+       0.000405
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       24,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "core6": {
+    "m_fields": 6,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution",
+     "predicate",
+     "agent"
+    ],
+    "thresholds": {
+     "k=6": {
+      "sentence_tpr": [
+       0.0025,
+       0.001431,
+       0.004365
+      ],
+      "sentence_tpr_kn": [
+       12,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.00103,
+       0.000899,
+       0.00118
+      ],
+      "sentence_fpr_kn": [
+       206,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.008163,
+       0.00759,
+       0.008779
+      ],
+      "doc_false_pair_kn": [
+       720,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.116458,
+       0.107689,
+       0.125841
+      ],
+      "sentence_tpr_kn": [
+       559,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.01596,
+       0.01542,
+       0.016519
+      ],
+      "sentence_fpr_kn": [
+       3192,
+       200000
+      ],
+      "doc_tpr": [
+       0.003333,
+       0.000589,
+       0.018637
+      ],
+      "doc_tpr_kn": [
+       1,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.12483,
+       0.122665,
+       0.127028
+      ],
+      "doc_false_pair_kn": [
+       11010,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=4": {
+      "sentence_tpr": [
+       0.425625,
+       0.411702,
+       0.439666
+      ],
+      "sentence_tpr_kn": [
+       2043,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.10949,
+       0.108129,
+       0.110866
+      ],
+      "sentence_fpr_kn": [
+       21898,
+       200000
+      ],
+      "doc_tpr": [
+       0.366667,
+       0.314142,
+       0.422563
+      ],
+      "doc_tpr_kn": [
+       110,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.782245,
+       0.779509,
+       0.784956
+      ],
+      "doc_false_pair_kn": [
+       68994,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.000136,
+       7.8e-05,
+       0.000238
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       12,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "robust7": {
+    "m_fields": 7,
+    "fields": [
+     "agent",
+     "predicate",
+     "polarity",
+     "quantity",
+     "time_dir",
+     "modality",
+     "attribution"
+    ],
+    "thresholds": {
+     "k=7": {
+      "sentence_tpr": [
+       0.001458,
+       0.000707,
+       0.003007
+      ],
+      "sentence_tpr_kn": [
+       7,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.000575,
+       0.000479,
+       0.00069
+      ],
+      "sentence_fpr_kn": [
+       115,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.00449,
+       0.00407,
+       0.004953
+      ],
+      "doc_false_pair_kn": [
+       396,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=6": {
+      "sentence_tpr": [
+       0.043333,
+       0.037929,
+       0.049468
+      ],
+      "sentence_tpr_kn": [
+       208,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.00538,
+       0.005069,
+       0.00571
+      ],
+      "sentence_fpr_kn": [
+       1076,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.03415,
+       0.032971,
+       0.035369
+      ],
+      "doc_false_pair_kn": [
+       3012,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.237292,
+       0.22547,
+       0.249534
+      ],
+      "sentence_tpr_kn": [
+       1139,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.045855,
+       0.044947,
+       0.04678
+      ],
+      "sentence_fpr_kn": [
+       9171,
+       200000
+      ],
+      "doc_tpr": [
+       0.083333,
+       0.057081,
+       0.120122
+      ],
+      "doc_tpr_kn": [
+       25,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.484762,
+       0.481464,
+       0.488061
+      ],
+      "doc_false_pair_kn": [
+       42756,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "full9": {
+    "m_fields": 9,
+    "fields": [
+     "agent",
+     "patient",
+     "predicate",
+     "polarity",
+     "quantity",
+     "time_dir",
+     "modality",
+     "attribution",
+     "causation"
+    ],
+    "thresholds": {
+     "k=9": {
+      "sentence_tpr": [
+       0.0,
+       0.0,
+       0.0008
+      ],
+      "sentence_tpr_kn": [
+       0,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       5e-06,
+       1e-06,
+       2.8e-05
+      ],
+      "sentence_fpr_kn": [
+       1,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_pair_kn": [
+       0,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=8": {
+      "sentence_tpr": [
+       0.003125,
+       0.001895,
+       0.00515
+      ],
+      "sentence_tpr_kn": [
+       15,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.000565,
+       0.00047,
+       0.000679
+      ],
+      "sentence_fpr_kn": [
+       113,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.00619,
+       0.005694,
+       0.00673
+      ],
+      "doc_false_pair_kn": [
+       546,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=7": {
+      "sentence_tpr": [
+       0.031458,
+       0.026883,
+       0.036783
+      ],
+      "sentence_tpr_kn": [
+       151,
+       4800
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.00508,
+       0.004778,
+       0.005401
+      ],
+      "sentence_fpr_kn": [
+       1016,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.012643
+      ],
+      "doc_tpr_kn": [
+       0,
+       300
+      ],
+      "doc_false_pair_rate": [
+       0.042517,
+       0.041205,
+       0.043869
+      ],
+      "doc_false_pair_kn": [
+       3750,
+       88200
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       4.4e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       88200
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   }
+  },
+  "split_half_1pct": {
+   "cat4": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    }
+   },
+   "cat6": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00124,
+     "fpr_on_other_half": 0.00236,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00236,
+     "fpr_on_other_half": 0.00124,
+     "budget_transfers": true
+    }
+   },
+   "core6": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00068,
+     "fpr_on_other_half": 0.00186,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00186,
+     "fpr_on_other_half": 0.00068,
+     "budget_transfers": true
+    }
+   },
+   "robust7": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.0049,
+     "fpr_on_other_half": 0.00654,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00654,
+     "fpr_on_other_half": 0.0049,
+     "budget_transfers": true
+    }
+   },
+   "full9": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 7,
+     "fpr_on_source_half": 0.00394,
+     "fpr_on_other_half": 0.00644,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 7,
+     "fpr_on_source_half": 0.00644,
+     "fpr_on_other_half": 0.00394,
+     "budget_transfers": true
+    }
+   }
+  }
+ },
+ "wikipedia_realdoc_x1": {
+  "n_units": 496,
+  "frontier": {
+   "cat4": {
+    "m_fields": 4,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution"
+    ],
+    "thresholds": {
+     "k=4": {
+      "sentence_tpr": [
+       0.548387,
+       0.534505,
+       0.562194
+      ],
+      "sentence_tpr_kn": [
+       2720,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.215545,
+       0.213748,
+       0.217353
+      ],
+      "sentence_fpr_kn": [
+       43109,
+       200000
+      ],
+      "doc_tpr": [
+       0.6875,
+       0.645399,
+       0.726719
+      ],
+      "doc_tpr_kn": [
+       341,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.782248,
+       0.780605,
+       0.783881
+      ],
+      "doc_false_pair_kn": [
+       190773,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.099783,
+       0.0986,
+       0.100979
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       24335,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=3": {
+      "sentence_tpr": [
+       0.897177,
+       0.888415,
+       0.905325
+      ],
+      "sentence_tpr_kn": [
+       4450,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.658825,
+       0.656744,
+       0.6609
+      ],
+      "sentence_fpr_kn": [
+       131765,
+       200000
+      ],
+      "doc_tpr": [
+       0.997984,
+       0.988669,
+       0.999644
+      ],
+      "doc_tpr_kn": [
+       495,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.996465,
+       0.996222,
+       0.996693
+      ],
+      "doc_false_pair_kn": [
+       243016,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.86998,
+       0.868639,
+       0.871309
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       212169,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=2": {
+      "sentence_tpr": [
+       0.990524,
+       0.987423,
+       0.992866
+      ],
+      "sentence_tpr_kn": [
+       4913,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.94056,
+       0.939515,
+       0.941588
+      ],
+      "sentence_fpr_kn": [
+       188112,
+       200000
+      ],
+      "doc_tpr": [
+       1.0,
+       0.992315,
+       1.0
+      ],
+      "doc_tpr_kn": [
+       496,
+       496
+      ],
+      "doc_false_pair_rate": [
+       1.0,
+       0.999984,
+       1.0
+      ],
+      "doc_false_pair_kn": [
+       243878,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.999397,
+       0.999292,
+       0.999487
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       243731,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "cat6": {
+    "m_fields": 6,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution",
+     "modality",
+     "causation"
+    ],
+    "thresholds": {
+     "k=6": {
+      "sentence_tpr": [
+       0.478024,
+       0.464145,
+       0.491937
+      ],
+      "sentence_tpr_kn": [
+       2371,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.174575,
+       0.172918,
+       0.176245
+      ],
+      "sentence_fpr_kn": [
+       34915,
+       200000
+      ],
+      "doc_tpr": [
+       0.544355,
+       0.500352,
+       0.587676
+      ],
+      "doc_tpr_kn": [
+       270,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.657074,
+       0.655188,
+       0.658956
+      ],
+      "doc_false_pair_kn": [
+       160246,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.059239,
+       0.058309,
+       0.060183
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       14447,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.835484,
+       0.824907,
+       0.845541
+      ],
+      "sentence_tpr_kn": [
+       4144,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.555515,
+       0.553336,
+       0.557692
+      ],
+      "sentence_fpr_kn": [
+       111103,
+       200000
+      ],
+      "doc_tpr": [
+       0.977823,
+       0.960728,
+       0.987572
+      ],
+      "doc_tpr_kn": [
+       485,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.981987,
+       0.981451,
+       0.982507
+      ],
+      "doc_false_pair_kn": [
+       239485,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.726084,
+       0.724311,
+       0.727851
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       177076,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=4": {
+      "sentence_tpr": [
+       0.972782,
+       0.967875,
+       0.976958
+      ],
+      "sentence_tpr_kn": [
+       4825,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.864465,
+       0.862958,
+       0.865958
+      ],
+      "sentence_fpr_kn": [
+       172893,
+       200000
+      ],
+      "doc_tpr": [
+       1.0,
+       0.992315,
+       1.0
+      ],
+      "doc_tpr_kn": [
+       496,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.999676,
+       0.999596,
+       0.99974
+      ],
+      "doc_false_pair_kn": [
+       243799,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.98596,
+       0.985486,
+       0.98642
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       240454,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "core6": {
+    "m_fields": 6,
+    "fields": [
+     "polarity",
+     "quantity",
+     "time_dir",
+     "attribution",
+     "predicate",
+     "agent"
+    ],
+    "thresholds": {
+     "k=6": {
+      "sentence_tpr": [
+       0.028831,
+       0.024526,
+       0.033864
+      ],
+      "sentence_tpr_kn": [
+       143,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.000425,
+       0.000344,
+       0.000525
+      ],
+      "sentence_fpr_kn": [
+       85,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.007685
+      ],
+      "doc_tpr_kn": [
+       0,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.000681,
+       0.000585,
+       0.000792
+      ],
+      "doc_false_pair_kn": [
+       166,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       1.6e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.267944,
+       0.255801,
+       0.280445
+      ],
+      "sentence_tpr_kn": [
+       1329,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.0342,
+       0.033412,
+       0.035005
+      ],
+      "sentence_fpr_kn": [
+       6840,
+       200000
+      ],
+      "doc_tpr": [
+       0.191532,
+       0.159324,
+       0.228482
+      ],
+      "doc_tpr_kn": [
+       95,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.109223,
+       0.107991,
+       0.110467
+      ],
+      "doc_false_pair_kn": [
+       26637,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.006598,
+       0.006284,
+       0.006927
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       1609,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=4": {
+      "sentence_tpr": [
+       0.689718,
+       0.676701,
+       0.702441
+      ],
+      "sentence_tpr_kn": [
+       3421,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.26574,
+       0.263809,
+       0.26768
+      ],
+      "sentence_fpr_kn": [
+       53148,
+       200000
+      ],
+      "doc_tpr": [
+       0.868952,
+       0.836397,
+       0.895835
+      ],
+      "doc_tpr_kn": [
+       431,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.842581,
+       0.84113,
+       0.844021
+      ],
+      "doc_false_pair_kn": [
+       205487,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.181537,
+       0.180013,
+       0.183072
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       44273,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "robust7": {
+    "m_fields": 7,
+    "fields": [
+     "agent",
+     "predicate",
+     "polarity",
+     "quantity",
+     "time_dir",
+     "modality",
+     "attribution"
+    ],
+    "thresholds": {
+     "k=7": {
+      "sentence_tpr": [
+       0.028831,
+       0.024526,
+       0.033864
+      ],
+      "sentence_tpr_kn": [
+       143,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.000425,
+       0.000344,
+       0.000525
+      ],
+      "sentence_fpr_kn": [
+       85,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.007685
+      ],
+      "doc_tpr_kn": [
+       0,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.000681,
+       0.000585,
+       0.000792
+      ],
+      "doc_false_pair_kn": [
+       166,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       1.6e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=6": {
+      "sentence_tpr": [
+       0.267742,
+       0.255603,
+       0.280241
+      ],
+      "sentence_tpr_kn": [
+       1328,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.03417,
+       0.033383,
+       0.034975
+      ],
+      "sentence_fpr_kn": [
+       6834,
+       200000
+      ],
+      "doc_tpr": [
+       0.191532,
+       0.159324,
+       0.228482
+      ],
+      "doc_tpr_kn": [
+       95,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.109186,
+       0.107954,
+       0.11043
+      ],
+      "doc_false_pair_kn": [
+       26628,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.006544,
+       0.006232,
+       0.006872
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       1596,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=5": {
+      "sentence_tpr": [
+       0.688508,
+       0.675478,
+       0.701246
+      ],
+      "sentence_tpr_kn": [
+       3415,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.264875,
+       0.262946,
+       0.266813
+      ],
+      "sentence_fpr_kn": [
+       52975,
+       200000
+      ],
+      "doc_tpr": [
+       0.868952,
+       0.836397,
+       0.895835
+      ],
+      "doc_tpr_kn": [
+       431,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.841675,
+       0.840221,
+       0.843118
+      ],
+      "doc_false_pair_kn": [
+       205266,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.180381,
+       0.17886,
+       0.181912
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       43991,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   },
+   "full9": {
+    "m_fields": 9,
+    "fields": [
+     "agent",
+     "patient",
+     "predicate",
+     "polarity",
+     "quantity",
+     "time_dir",
+     "modality",
+     "attribution",
+     "causation"
+    ],
+    "thresholds": {
+     "k=9": {
+      "sentence_tpr": [
+       0.010282,
+       0.007829,
+       0.013493
+      ],
+      "sentence_tpr_kn": [
+       51,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       9.5e-05,
+       6.1e-05,
+       0.000148
+      ],
+      "sentence_fpr_kn": [
+       19,
+       200000
+      ],
+      "doc_tpr": [
+       0.0,
+       0.0,
+       0.007685
+      ],
+      "doc_tpr_kn": [
+       0,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.000254,
+       0.000198,
+       0.000326
+      ],
+      "doc_false_pair_kn": [
+       62,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.0,
+       0.0,
+       1.6e-05
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       0,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=8": {
+      "sentence_tpr": [
+       0.082661,
+       0.075317,
+       0.090652
+      ],
+      "sentence_tpr_kn": [
+       410,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.005775,
+       0.005452,
+       0.006117
+      ],
+      "sentence_fpr_kn": [
+       1155,
+       200000
+      ],
+      "doc_tpr": [
+       0.014113,
+       0.006853,
+       0.028841
+      ],
+      "doc_tpr_kn": [
+       7,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.016988,
+       0.016483,
+       0.017509
+      ],
+      "doc_false_pair_kn": [
+       4143,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.000726,
+       0.000626,
+       0.000841
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       177,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     },
+     "k=7": {
+      "sentence_tpr": [
+       0.298185,
+       0.285615,
+       0.311069
+      ],
+      "sentence_tpr_kn": [
+       1479,
+       4960
+      ],
+      "sentence_fpr_unrelated_sampled": [
+       0.040485,
+       0.03963,
+       0.041358
+      ],
+      "sentence_fpr_kn": [
+       8097,
+       200000
+      ],
+      "doc_tpr": [
+       0.237903,
+       0.202535,
+       0.2773
+      ],
+      "doc_tpr_kn": [
+       118,
+       496
+      ],
+      "doc_false_pair_rate": [
+       0.12724,
+       0.125923,
+       0.128568
+      ],
+      "doc_false_pair_kn": [
+       31031,
+       243878
+      ],
+      "doc_false_accept_id_addressed_wrong_entry": [
+       0.013642,
+       0.013189,
+       0.01411
+      ],
+      "doc_false_accept_id_addressed_kn": [
+       3327,
+       243878
+      ],
+      "usable_doc_tpr>=0.5_and_false_pair<=0.01": false
+     }
+    }
+   }
+  },
+  "split_half_1pct": {
+   "cat4": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    }
+   },
+   "cat6": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": null,
+     "fpr_on_source_half": null,
+     "fpr_on_other_half": null,
+     "budget_transfers": null
+    }
+   },
+   "core6": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00064,
+     "fpr_on_other_half": 0.00054,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 6,
+     "fpr_on_source_half": 0.00054,
+     "fpr_on_other_half": 0.00064,
+     "budget_transfers": true
+    }
+   },
+   "robust7": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 7,
+     "fpr_on_source_half": 0.00054,
+     "fpr_on_other_half": 0.00044,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 7,
+     "fpr_on_source_half": 0.00044,
+     "fpr_on_other_half": 0.00054,
+     "budget_transfers": true
+    }
+   },
+   "full9": {
+    "half0->half1": {
+     "chosen_k_at_1pct_budget": 8,
+     "fpr_on_source_half": 0.00974,
+     "fpr_on_other_half": 0.0029,
+     "budget_transfers": true
+    },
+    "half1->half0": {
+     "chosen_k_at_1pct_budget": 8,
+     "fpr_on_source_half": 0.0029,
+     "fpr_on_other_half": 0.00974,
+     "budget_transfers": true
+    }
+   }
+  }
+ },
+ "lexicon_edited_tamper_soft": {
+  "n_translations": 4800,
+  "contracts": {
+   "cat4": {
+    "k=4": {
+     "false_accept_in_contract_edit": [
+      0.005417,
+      0.003168,
+      0.009246
+     ],
+     "kn": [
+      13,
+      2400
+     ]
+    },
+    "k=3": {
+     "false_accept_in_contract_edit": [
+      0.940417,
+      0.930224,
+      0.949202
+     ],
+     "kn": [
+      2257,
+      2400
+     ]
+    },
+    "k=2": {
+     "false_accept_in_contract_edit": [
+      0.999583,
+      0.997644,
+      0.999926
+     ],
+     "kn": [
+      2399,
+      2400
+     ]
+    }
+   },
+   "cat6": {
+    "k=6": {
+     "false_accept_in_contract_edit": [
+      0.021111,
+      0.0169,
+      0.026343
+     ],
+     "kn": [
+      76,
+      3600
+     ]
+    },
+    "k=5": {
+     "false_accept_in_contract_edit": [
+      0.733056,
+      0.718362,
+      0.747252
+     ],
+     "kn": [
+      2639,
+      3600
+     ]
+    },
+    "k=4": {
+     "false_accept_in_contract_edit": [
+      0.968889,
+      0.962699,
+      0.974079
+     ],
+     "kn": [
+      3488,
+      3600
+     ]
+    }
+   },
+   "core6": {
+    "k=6": {
+     "false_accept_in_contract_edit": [
+      0.002333,
+      0.001131,
+      0.004809
+     ],
+     "kn": [
+      7,
+      3000
+     ]
+    },
+    "k=5": {
+     "false_accept_in_contract_edit": [
+      0.769667,
+      0.754261,
+      0.784383
+     ],
+     "kn": [
+      2309,
+      3000
+     ]
+    },
+    "k=4": {
+     "false_accept_in_contract_edit": [
+      0.979667,
+      0.973969,
+      0.984138
+     ],
+     "kn": [
+      2939,
+      3000
+     ]
+    }
+   },
+   "robust7": {
+    "k=7": {
+     "false_accept_in_contract_edit": [
+      0.0075,
+      0.00516,
+      0.01089
+     ],
+     "kn": [
+      27,
+      3600
+     ]
+    },
+    "k=6": {
+     "false_accept_in_contract_edit": [
+      0.674167,
+      0.658678,
+      0.689284
+     ],
+     "kn": [
+      2427,
+      3600
+     ]
+    },
+    "k=5": {
+     "false_accept_in_contract_edit": [
+      0.955278,
+      0.948027,
+      0.961558
+     ],
+     "kn": [
+      3439,
+      3600
+     ]
+    }
+   },
+   "full9": {
+    "k=9": {
+     "false_accept_in_contract_edit": [
+      0.009375,
+      0.007014,
+      0.012521
+     ],
+     "kn": [
+      45,
+      4800
+     ]
+    },
+    "k=8": {
+     "false_accept_in_contract_edit": [
+      0.508958,
+      0.494814,
+      0.523088
+     ],
+     "kn": [
+      2443,
+      4800
+     ]
+    },
+    "k=7": {
+     "false_accept_in_contract_edit": [
+      0.870208,
+      0.860404,
+      0.879421
+     ],
+     "kn": [
+      4177,
+      4800
+     ]
+    }
+   }
+  }
+ }
+}

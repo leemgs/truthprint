@@ -42,3 +42,20 @@ def test_fair_keyed_baseline_is_decision_equivalent():
     assert e["core6"]["in_contract"]["tt_accept"] == e["core6"]["in_contract"]["kre_accept"] == 7
     assert abs(e["full9"]["tt_accept_rate"] - 0.009375) < 1e-6
     assert d["closed_domain_authentication"]["surface_exact_baseline"]["k"] == 1
+
+
+def test_soft_contract_frontier_no_usable_point():
+    d = json.loads((RES / "soft_contract.json").read_text(encoding="utf-8"))
+    for corpus in ("neural_closed_qwen3_06b", "wikipedia_realdoc_x1"):
+        for c in d[corpus]["frontier"].values():
+            for r in c["thresholds"].values():
+                assert r["usable_doc_tpr>=0.5_and_false_pair<=0.01"] is False
+    neural_cat4 = d["neural_closed_qwen3_06b"]["frontier"]["cat4"]["thresholds"]
+    assert neural_cat4["k=4"]["sentence_tpr_kn"] == [897, 4800]
+    assert neural_cat4["k=3"]["doc_tpr_kn"] == [247, 300]
+    assert neural_cat4["k=3"]["doc_false_pair_kn"][0] == 87114
+    wiki_cat4 = d["wikipedia_realdoc_x1"]["frontier"]["cat4"]["thresholds"]["k=4"]
+    assert abs(wiki_cat4["doc_false_pair_rate"][0] - 0.7822) < 1e-3
+    edited = d["lexicon_edited_tamper_soft"]["contracts"]
+    assert edited["cat4"]["k=3"]["kn"] == [2257, 2400]
+    assert edited["core6"]["k=5"]["kn"] == [2309, 3000]
