@@ -100,7 +100,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (194 words in the current 2027-01-01 iter5 Tectonic 0.15.0 rebuild, measured from the PDF; 186 before the iter5 abstract re-wording; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (194 words in the current 2027-01-01 iter6 Tectonic 0.15.0 rebuild, measured from the PDF; 186 before the iter5 abstract re-wording; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -224,6 +224,73 @@ that keep the 8-page rule; Limitations unchanged.
   0 Overfull / Float-too-large / undefined; anonymity grep 0;
   `paper/appendix_moved/appendix_moved.pdf` 54 pages, 401,455 bytes, SHA-256
   `95ad0fe378cc152f5498db2c6817eb4c8f1b34c135e456af88df3e77122d25c5`.
+
+## 2027-01-01 iter6 pass (repetition-robust distinct-contract document rule + 8-page fit)
+
+Scope discipline: one new **offline** re-score of committed extractions (no new
+data, no model call, no new numbered table) plus body trims that keep the
+Conclusion on p.8 with real slack; Limitations unchanged.
+
+- **New measurement — repetition-robust (distinct-contract) document rule**
+  (`code/scripts/eval_distinct_value_rule.py`;
+  `paper/results/distinct_value_rule.{json,md}`; 4 tests in
+  `code/tests/test_distinct_value_rule.py`). Proposition 4 assumes independent
+  query–ledger draws and the committed rule counts matching *sentences*;
+  natural text repeats a contract value inside a document. Counting **distinct
+  contract values** among the matching sentences (same thresholds; post hoc,
+  exploratory, not pre-registered) gives:
+  - Template (`realmt_b2`; 14,700 wrong-doc pairs): id-addressed attribution
+    essentially unchanged (cat4 299/300 = 0.997 vs 300/300; core6 287/300 =
+    0.957 vs 288/300; full9 129/300 in both), while cat4 id-free false pairs
+    fall 9.9× from 742/14,700 (5.05%) to 75/14,700 (0.51%); N_max at a 1%
+    family-wise budget is still 1 (10 at 5% point estimate, 8 at the Wilson
+    upper), so no deployable id-free ledger point is created; cat6/core6/
+    robust7/full9 stay 0/14,700.
+  - Open-domain (`open_domain`; 792 wrong-doc pairs): identical to the
+    sentence rule (0/792 for every contract; cat4 72/72, core6 24/72).
+  - Wikipedia (`realdoc_2b`, 73,304 pairs): all 40 core6, 40 robust7 and 14
+    full9 sentence-rule false pairs match at most 2 distinct contract values
+    (1 value for 34/34/13 pairs, 2 for 6/6/1); the distinct-value rule removes
+    all of them (0/73,304, Wilson upper 5.2e-5) at unchanged clean TPR
+    (120/120) and unchanged translated TPR (0.000 for core6). cat4 false pairs
+    fall 57,306 (78.2%) → 200 (0.27%) while translated cat4 TPR falls 0.673 →
+    0.032. The pre-registered sentence-rule test still FAILS (unchanged); no
+    contract meets translated TPR ≥ 0.5 with false-pair rate ≤ 0.01 on
+    Wikipedia under either rule. Reading: the Wikipedia null failure has two
+    separable causes — repetition for wide contracts, extraction (sentence
+    TPR 0.032) as the binding limit; for cat4 the i.i.d. prediction is already
+    ≈1 and repetition is not its only cause.
+  - Verification: all standard-rule counts reproduce the committed files
+    exactly (template cat4 742 and 300/300, core6 288/300; Wikipedia cat4
+    57,306, cat6 48,733, core6 40, robust7 40, full9 14).
+- **Paper edits.** §8.6 reports the repetition result in one sentence (App. W.1
+  reference); App. W.1 adds a `\paragraph{Repetition-robust
+  (distinct-contract) document rule.}` with the three-corpus numbers and the
+  `B_d ≤ B_n` reading. No new table (Tables 1–97 unchanged). Body prose was
+  tightened to make room and restore real 8-page slack: two heavy citation
+  lists in the Introduction and Related Work were compressed (citations kept),
+  a redundant "W4 draws again from the same generator" clause in §1, the
+  X5 sentence in §8.5 and a few words in §5/§8.4/§8.8 were trimmed (X5 and
+   all numbers remain in Apps. T.1/T.2); the Annotator C sentence stays in the
+  body.
+- **Tests / gates.** `cd code && python3 -m pytest -q` → **359 passed, 3
+  skipped, 4 subtests passed**; `truthprint selftest` PASS; `make_acl_source.py
+  --check` OK; `paper/tools/check_refs.py` 59 entries, 0 mismatches;
+  `tools/check_submission.py` (PyMuPDF-backed shims) → 96 pages, A4, fonts
+  embedded (Times, no Type 3), metadata empty, abstract **194 words**, body
+  ends by page 8, no `??`.
+- **Rebuilt PDFs (Tectonic 0.15.0, SOURCE_DATE_EPOCH=1798803289).**
+  `paper/main.pdf`: **96 pages**, **748,658 bytes**, SHA-256
+  `a8a45f21bfbc6ce9ef3c07677efc93b749e07fbe033e43a960b57c6e72eca3a9`;
+  Conclusion ends p.8 at y = 711.7 pt (text bottom 775.5 pt; **63.8 pt ≈ 5.7
+  lines slack**); `Limitations` is the first line of p.9 (y = 72.7 pt).
+  Tectonic log: 0 Overfull / 0 Float too large / 0 undefined (only the
+  pre-existing token-not-allowed and inputenc warnings). Anonymity grep
+  (leemgs, Geunsik, SKKU, Sungkyunkwan, g.skku, Hyeonjun, @gmail, ORCID,
+  Samsung) = 0; PDF Title/Author metadata empty.
+  `paper/appendix_moved/appendix_moved.pdf` is unchanged (54 pages, 401,455
+  bytes, SHA-256 `95ad0fe378cc152f5498db2c6817eb4c8f1b34c135e456af88df3e77122d25c5`;
+  rebuilt byte-identical; its S6 mirror is verbatim the main.tex App. Z block).
 
 ## 2026-12-30 hardening pass (W1–W7 / F1 audit)
 
@@ -561,9 +628,10 @@ is printed in the paper's Appendix Z / Table 71 (in this single PDF); the §8 Se
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2027-01-01 iter5 Tectonic 0.15.0
-build: 96 pages, abstract 194 words, body ends on p.8 with
-the Conclusion (2.2 pt of slack in the Tectonic rebuild), *Limitations*
+what was measured (`main.pdf` in the current 2027-01-01 iter6 Tectonic 0.15.0
+build: 96 pages, 748,658 bytes, SHA-256
+`a8a45f21bfbc6ce9ef3c07677efc93b749e07fbe033e43a960b57c6e72eca3a9`, abstract 194 words, body ends on p.8 with
+the Conclusion (63.8 pt of slack in the Tectonic rebuild), *Limitations*
 starts at the top of p.9 and runs to p.10; line
 numbers in the outer margins; all appendices A–Z are printed directly in this
 single PDF, with the Appendix Guide on pp.13–15 and continuous Tables 1–97
