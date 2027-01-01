@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying paper."
-title: "Truthprint: Invariant-Constrained Semantic Provenance Watermarking"
+title: "Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study"
 authors:
   - family-names: "Truthprint contributors"
 version: 0.1.0
@@ -13,5 +13,5 @@ keywords:
   - EU AI Act
 preferred-citation:
   type: article
-  title: "Truthprint: An Invariant-Constrained Semantic Intermediate Representation for Translation- and Paraphrase-Robust Provenance Watermarking"
-  year: 2026
+  title: "Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study"
+  year: 2027

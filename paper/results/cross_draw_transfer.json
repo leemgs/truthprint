@@ -1,0 +1,318 @@
+{
+ "config": {
+  "primary_run": "paper/results/realmt_b2 (doc ids D0000--D0049)",
+  "second_run": "paper/results/w4_kaggle_gpu (doc ids D0000--D0049)",
+  "n_docs": 50,
+  "n_sentences": 800,
+  "n_translations_primary": 4800,
+  "n_translations_second": 4800,
+  "thresholds": [
+   0.375,
+   0.4375,
+   0.5,
+   0.5625,
+   0.625
+  ],
+  "conditions": [
+   "rt",
+   "ko",
+   "hi",
+   "zh",
+   "ar",
+   "de"
+  ],
+  "rule": "admissible iff L_max(C) <= 1 bit on dev and analytic id-addressed document-null bound P[Bin(16,a)>=ceil(16t)] <= 1e-9 per pair; objective: maximize mean dev document attribution; tie-break higher H2(C), then stricter threshold; lattice: 5 contracts x 6/16..10/16",
+  "caveat": "both draws are the same synthetic template generator (shared 4x4 entity inventory, one predicate, frozen lexicon); the primary corpus (2026-11-02) and the W4 run (2026-12-19) both predate the rule commit (2026-12-24), so this is a frozen-rule transfer check, not a pre-registered evaluation."
+ },
+ "contracts": {
+  "cat4": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution"
+   ],
+   "distinct": 48,
+   "H2_bits": 5.481364,
+   "collision_prob": 0.021161,
+   "empirical_collision_prob": 0.022384
+  },
+  "cat6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "modality",
+    "causation"
+   ],
+   "distinct": 360,
+   "H2_bits": 8.139236,
+   "collision_prob": 0.0023,
+   "empirical_collision_prob": 0.003547
+  },
+  "core6": {
+   "fields": [
+    "polarity",
+    "quantity",
+    "time_dir",
+    "attribution",
+    "predicate",
+    "agent"
+   ],
+   "distinct": 191,
+   "H2_bits": 7.289122,
+   "collision_prob": 0.00515,
+   "empirical_collision_prob": 0.006394
+  },
+  "robust7": {
+   "fields": [
+    "agent",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution"
+   ],
+   "distinct": 436,
+   "H2_bits": 8.392895,
+   "collision_prob": 0.001727,
+   "empirical_collision_prob": 0.002975
+  },
+  "full9": {
+   "fields": [
+    "agent",
+    "patient",
+    "predicate",
+    "polarity",
+    "quantity",
+    "time_dir",
+    "modality",
+    "attribution",
+    "causation"
+   ],
+   "distinct": 748,
+   "H2_bits": 9.454822,
+   "collision_prob": 0.000175,
+   "empirical_collision_prob": 0.001425
+  }
+ },
+ "primary_selection": {
+  "contract": "cat4",
+  "threshold": 0.5,
+  "threshold_of_16": 8,
+  "L_max_bits": 0.388828,
+  "H2_bits": 5.481364,
+  "doc_null_bound": 4.4458005676431474e-10,
+  "own_draw_doc_attribution": {
+   "hits": 300,
+   "n": 300,
+   "pooled": 1.0,
+   "per_condition": {
+    "rt": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ko": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ar": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "de": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    }
+   }
+  },
+  "other_draw_doc_attribution": {
+   "hits": 298,
+   "n": 300,
+   "pooled": 0.993333,
+   "per_condition": {
+    "rt": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ko": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ar": {
+     "hits": 48,
+     "n": 50,
+     "rate": 0.96
+    },
+    "de": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    }
+   }
+  },
+  "other_draw_sentence_tpr": {
+   "rt": 0.965,
+   "ko": 0.945,
+   "hi": 0.9975,
+   "zh": 0.82,
+   "ar": 0.69625,
+   "de": 0.99375
+  }
+ },
+ "w4_selection": {
+  "contract": "cat6",
+  "threshold": 0.4375,
+  "threshold_of_16": 7,
+  "L_max_bits": 0.551099,
+  "H2_bits": 8.139236,
+  "doc_null_bound": 3.825146809336289e-15,
+  "own_draw_doc_attribution": {
+   "hits": 300,
+   "n": 300,
+   "pooled": 1.0,
+   "per_condition": {
+    "rt": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ko": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "ar": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "de": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    }
+   }
+  },
+  "other_draw_doc_attribution": {
+   "hits": 280,
+   "n": 300,
+   "pooled": 0.933333,
+   "per_condition": {
+    "rt": {
+     "hits": 43,
+     "n": 50,
+     "rate": 0.86
+    },
+    "ko": {
+     "hits": 47,
+     "n": 50,
+     "rate": 0.94
+    },
+    "hi": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "zh": {
+     "hits": 41,
+     "n": 50,
+     "rate": 0.82
+    },
+    "ar": {
+     "hits": 50,
+     "n": 50,
+     "rate": 1.0
+    },
+    "de": {
+     "hits": 49,
+     "n": 50,
+     "rate": 0.98
+    }
+   }
+  },
+  "other_draw_sentence_tpr": {
+   "rt": 0.55625,
+   "ko": 0.61,
+   "hi": 0.8775,
+   "zh": 0.5075,
+   "ar": 0.75875,
+   "de": 0.76
+  }
+ },
+ "symmetric_summary": {
+  "contract_selected_on_primary": "cat4",
+  "contract_selected_on_w4": "cat6",
+  "contract_identity_stable": false,
+  "other_draw_doc_attribution_min": 0.933333,
+  "other_draw_doc_attribution_max": 0.993333,
+  "own_draw_doc_attribution_min": 1.0
+ },
+ "verification": {
+  "reference_files": [
+   "paper/results/holdout_generalization.json (in_sample lattice, primary draw)",
+   "paper/results/w4_frozen_rule.json (forward rule application, W4 draw)"
+  ],
+  "checks": {
+   "primary_own_vs_holdout_generalization_in_sample": {
+    "recomputed": 1.0,
+    "committed": 1.0,
+    "abs_diff": 0.0
+   },
+   "forward_W4_vs_w4_frozen_rule": {
+    "recomputed": 0.993333,
+    "committed": 0.993333,
+    "abs_diff": 0.0
+   },
+   "W4_own_vs_w4_frozen_rule_selection_on_w4": {
+    "recomputed": 1.0,
+    "committed": 1.0,
+    "abs_diff": 0.0
+   },
+   "reverse_primary_vs_holdout_generalization_in_sample": {
+    "recomputed": 0.933333,
+    "committed": 0.933333,
+    "abs_diff": 0.0
+   }
+  },
+  "matches": true
+ }
+}

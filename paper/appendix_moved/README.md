@@ -4,7 +4,7 @@ All appendices (A--Z) are now printed directly in the single ACL PDF
 `paper/main.pdf`, with the same appendix letters and continuous table numbers as the
 full-length appendix (Tables 1--97). The files here remain as the source copies of
 Apps. G, N, Q, T, U, Z and as the standalone compiled supplement `appendix_moved.pdf`
-(53 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--97; add-on Qwen3-0.6B and keyed-baseline rows/notes from 2027-01-01).
+(54 pp.; sections G, N, Q, T, U, Z; Tables 9--12, 21--23, 28--57 and 70--97; add-on Qwen3-0.6B and keyed-baseline rows/notes from 2027-01-01).
 
 | App. | File | Contents | Tables |
 |---|---|---|---|

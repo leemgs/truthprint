@@ -1,5 +1,10 @@
 # REVIEWER_ACCEPT_TODO — P0/P1/P2 for ACL/ARR Submission
 
+> **Historical snapshot (2026-12-18/19 round).** The status values below (title, 46 pages, 196 tests,
+> 48 references) are those of that round and are kept as a record. The current state is in
+> `paper/ACL_SUBMISSION.md` and `docs/loop_20270101_iter5.md`; the paper title now reads
+> *Truthprint: Contract-Collision Entropy Sets a Conditional Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study*.
+
 > Target: `paper/main.tex` → `paper/acl_main.tex` (ACL 2027, ARR long paper, anonymous `[review]`).
 > Baseline commit: the commit that added this file (see "Changes in this round" below).
 > Principle: **Anything that could be recomputed or re-analyzed from data committed to this repository was reflected immediately in this round**, and

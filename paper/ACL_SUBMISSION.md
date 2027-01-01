@@ -100,7 +100,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (186 words in the current 2027-01-01 Tectonic 0.15.0 rebuild after the 8-page repair pass, measured from the PDF; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (194 words in the current 2027-01-01 iter5 Tectonic 0.15.0 rebuild, measured from the PDF; 186 before the iter5 abstract re-wording; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -181,6 +181,49 @@ number); one appendix sentence; 4 new tests.
   words; body ends p.8; Limitations p.9; anonymity grep 0.
   `paper/appendix_moved/appendix_moved.pdf` 53 pages, SHA-256
   `851aa8f6e6acdfd0de2b2f8485d6df3eb9c74dc31a9d7c6308041dbd87f54fe1`.
+
+## 2027-01-01 iter5 pass (clarity/narrative + symmetric cross-draw transfer)
+
+Scope discipline: one new **offline** diagnostic from committed draws (no new
+data, no model call, no new table) and wording-only clarity edits on pp. 1–8
+that keep the 8-page rule; Limitations unchanged.
+
+- **New diagnostic — symmetric cross-draw transfer**
+  (`scripts/eval_cross_draw_transfer.py`;
+  `paper/results/cross_draw_transfer.{json,md}`): the committed check applied
+  the primary selection (cat4, 8/16) to the W4 draw (298/300 = 0.993). The
+  reverse cell is now measured: the selection made on W4 (cat6, 7/16; L_max
+  0.551 bits, H2 8.14 bits) applied unchanged to the primary draw attributes
+  280/300 = 0.933 (rt 43/50, ko 47/50, hi 50/50, zh 41/50, ar 50/50, de
+  49/50; cat6 sentence TPR 0.508–0.878 vs cat4 0.764–0.988). Each draw's
+  selection attributes 300/300 on its own draw. Verification: max abs diff 0
+  vs `holdout_generalization.json` (in-sample lattice cat6 @ 7/16 = 0.933333)
+  and vs `w4_frozen_rule.json` (forward 298/300). Same generator, both draws
+  predate the rule: a frozen-rule transfer check, not a new domain.
+- **Paper edits (wording only, line-neutral so Conclusion still ends p.8):**
+  - Abstract: the "why a typed predicate beats proximity detection" clause
+    ("A typed predicate needs no radius and rejects 0.998 of single-field
+    edits similarity baselines accept (0.82–1.00)") added; three ordinal
+    markers and "in contract space" removed to keep the same line count;
+    194 rendered words (<=200); every test-pinned phrase kept.
+  - §5 (Eq. 2): the nonce `n` is defined at first use ("and `n` is a nonce").
+  - Conclusion: one sentence on what transfers across draws ("What transfers
+    is attribution of a closed-categorical contract, not the selected one
+    (0.933–0.993 both ways; App. Z.1).").
+  - App. Z.1 (`\paragraph{Symmetric cross-draw transfer.}`) + verbatim mirror
+    `appendix_moved/S6_lexical_audit.tex`: the 2x2 table and per-condition
+    counts; the other W4 paragraph now points to the symmetric cell.
+  - No new table (Tables 1–97), no number outside the new result files, no
+    Limitations change.
+- **Tests**: `code/tests/test_cross_draw_transfer.py` (5 tests). `pytest -q`
+  355 passed, 3 skipped, 4 subtests passed.
+- **Rebuilt PDFs (Tectonic 0.15.0, SOURCE_DATE_EPOCH fixed):** `paper/main.pdf`
+  96 pages, 746,012 bytes, SHA-256
+  `956c3fb9652289a94fdcbb8725fdebb4e19895c86a7ac7be93d35c73890d3ab4`;
+  abstract 194 words; Conclusion ends p.8 (2.2 pt slack); Limitations p.9;
+  0 Overfull / Float-too-large / undefined; anonymity grep 0;
+  `paper/appendix_moved/appendix_moved.pdf` 54 pages, 401,455 bytes, SHA-256
+  `95ad0fe378cc152f5498db2c6817eb4c8f1b34c135e456af88df3e77122d25c5`.
 
 ## 2026-12-30 hardening pass (W1–W7 / F1 audit)
 
@@ -518,13 +561,13 @@ is printed in the paper's Appendix Z / Table 71 (in this single PDF); the §8 Se
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2026-12-31 Tectonic 0.15.0
-appendix-integrated build: 96 pages, abstract 186 words, body ends on p.8 with
-the Conclusion (~2 lines of slack in the Tectonic rebuild), *Limitations*
+what was measured (`main.pdf` in the current 2027-01-01 iter5 Tectonic 0.15.0
+build: 96 pages, abstract 194 words, body ends on p.8 with
+the Conclusion (2.2 pt of slack in the Tectonic rebuild), *Limitations*
 starts at the top of p.9 and runs to p.10; line
 numbers in the outer margins; all appendices A–Z are printed directly in this
 single PDF, with the Appendix Guide on pp.13–15 and continuous Tables 1–97
-through p.94; `appendix_moved/appendix_moved.pdf` is a 52-page standalone
+through p.94; `appendix_moved/appendix_moved.pdf` is a 54-page standalone
 supplementary copy of Apps. G, N, Q, T, U, Z with the `Sec. 8.7`/`Sec. 8.8`
 references resolved). Tectonic/XeTeX line breaking differs slightly from the
 earlier pdfTeX build, not the content. Rebuild and re-verify after any edit
