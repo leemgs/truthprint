@@ -49,7 +49,8 @@ def test_operating_point_table_separates_id_addressed_and_id_free():
 
 def test_floor_is_defined_conditional_on_a_complete_record():
     tex = _paper_tex()
-    assert "\\paragraph{What ``floor'' means.}" in tex
+    assert "\\paragraph{Reading the floor as an alphabet size.}" in tex
+    assert "is a floor conditional on a complete record" in tex
     assert "complete-record floor" in tex
     assert "sentence floor: single / full search" not in tex
     assert "sentence FPR (meas.): single / full search" in tex

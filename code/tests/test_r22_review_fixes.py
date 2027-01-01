@@ -107,7 +107,7 @@ def test_paper_r22_text_and_limits():
     assert "id-addressed" in ab
     assert "$40/73{,}304$" in ab
     assert "natural repetition breaks the majority rule" in ab
-    assert "in-text payloads fail under real translation" in ab
+    assert "only $1$ of $4{,}800$ translations keeps" in ab
     # Sec. 8 carries the Wikipedia stress test; Limitations no longer reports the numbers
     assert "\\subsection{Natural-text stress test: pre-registered Wikipedia document null}" in tex
     assert "\\label{sec:wikipedia}" in tex
@@ -115,9 +115,9 @@ def test_paper_r22_text_and_limits():
     assert "40 of $73{,}304$" not in lim and "0.000546" not in lim
     assert "Sec.~\\ref{sec:wikipedia}" in lim
     # W1 wording and frozen-rule check in Sec. 8.4
-    assert "The corpus (2026-11-02) predates the rule (2026-12-24)" in tex
-    assert "Applying the same frozen rule to the W4 draw (a second draw from the same generator)" in tex
-    assert "selects cat6 at $7/16$ and attributes $300/300{=}1.000$ documents" in tex
+    assert "the corpus (2026-11-02) predates the rule (2026-12-24)" in tex
+    assert "The same frozen rule on the W4 draw (same generator)" in tex
+    assert "selects cat6 at $7/16$ and attributes $300/300{=}1.000$" in tex
     # 4.5 rounding errata (4.9% unrounded vs 5.2% rounded)
     assert "4.9\\%$ below the unrounded bias-corrected floor $f_{\\mathcal C}{=}0.02116$ ($5.2\\%$ below the rounded $2.12\\times10^{-2}$" in tex
     measured = 77160 / 3835200
@@ -131,9 +131,9 @@ def test_paper_r22_text_and_limits():
     assert "\\label{fig:tradeoff}" not in tex
     assert "\\label{fig:frontierbody}" in tex
     # 4.5 reporting details
-    assert "five editable fields $\\times$ $100$ sentences $\\times$ six conditions; Table~\\ref{tab:tamperfield}" in tex
-    assert "on the $3$B run our token watermarks fall to $\\le0.140$ (Table~\\ref{tab:sametext3b})" in tex
-    assert "0.0505$ is the single-parser policy" in tex
+    assert "$n{=}3{,}000$; Table~\\ref{tab:tamperfield}" in tex
+    assert "On same-text controls our token watermarks fall to $\\le0.140$ ($3$B; Table~\\ref{tab:sametext3b})" in tex
+    assert "$0.0505$, single-parser policy" in tex
     assert "a store-and-retrieve NLI proxy rejects only $0.061$ of edits" in tex
     # Q&A appendix answers
     for s in ("Frozen rule applied to the W4 draw (second draw from the same generator)",
@@ -142,7 +142,7 @@ def test_paper_r22_text_and_limits():
               "Collection plan and expected agreement",
               "Document-cluster interval and sample-size answer",
               "What the official KGW sanity failure means for the comparison",
-              "True source discovery over unknown text has no usable id-free point in our evidence"):
+              "Source discovery over unknown text has no usable id-free point"):
         assert s in tex, s
     # Ethical Considerations: concrete false-positive exposure
     eth = tex[tex.index("\\section*{Ethical Considerations}"):]

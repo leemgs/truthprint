@@ -61,7 +61,7 @@ def test_paper_states_the_open_domain_document_null_and_prop4_fix():
     assert "$0/792$ pairs" in tex
     # Proposition 4: id-addressed mode keeps a(tau), not only 2^-tau
     assert "In id-addressed mode only $2^{-\\tau}$ remains" not in tex
-    assert "In id-addressed mode the search and union terms drop out" in tex
+    assert "In id-addressed mode acceptance stays $a(\\tau)$" in tex
     assert "core6 measured sentence FPR $0.0041$ is below $f_{\\mathcal C}{=}5.15\\times10^{-3}$" in tex
     assert "because $22.3\\%$ of translations have an unread field" in tex
     assert "The historical plug-in $B_n(1-(1-f)^n)$ is an approximation, not a bound" in tex

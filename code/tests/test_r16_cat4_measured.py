@@ -130,7 +130,8 @@ def test_paper_reports_measured_cat4_fpr_and_the_operating_curve():
     assert "4.4{\\times}10^{-10}" in table
     cap = table[:table.index("\\label{tab:holdout}")]
     assert "measured on $3{,}835{,}200$ unrelated trials" in cap
-    assert "bias-corrected $f_{\\mathcal C}$" in cap
+    assert "FPR measured on $3{,}835{,}200$ unrelated trials" in cap
+    assert "bias-corrected $f_{\\mathcal C}{=}5.15\\times10^{-3}$" in tex
     # body: measured cat4 sentence FPR and completeness decomposition
     for s in ("0.0201", "0.0207", "97.1", "0.0505", "742/14{,}700"):
         assert s in tex, s

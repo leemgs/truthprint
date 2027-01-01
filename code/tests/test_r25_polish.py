@@ -123,13 +123,13 @@ def test_document_rule_convention_stated():
     setup_i = tex.index("\\paragraph{Setup.}")
     setup = tex[setup_i:tex.index("\\subsection{Surface carriers", setup_i)]
     assert "Document rules are majorities by length" in setup
-    assert "$\\ge8/16$ for these $16$-sentence template documents" in setup
-    assert "$\\ge5/10$ for the $10$-sentence open-domain and Wikipedia documents" in setup
-    assert "$\\ge1/16$ at the $1\\%$ per-sentence threshold of Sec.~\\ref{sec:baselines}" in setup
+    assert "$\\ge8/16$ template" in setup
+    assert "$\\ge5/10$ open-domain/Wikipedia" in setup
+    assert "$\\ge1/16$ at the $1\\%$ threshold of Sec.~\\ref{sec:baselines}" in setup
     i = tex.index("\\label{tab:holdout}")
     t1 = tex[tex.rindex("\\begin{table}", 0, i):tex.index("\\end{table}", i)]
     assert "$\\ge8/16$ rule" in t1
     i = tex.index("\\label{tab:opendomain}")
     t2 = tex[tex.rindex("\\begin{table}", 0, i):tex.index("\\end{table}", i)]
     assert "$\\ge5/10$ rule" in t2
-    assert "$0.0625{=}1/16$-sentence document rule, not the $\\ge8/16$ rule" in tex
+    assert "typed digest identifies every translated document ($1.000$)" in tex

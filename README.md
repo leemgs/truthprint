@@ -138,9 +138,12 @@ Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
 **Latest verification:** `pytest -q` 346 passed, 3 skipped, 4 subtests passed; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `check_submission.py` 95
-pages, A4, Times, 0 Type 3, metadata empty, abstract 167 words, body ends by
-page 8, no `??`; `ink_audit.py` 0 outside the text block; `aclpubcheck -p long`
+selftest` PASS; `make_acl_source.py --check` OK; Tectonic 0.15.0 rebuild (2027-01-01 8-page
+repair pass): 96 pages, A4, Times, 0 Type 3, metadata empty, abstract 186
+words, Conclusion ends on page 8 with ~2 lines to spare, Limitations starts
+on page 9, no `??`, all fonts embedded; pdflatex rebuild: 95 pages, Conclusion
+ends page 8 (~3 lines slack), Limitations page 9, no `??`; `ink_audit.py` 0
+outside the text block; `aclpubcheck -p long`
 on the review build reports only the expected line-number margin category, and
 on a `[final]` build of the same sources **All Clear**; `audit_datasets.py
 --check` verifies all 61 manifest files (100 reported human rows from A/B; C AI reference excluded);

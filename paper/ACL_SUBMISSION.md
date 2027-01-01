@@ -100,7 +100,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (167 words in the current 2026-12-31 Tectonic 0.15.0 build after the R3→R4 tightening, measured from the PDF; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (186 words in the current 2027-01-01 Tectonic 0.15.0 rebuild after the 8-page repair pass, measured from the PDF; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -109,6 +109,44 @@ are never included.
 - **Responsible NLP checklist:** draft answers in
   [`RESPONSIBLE_NLP_CHECKLIST.md`](RESPONSIBLE_NLP_CHECKLIST.md); transcribe
   into the portal at submission time.
+
+## 2027-01-01 8-page repair pass (review of `4f49fd6`; Tectonic 0.15.0 rebuild)
+
+- **Body fits 8 pages in every engine with slack.** Tectonic 0.15.0 rebuild:
+  Conclusion ends on p.8 with ~2.3 lines to spare and *Limitations* starts at
+  the top of p.9; pdflatex (TeX Live 2026) rebuild: Conclusion ends p.8 with
+  ~3.4 lines to spare, *Limitations* p.9. Body prose was tightened without
+  changing any reported number, and the abstract was trimmed to 186 rendered
+  words (≤200).
+- **Wording fix.** Abstract "id-free specificity (0.988)" corrected to
+  "id-free false-pair rate (0.988)" (0.988 is a false-pair rate; specificity
+  is 0.012). §8.8 now states in one sentence that the id-addressed wrong-entry
+  rate (0.0012, position-aligned record) and the id-free false-pair rate
+  (0.988, best match over all records of the other document) use different
+  null definitions.
+- **Traceability restored after the earlier compression.** §8.7 restores the
+  paraphrase-tuned SimHash survival CI ($0.990$–$1.000$) and the "edit
+  rejection, not survival" conclusion; Table 1 caption restores the
+  `Table~\ref{tab:blocknull}` exact-occupancy pointer; Table 2 caption
+  restores "zero discordant pairs"; the body restores a compact
+  **Model-to-role inset** (scriptsize paragraph with every recorded model
+  identifier and its role; full table in App. G).
+- **Test suite green.** 12 stale string assertions updated to the final paper
+  text with their intent preserved (no test deleted or weakened):
+  `cd code && python3 -m pytest -q` → **346 passed, 3 skipped, 4 subtests
+  passed**; `truthprint selftest` PASS; `make_acl_source.py --check` OK;
+  `paper/tools/check_refs.py` 59 entries, 0 mismatches.
+- **Rebuilt PDF (Tectonic 0.15.0).** `paper/main.pdf`: **96 pages**,
+  **743,672 bytes**, SHA-256
+  `d8723da4ab794c7aaeeb45b7354c82428aca7ab3dcbbf5252ada39339ebf63c3`.
+  Verified: 0 Overfull / Float-too-large / undefined / multiply-defined /
+  lineno warnings; 0 `??`; PDF Title/Author metadata empty; Times
+  (NimbusRomNo9L) body, all fonts embedded, no Type 3; anonymity grep 0
+  (leemgs, Hyeonjun, Geunsik, SKKU, Sungkyunkwan, g.skku, Independent
+  researcher, github.com, @gmail, Acknowledg); producer `xdvipdfmx (0.1)`.
+  (`pdfinfo`/`pdftotext`/`pdftoppm` were unavailable in the repair
+  environment, so the submission-gate conditions were checked equivalently on
+  the rendered PDF with PyMuPDF.)
 
 ## 2026-12-30 hardening pass (W1–W7 / F1 audit)
 
@@ -447,8 +485,9 @@ dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
 what was measured (`main.pdf` in the current 2026-12-31 Tectonic 0.15.0
-appendix-integrated build: 94 pages, abstract 167 words, body ends on p.8 with
-the Conclusion, *Limitations* starts at the top of p.9 and runs to p.10; line
+appendix-integrated build: 96 pages, abstract 186 words, body ends on p.8 with
+the Conclusion (~2 lines of slack in the Tectonic rebuild), *Limitations*
+starts at the top of p.9 and runs to p.10; line
 numbers in the outer margins; all appendices A–Z are printed directly in this
 single PDF, with the Appendix Guide on pp.13–15 and continuous Tables 1–97
 through p.94; `appendix_moved/appendix_moved.pdf` is a 52-page standalone

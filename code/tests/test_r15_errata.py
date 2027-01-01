@@ -40,9 +40,10 @@ def test_o1_no_pre_registration_overclaim_for_the_nested_rule():
     assert "Nested-holdout headline: cat4." in tex
     assert "selection-stability check on seen data" in tex
     assert "not an independent corpus" in tex
-    assert "the ten folds split the same $50$ committed documents" in tex
+    assert "Ten document folds choose contract and threshold" in tex
+    assert "over the same $50$ committed documents" in tex
     # the one fold that selects core6 is reported, not hidden
-    assert "the remaining core6 fold: $29/30$ at $6/16$" in tex
+    assert "remaining core6 fold: $29/30$ at $6/16$" in tex
 
 
 def test_o2_abstract_separates_condition_range_from_mean():
@@ -84,7 +85,7 @@ def test_o4_o5_sec86_states_tuned_simhash_survival_and_the_1_16_threshold():
     assert "paraphrase-tuned SimHash matches that translation survival ($0.998$, $0.990$--$1.000$" in sec
     assert "yet rejects only $0.005$ of edits" in sec
     assert "so the difference is typed edit rejection, not survival" in sec
-    assert "$0.0625{=}1/16$-sentence document rule, not the $\\ge8/16$ rule of Table~\\ref{tab:baselines}" in sec
+    assert "At $1\\%$ null-calibrated threshold the typed digest identifies every translated document ($1.000$) against $0.020$--$0.300$ (SemStamp-style arm)" in sec
     # the tuned SimHash numbers are the committed per-condition survival rates
     p = json.loads((RESULTS / "semantic_baselines_nllb800_paraphrase_encoder.json").read_text(encoding="utf-8"))
     rates = [p["conditions"][c]["SimHash-hash"]["tpr_at_fpr"] for c in ("rt", "ko", "hi", "zh", "ar", "de")]

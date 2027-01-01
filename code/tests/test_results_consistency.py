@@ -126,7 +126,7 @@ def test_edited_tamper_matches_committed_run_and_paper():
     tex = _paper_tex()
     c6, f9 = res["contracts"]["core6"], res["contracts"]["full9"]
     fa = c6["false_accept_in_contract"]
-    assert f"$0.002$ (CI $[{fa[1]:.3f},{fa[2]:.3f}]$, $n{{=}}3{{,}}000$)" in tex and f"{fa[0]:.3f}" == "0.002"
+    assert f"$0.002$ (CI $[{fa[1]:.3f},{fa[2]:.3f}]$, $n{{=}}3{{,}}000$; Table~\\ref{{tab:tamperfield}})" in tex and f"{fa[0]:.3f}" == "0.002"
     assert f"${c6['reads_edit_in_contract'][0]:.3f}$" in tex
     assert f"${c6['accepted_outside_contract'][0]:.3f}$" in tex
     assert f"${f9['false_accept_in_contract'][0]:.3f}$" in tex
@@ -152,8 +152,8 @@ def test_llm_edited_tamper_matches_committed_run_and_paper():
     d = res["contracts"]["core6"]["in_contract"]
     t, c = d["translated"]["accepted"], d["clean"]["accepted"]
     assert f"${t[0]:.3f}$ $[{t[1]:.3f},{t[2]:.3f}]$" in tex
-    assert f"(${c[0]:.3f}$ in English" in tex
-    assert f"${1 - t[0]:.3f}$ after LLM rewording" in tex
+    assert f"(${c[0]:.3f}$ English; not human-checked" in tex
+    assert f"tamper rejection ${1 - t[0]:.3f}$" in tex
 
 
 def test_same_text_appendix_table_matches_committed_run():
