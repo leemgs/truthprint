@@ -1,5 +1,50 @@
 # Truthprint — ACL 2027 mock-review round 4: fix / verification checklist (2026-12-31)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the ACL 2027 mock-review round-4 checklist (2026-12-31) — every desk-reject item, weakness, question and suggestion with its status, the rebuilt artifacts, and the recommendation to replace the portal PDF.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Scope | text, documentation and build-hygiene fixes only — no new experiment or data | header |
+| Title / Abstract | ✅ unchanged (byte-for-byte on page 1) | header |
+| Desk-reject items (§1) | 9 → ✅ 6 verified · 🔧 1 fixed · ⏳ 2 portal-side (산출) | §1 |
+| Weakness rows (§2) | 14 → ✅ 11 verified · 🔧 3 fixed (산출) | §2 |
+| Suggestions (§4) | 9 → 🔧 4 fixed · ⏸️ 4 deferred · ✅ 1 verified (산출) | §4 |
+| Tests | ✅ 343 passed · 3 skipped · 4 subtests passed | §5 |
+| `check_refs.py` | ✅ 49 entries, 0 mismatches | §5 |
+| `paper/main.pdf` | 94 pages · Tables 1–97 · Conclusion ends p.8 | Rebuilt artifacts, §5 |
+| Recommendation | ✅ replace the OpenReview PDF | §7 |
+
+```mermaid
+xychart-beta
+    title "Checklist rows by outcome (counts from sections 1, 2 and 4)"
+    x-axis [ "verified", "fixed", "deferred", "portal-side" ]
+    y-axis "Rows" 0 --> 20
+    bar [18, 8, 4, 2]
+```
+
+*(산출: verified 6 + 11 + 1 = 18; fixed 1 + 3 + 4 = 8; deferred 4; portal-side 2 — counted from the status columns below.)*
+
+**How each in-body edit was accepted or reverted** (as described in the §5 note on the 8-page boundary):
+
+```mermaid
+flowchart LR
+    R["Mock review finding"] --> E["Edit main.tex<br/>mirror appendix_moved"]
+    E --> G["Regenerate acl_main.tex"]
+    G --> B["Tectonic rebuild"]
+    B --> C{"Conclusion still ends p.8?"}
+    C -- yes --> K["Keep: FIXED"]
+    C -- no --> X["Revert: deferred"]
+    K --> V["Verify: pytest, check_refs,<br/>anonymity, ink audit"]
+```
+
+> [!IMPORTANT]
+> The mandatory fix (leftover meta-text "requested in Q2") only takes effect on the portal once the new `paper/main.pdf` is uploaded.
+
+---
+
 - **Submission**: OpenReview `#394`, *Truthprint: Contract-Collision Entropy Sets a Conditional
   Floor for Semantic Provenance Under Translation—A Closed-Domain Feasibility Study*
   (`leemgs/truthprint`).

@@ -1,5 +1,50 @@
 # Truthprint ACL 2027 — loop 2027-01-01 iteration 3 protocol (written before running)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the pre-stated plan for iteration 3 — the mock-review weaknesses it targets, what was ethically doable offline, the exact soft-matching analysis, its success criterion, and the one documented amendment.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Review baseline | main @ e173dab · Soundness 3.0 · Excitement 2.5 · Overall 2.5 · Confidence 4 · Reproducibility 4.0 | Mock review |
+| Weaknesses listed | 5 (W1–W5) | Mock review |
+| Corpora | 2 (neural closed-domain 4,800 · Wikipedia X1) — committed extractions only | Pre-registered analysis |
+| Contracts | 5 (cat4, cat6, core6, robust7, full9) | Pre-registered analysis |
+| Acceptance levels | k = m (exact), m-1, m-2 | Pre-registered analysis |
+| Null sample (neural) | 200,000 cross-document pairs, seed 20270101 | Pre-registered analysis |
+| Success criterion | document TPR ≥ 0.5 **and** wrong-document false-pair ≤ 0.01 | Pre-registered analysis |
+| Amendments | 1 (document false-pair convention + 2 added quantities) | Amendment |
+
+| Weakness | Doable offline now? |
+|---|---|
+| W2 partial-credit analysis with split calibration | ✅ yes |
+| Move W1 / W4 decisive numbers into the body | ✅ yes |
+| Bibliography cleanup | ✅ yes |
+| Human gold / annotation | ❌ needs annotators |
+| Hosted frontier parser | ❌ no API key |
+| Human-authored parallel corpus | ❌ needs new data |
+
+```mermaid
+flowchart TD
+    C["Committed extractions<br/>neural 4,800 + Wikipedia X1"] --> S["Agreement count a = 0..m<br/>per contract"]
+    S --> K{"accept iff a >= k<br/>k = m, m-1, m-2"}
+    K --> T["Sentence TPR + Wilson CI"]
+    K --> F["Unrelated-pair FPR"]
+    K --> D["Document attribution<br/>8/16 neural, 5/10 Wikipedia"]
+    T --> U{"doc TPR >= 0.5 and<br/>false-pair <= 0.01?"}
+    F --> U
+    D --> U
+    U -- yes --> OK["Usable soft operating point"]
+    U -- no --> NEG["Report as negative result<br/>with full frontier"]
+    K --> H["Split-half check<br/>by document id parity"]
+```
+
+> [!NOTE]
+> k is swept, not selected on the test split, and the whole analysis is labelled post-hoc exploratory; no threshold is claimed pre-registered.
+
+---
+
 ## Mock review of main @ e173dab (guideline prompt-ACL2027-review-20261224-v2)
 
 - Soundness 3.0, Excitement 2.5, Overall 2.5 (Findings borderline), Confidence 4,

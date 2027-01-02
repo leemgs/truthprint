@@ -1,5 +1,41 @@
 # Truthprint ACL 2027 — loop 2027-01-01 iteration 4 protocol (written before running)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the plan fixed before iteration 4 — the strict baseline audit with weaknesses W1–W8, and the three-arm design used to test fold-assignment sensitivity of the 298/300 nested estimate.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Baseline audit (main @ 8b92691) | Soundness 3.0 · Excitement 2.5 · Overall 2.5 · Confidence 4 · Reproducibility 4.0 | Baseline strict audit |
+| Desk-reject issues in PDF text | ✅ none (8-page body, Limitations p.9, abstract 186 words) | Baseline strict audit |
+| Weaknesses listed | 8 (W1–W8); W8 is this iteration's target | Baseline strict audit |
+| Data | committed `realmt_b2`: 50 documents × 16 sentences × 6 conditions | Pre-registered analysis |
+| Design arms | 3 (reference split · R = 200 random partitions · LODO) | Design |
+| Random seed | `random.Random(20270101)` | Design |
+
+| Weakness | Short form (from the audit) |
+|---|---|
+| W1 | headline 298/300 is post-hoc selection stability on one synthetic template |
+| W2 | no usable id-free operating point on natural text |
+| W3 | human evidence n=50 with ceiling preservation; A1 and Annotator C are LLMs |
+| W4 | official SemStamp never run; official KGW misses its 0.80 clean bar |
+| W5 | theory is definitional/accounting identities |
+| W6 | mechanism is id-addressed; decision-equivalent to keyed canonical-record baseline |
+| W7 | hosted-model snapshots / HF revisions unrecorded |
+| W8 | nested 10-fold split is a single systematic assignment — **this iteration** |
+
+```mermaid
+flowchart TD
+    D["Committed realmt_b2<br/>frozen lexicon, contracts, floors"] --> A1["1 - Reference systematic fold<br/>must reproduce 298/300"]
+    D --> A2["2 - 200 random 10-fold partitions<br/>45 dev / 5 held-out each"]
+    D --> A3["3 - LODO<br/>49 dev / 1 held-out, 50 folds"]
+    A2 --> S["Report mean, SD, min, percentiles, max<br/>selection frequencies over 2,000 fits"]
+    A3 --> L["Report selections and<br/>pooled attribution"]
+```
+
+---
+
 ## Baseline strict audit of main @ 8b92691 (guideline prompt-ACL2027-review-20261224-v2)
 
 - Soundness 3.0 · Excitement 2.5 · Overall 2.5 (Findings borderline) · Confidence 4 ·

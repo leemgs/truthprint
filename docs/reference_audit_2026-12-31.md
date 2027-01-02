@@ -1,5 +1,54 @@
 # Truthprint — Reference Audit (2026-12-31)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the full live verification of all 49 references in the ACL 2027 submission (2026-12-31) — what was checked, what was corrected with evidence, the rebuild gates, and the open author decisions.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| References audited | **49** unique keys / 49 unique titles | §1 |
+| Verified real / existing | ✅ **49 / 49** | §1 |
+| Hallucinated · retracted | ✅ 0 · 0 | §1 |
+| Undefined citations · duplicates | ✅ 0 · 0 / 0 | §1 |
+| Entries modified in `references.bib` | 20 entries (22 field edits) | §1, §2.1 |
+| DOI fields | 11 → **27** (16 added) | §1 |
+| Inline `\bibitem` lines synced | 18 entries | §1, §2.2 |
+| Unused entries in ACL build | ⚠️ 2 (author decision) | §1, §5 |
+| `check_refs.py` | ✅ 49 entries, 0 mismatches | §4 |
+| Tests | ✅ 343 passed · 3 skipped · 4 subtests passed | §4 |
+
+```mermaid
+pie showData
+    title 49 references - metadata modified vs verified as-is
+    "modified (20 entries)" : 20
+    "unmodified (29 entries)" : 29
+```
+
+```mermaid
+xychart-beta
+    title "Corrections by type (entries, from section 1)"
+    x-axis [ "DOI added", "page ranges", "author fix", "title fix", "publisher fix", "official URL" ]
+    y-axis "Entries" 0 --> 18
+    bar [16, 4, 1, 1, 1, 1]
+```
+
+**Audit pipeline** (as carried out in §2–§4):
+
+```mermaid
+flowchart LR
+    S["4 bibliography sources<br/>references.bib x2, inline, Nature"] --> L["Live lookup<br/>Crossref, arXiv, ACL, OpenReview,<br/>PMLR, USENIX, RFC, OpenAlex"]
+    L --> F["Corrections<br/>20 bib entries + 18 inline"]
+    F --> Y["Sync both .bib copies<br/>byte-identical"]
+    Y --> B["Tectonic rebuild<br/>main.pdf, appendix_moved.pdf"]
+    B --> G["Gates: 0 undefined, 0 ??,<br/>check_refs 0 mismatches"]
+```
+
+> [!NOTE]
+> No claim, number, prose or experiment was edited — only reference metadata plus the rebuilt PDFs. The complete 49-row verification table (§3) is folded below; open it to see every record and source.
+
+---
+
 Full live verification, correction and PDF rebuild of every reference in the ACL
 2027 (ARR January 2027) submission of **Truthprint** (`leemgs/truthprint`).
 
@@ -110,6 +159,8 @@ API `https://export.arxiv.org/api/query?id_list=<id>` + `https://arxiv.org/abs/<
 `https://www.usenix.org/conference/usenixsecurity25/presentation/qu-watermarking`;
 **RFC**: `https://www.rfc-editor.org/rfc/rfc<no>.txt` / `.json`; **OA**: OpenAlex API.
 
+<details><summary>Complete verification table — all 49 references (click to expand)</summary>
+
 | # | Key | Reference | Verified record / ID | Source(s) | Status |
 |---:|---|---|---|---|---|
 | 1 | `dathathri2024synthid` | Dathathri et al., *Scalable watermarking for identifying large language model outputs* | Nature 634(8035):818–823 (2024), DOI `10.1038/s41586-024-08025-4` | CR, Nature page, OA (`is_retracted=false`) | Verified; 2 author names fixed |
@@ -161,6 +212,8 @@ API `https://export.arxiv.org/api/query?id_list=<id>` + `https://arxiv.org/abs/<
 | 47 | `josefsson2017eddsa` | Josefsson & Liusvaara, *Edwards-Curve Digital Signature Algorithm (EdDSA)* | RFC 8032 (IRTF, Jan 2017) | RFC 8032 text/JSON | Verified; publisher fixed to IRTF |
 | 48 | `laurie2013ct` | Laurie, Langley & Kasper, *Certificate Transparency* | RFC 6962 (IETF, June 2013) | RFC 6962 text/JSON | Verified |
 | 49 | `c2pa2024` | C2PA, *Content Credentials: C2PA Technical Specification* | C2PA Technical Specification v2.1 ("2.1 – September 2024") | `https://spec.c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html` | Verified |
+
+</details>
 
 CrossRef title searches for the four arXiv-only preprints (#7, #41, #42, #45) returned no
 published record with the same title, so citing them as preprints is appropriate.

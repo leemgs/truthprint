@@ -1,5 +1,39 @@
 # Truthprint ACL 2027 — loop 2027-01-01 iteration 5: protocol (written before the edit round)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the two kinds of work fixed in advance for iteration 5 — (A) one symmetric cross-draw diagnostic with its decision rules, and (B) wording-only clarity edits bounded by the 8-page rule.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Baseline | `main` @ `9173464` · Soundness 3.0 · Excitement 2.5 · Overall 2.5 | intro |
+| Round type | targeted $0 round — no new model call, data, annotation, figure or table | intro |
+| Work packages | 2 (A diagnostic · B clarity edits) | A, B |
+| Rule lattice | 5 contracts × thresholds 6/16..10/16 | A |
+| Admissibility | `L_max <= 1` bit on dev and document-null bound <= 1e-9 per pair | A |
+| Editing constraints | 4 (page-8 rule · abstract ≤ 200 words · line-neutral · wording only) | B |
+| Planned edits | 4 (abstract clause · nonce at Eq. 2 · Conclusion sentence · App. Z.1 paragraph) | B |
+
+```mermaid
+flowchart TD
+    subgraph A["A - offline diagnostic"]
+        A1["W4 selection cat6 at 7/16"] --> A2["apply unchanged<br/>to primary draw"]
+        A2 --> A3["report both cells in 2x2<br/>whatever they are"]
+        A3 --> A4{"reverse cell low?"}
+        A4 -- yes --> A5["report as is, limit wording"]
+        A4 -- no --> A6["report as frozen-rule transfer<br/>same generator only"]
+    end
+    subgraph B["B - clarity edits pp. 1-8"]
+        B1["edit wording"] --> B2["rebuild"]
+        B2 --> B3{"Conclusion still ends p.8<br/>abstract <= 200 words?"}
+        B3 -- no --> B4["revert variant"]
+        B3 -- yes --> B5["keep edit"]
+    end
+```
+
+---
+
 Baseline: `main` @ `9173464` (Round 2 final; strict audit of `8b92691` and the
 re-review of `9173464`: Soundness 3.0, Excitement 2.5, Overall 2.5 (Findings
 borderline), Confidence 4, Reproducibility 4.0; weaknesses W1–W7 / W8 closed).
