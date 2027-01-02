@@ -1,4 +1,4 @@
-.PHONY: all acl ieee nature check audit refs artifact clean
+.PHONY: all acl ieee nature check audit refs verify artifact clean
 
 # Default output: the anonymous ACL/ARR submission PDF at paper/main.pdf.
 all: acl
@@ -52,6 +52,9 @@ audit: check
 
 refs:
 	python3 tools/check_refs.py
+
+verify:
+	python3 tools/verify_claims.py --out results/claim_audit_20270102.json
 
 artifact: acl
 	python3 ../tools/make_anonymous_artifact.py --self-test

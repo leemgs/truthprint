@@ -1,0 +1,176 @@
+{
+ "protocol": {
+  "date": "2027-01-02",
+  "seed": 20270102,
+  "resamples": 2000,
+  "unit": "present (condition, query document) unit",
+  "n_units": 616,
+  "denominator": "pairs (present query document x condition, 119 wrong ledger documents)",
+  "point": "pooled false pairs / pooled pairs over the 616 present units",
+  "interval": "95% percentile document-cluster bootstrap over the 616 units; Wilson from committed counts",
+  "note": "post-hoc re-analysis of the committed X1 extractions; no model call, no new data"
+ },
+ "contracts": {
+  "cat4": {
+   "pairs": 73304,
+   "units": 616,
+   "standard": {
+    "false_pairs": 57306,
+    "rate": 0.78175816,
+    "wilson": [
+     0.77875331,
+     0.78473348
+    ],
+    "cluster_boot_ci": [
+     0.76372367,
+     0.7987013
+    ],
+    "units_with_any_false_pair": 616
+   },
+   "distinct_value": {
+    "false_pairs": 200,
+    "rate": 0.00272836,
+    "wilson": [
+     0.00237592,
+     0.00313292
+    ],
+    "cluster_boot_ci": [
+     0.00212812,
+     0.00338317
+    ],
+    "units_with_any_false_pair": 96
+   },
+   "matches_committed_standard_false_pairs": true,
+   "matches_committed_distinct_false_pairs": true
+  },
+  "cat6": {
+   "pairs": 73304,
+   "units": 616,
+   "standard": {
+    "false_pairs": 48733,
+    "rate": 0.66480683,
+    "wilson": [
+     0.661381,
+     0.66821539
+    ],
+    "cluster_boot_ci": [
+     0.64143839,
+     0.68728855
+    ],
+    "units_with_any_false_pair": 613
+   },
+   "distinct_value": {
+    "false_pairs": 149,
+    "rate": 0.00203263,
+    "wilson": [
+     0.00173165,
+     0.0023858
+    ],
+    "cluster_boot_ci": [
+     0.00160973,
+     0.00248281
+    ],
+    "units_with_any_false_pair": 96
+   },
+   "matches_committed_standard_false_pairs": true,
+   "matches_committed_distinct_false_pairs": true
+  },
+  "core6": {
+   "pairs": 73304,
+   "units": 616,
+   "standard": {
+    "false_pairs": 40,
+    "rate": 0.00054567,
+    "wilson": [
+     0.00040078,
+     0.00074291
+    ],
+    "cluster_boot_ci": [
+     0.00013642,
+     0.0010777
+    ],
+    "units_with_any_false_pair": 7
+   },
+   "distinct_value": {
+    "false_pairs": 0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     5.24e-05
+    ],
+    "cluster_boot_ci": [
+     0.0,
+     0.0
+    ],
+    "units_with_any_false_pair": 0
+   },
+   "matches_committed_standard_false_pairs": true,
+   "matches_committed_distinct_false_pairs": true
+  },
+  "robust7": {
+   "pairs": 73304,
+   "units": 616,
+   "standard": {
+    "false_pairs": 40,
+    "rate": 0.00054567,
+    "wilson": [
+     0.00040078,
+     0.00074291
+    ],
+    "cluster_boot_ci": [
+     0.00013642,
+     0.0010777
+    ],
+    "units_with_any_false_pair": 7
+   },
+   "distinct_value": {
+    "false_pairs": 0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     5.24e-05
+    ],
+    "cluster_boot_ci": [
+     0.0,
+     0.0
+    ],
+    "units_with_any_false_pair": 0
+   },
+   "matches_committed_standard_false_pairs": true,
+   "matches_committed_distinct_false_pairs": true
+  },
+  "full9": {
+   "pairs": 73304,
+   "units": 616,
+   "standard": {
+    "false_pairs": 14,
+    "rate": 0.00019099,
+    "wilson": [
+     0.00011377,
+     0.00032058
+    ],
+    "cluster_boot_ci": [
+     2.728e-05,
+     0.00039561
+    ],
+    "units_with_any_false_pair": 5
+   },
+   "distinct_value": {
+    "false_pairs": 0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     5.24e-05
+    ],
+    "cluster_boot_ci": [
+     0.0,
+     0.0
+    ],
+    "units_with_any_false_pair": 0
+   },
+   "matches_committed_standard_false_pairs": true,
+   "matches_committed_distinct_false_pairs": true
+  }
+ },
+ "all_committed_counts_reproduced": true
+}

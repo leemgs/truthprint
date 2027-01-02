@@ -100,7 +100,7 @@ are never included.
   gutter. The appendix claim–evidence map is split into Tables 12–13 so that
   no float is taller than a page.
 - **Abstract:** a single paragraph within the template's 200-word guidance
-  (194 words in the current 2027-01-01 iter6 Tectonic 0.15.0 rebuild, measured from the PDF; 186 before the iter5 abstract re-wording; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
+  (197 words in the current 2027-01-02 iter7 Tectonic 0.15.0 rebuild, measured from the PDF; 194 before iter7; 186 before the iter5 abstract re-wording; 167 after the R3→R4 tightening; 190 after the R2→R3 first-sentence clarification; 181 after the earlier 12-30 readability rewrite; 195 before that; `make check` fails above 200, so re-measure after any edit); paste the same text into the OpenReview abstract field.
 - **Mandatory sections:** *Limitations* (unnumbered) and *Ethical
   Considerations* (unnumbered) are present, after the Conclusion.
 - **Anonymity:** author is "Anonymous ACL submission"; no identifying strings
@@ -109,6 +109,38 @@ are never included.
 - **Responsible NLP checklist:** draft answers in
   [`RESPONSIBLE_NLP_CHECKLIST.md`](RESPONSIBLE_NLP_CHECKLIST.md); transcribe
   into the portal at submission time.
+
+## 2027-01-02 iteration 7 (offline exhaustive search, null bound, cluster CI, claim audit; Tectonic 0.15.0 rebuild)
+
+- **Exhaustive field-subset search (post hoc).** Widening the nested-selection
+  lattice from the five named contracts to all 511 nonempty field subsets under the
+  identical rule (App. Z.1) selects, 10/10 folds, the six-field contract
+  {agent, polarity, quantity, time_dir, modality, attribution} (robust7 without the
+  zero-bit predicate) at 6/16: f=1.73e-3, H2_deg 9.18 bits (plug-in 8.39), L_max
+  0.740, held-out **300/300 = 1.000** (200/200 random partitions; LODO 300/300).
+  With the predicate required, core6 at 6/16 gives **299/300 = 0.997**. Honest
+  costs: sentence TPR 0.721, edit false accept 0.010 (core6 0.002), vocabulary
+  holdout 0.000. The named restriction reproduces the committed 298/300.
+- **Proposition 7 (distinct-contract bound)** in App. dependence; **Wikipedia
+  document-cluster bootstrap** (core6 40/73,304: Wilson [4.01e-4, 7.43e-4] → cluster
+  [1.36e-4, 1.08e-3]; distinct-value 0/73,304); **selective-disclosure frontier**
+  (0 monotonicity violations in 18,660 subset pairs; best 4-field 7.61 bits).
+- **Claim audit tool** `paper/tools/verify_claims.py` (`make verify`): **64/64**
+  headline claims in the ACL source checked against committed JSONs.
+- **Tests / gates.** `pytest -q` → **368 passed, 3 skipped, 4 subtests passed**
+  (9 new); `make_acl_source.py --check` OK; `check_refs.py` 59 entries, 0
+  mismatches; `verify_claims.py` 64/64; `check_submission.py` → 97 pages, A4,
+  fonts embedded (Times, no Type 3), metadata empty, abstract **197 words**, body
+  ends by page 8, no `??`.
+- **Rebuilt PDFs (Tectonic 0.15.0, SOURCE_DATE_EPOCH=1798803289; two builds
+  byte-identical).** `paper/main.pdf`: **97 pages**, **756,372 bytes**, SHA-256
+  `5ef3dd3692c5877358b0159c07a3e7bd9a2a094b236f3d22fd497da76529bc2f`; Conclusion
+  ends p.8 at y = 719.1 pt (text bottom 775.5 pt; **56.4 pt ≈ 4.2 lines slack**);
+  `Limitations` top of p.9 (y = 72.7 pt). 0 Overfull / Float too large /
+  undefined / lineno warning. `paper/appendix_moved/appendix_moved.pdf` rebuilt
+  (54 pages, 403,857 bytes, SHA-256
+  `560271c2b4ea6fae482da61cef84517eb00e3fd3e6040d5112be352e65b341c8`; S6 mirror
+  synced). No new numbered table (Tables 1–97); Limitations untouched.
 
 ## 2027-01-01 8-page repair pass (review of `4f49fd6`; Tectonic 0.15.0 rebuild)
 

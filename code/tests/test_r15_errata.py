@@ -50,7 +50,7 @@ def test_o2_abstract_separates_condition_range_from_mean():
     tex = _paper_tex()
     ab = _abstract(tex)
     assert "attributes $0.90$--$1.00$ documents in-sample" in ab
-    assert "$298/300$ ($0.993$) id-addressed attribution of cat4" in ab
+    assert "$298/300$ ($0.993$) id-addressed attribution ($9/10$ cat4 folds)" in ab
     # the mean is the committed in-sample pooled attribution of core6 at 8/16
     roles = json.loads((RESULTS / "contract_roles.json").read_text(encoding="utf-8"))
     c6 = roles["contracts"]["core6"]

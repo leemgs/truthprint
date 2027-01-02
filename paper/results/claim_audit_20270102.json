@@ -1,0 +1,390 @@
+{
+ "checks": [
+  {
+   "id": "cat4_insample_doc_1.000",
+   "ok": true,
+   "expected": "1.000",
+   "source": "holdout_generalization.in_sample.cat4"
+  },
+  {
+   "id": "cat4_insample_doc_tex",
+   "ok": true,
+   "expected": "1.000 [1.000,1.000]",
+   "source": "Table 1 / in-sample cat4"
+  },
+  {
+   "id": "core6_insample_doc_0.960",
+   "ok": true,
+   "expected": "0.960",
+   "source": "holdout_generalization.in_sample.core6 / contract_roles.core6"
+  },
+  {
+   "id": "core6_insample_doc_tex",
+   "ok": true,
+   "expected": "0.960 [0.937,0.980]",
+   "source": "Table 1 core6 doc"
+  },
+  {
+   "id": "cat4_sentence_tpr_0.918",
+   "ok": true,
+   "expected": "0.918",
+   "source": "contract_roles.cat4"
+  },
+  {
+   "id": "cat4_sentence_tpr_tex",
+   "ok": true,
+   "expected": "$0.918",
+   "source": "Sec. 8.3 / Table 1"
+  },
+  {
+   "id": "core6_sentence_tpr_0.740",
+   "ok": true,
+   "expected": "0.740",
+   "source": "holdout_generalization.in_sample.core6"
+  },
+  {
+   "id": "core6_sentence_tpr_tex",
+   "ok": true,
+   "expected": "$0.740",
+   "source": "Sec. 8.4 / Table 1"
+  },
+  {
+   "id": "nested_298_of_300",
+   "ok": true,
+   "expected": "298/300 = 0.9933",
+   "source": "nested_doc_cv"
+  },
+  {
+   "id": "nested_selection_cat4_9_core6_1",
+   "ok": true,
+   "expected": "cat4 x9, core6 x1",
+   "source": "nested_doc_cv.selection_counts"
+  },
+  {
+   "id": "nested_headline_tex",
+   "ok": true,
+   "expected": "$298/300{=}0.993$ | 298/300 | $0.993$",
+   "source": "Sec. 8.4 / abstract"
+  },
+  {
+   "id": "nested_ci",
+   "ok": true,
+   "expected": "[0.9833,1.0000]",
+   "source": "nested_doc_cv CI"
+  },
+  {
+   "id": "vocab_holdout_cat4_0.920_core6_0.000",
+   "ok": true,
+   "expected": "cat4 0.920, core6 0.000",
+   "source": "vocab_holdout.ood_both_entities"
+  },
+  {
+   "id": "vocab_holdout_tex",
+   "ok": true,
+   "expected": "$0.920$ | $0.000$",
+   "source": "abstract / Sec. 8.4"
+  },
+  {
+   "id": "vocab_curve_0/0.5/1",
+   "ok": true,
+   "expected": "0.000/0.370/0.740",
+   "source": "vocab_coverage_curve"
+  },
+  {
+   "id": "vocab_curve_tex",
+   "ok": true,
+   "expected": "$0.000/0.370/0.740$",
+   "source": "Sec. 8.4 vocabulary curve"
+  },
+  {
+   "id": "core6_floor_5.15e-3",
+   "ok": true,
+   "expected": "5.150e-3",
+   "source": "estimator_audit.core6"
+  },
+  {
+   "id": "core6_H2_hat_7.29_H2deg_7.60",
+   "ok": true,
+   "expected": "7.29 / 7.60 / 191",
+   "source": "estimator_audit.core6"
+  },
+  {
+   "id": "core6_floor_tex",
+   "ok": true,
+   "expected": "5.15\\times10^{-3} | $7.29$ | $7.60$ | $191$",
+   "source": "abstract / Sec. 7"
+  },
+  {
+   "id": "cat4_floor_2.12e-2",
+   "ok": true,
+   "expected": "2.12e-2",
+   "source": "estimator_audit.cat4"
+  },
+  {
+   "id": "cat4_floor_tex",
+   "ok": true,
+   "expected": "2.12\\times10^{-2}",
+   "source": "Sec. 8.3"
+  },
+  {
+   "id": "cat4_sentence_fpr_0.0201",
+   "ok": true,
+   "expected": "0.0201",
+   "source": "cat4_measured_fpr.sentence_level"
+  },
+  {
+   "id": "cat4_idfree_742_of_14700",
+   "ok": true,
+   "expected": "742/14,700 = 0.0505",
+   "source": "cat4_measured_fpr.document_level.id_free"
+  },
+  {
+   "id": "cat4_null_tex",
+   "ok": true,
+   "expected": "742/14{,}700 | $0.0505$ | $0.0201$",
+   "source": "Sec. 8.3 / Table 1"
+  },
+  {
+   "id": "distinct_template_cat4_742_to_75",
+   "ok": true,
+   "expected": "742 -> 75",
+   "source": "distinct_value_rule.template.cat4"
+  },
+  {
+   "id": "distinct_wiki_core6_40_to_0",
+   "ok": true,
+   "expected": "40 -> 0",
+   "source": "distinct_value_rule.wikipedia.core6"
+  },
+  {
+   "id": "distinct_wiki_cat4_57306_to_200",
+   "ok": true,
+   "expected": "57,306 -> 200",
+   "source": "distinct_value_rule.wikipedia.cat4"
+  },
+  {
+   "id": "distinct_rule_tex",
+   "ok": true,
+   "expected": "742/14{,}700 | $75/14{,}700$ | 40/73{,}304 | 0/73{,}304 | 57{,}306",
+   "source": "Sec. 8.6 / App. W"
+  },
+  {
+   "id": "soft_neural_cat4_0.020_to_0.823",
+   "ok": true,
+   "expected": "0.020 -> 0.823",
+   "source": "soft_contract.neural.cat4"
+  },
+  {
+   "id": "soft_neural_cat4_false_pair_0.988",
+   "ok": true,
+   "expected": "0.988",
+   "source": "soft_contract.neural.cat4 k=3"
+  },
+  {
+   "id": "soft_tamper_cat4_k3_0.940",
+   "ok": true,
+   "expected": "0.940",
+   "source": "soft_contract.tamper.cat4"
+  },
+  {
+   "id": "soft_wiki_core6_0_to_0.869",
+   "ok": true,
+   "expected": "0.000 -> 0.869",
+   "source": "soft_contract.wikipedia.core6"
+  },
+  {
+   "id": "soft_frontier_tex",
+   "ok": true,
+   "expected": "$0.020\\to0.823$ | $0.940$ | $0.988$ | $0.000\\to0.869$",
+   "source": "abstract / Sec. 8.8"
+  },
+  {
+   "id": "core6_edit_false_accept_0.002333",
+   "ok": true,
+   "expected": "0.002 / 0.751",
+   "source": "edited_tamper_eval.core6"
+  },
+  {
+   "id": "full9_edit_false_accept_0.009375",
+   "ok": true,
+   "expected": "0.009",
+   "source": "edited_tamper_eval.full9"
+  },
+  {
+   "id": "edit_reject_tex",
+   "ok": true,
+   "expected": "$0.002$ | $0.751$ | $0.009$ | $0.998$",
+   "source": "Sec. 8.3 / abstract"
+  },
+  {
+   "id": "llm_edit_accept_0.0113",
+   "ok": true,
+   "expected": "0.011",
+   "source": "llm_edited_tamper_eval"
+  },
+  {
+   "id": "llm_edit_tex",
+   "ok": true,
+   "expected": "$0.011$ | 0.989",
+   "source": "Sec. 8.3"
+  },
+  {
+   "id": "open_cat4_clean_0.767_para_0.675",
+   "ok": true,
+   "expected": "0.767 / 0.675",
+   "source": "open_domain X1 cat4"
+  },
+  {
+   "id": "open_cat4_trans_0.758",
+   "ok": true,
+   "expected": "0.758",
+   "source": "open_domain X1 cat4 translations"
+  },
+  {
+   "id": "open_core6_para_0.042",
+   "ok": true,
+   "expected": "0.042",
+   "source": "open_domain X1 core6"
+  },
+  {
+   "id": "open_cat4_H2_6.86_f_8.6e-3",
+   "ok": true,
+   "expected": "6.86 / 8.6e-3",
+   "source": "open_domain.entropy.gold.cat4"
+  },
+  {
+   "id": "open_domain_tex",
+   "ok": true,
+   "expected": "0.767 | 0.675 | 0.758 | 0.042 | $8.6\\times10^{-3}$ | 6.86",
+   "source": "Table 2 open-domain"
+  },
+  {
+   "id": "wiki_core6_40_of_73304",
+   "ok": true,
+   "expected": "40/73,304 = 0.000546",
+   "source": "distinct_value_rule.wikipedia.core6.standard"
+  },
+  {
+   "id": "wiki_cat4_standard_translated_0.673",
+   "ok": true,
+   "expected": "checked below",
+   "source": "see threshold sweep"
+  },
+  {
+   "id": "wiki_null_tex",
+   "ok": true,
+   "expected": "40/73{,}304 | 0.000546 | 0.782 | 0.673",
+   "source": "Sec. 8.6"
+  },
+  {
+   "id": "cross_draw_0.933_0.993",
+   "ok": true,
+   "expected": "0.933-0.993",
+   "source": "cross_draw_transfer.symmetric_summary"
+  },
+  {
+   "id": "cross_draw_tex",
+   "ok": true,
+   "expected": "0.933 | 0.993",
+   "source": "Sec. 8.4 / App. Z.1"
+  },
+  {
+   "id": "exhaustive_named_reproduces_298",
+   "ok": true,
+   "expected": "298/300 named",
+   "source": "exhaustive_contract_search.named_lattice"
+  },
+  {
+   "id": "exhaustive_heldout_300",
+   "ok": true,
+   "expected": "300/300, same 6-field contract in 10/10 folds",
+   "source": "exhaustive_contract_search"
+  },
+  {
+   "id": "exhaustive_with_predicate_core6_299",
+   "ok": true,
+   "expected": "299/300 core6",
+   "source": "exhaustive_with_predicate"
+  },
+  {
+   "id": "exhaustive_selected_contract_properties",
+   "ok": true,
+   "expected": "H2deg 9.18 / H2hat 8.39 / f 1.73e-3 / Lmax 0.74",
+   "source": "selected_contract_details"
+  },
+  {
+   "id": "exhaustive_vocab_holdout_0",
+   "ok": true,
+   "expected": "0.000 under vocabulary holdout",
+   "source": "exhaustive semantic_checks"
+  },
+  {
+   "id": "exhaustive_tamper_0.010",
+   "ok": true,
+   "expected": "0.010 in-contract, control matches",
+   "source": "exhaustive semantic_checks"
+  },
+  {
+   "id": "exhaustive_fold_sensitivity_200",
+   "ok": true,
+   "expected": "200/200 same contract, LODO 300/300",
+   "source": "fold_sensitivity_exhaustive"
+  },
+  {
+   "id": "exhaustive_tex",
+   "ok": true,
+   "expected": "exhaustive | 300/300 | 9.18 | 1.73\\times10^{-3} | 0.740 | 299/300 | agent, polarity, quantity, time\\_dir, modality, attribution",
+   "source": "App. Z.1 / Sec. 8.4"
+  },
+  {
+   "id": "disclosure_monotone",
+   "ok": true,
+   "expected": "0 violations, full 12.48 bits",
+   "source": "selective_disclosure_frontier"
+  },
+  {
+   "id": "disclosure_best_4_fields_7.61",
+   "ok": true,
+   "expected": "4-field best 7.61 bits",
+   "source": "selective_disclosure_frontier"
+  },
+  {
+   "id": "wiki_cluster_reproduces",
+   "ok": true,
+   "expected": "40 / 0 reproduced",
+   "source": "wiki_cluster_ci"
+  },
+  {
+   "id": "wiki_core6_cluster_ci",
+   "ok": true,
+   "expected": "[1.36e-4, 1.08e-3]",
+   "source": "wiki_cluster_ci.core6"
+  },
+  {
+   "id": "wiki_cluster_tex",
+   "ok": true,
+   "expected": "1.36\\times10^{-4} | 1.08\\times10^{-3}",
+   "source": "App. W"
+  },
+  {
+   "id": "human_449_of_450_kappa_0.908",
+   "ok": true,
+   "expected": "449/450, kappa 0.908",
+   "source": "human_validation_tph.scoring-20261229-corrected"
+  },
+  {
+   "id": "human_tex",
+   "ok": true,
+   "expected": "449/450 | $\\kappa{=}0.908$ | 50/50",
+   "source": "abstract / Sec. 8.5"
+  },
+  {
+   "id": "kgw_clean_tex",
+   "ok": true,
+   "expected": "0.060",
+   "source": "abstract / Sec. 8.7"
+  }
+ ],
+ "passed": 64,
+ "total": 64
+}

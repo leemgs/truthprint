@@ -36,7 +36,7 @@ INCLUDE = [
     "DATA_CARD.md", "CACHE_SCHEMA_AUDIT.md",
     "paper/acl_main.tex", "paper/references.bib", "paper/acl.sty", "paper/acl_natbib.bst",
     "paper/appendix_moved/*",
-    "paper/tools/ink_audit.py", "paper/tools/check_refs.py",
+    "paper/tools/ink_audit.py", "paper/tools/check_refs.py", "paper/tools/verify_claims.py",
     "handoff/*.ipynb", "handoff/schemas/*", "handoff/samples/*", "handoff/validate_handoff.py",
 ]
 EXCLUDE = [
@@ -66,6 +66,8 @@ SCRUB = [
     (re.compile(r"before sending it to Claude"), "before running the evaluation"),
     (re.compile(r"\(provided by Claude; "), "(provided with the artifact; "),
     (re.compile(r"hand this folder to Claude"), "run the evaluation scripts on this folder"),
+    # the commercial assistant's product name is not needed in the anonymous artifact
+    (re.compile(r"\bClaude\b"), "a commercial LLM"),
 ]
 HANGUL = re.compile("[\uac00-\ud7a3]")
 # Annotator instructions in the blind packet are written in the annotators'

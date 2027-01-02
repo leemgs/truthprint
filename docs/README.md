@@ -1,6 +1,6 @@
 # truthprint docs
 
-> **What this folder is:** the project's English explainer homepage (`index.html`, GitHub Pages ready) plus the dated author-side records of the ACL 2027 review loop — a review-fix checklist, a reference audit, and six review → fix → rebuild iterations with their pre-stated protocols. Read it to see what was checked, what changed, and what is still open.
+> **What this folder is:** the project's English explainer homepage (`index.html`, GitHub Pages ready) plus the dated author-side records of the ACL 2027 review loop — a review-fix checklist, a reference audit, and seven review → fix → rebuild iterations with their pre-stated protocols. Read it to see what was checked, what changed, and what is still open.
 
 <p align="center">
   <img src="truthprint-logo.svg" alt="Truthprint logo" width="420">
@@ -10,13 +10,13 @@
 
 | Item | Value | Source |
 |---|---|---|
-| Markdown records | **13** (1 review-fix · 1 reference audit · 6 iteration reports · 5 protocols) (산출) | file list below |
+| Markdown records | **15** (1 review-fix · 1 reference audit · 7 iteration reports · 6 protocols) (산출) | file list below |
 | Explainer homepage | 1 page (`index.html`) with 10 sections + logo (SVG) + overview figure (WebP) | `index.html` |
-| Period covered | **2026-12-31 → 2027-01-01** | file names |
-| Latest re-review | Soundness 3.0 · Excitement 2.5 · Overall 2.5 (Findings borderline) · Reproducibility 4.0 | [`loop_20270101_iter6.md`](loop_20270101_iter6.md) |
-| Latest tests | ✅ 359 passed · 3 skipped · 4 subtests passed | [`loop_20270101_iter6.md`](loop_20270101_iter6.md) |
-| Latest `paper/main.pdf` | 96 pages · 63.8 pt slack on p.8 | [`loop_20270101_iter6.md`](loop_20270101_iter6.md) |
-| References | ✅ 49/49 verified real, 0 hallucinated, 0 retracted | [`reference_audit_2026-12-31.md`](reference_audit_2026-12-31.md) |
+| Period covered | **2026-12-31 → 2027-01-02** | file names |
+| Latest re-review | Soundness 3.5 · Excitement 2.5 · Overall 3.0–3.5 (Findings; 3.5 borderline) · Reproducibility 4.0 | [`loop_20270102_iter7.md`](loop_20270102_iter7.md) |
+| Latest tests | ✅ 368 passed · 3 skipped · 4 subtests passed | [`loop_20270102_iter7.md`](loop_20270102_iter7.md) |
+| Latest `paper/main.pdf` | 97 pages · 56.4 pt (≈4.2 lines) slack on p.8 | [`loop_20270102_iter7.md`](loop_20270102_iter7.md) |
+| References | ✅ 59/59 verified real (2027-01-02 live check), 0 hallucinated, 0 retracted | [`loop_20270102_iter7.md`](loop_20270102_iter7.md) |
 
 > [!NOTE]
 > The iteration and protocol files are author-side working records; they are not part of the submission PDF. The `index.html` page, logo and overview image are the public explainer and are not edited by these records.
@@ -39,6 +39,7 @@ flowchart TD
         I3 --> P4["iter4 protocol"] --> I4["iter4 - fold sensitivity"]
         I4 --> P5["iter5 protocol"] --> I5["iter5 - cross-draw transfer<br/>+ clarity"]
         I5 --> P6["iter6 protocol"] --> I6["iter6 - distinct-value rule"]
+        I6 --> P7["iter7 protocol"] --> I7["iter7 - exhaustive search, null bound, cluster CI, claim audit"]
     end
     RF --> I1
     RA -.->|"49-entry check_refs baseline"| I1
@@ -63,6 +64,7 @@ timeline
     title Review and fix rounds
     2026-12-31 : Review round 4 fix checklist : Reference audit, 49 references
     2027-01-01 : iter1 neural sample + keyed baseline : iter2 full neural arm : iter3 soft matching frontier : iter4 fold-assignment sensitivity : iter5 cross-draw transfer + clarity : iter6 distinct-value document rule
+    2027-01-02 : iter7 exhaustive field-subset search : distinct-contract bound : Wikipedia cluster bootstrap : claim audit
 ```
 
 **Test suite and PDF size per round** (values stated in each record):
@@ -76,13 +78,14 @@ timeline
 | iter4 | 350 | 96 | [`loop_20270101_iter4.md`](loop_20270101_iter4.md) |
 | iter5 | 355 | 96 | [`loop_20270101_iter5.md`](loop_20270101_iter5.md) |
 | iter6 | 359 | 96 | [`loop_20270101_iter6.md`](loop_20270101_iter6.md) |
+| iter7 (2027-01-02) | 368 | 97 | [`loop_20270102_iter7.md`](loop_20270102_iter7.md) |
 
 ```mermaid
 xychart-beta
     title "pytest passed per round"
-    x-axis [ "fix 12-31", "iter1", "iter2", "iter3", "iter4", "iter5", "iter6" ]
-    y-axis "Tests passed" 330 --> 365
-    bar [343, 345, 345, 346, 350, 355, 359]
+    x-axis [ "fix 12-31", "iter1", "iter2", "iter3", "iter4", "iter5", "iter6", "iter7" ]
+    y-axis "Tests passed" 330 --> 375
+    bar [343, 345, 345, 346, 350, 355, 359, 368]
 ```
 
 ## Document catalog
@@ -101,12 +104,14 @@ xychart-beta
 | [`loop_20270101_iter5_protocol.md`](loop_20270101_iter5_protocol.md) | $0 round plan: symmetric cross-draw diagnostic + line-neutral clarity edits | 2027-01-01 | you audit iter5's design |
 | [`loop_20270101_iter5.md`](loop_20270101_iter5.md) | Reverse cross-draw cell 280/300; abstract/nonce/Conclusion wording | 2027-01-01 | you ask "what transfers across draws?" |
 | [`loop_20270101_iter6_protocol.md`](loop_20270101_iter6_protocol.md) | Post-hoc definitions for the distinct-value document rule | 2027-01-01 | you audit iter6's design |
-| [`loop_20270101_iter6.md`](loop_20270101_iter6.md) | Repetition explains the Wikipedia wide-contract null failure (40 → 0) | 2027-01-01 | you need the latest state |
+| [`loop_20270101_iter6.md`](loop_20270101_iter6.md) | Repetition explains the Wikipedia wide-contract null failure (40 → 0) | 2027-01-01 | you need the previous state |
+| [`loop_20270102_iter7_protocol.md`](loop_20270102_iter7_protocol.md) | Pre-stated plan for the exhaustive search, null bound, cluster bootstrap, disclosure frontier, claim audit | 2027-01-02 | you audit iter7's design |
+| [`loop_20270102_iter7.md`](loop_20270102_iter7.md) | Exhaustive 511-subset search (300/300; 299/300 with predicate), Proposition 7, Wikipedia cluster CI, 64/64 claim audit | 2027-01-02 | you need the latest state |
 
 ## Where to start
 
 1. **New to the project** → open [`index.html`](index.html) (or the overview figure below), then the root `README.md`.
-2. **Checking review status** → [`review_fix_2026-12-31.md`](review_fix_2026-12-31.md), then the *Re-review* section of the latest iteration [`loop_20270101_iter6.md`](loop_20270101_iter6.md).
+2. **Checking review status** → [`review_fix_2026-12-31.md`](review_fix_2026-12-31.md), then the *Re-review* section of the latest iteration [`loop_20270102_iter7.md`](loop_20270102_iter7.md).
 3. **Checking citations** → [`reference_audit_2026-12-31.md`](reference_audit_2026-12-31.md) §1 summary and §5 open decisions.
 4. **Following the evidence** → read iterations 1 → 6 in order; for iterations 3–6 read the `_protocol` file first, since it was written before the run.
 5. **Looking for what is still open** → the *Remaining gaps* / *Re-review* sections: each names the external resources (human annotators, human-authored parallel corpus, hosted frontier extractor, official SemStamp) still needed.

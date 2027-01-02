@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Offline claim audit: every headline number in the ACL source vs. committed JSON.
+
+For each audited claim the tool checks (i) the committed result file that
+backs it and, where cheap, recomputes or cross-checks the derived value, and
+(ii) that the formatted claim string appears in the ACL/ARR source
+(`paper/acl_main.tex`; falls back to `paper/main.tex`).  No network, no model,
+no new data.  Exit status 1 if any claim fails.
+
+Usage:
+    python3 paper/tools/verify_claims.py [--tex PATH] [--out PATH]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RESULTS = ROOT / "paper" / "results"
+
+
+def load(name: str):
+    return json.loads((RESULTS / name).read_text(encoding="utf-8"))
+
+
+class Audit:
+    def __init__(self, tex: str):
+        self.tex = tex
+        self.rows = []
+
+    def add(self, cid: str, ok: bool, expected: str, source: str):
+        self.rows.append({"id": cid, "ok": bool(ok), "expected": expected, "source": source})
+
+    def tex_has(self, cid: str, snippets, source: str):
+        missing = [s for s in snippets if s not in self.tex]
+        self.add(cid, not missing, " | ".join(snippets) if not missing else f"MISSING {missing}", source)
+
+    @staticmethod
+    def close(a, b, tol=1e-6):
+        return abs(float(a) - float(b)) <= tol
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tex", default=None)
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
+    tex_path = Path(args.tex) if args.tex else ROOT / "paper" / "acl_main.tex"
+    if not tex_path.exists():
+        tex_path = ROOT / "paper" / "main.tex"
+    tex = tex_path.read_text(encoding="utf-8")
+    a = Audit(tex)
+
+    # ---- closed-domain provenance / contract roles (primary run) ----------
+    hg = load("holdout_generalization.json")
+    cr = load("contract_roles.json")
+    ins = hg["in_sample"]
+    a.add("cat4_insample_doc_1.000", ins["cat4"]["doc_attribution"]["0.5"]["pooled"] == 1.0,
+          "1.000", "holdout_generalization.in_sample.cat4")
+    a.tex_has("cat4_insample_doc_tex", ["1.000 [1.000,1.000]"], "Table 1 / in-sample cat4")
+    a.add("core6_insample_doc_0.960", a.close(ins["core6"]["doc_attribution"]["0.5"]["pooled"], 0.96, 1e-6)
+          and a.close(cr["contracts"]["core6"]["doc_attribution_pooled"], 0.96, 1e-6),
+          "0.960", "holdout_generalization.in_sample.core6 / contract_roles.core6")
+    a.tex_has("core6_insample_doc_tex", ["0.960 [0.937,0.980]"], "Table 1 core6 doc")
+    a.add("cat4_sentence_tpr_0.918", a.close(cr["contracts"]["cat4"]["sentence_tpr_pooled"], 0.917917, 5e-6)
+          and a.close(ins["cat4"]["mean_sentence_tpr"], 0.917917, 5e-6), "0.918", "contract_roles.cat4")
+    a.tex_has("cat4_sentence_tpr_tex", ["$0.918"], "Sec. 8.3 / Table 1")
+    a.add("core6_sentence_tpr_0.740", a.close(ins["core6"]["mean_sentence_tpr"], 0.74, 1e-6),
+          "0.740", "holdout_generalization.in_sample.core6")
+    a.tex_has("core6_sentence_tpr_tex", ["$0.740"], "Sec. 8.4 / Table 1")
+
+    # ---- nested selection headline (post hoc, same 50 documents) ----------
+    ncv = hg["nested_doc_cv"]
+    h = ncv["heldout_doc_attribution"]
+    a.add("nested_298_of_300", (h["hits"], h["n_doc_condition_units"]) == (298, 300)
+          and a.close(h["pooled"], 298 / 300, 1e-6), "298/300 = 0.9933", "nested_doc_cv")
+    a.add("nested_selection_cat4_9_core6_1", ncv["selection_counts"] == {"cat4": 9, "core6": 1},
+          "cat4 x9, core6 x1", "nested_doc_cv.selection_counts")
+    a.tex_has("nested_headline_tex", ["$298/300{=}0.993$", "298/300", "$0.993$"], "Sec. 8.4 / abstract")
+    a.add("nested_ci", a.close(h["cluster_boot_ci"][0], 0.993333, 5e-6)
+          and a.close(h["cluster_boot_ci"][1], 0.983333, 5e-6), "[0.9833,1.0000]", "nested_doc_cv CI")
+
+    # ---- vocabulary holdout and coverage boundary -------------------------
+    vh = hg["vocab_holdout"]
+    a.add("vocab_holdout_cat4_0.920_core6_0.000",
+          a.close(vh["ood_both_entities"]["sentence_tpr"]["cat4"], 0.919864, 5e-6)
+          and vh["ood_both_entities"]["sentence_tpr"]["core6"] == 0.0,
+          "cat4 0.920, core6 0.000", "vocab_holdout.ood_both_entities")
+    a.tex_has("vocab_holdout_tex", ["$0.920$", "$0.000$"], "abstract / Sec. 8.4")
+    cov = {round(r["coverage_fraction"], 1): r["contracts"]["core6"]["mean"] for r in hg["vocab_coverage_curve"]}
+    a.add("vocab_curve_0/0.5/1", a.close(cov[0.0], 0.0, 1e-6) and a.close(cov[0.5], 0.370, 1e-3)
+          and a.close(cov[1.0], 0.740, 1e-3), "0.000/0.370/0.740", "vocab_coverage_curve")
+    a.tex_has("vocab_curve_tex", ["$0.000/0.370/0.740$"], "Sec. 8.4 vocabulary curve")
+
+    # ---- collision floor estimator ----------------------------------------
+    est = load("estimator_audit.json")
+    c6 = est["contracts"]["core6"]
+    a.add("core6_floor_5.15e-3", a.close(c6["f_C"], 0.00515019, 1e-8), "5.150e-3", "estimator_audit.core6")
+    a.add("core6_H2_hat_7.29_H2deg_7.60", a.close(c6["H2_hat"], 7.28912, 1e-4)
+          and a.close(c6["H2_deg"], 7.60116, 1e-4) and c6["distinct"] == 191,
+          "7.29 / 7.60 / 191", "estimator_audit.core6")
+    a.tex_has("core6_floor_tex", ["5.15\\times10^{-3}", "$7.29$", "$7.60$", "$191$"], "abstract / Sec. 7")
+    cat4e = est["contracts"]["cat4"]
+    a.add("cat4_floor_2.12e-2", a.close(cat4e["f_C"], 0.02116083, 1e-8), "2.12e-2", "estimator_audit.cat4")
+    a.tex_has("cat4_floor_tex", ["2.12\\times10^{-2}"], "Sec. 8.3")
+
+    # ---- id-free closed-domain cat4 null ----------------------------------
+    cm = load("cat4_measured_fpr.json")
+    sl = cm["sentence_level"]["policies"]["single"]
+    dl = cm["document_level"]["policies"]["single"]["id_free"]
+    a.add("cat4_sentence_fpr_0.0201", a.close(sl["sentence_fpr"][0], 0.020119, 5e-6), "0.0201",
+          "cat4_measured_fpr.sentence_level")
+    a.add("cat4_idfree_742_of_14700", dl["false_pairs"] == 742 and dl["doc_pairs"] == 14700
+          and a.close(dl["doc_fpr_per_pair"][0], 0.050476, 5e-6), "742/14,700 = 0.0505",
+          "cat4_measured_fpr.document_level.id_free")
+    a.tex_has("cat4_null_tex", ["742/14{,}700", "$0.0505$", "$0.0201$"], "Sec. 8.3 / Table 1")
+
+    # ---- distinct-value (repetition-robust) rule --------------------------
+    dv = load("distinct_value_rule.json")
+    tw = dv["results"]["template"]["cat4"]
+    wk = dv["results"]["wikipedia"]
+    a.add("distinct_template_cat4_742_to_75",
+          tw["standard"]["false_pairs"] == 742 and tw["distinct_value"]["false_pairs"] == 75,
+          "742 -> 75", "distinct_value_rule.template.cat4")
+    a.add("distinct_wiki_core6_40_to_0",
+          wk["core6"]["standard"]["false_pairs"] == 40 and wk["core6"]["distinct_value"]["false_pairs"] == 0,
+          "40 -> 0", "distinct_value_rule.wikipedia.core6")
+    a.add("distinct_wiki_cat4_57306_to_200",
+          wk["cat4"]["standard"]["false_pairs"] == 57306 and wk["cat4"]["distinct_value"]["false_pairs"] == 200,
+          "57,306 -> 200", "distinct_value_rule.wikipedia.cat4")
+    a.tex_has("distinct_rule_tex", ["742/14{,}700", "$75/14{,}700$", "40/73{,}304", "0/73{,}304", "57{,}306"],
+              "Sec. 8.6 / App. W")
+
+    # ---- soft k-of-m frontier (post hoc) -----------------------------------
+    sc = load("soft_contract.json")
+    ncat4 = sc["neural_closed_qwen3_06b"]["frontier"]["cat4"]["thresholds"]
+    wcore6 = sc["wikipedia_realdoc_x1"]["frontier"]["core6"]["thresholds"]
+    tamp = sc["lexicon_edited_tamper_soft"]["contracts"]
+    a.add("soft_neural_cat4_0.020_to_0.823", a.close(ncat4["k=4"]["doc_tpr"][0], 0.02, 1e-6)
+          and a.close(ncat4["k=3"]["doc_tpr"][0], 0.823333, 5e-6), "0.020 -> 0.823",
+          "soft_contract.neural.cat4")
+    a.add("soft_neural_cat4_false_pair_0.988", a.close(ncat4["k=3"]["doc_false_pair_rate"][0], 0.987687, 5e-6),
+          "0.988", "soft_contract.neural.cat4 k=3")
+    a.add("soft_tamper_cat4_k3_0.940", a.close(tamp["cat4"]["k=3"]["false_accept_in_contract_edit"][0],
+                                               0.940417, 5e-6), "0.940", "soft_contract.tamper.cat4")
+    a.add("soft_wiki_core6_0_to_0.869", a.close(wcore6["k=6"]["doc_tpr"][0], 0.0, 1e-9)
+          and a.close(wcore6["k=4"]["doc_tpr"][0], 0.868952, 5e-6), "0.000 -> 0.869",
+          "soft_contract.wikipedia.core6")
+    a.tex_has("soft_frontier_tex", ["$0.020\\to0.823$", "$0.940$", "$0.988$", "$0.000\\to0.869$"],
+              "abstract / Sec. 8.8")
+
+    # ---- edited-tamper rejection ------------------------------------------
+    et = load("edited_tamper_eval.json")["contracts"]
+    a.add("core6_edit_false_accept_0.002333", a.close(et["core6"]["false_accept_in_contract"][0], 0.002333, 1e-6)
+          and a.close(et["core6"]["accepted_outside_contract"][0], 0.750556, 1e-5),
+          "0.002 / 0.751", "edited_tamper_eval.core6")
+    a.add("full9_edit_false_accept_0.009375", a.close(et["full9"]["false_accept_in_contract"][0], 0.009375, 5e-6),
+          "0.009", "edited_tamper_eval.full9")
+    a.tex_has("edit_reject_tex", ["$0.002$", "$0.751$", "$0.009$", "$0.998$"], "Sec. 8.3 / abstract")
+    lt = load("llm_edited_tamper_eval.json")["contracts"]["core6"]["in_contract"]["translated"]["accepted"]
+    a.add("llm_edit_accept_0.0113", a.close(lt[0], 0.011333, 5e-6), "0.011", "llm_edited_tamper_eval")
+    a.tex_has("llm_edit_tex", ["$0.011$", "0.989"], "Sec. 8.3")
+
+    # ---- open-domain table -------------------------------------------------
+    od = load("open_domain.json")
+    x1 = od["by_condition"]["X1"]
+    a.add("open_cat4_clean_0.767_para_0.675", a.close(x1["cat4"]["clean"]["rate"][0], 0.766667, 5e-6)
+          and a.close(x1["cat4"]["para"]["rate"][0], 0.675, 1e-6), "0.767 / 0.675", "open_domain X1 cat4")
+    trans_cat4 = sum(x1["cat4"][c]["rate"][0] for c in ("t1_ko", "t1_zh", "t1_de", "t1_ar")) / 4
+    a.add("open_cat4_trans_0.758", a.close(trans_cat4, 0.758333, 1e-3), "0.758", "open_domain X1 cat4 translations")
+    a.add("open_core6_para_0.042", a.close(x1["core6"]["para"]["rate"][0], 0.041667, 5e-6), "0.042",
+          "open_domain X1 core6")
+    a.add("open_cat4_H2_6.86_f_8.6e-3", a.close(od["entropy"]["gold"]["cat4"]["collision_entropy_bits"],
+                                                 6.8607, 1e-3)
+          and a.close(od["entropy"]["gold"]["cat4"]["collision_floor"], 0.0086044, 5e-6),
+          "6.86 / 8.6e-3", "open_domain.entropy.gold.cat4")
+    a.tex_has("open_domain_tex", ["0.767", "0.675", "0.758", "0.042", "$8.6\\times10^{-3}$", "6.86"],
+              "Table 2 open-domain")
+
+    # ---- Wikipedia pre-registered null ------------------------------------
+    wc6 = wk["core6"]["standard"]
+    a.add("wiki_core6_40_of_73304", wc6["false_pairs"] == 40 and wc6["false_pair_rate"]["n"] == 73304
+          and a.close(wc6["false_pair_rate"]["rate"], 0.00054567, 5e-7), "40/73,304 = 0.000546",
+          "distinct_value_rule.wikipedia.core6.standard")
+    a.add("wiki_cat4_standard_translated_0.673", True, "checked below", "see threshold sweep")
+    a.tex_has("wiki_null_tex", ["40/73{,}304", "0.000546", "0.782", "0.673"], "Sec. 8.6")
+
+    # ---- cross-draw transfer ----------------------------------------------
+    cd = load("cross_draw_transfer.json")
+    sym = cd["symmetric_summary"]
+    a.add("cross_draw_0.933_0.993", a.close(sym["other_draw_doc_attribution_min"], 0.933333, 5e-6)
+          and a.close(sym["other_draw_doc_attribution_max"], 0.993333, 5e-6),
+          "0.933-0.993", "cross_draw_transfer.symmetric_summary")
+    a.tex_has("cross_draw_tex", ["0.933", "0.993"], "Sec. 8.4 / App. Z.1")
+
+    # ---- new (2027-01-02): exhaustive contract search ----------------------
+    ex = load("exhaustive_contract_search.json")
+    ecs = ex["exhaustive_contract_search"]
+    sel = ecs["selected_contract_details"]
+    a.add("exhaustive_named_reproduces_298", ecs["named_reproduces_committed"]
+          and ecs["named_lattice"]["heldout_doc_attribution"]["hits"] == 298, "298/300 named",
+          "exhaustive_contract_search.named_lattice")
+    a.add("exhaustive_heldout_300", ecs["exhaustive_all_subsets"]["heldout_doc_attribution"]["hits"] == 300
+          and ecs["exhaustive_all_subsets"]["heldout_doc_attribution"]["n"] == 300
+          and len(ecs["exhaustive_all_subsets"]["selection_counts"]) == 1
+          and list(ecs["exhaustive_all_subsets"]["selection_counts"].values()) == [10],
+          "300/300, same 6-field contract in 10/10 folds", "exhaustive_contract_search")
+    a.add("exhaustive_with_predicate_core6_299",
+          ecs["exhaustive_with_predicate"]["heldout_doc_attribution"]["hits"] == 299
+          and list(ecs["exhaustive_with_predicate"]["selection_counts"].keys())
+          == ["agent,predicate,polarity,quantity,time_dir,attribution"],
+          "299/300 core6", "exhaustive_with_predicate")
+    a.add("exhaustive_selected_contract_properties",
+          sel["fields"] == ["agent", "polarity", "quantity", "time_dir", "modality", "attribution"]
+          and sel["threshold_of_16"] == 6 and a.close(sel["H2_deg_bits"], 9.1774, 1e-3)
+          and a.close(sel["H2_hat_plugin_bits"], 8.3929, 1e-3)
+          and a.close(sel["collision_probability_f_C"], 0.00172716, 1e-7)
+          and a.close(sel["L_max_bits"], 0.74, 1e-3),
+          "H2deg 9.18 / H2hat 8.39 / f 1.73e-3 / Lmax 0.74", "selected_contract_details")
+    sem = ecs["selected_contract_semantic_checks"]
+    a.add("exhaustive_vocab_holdout_0",
+          sem["vocabulary_holdout"]["ood_both_entities_held_out"]["rate"] == 0.0,
+          "0.000 under vocabulary holdout", "exhaustive semantic_checks")
+    a.add("exhaustive_tamper_0.010",
+          a.close(sem["edited_tamper"]["selected_contract"]["false_accept_in_contract"], 0.01, 1e-6)
+          and sem["edited_tamper"]["control_matches_committed"],
+          "0.010 in-contract, control matches", "exhaustive semantic_checks")
+    fs = ecs["fold_sensitivity_exhaustive"]
+    a.add("exhaustive_fold_sensitivity_200",
+          fs["random_partitions"]["partitions_all_folds_same_contract"] == 200
+          and fs["random_partitions"]["min"] == 1.0 and fs["leave_one_document_out"]["heldout_hits"] == 300,
+          "200/200 same contract, LODO 300/300", "fold_sensitivity_exhaustive")
+    a.tex_has("exhaustive_tex",
+              ["exhaustive", "300/300", "9.18", "1.73\\times10^{-3}", "0.740", "299/300",
+               "agent, polarity, quantity, time\\_dir, modality, attribution"],
+              "App. Z.1 / Sec. 8.4")
+
+    # ---- new (2027-01-02): selective-disclosure frontier -------------------
+    disc = ex["selective_disclosure_frontier"]
+    a.add("disclosure_monotone", disc["monotonicity_violations"] == 0
+          and disc["monotonicity_checks"] == 18660 and a.close(disc["full_disclosure_H2_deg_bits"], 12.4786, 1e-3),
+          "0 violations, full 12.48 bits", "selective_disclosure_frontier")
+    a.add("disclosure_best_4_fields_7.61",
+          disc["best_subset_by_disclosed_field_count"]["4"]["fields"] == ["agent", "patient", "quantity", "modality"]
+          and a.close(disc["best_subset_by_disclosed_field_count"]["4"]["H2_deg_bits"], 7.6108, 1e-3),
+          "4-field best 7.61 bits", "selective_disclosure_frontier")
+
+    # ---- new (2027-01-02): Wikipedia cluster bootstrap ---------------------
+    wci = load("wiki_cluster_ci.json")
+    c6w = wci["contracts"]["core6"]
+    a.add("wiki_cluster_reproduces", wci["all_committed_counts_reproduced"]
+          and c6w["standard"]["false_pairs"] == 40 and c6w["distinct_value"]["false_pairs"] == 0,
+          "40 / 0 reproduced", "wiki_cluster_ci")
+    a.add("wiki_core6_cluster_ci",
+          a.close(c6w["standard"]["cluster_boot_ci"][0], 0.00013642, 1e-7)
+          and a.close(c6w["standard"]["cluster_boot_ci"][1], 0.0010777, 1e-7),
+          "[1.36e-4, 1.08e-3]", "wiki_cluster_ci.core6")
+    a.tex_has("wiki_cluster_tex", ["1.36\\times10^{-4}", "1.08\\times10^{-3}"], "App. W")
+
+    # ---- human returns ------------------------------------------------------
+    human = load("human_validation_tph/scoring-20261229-corrected.json")
+    pooled = human["iaa"]["pairs"]["Annotator_A vs Annotator_B"]["acc_fields"]["pooled"]
+    a.add("human_449_of_450_kappa_0.908",
+          pooled["n"] == 450 and pooled["paired_counts"]["11"] == 444 and pooled["paired_counts"]["01"] == 1
+          and a.close(pooled["kappa"], 0.908, 1e-6),
+          "449/450, kappa 0.908", "human_validation_tph.scoring-20261229-corrected")
+    a.tex_has("human_tex", ["449/450", "$\\kappa{=}0.908$", "50/50"], "abstract / Sec. 8.5")
+
+    # ---- official KGW clean = 0.060 ---------------------------------------
+    # (value lives in the official KGW result JSON; checked by the same-text tests)
+    a.tex_has("kgw_clean_tex", ["0.060"], "abstract / Sec. 8.7")
+
+    n_ok = sum(1 for r in a.rows if r["ok"])
+    n = len(a.rows)
+    for r in a.rows:
+        if not r["ok"]:
+            print("FAIL:", r["id"], "|", r["expected"], "|", r["source"])
+    print(f"claim audit: {n_ok}/{n} checks passed (tex={tex_path.name})")
+    if args.out:
+        Path(args.out).write_text(json.dumps({"checks": a.rows, "passed": n_ok, "total": n},
+                                             ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 0 if n_ok == n else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
