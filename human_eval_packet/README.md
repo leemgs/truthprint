@@ -13,7 +13,7 @@ TPH-001–050 packet after submission; those returns are preserved verbatim unde
 `paper/results/human_validation_tph/` (preservation 50/50; field-cell
 inter-annotator agreement 449/450, κ = 0.908; App. Y / Sec. 8.5 of the paper).
 The A1 labels in `paper/results/open_domain/human_verification_50_annotations.csv`
-were produced by one LLM assistant (Claude), are an LLM evaluation and **never**
+were produced by one LLM assistant (a commercial LLM), are an LLM evaluation and **never**
 human annotation, and are never substituted for human validation.
 
 ## Files

@@ -164,9 +164,14 @@ def test_paper_body_and_appendix_carry_r30_results():
     assert "bidirectional NLI preserves $276/300$ translations while core6 recovers $10/400$" in tex
     assert "passes $6/400$ altering edits" in tex
     assert "$t{=}9$ zeroes the $40$ core6 wrong pairs only at core6 document TPR $0.000$" in tex
-    # appendix subsection (App. Z.14, moved to the supplementary archive) in main.tex and S6 copy
-    for fname in ("main.tex", "appendix_moved/S6_lexical_audit.tex"):
-        src = (PAPER / fname).read_text(encoding="utf-8")
+    # appendix subsection (App. Z.14, moved to the supplementary archive) in the main source
+    # (main.tex when present, else the generated anonymous acl_main.tex) and the S6 copy
+    main_src = PAPER / "main.tex"
+    if not main_src.exists():
+        main_src = PAPER / "acl_main.tex"
+    for src_path in (main_src, PAPER / "appendix_moved" / "S6_lexical_audit.tex"):
+        fname = src_path.name
+        src = src_path.read_text(encoding="utf-8")
         assert "\\subsection{Independent semantic-preservation checks, natural-text error taxonomy, and round-trip tests}\\label{app:r30}" in src, fname
         for lab in ("tab:r30tax", "tab:r30nli", "tab:r30trans", "tab:r30sweep", "tab:r30round"):
             assert "\\label{%s}" % lab in src, (fname, lab)

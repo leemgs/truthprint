@@ -272,6 +272,105 @@ def main() -> int:
     # (value lives in the official KGW result JSON; checked by the same-text tests)
     a.tex_has("kgw_clean_tex", ["0.060"], "abstract / Sec. 8.7")
 
+    # ---- selection-freedom diagnostics (new) ------------------------------
+    sf = load("selection_freedom.json")
+    cen = sf["lattice_census"]
+    a.add("selection_admissible_401_of_2555",
+          cen["nominal_lattice"]["nominal_contract_threshold_pairs"] == 2555
+          and cen["admissible_pairs_total"] == 401
+          and a.close(cen["pooled_admissible_candidates"]["effective_rank_participation_ratio"], 5.5431, 1e-3),
+          "401/2,555; effective rank 5.54", "selection_freedom.lattice_census")
+    na = sf["permutation_null"]["null_A_wrong_document_correspondence"]
+    nb = sf["permutation_null"]["null_B_sentence_reshuffle_within_condition"]
+    a.add("selection_permutation_null",
+          na["strict_rule_heldout"]["max"] == 0.0
+          and na["hindsight_oracle_doc_null_admissible"]["max"] == 0.0
+          and a.close(nb["procedure_511_subsets"]["mean"], 0.996533, 5e-6)
+          and nb["procedure_511_subsets"]["max"] == 1.0,
+          "wrong-doc null 0/300; reshuffle mean 0.9965", "selection_freedom.permutation_null")
+    sh = sf["split_half"]
+    a.add("selection_split_half_0.996",
+          a.close(sh["heldout_doc_attribution"]["mean"], 0.995933, 5e-6)
+          and a.close(sh["heldout_doc_attribution"]["min"], 0.966667, 5e-6)
+          and sh["n_splits"] == 500
+          and sh["selection_counts"]["agent,polarity,quantity,time_dir,modality,attribution@6/16"] == 431,
+          "500 splits mean 0.9959 min 0.9667", "selection_freedom.split_half")
+    w4x = sf["w4_cross_draw"]
+    a.add("selection_w4_cross_draw",
+          w4x["sanity_reproduces_committed_w4"]["matches"] is True
+          and w4x["primary_selected_contract_applied_to_w4"]["pooled_hits"] == 298
+          and w4x["exhaustive_nested_on_w4"]["heldout_hits"] == 300
+          and w4x["w4_selected_contract_transferred_to_primary"]["pooled_hits"] == 283,
+          "W4 298/300, own 300/300, back 283/300", "selection_freedom.w4_cross_draw")
+    cc = sf["closed_class_search"]
+    a.add("closed_class_only_300",
+          cc["subsets_in_family"] == 63 and cc["heldout_hits"] == 300
+          and cc["selected_fields"] == ["polarity", "quantity", "time_dir", "attribution", "causation"]
+          and cc["threshold_of_16"] == 6
+          and cc["semantic_checks"]["vocabulary_holdout"]["ood_both_entities_held_out"]["rate"] > 0.77
+          and a.close(cc["semantic_checks"]["edited_tamper"]["selected_contract"]["false_accept_in_contract"],
+                      0.023667, 5e-6),
+          "63 subsets, 300/300, vocab 0.779, edit 0.0237", "selection_freedom.closed_class_search")
+    a.tex_has("selection_tex",
+              ["Selection diagnostics and a closed-class-only search",
+               "Selection-freedom and overfitting diagnostics (post-hoc)",
+               "$401$ pairs", "$5.54$", "$0.9959$ (SD $0.0102$, min $0.9667$)",
+               "$298/300{=}0.993$ (rt $49/50$, zh $49/50$", "$283/300{=}0.943$ (rt $40/50$, ko $45/50$)",
+               "$63$ subsets of the six closed-class fields", "$0.0237$ against $0.010$",
+               "$0.779$; lexicon folds A/B document attribution $1.000/1.000$"],
+              "Sec. 8.4 / App. Z.1")
+
+    # ---- failure-mechanism decomposition (new) ----------------------------
+    fd = load("failure_decomposition.json")
+    ver_ok = all(bool(v.get("matches", False))
+                 for sec in ("template", "wikipedia", "open_domain", "neural")
+                 for v in fd[sec]["verification"].values())
+    a.add("failure_decomposition_reproduces_committed", ver_ok,
+          "19/19 verification checks", "failure_decomposition.*.verification")
+    a.add("failure_decomp_wiki_anatomy",
+          fd["wikipedia"]["false_pair_anatomy_core6"]["n_query_units"] == 7
+          and a.close(fd["wikipedia"]["contracts"]["cat4"]["translated_pooled"]["doc_attribution"]["rate"],
+                      0.672872, 5e-6)
+          and fd["wikipedia"]["field_class_recovery"]["translated"]["open_lexical"] < 0.20
+          and fd["wikipedia"]["field_class_recovery"]["translated"]["closed_categorical"] > 0.85,
+          "7 units; open 0.191, closed 0.855", "failure_decomposition.wikipedia")
+    a.add("failure_decomp_neural_rescue",
+          a.close(fd["neural"]["field_rescue"]["cat4"]["attribution"]["sentence_tpr_gain"], 0.387917, 5e-6)
+          and a.close(fd["neural"]["field_rescue"]["cat4"]["attribution"]["doc_attribution_gain"], 0.676667, 5e-6)
+          and fd["neural"]["id_free_template_pairs"]["cat4@8/16"]["false_pairs"] == 2298,
+          "attribution rescue +0.388/+0.677; id-free 2298", "failure_decomposition.neural")
+    a.tex_has("failure_decomp_tex",
+              ["Field-class bottlenecks and field rescue (post-hoc)",
+               "Extraction versus collision bottleneck",
+               "Anatomy of the $40$ Wikipedia core6 false pairs",
+               "$0.191$", "$+0.388$ TPR and $+0.677$ document",
+               "seven query document$\\times$condition units", "RD042", "$5.25\\times$"],
+              "App. Z.15")
+
+    # ---- numerical verification of the propositions (new) ------------------
+    th = load("theory_checks.json")
+    fl = th["floor_bound_prop4_lemma3"]
+    bound_ok = all(bool(v["bound_holds_max_le_a_le_2max"]) and bool(v["crossover_condition_matches"])
+                   for c in fl["named_contracts"].values() for v in c["by_tau"].values())
+    a.add("theory_floor_bounds_all_cells", bound_ok, "30/30 cells hold", "theory_checks.floor")
+    p7 = th["distinct_contract_bound_prop7"]["by_repeat_s"]
+    a.add("theory_prop7_tightness",
+          abs(p7["2"]["sentence_rule_exact"] - 0.002244181) < 1e-8
+          and abs(p7["2"]["distinct_rule_exact"] - 2.049254e-10) < 1e-15
+          and abs(p7["2"]["bound_P_bin_m_qD_ge_t_avg_over_D"] - 1.805546e-9) < 1e-14
+          and p7["4"]["distinct_rule_exact"] == 0.0
+          and th["distinct_contract_bound_prop7"]["monotonicity_B_d_le_B_n_holds"] is True,
+          "s=2 exact 2.05e-10 vs bound 1.81e-9", "theory_checks.prop7")
+    bc = th["one_bit_budget_cor1_lemma1"]["finite_n_16_majority_crossing"]
+    a.add("theory_crossing_1.09",
+          a.close(bc["s_star"], 0.469408, 1e-5) and a.close(bc["L_star_bits"], 1.0911, 1e-3),
+          "s*=0.4694, L*=1.091", "theory_checks.cor1")
+    a.tex_has("theory_tex",
+              ["Numerical verification of Propositions 1--5, 7 and Lemmas 1--3",
+               "$2.05\\times10^{-10}$", "=1.81\\times10^{-9}$", "$8.8\\times$ conservative",
+               "$s^*=0.4694$", "$L^*=1.091$ bits", "$175/360=0.486$", "=0.0206$", "=0.0040$"],
+              "App. Z.15")
+
     n_ok = sum(1 for r in a.rows if r["ok"])
     n = len(a.rows)
     for r in a.rows:

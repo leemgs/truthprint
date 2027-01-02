@@ -137,10 +137,11 @@ long` in review mode reports only the expected margin errors from line numbers
 Clear**. The anonymized supplementary artifact is built with
 `python3 tools/make_anonymous_artifact.py` (never modifies the repository).
 
-**Latest verification:** `pytest -q` 368 passed, 3 skipped, 4 subtests passed; `truthprint
-selftest` PASS; `make_acl_source.py --check` OK; `paper/tools/verify_claims.py` 64/64;
-Tectonic 0.15.0 rebuild (2027-01-02 iter7: exhaustive field-subset search, distinct-contract
-bound, Wikipedia cluster bootstrap, claim audit): 97 pages, A4, Times, 0 Type 3, metadata empty, abstract 197
+**Latest verification:** `pytest -q` 385 passed, 3 skipped, 4 subtests passed (the same in the
+built anonymized artifact); `truthprint
+selftest` PASS; `make_acl_source.py --check` OK; `paper/tools/verify_claims.py` 78/78;
+Tectonic 0.15.0 rebuild (2027-01-02 iter8: selection-freedom diagnostics, closed-class-only
+search, out-of-draw W4, four-corpus failure decomposition, proposition verification): 100 pages, A4, Times, 0 Type 3, metadata empty, abstract 197
 words, Conclusion ends on page 8 with 56.4 pt to spare, Limitations starts
 on page 9, no `??`, all fonts embedded; `ink_audit.py` 0
 outside the text block; `aclpubcheck -p long`

@@ -660,16 +660,16 @@ is printed in the paper's Appendix Z / Table 71 (in this single PDF); the §8 Se
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2027-01-01 iter6 Tectonic 0.15.0
-build: 96 pages, 748,658 bytes, SHA-256
-`a8a45f21bfbc6ce9ef3c07677efc93b749e07fbe033e43a960b57c6e72eca3a9`, abstract 194 words, body ends on p.8 with
-the Conclusion (63.8 pt of slack in the Tectonic rebuild), *Limitations*
-starts at the top of p.9 and runs to p.10; line
+what was measured (`main.pdf` in the current 2027-01-02 iter8 Tectonic 0.15.0
+build: 100 pages, 774,347 bytes, SHA-256
+`2d0507307fc47751d84d6a2dbd5deb81251c04b772e32c0b078333c5d268367c`, abstract 197 words, body ends on p.8 with
+the Conclusion (56.4 pt of slack in the Tectonic rebuild), *Limitations*
+starts at the top of p.9 and ends before the bibliography on p.11; line
 numbers in the outer margins; all appendices A–Z are printed directly in this
-single PDF, with the Appendix Guide on pp.13–15 and continuous Tables 1–97
-through p.94; `appendix_moved/appendix_moved.pdf` is a 54-page standalone
-supplementary copy of Apps. G, N, Q, T, U, Z with the `Sec. 8.7`/`Sec. 8.8`
-references resolved). Tectonic/XeTeX line breaking differs slightly from the
+single PDF, with the Appendix Guide on pp.15–16 and continuous Tables 1–97
+through p.100; `appendix_moved/appendix_moved.pdf` is a 56-page standalone
+supplementary copy of Apps. G, N, Q, T, U, Z with the main-paper references
+resolved). Tectonic/XeTeX line breaking differs slightly from the
 earlier pdfTeX build, not the content. Rebuild and re-verify after any edit
 (`cd paper && make acl && make check && make audit` with pdflatex; or Tectonic
 0.15.0 on `acl_main.tex` and on `appendix_moved/appendix_moved.tex`).
