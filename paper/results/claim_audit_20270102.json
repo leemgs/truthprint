@@ -467,8 +467,74 @@
    "ok": true,
    "expected": "Numerical verification of Propositions 1--5, 7 and Lemmas 1--3 | $2.05\\times10^{-10}$ | =1.81\\times10^{-9}$ | $8.8\\times$ conservative | $s^*=0.4694$ | $L^*=1.091$ bits | $175/360=0.486$ | =0.0206$ | =0.0040$",
    "source": "App. Z.15"
+  },
+  {
+   "id": "r7_soft_identity_30_cells",
+   "ok": true,
+   "expected": "30 cells; max TPR diff 4.8e-7; max F diff 0.0029",
+   "source": "tolerance_theory.soft_frontier_identity"
+  },
+  {
+   "id": "r7_hamming_duality_inflation",
+   "ok": true,
+   "expected": "core6 10.70x, cat4 8.05x, full9 14.40x",
+   "source": "tolerance_theory.hamming_ball_duality"
+  },
+  {
+   "id": "r7_channel_tolerance_core6",
+   "ok": true,
+   "expected": "core6 0.740/0.0050 -> 0.971/0.0476 (9.49x)",
+   "source": "tolerance_theory.channel_tables"
+  },
+  {
+   "id": "r7_diversity_condition",
+   "ok": true,
+   "expected": "d=8 null 1.81e-9, zero d<8, d_min(1e-9)=9",
+   "source": "tolerance_theory.repetition_diversity"
+  },
+  {
+   "id": "r7_soft_frontier_no_usable_cell",
+   "ok": true,
+   "expected": "0/30 usable Hamming-ball cells",
+   "source": "tolerance_theory.exactness_corollary"
+  },
+  {
+   "id": "r7_attack_breakpoints",
+   "ok": true,
+   "expected": "core6 break k=6, cat4 k=9; closed5 immune to OOV",
+   "source": "adversarial_stress.text_attacks"
+  },
+  {
+   "id": "r7_splice_truncate_reorder_distinct",
+   "ok": true,
+   "expected": "cat4 splice both 0.447; k_min 5; reorder 0/1; oracle 139.3; stuffing 4/120",
+   "source": "adversarial_stress"
+  },
+  {
+   "id": "r7_lr_baseline_template",
+   "ok": true,
+   "expected": "core6 LR 1%: TPR 0.984, doc 1.000, 10/14700, edit 10.6%",
+   "source": "lr_baseline.template"
+  },
+  {
+   "id": "r7_lr_baseline_0.5pct_point",
+   "ok": true,
+   "expected": "core6 LR 0.5%: TPR 0.8415, 0/14700, edit 0.47%",
+   "source": "lr_baseline.template.lr_sweep"
+  },
+  {
+   "id": "r7_lr_baseline_wiki_open",
+   "ok": true,
+   "expected": "wiki exact 40/57306/14; no LR wiki point; open core6 LR 0.0",
+   "source": "lr_baseline.wikipedia / open_domain"
+  },
+  {
+   "id": "r7_tex",
+   "ok": true,
+   "expected": "Tolerance--specificity duality for Hamming-ball rules | No free tolerance | Repetition and the diversity condition | $10.70\\times$ | $8.05\\times$ | $14.40\\times$ | $1.81\\times10^{-9}$ at $d{=}8$ | $d_{\\min}=3,5,9,11$ | Adversarial break-point suite | $139.3$ draws | $57.3$ draws | $44.7\\%$ | $0.187$ | Counterfactual verifier on the same fields | $0.984$ | $0.8415$ | $0.47\\%$ | $10.6\\%$ | 73{,}304",
+   "source": "App. Z.16"
   }
  ],
- "passed": 78,
- "total": 78
+ "passed": 89,
+ "total": 89
 }

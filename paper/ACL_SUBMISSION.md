@@ -110,6 +110,49 @@ are never included.
   [`RESPONSIBLE_NLP_CHECKLIST.md`](RESPONSIBLE_NLP_CHECKLIST.md); transcribe
   into the portal at submission time.
 
+## 2027-01-02 iteration 9 / R7 (tolerance–specificity duality, diversity condition, adversarial stress suite, likelihood-ratio verifier; Tectonic 0.15.0 rebuild)
+
+- **Proposition 8 (tolerance–specificity duality)** and **Corollary 3 (no free
+  tolerance)** in new **App. Z.16**: a $d$-tolerant Hamming-ball rule has exact
+  null $F_d=\Pr[\mathrm{dist}_H(V,V')\le d]$ and channel utility
+  $T_d=\Pr[\#\text{failures}\le d]$, both fixed by the same $(c_f,r_f)$;
+  $F_0=f_{\mathcal C}\le F_d$ and $F_1\ge(1+k)f_{\mathcal C}$ under
+  $c_f\le1/2$ (measured $8.05\times$ cat4, $10.70\times$ core6, $14.40\times$
+  full9 on template gold). The identity reproduces the committed soft k-of-m
+  frontier on all 30 cells (TPR diff $4.8\times10^{-7}$; FPR diff ≤ 0.0029).
+- **Proposition 9 (repetition and the diversity condition):** distinct-value
+  null attains $B_d(q_D)$ (0 iff $d<t$; $1.81\times10^{-9}$ at $d{=}8$,
+  $1.28\times10^{-5}$ at $d{=}16$) and the sentence rule's null is at least
+  $B_d(q_D)$; minimal diversity $d_{\min}(\alpha)=3,5,9,11$ at
+  $10^{-3..-11}$; template gold core6 15.28 distinct/doc vs Wikipedia clean
+  cat4 4.425.
+- **Adversarial break-point suite** (`scripts/eval_adversarial_stress.py`):
+  negation flip breaks core6 at $k{=}6$, cat4 at $k{=}9$; open-class OOV leaves
+  cat4/closed5 unchanged; splice both-attributed 44.7% (cat4); relative
+  truncation id-free null 11.6% at $k{=}2$ (safe from $k{=}5$); reversal drops
+  position-addressed attribution to 0.000; distinct-rule oracle cost 139.3
+  draws and modal stuffing 4/120 vs 0.238% random.
+- **Likelihood-ratio counterfactual verifier on the same fields**
+  (`scripts/eval_lr_baseline.py`): template core6 at 1% FPR 0.984 TPR / doc
+  1.000 / 10/14,700 false pairs / 10.6% edit FA; at 0.5% FPR 0.8415 / 1.000 /
+  0 / 0.47% (exact 0.740/0.960/0/0.23%). No usable LR point on Wikipedia; LR
+  collapses on open-lexical contracts. Qualifies the soft-frontier claim:
+  "no usable point" is specific to Hamming-ball tolerance.
+- **Tests / gates:** `pytest -q` **404 passed, 3 skipped, 4 subtests** (+19);
+  `verify_claims.py` **89/89** (78 → 89); `make_acl_source.py --check` OK;
+  `check_refs.py` 59 entries, 0 mismatches; `check_submission.py` → 102 pages,
+  A4, Times, metadata empty, abstract 197 words, body ends by page 8, no `??`.
+- **Rebuilt PDFs (Tectonic 0.15.0, `SOURCE_DATE_EPOCH=1798803289`, `-r 8`;
+  two builds byte-identical).** `paper/main.pdf`: 102 pages, 793,752 bytes,
+  SHA-256 `2d7676e5d81fe4753c06d91491eecf56b0507944231e13e63da280d377e5f044`;
+  Conclusion ends p.8 right column y = 719.1 pt (bottom 775.5; **56.4 pt slack**);
+  Limitations p.9; App. Z.16 pp.81–83 (Prop. 8, Cor. 3, Prop. 9); Appendix Guide
+  pp.14–16 (Tables G1–G2 pp.15–16); Tables 1–97 through p.102; 0 Overfull /
+  undefined / `??` / anonymity leaks. `appendix_moved.pdf`: 59 pages, 442,296
+  bytes, SHA-256 `676cdec3a4f03825bbf33c2758b9bf4c31538db1d3f402050220084a84466ad1`
+  (S6 mirrored, proposition counter set to 7 before S6). No new numbered table;
+  Limitations untouched; body text unchanged.
+
 ## 2027-01-02 iteration 7 (offline exhaustive search, null bound, cluster CI, claim audit; Tectonic 0.15.0 rebuild)
 
 - **Exhaustive field-subset search (post hoc).** Widening the nested-selection
@@ -660,14 +703,15 @@ is printed in the paper's Appendix Z / Table 71 (in this single PDF); the §8 Se
 dictionary-scope unseen ceiling (0/800, Table 67) from the LLM open-lexeme
 canonicalization limit (core6 paraphrase 0.042, full9 document 0.062), and all
 generalization, human-label, official-baseline and `z_corr` claims are scoped to
-what was measured (`main.pdf` in the current 2027-01-02 iter8 Tectonic 0.15.0
-build: 100 pages, 774,347 bytes, SHA-256
-`2d0507307fc47751d84d6a2dbd5deb81251c04b772e32c0b078333c5d268367c`, abstract 197 words, body ends on p.8 with
+what was measured (`main.pdf` in the current 2027-01-02 iter9/R7 Tectonic 0.15.0
+build: 102 pages, 793,752 bytes, SHA-256
+`2d7676e5d81fe4753c06d91491eecf56b0507944231e13e63da280d377e5f044`, abstract 197 words, body ends on p.8 with
 the Conclusion (56.4 pt of slack in the Tectonic rebuild), *Limitations*
 starts at the top of p.9 and ends before the bibliography on p.11; line
 numbers in the outer margins; all appendices A–Z are printed directly in this
-single PDF, with the Appendix Guide on pp.15–16 and continuous Tables 1–97
-through p.100; `appendix_moved/appendix_moved.pdf` is a 56-page standalone
+single PDF, with the Appendix Guide on pp.14–16 (Tables G1–G2 pp.15–16) and
+continuous Tables 1–97 through p.102 (App. Z.16 pp.81–83);
+`appendix_moved/appendix_moved.pdf` is a 59-page standalone
 supplementary copy of Apps. G, N, Q, T, U, Z with the main-paper references
 resolved). Tectonic/XeTeX line breaking differs slightly from the
 earlier pdfTeX build, not the content. Rebuild and re-verify after any edit

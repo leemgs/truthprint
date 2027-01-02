@@ -371,6 +371,98 @@ def main() -> int:
                "$s^*=0.4694$", "$L^*=1.091$ bits", "$175/360=0.486$", "=0.0206$", "=0.0040$"],
               "App. Z.15")
 
+    # ---- R7: tolerance duality, diversity condition, stress suite, LR baseline ----
+    tt = load("tolerance_theory.json")
+    sf = tt["soft_frontier_identity"]["summary"]
+    a.add("r7_soft_identity_30_cells",
+          sf["cells_checked"] == 30 and sf["F_d_ge_F_0_every_cell"] is True
+          and sf["max_abs_TPR_diff"] <= 2e-6 and sf["max_abs_F_diff_vs_sampled"] <= 0.005,
+          "30 cells; max TPR diff 4.8e-7; max F diff 0.0029", "tolerance_theory.soft_frontier_identity")
+    hb = tt["hamming_ball_duality"]["template_gold"]
+    a.add("r7_hamming_duality_inflation",
+          abs(hb["core6"]["F_exact"][0] - 0.005344) < 1e-5
+          and abs(hb["core6"]["inflation_exact_F_d_over_F_0"][1] - 10.6961) < 1e-3
+          and abs(hb["cat4"]["inflation_exact_F_d_over_F_0"][1] - 8.0468) < 1e-3
+          and abs(hb["full9"]["inflation_exact_F_d_over_F_0"][1] - 14.4) < 1e-2
+          and hb["cat4"]["corollary_condition_met_F1_ge_m_plus_1_F0"] is True,
+          "core6 10.70x, cat4 8.05x, full9 14.40x", "tolerance_theory.hamming_ball_duality")
+    ct = tt["channel_tables"]["template_lexicon"]["core6"]["rows"]
+    a.add("r7_channel_tolerance_core6",
+          abs(ct["0"]["T_d_exact_channel"] - 0.74) < 1e-6
+          and abs(ct["0"]["F_d_exact_unrelated"] - 0.005021) < 1e-5
+          and abs(ct["1"]["T_d_exact_channel"] - 0.970833) < 1e-5
+          and abs(ct["1"]["F_d_exact_unrelated"] - 0.047638) < 1e-5
+          and abs(ct["1"]["inflation_F_d_over_F_0"] - 9.487) < 1e-2,
+          "core6 0.740/0.0050 -> 0.971/0.0476 (9.49x)", "tolerance_theory.channel_tables")
+    rd = tt["repetition_diversity"]
+    a.add("r7_diversity_condition",
+          rd["distinct_rule_null_by_query_diversity_d"]["8"]["zero_if_d_lt_t"] is False
+          and abs(rd["distinct_rule_null_by_query_diversity_d"]["8"]["null_exact_avg_over_D"] - 1.8055e-09) < 1e-13
+          and rd["distinct_rule_null_by_query_diversity_d"]["7"]["zero_if_d_lt_t"] is True
+          and abs(rd["sentence_vs_distinct_by_repeat_s"]["2"]["sentence_rule_exact"] - 2.2442e-03) < 1e-7
+          and rd["sentence_vs_distinct_by_repeat_s"]["4"]["distinct_rule_exact"] == 0.0
+          and rd["diversity_condition"]["d_min_by_alpha"]["1e-09"]["d_min"] == 9,
+          "d=8 null 1.81e-9, zero d<8, d_min(1e-9)=9", "tolerance_theory.repetition_diversity")
+    ec = tt["exactness_corollary"]["summary"]
+    a.add("r7_soft_frontier_no_usable_cell",
+          ec["cells"] == 30 and ec["usable_cells_docTPR>=0.5_and_false_pair<=0.01"] == 0
+          and ec["F_0_le_F_d_every_cell"] is True,
+          "0/30 usable Hamming-ball cells", "tolerance_theory.exactness_corollary")
+    at = load("adversarial_stress.json")
+    a.add("r7_attack_breakpoints",
+          at["baseline_sanity"]["core6"]["doc_attribution"] == 0.96
+          and at["text_attacks"]["negation_flip"]["contracts"]["core6"]["break_k_doc_attribution_lt_0.5"] == 6
+          and at["text_attacks"]["negation_flip"]["contracts"]["cat4"]["break_k_doc_attribution_lt_0.5"] == 9
+          and at["text_attacks"]["open_oov_all"]["contracts"]["core6"]["break_k_doc_attribution_lt_0.5"] == 5
+          and at["text_attacks"]["open_oov_all"]["contracts"]["closed5"]["break_k_doc_attribution_lt_0.5"] is None,
+          "core6 break k=6, cat4 k=9; closed5 immune to OOV", "adversarial_stress.text_attacks")
+    a.add("r7_splice_truncate_reorder_distinct",
+          abs(at["splicing"]["contracts"]["cat4"]["split_at_k8"]["attr_both"] - 0.446667) < 1e-5
+          and at["truncation_reorder"]["truncation"]["core6"]["min_k_distinct_relative_ci_point_le_0.01"] == 5
+          and at["truncation_reorder"]["truncation"]["core6"]["idfree_relative_rule"]["16"]["idfree_distinct_rule_false_pairs"] == 0
+          and at["truncation_reorder"]["reordering"]["cat4"]["position_addressed_after_reverse"] == 0.0
+          and at["truncation_reorder"]["reordering"]["cat4"]["unordered_record_set_after_reverse"] == 1.0
+          and abs(at["distinct_rule_attacks"]["record_oracle_query_cost_uniform192"]["15"]["distinct_rule_t8_draws"] - 139.27) < 0.01
+          and at["distinct_rule_attacks"]["modal_stuffing_wikipedia_clean_x1_cat4"]["top5"]["false_docs"] == 4,
+          "cat4 splice both 0.447; k_min 5; reorder 0/1; oracle 139.3; stuffing 4/120",
+          "adversarial_stress")
+    lr = load("lr_baseline.json")
+    tlr = lr["template"]
+    a.add("r7_lr_baseline_template",
+          abs(tlr["core6"]["lr"]["sentence_tpr"] - 0.983958) < 1e-5
+          and tlr["core6"]["lr"]["doc_tpr_idaddressed"] == 1.0
+          and tlr["core6"]["lr"]["idfree_false_pairs"] == 10
+          and abs(tlr["core6"]["lr"]["edit_false_accept"] - 0.105667) < 1e-5
+          and abs(tlr["core6"]["exact_d0"]["edit_false_accept"] - 0.002333) < 1e-6,
+          "core6 LR 1%: TPR 0.984, doc 1.000, 10/14700, edit 10.6%", "lr_baseline.template")
+    core_sweep = [m for m in tlr["core6"]["lr_sweep"] if m["target_sentence_fpr"] == 0.005][0]
+    a.add("r7_lr_baseline_0.5pct_point",
+          abs(core_sweep["sentence_tpr"] - 0.841458) < 1e-5
+          and core_sweep["idfree_false_pairs"] == 0
+          and abs(core_sweep["edit_false_accept"] - 0.004667) < 1e-5,
+          "core6 LR 0.5%: TPR 0.8415, 0/14700, edit 0.47%", "lr_baseline.template.lr_sweep")
+    wl = lr["wikipedia"]
+    a.add("r7_lr_baseline_wiki_open",
+          wl["core6"]["exact_d0"]["idfree_false_pairs"] == 40
+          and wl["cat4"]["exact_d0"]["idfree_false_pairs"] == 57306
+          and wl["full9"]["exact_d0"]["idfree_false_pairs"] == 14
+          and not any(m["usable_docTPR>=0.5_and_idfree_falsepair<=0.01"]
+                      for c in wl for m in wl[c]["lr_sweep"])
+          and lr["open_domain"]["core6"]["lr"]["doc_tpr_idaddressed"] == 0.0
+          and abs(lr["open_domain"]["core6"]["exact_d0"]["doc_tpr_idaddressed"] - 1 / 3) < 1e-6,
+          "wiki exact 40/57306/14; no LR wiki point; open core6 LR 0.0",
+          "lr_baseline.wikipedia / open_domain")
+    a.tex_has("r7_tex",
+              ["Tolerance--specificity duality for Hamming-ball rules",
+               "No free tolerance", "Repetition and the diversity condition",
+               "$10.70\\times$", "$8.05\\times$", "$14.40\\times$",
+               "$1.81\\times10^{-9}$ at $d{=}8$", "$d_{\\min}=3,5,9,11$",
+               "Adversarial break-point suite", "$139.3$ draws", "$57.3$ draws",
+               "$44.7\\%$", "$0.4467$" if False else "$0.187$",
+               "Counterfactual verifier on the same fields",
+               "$0.984$", "$0.8415$", "$0.47\\%$", "$10.6\\%$", "73{,}304"],
+              "App. Z.16")
+
     n_ok = sum(1 for r in a.rows if r["ok"])
     n = len(a.rows)
     for r in a.rows:
